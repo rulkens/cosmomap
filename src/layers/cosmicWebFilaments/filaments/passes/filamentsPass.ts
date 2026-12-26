@@ -35,7 +35,7 @@ export function filamentsPass(
         view.vp,
         view.viewportPx,
         ctx.drawPxPerRad,
-        FILAMENT_LINE_HALFWIDTH_PX,
+        FILAMENT_LINE_HALFWIDTH_PX * ctx.dpr,
         state.settings.cosmicWebFilaments.intensity,
         fade * emphasisOf(entry, ctx.snapshot),
         FILAMENT_BASE_TINT,

@@ -25,7 +25,7 @@ import package::lib::camera::CameraUniforms;
 
 struct Uniforms {
   cam : CameraUniforms,
-  // Line half-width in CSS pixels (offset 80). Passed straight to
+  // Line half-width in device pixels (offset 80). Passed straight to
   // 'expandSegmentQuad', which takes a half-width.
   halfWidthPx : f32,
   // Per-frame scale on the whole overlay's emission, driven by the user's

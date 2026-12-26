@@ -34,8 +34,9 @@ struct SegmentCorner {
 // corner      : unit-quad uv. corner.x selects endpoint (>0.5 -> b);
 //               corner.y in [0,1] selects side (-> +/- half-width along the
 //               screen-space perpendicular).
-// halfWidthPx : half the line width in CSS pixels. Callers holding a FULL
-//               pixel width pass 'width * 0.5'.
+// halfWidthPx : half the line width in device pixels, like viewportPx; a CSS
+//               width is scaled by the dpr first. Callers holding a FULL
+//               width pass 'width * 0.5'.
 //
 // Returns the offset clip-space vertex, its t and the tangent. A corner in
 // front is its endpoint's, z and w untouched. A segment wholly behind the eye,

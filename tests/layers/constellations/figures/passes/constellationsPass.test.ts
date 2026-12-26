@@ -21,10 +21,11 @@ import type { EngineState } from '../../../../../src/@types/engine/state/EngineS
 import type { FrameView } from '../../../../../src/@types/engine/frame/FrameView';
 import type { Slab } from '../../../../../src/@types/engine/frame/Slab';
 
-function makeCtx(camPos: readonly [number, number, number], focusBlend = 0): FrameView {
+function makeCtx(camPos: readonly [number, number, number], focusBlend = 0, dpr = 1): FrameView {
   const near0Slab: Slab = makeSlab();
   return fake<FrameView>({
     viewSlot: 0,
+    dpr,
     bodyPose: () => null,
     vp: new Float32Array(16),
     slabs: [near0Slab, near0Slab],
@@ -133,5 +134,25 @@ describe('constellationsPass draw', () => {
     const full = await opacityAt(0);
     expect(full).toBeGreaterThan(0);
     expect(await opacityAt(1)).toBeCloseTo(full * STRONG_RECESSION);
+  });
+
+  it('draws the line at its CSS-px half-width times the dpr', async () => {
+    const halfWidthAt = async (dpr: number): Promise<number> => {
+      const { device, renderer, runtime, pass, figures } = await build(ARTIFACT);
+      const ctx = makeCtx([0, 0, 0], 0, dpr);
+      constellationsPass(runtime).draw({
+        pass,
+        view: slabViewOf(ctx, NEAR0),
+        ctx,
+        state: makeState(),
+        renderers: { figures },
+        fade: 1,
+        sampled: {},
+        sampledDepth: null,
+      });
+      const write = device.calls.writeBuffer.find((w) => w.buffer === renderer.resources.uniforms)!;
+      return (write.data as Float32Array)[20]!;
+    };
+    expect(await halfWidthAt(2)).toBeCloseTo(2 * (await halfWidthAt(1)));
   });
 });

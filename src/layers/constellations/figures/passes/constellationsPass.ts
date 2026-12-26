@@ -48,7 +48,7 @@ export function constellationsPass(runtime: ConstellationsRuntime): ContentPass<
         rebasedVp,
         view.viewportPx,
         ctx.drawPxPerRad,
-        CONSTELLATION_LINE_HALFWIDTH_PX,
+        CONSTELLATION_LINE_HALFWIDTH_PX * ctx.dpr,
         state.settings.constellations.intensity,
         layerOpacity,
         camPos,

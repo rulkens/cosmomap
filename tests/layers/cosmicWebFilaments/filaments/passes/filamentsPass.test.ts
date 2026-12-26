@@ -21,7 +21,7 @@ import type { CosmicWebFilamentsRuntime } from '../../../../../src/layers/cosmic
 import type { FrameView } from '../../../../../src/@types/engine/frame/FrameView';
 import type { Slab } from '../../../../../src/@types/engine/frame/Slab';
 
-function makeCtx(focusBlend: number): FrameView {
+function makeCtx(focusBlend: number, dpr = 1): FrameView {
   const vp = new Float32Array(16) as unknown as Mat4;
   const cosmoSlab: Slab = makeCosmoSlab({ vp: Float64Array.from(vp as unknown as Float32Array) });
   return fake<FrameView>({
@@ -41,6 +41,7 @@ function makeCtx(focusBlend: number): FrameView {
       renderedTargets: new Set<string>(),
     },
     viewSlot: 0,
+    dpr,
     viewKind: 'frame',
     // Nothing in this file reads bodyPose.
     bodyPose: () => null,
@@ -109,6 +110,12 @@ describe('filamentsPass draw', () => {
     expect(uniforms[18]).toBe(ctx.drawPxPerRad);
     expect(uniforms[20]).toBe(1.5); // line halfwidth (FILAMENT_LINE_HALFWIDTH_PX)
     expect(uniforms[21]).toBeCloseTo(0.7);
+  });
+
+  it('draws the line at its CSS-px half-width times the dpr', async () => {
+    const halfWidthAt = async (dpr: number) =>
+      (await draw(makeCtx(0, dpr), makeState(), 1)).uniforms[20]!;
+    expect(await halfWidthAt(2)).toBeCloseTo(2 * (await halfWidthAt(1)));
   });
 
   it('stays enabled whatever its switch says: the fade gate alone decides', () => {

@@ -93,6 +93,8 @@ Steps 3 to 5 belong to one day: the frozen old site reads the same bucket, so th
 
 ### The days after
 
+Steps 6 and 7 were done on 2026-12-26 (v0.7.0, doi:10.5281/zenodo.25669534); 8 to 10 are open.
+
 6. Rename the GitHub repo to `rulkens/cosmomap`; `git remote set-url` in each checkout; check that a push still starts
    a Cloudflare build. In the same change, `github.com/rulkens/skymap` → `github.com/rulkens/cosmomap` in code and
    docs, and drop that allowance from Task 9's guard (a new-name link would 404 before the rename).

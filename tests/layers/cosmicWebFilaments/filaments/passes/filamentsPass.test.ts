@@ -108,7 +108,7 @@ describe('filamentsPass draw', () => {
     const { uniforms, view } = await draw(ctx, makeState({ intensity: 0.7 }), 1);
     expect([...uniforms.subarray(16, 18)]).toEqual([...view.viewportPx]);
     expect(uniforms[18]).toBe(ctx.drawPxPerRad);
-    expect(uniforms[20]).toBe(1.5); // line halfwidth (FILAMENT_LINE_HALFWIDTH_PX)
+    expect(uniforms[20]).toBe(0.75); // line halfwidth (FILAMENT_LINE_HALFWIDTH_PX)
     expect(uniforms[21]).toBeCloseTo(0.7);
   });
 

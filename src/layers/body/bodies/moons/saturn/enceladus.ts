@@ -4,11 +4,11 @@ import { satelliteBody } from '../../makers/satelliteBody';
 import { SAT_ICE } from '../../../../../data/bodies/palette';
 
 export const ENCELADUS: LayerBody = {
-  massKg: 1.08e20,
   body: satelliteBody({
     id: 'enceladus',
     label: 'Enceladus',
     datumRadiusM: 252000,
+    massKg: 1.08e20,
     albedo: [0.92, 0.92, 0.92],
   }),
   position: {

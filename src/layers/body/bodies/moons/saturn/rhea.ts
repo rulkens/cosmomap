@@ -4,11 +4,11 @@ import { satelliteBody } from '../../makers/satelliteBody';
 import { SAT_ICE } from '../../../../../data/bodies/palette';
 
 export const RHEA: LayerBody = {
-  massKg: 2.31e21,
   body: satelliteBody({
     id: 'rhea',
     label: 'Rhea',
     datumRadiusM: 764000,
+    massKg: 2.31e21,
     albedo: [0.7, 0.71, 0.71],
   }),
   position: {

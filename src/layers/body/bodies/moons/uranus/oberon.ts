@@ -4,11 +4,11 @@ import { satelliteBody } from '../../makers/satelliteBody';
 import { SAT_ICE } from '../../../../../data/bodies/palette';
 
 export const OBERON: LayerBody = {
-  massKg: 3.08e21,
   body: satelliteBody({
     id: 'oberon',
     label: 'Oberon',
     datumRadiusM: 761400,
+    massKg: 3.08e21,
     albedo: [0.23, 0.23, 0.23],
   }),
   position: {

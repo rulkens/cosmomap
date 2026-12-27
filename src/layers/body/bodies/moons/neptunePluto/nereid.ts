@@ -4,11 +4,11 @@ import { satelliteBody } from '../../makers/satelliteBody';
 import { SAT_ROCK } from '../../../../../data/bodies/palette';
 
 export const NEREID: LayerBody = {
-  massKg: 3e19,
   body: satelliteBody({
     id: 'nereid',
     label: 'Nereid',
     datumRadiusM: 170000,
+    massKg: 3e19,
     albedo: [0.155, 0.155, 0.155],
   }),
   position: {

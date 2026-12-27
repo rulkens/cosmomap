@@ -6,11 +6,11 @@ import { asSceneBodyId } from '../../../../utils/scene/asSceneBodyId';
 import { JUPITER_TAN } from '../../../../data/bodies/palette';
 
 export const JUPITER: LayerBody = {
-  massKg: 1.89813e27,
   body: heliocentricPlanet({
     id: 'jupiter',
     label: 'Jupiter',
     datumRadiusM: 69911000,
+    massKg: 1.89813e27,
     albedo: [0.8, 0.65, 0.45],
     // NASA NSSDC fact sheet.
     geometricAlbedo: 0.538,

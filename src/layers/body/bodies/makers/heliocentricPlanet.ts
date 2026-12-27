@@ -13,6 +13,7 @@ export function heliocentricPlanet(spec: BodySpec): PlanetBody {
     id: asSceneBodyId(spec.id),
     label: spec.label,
     surface: { datumRadiusM: spec.datumRadiusM, reliefM: spec.reliefM ?? [0, 0] },
+    massKg: spec.massKg,
     albedo: spec.albedo,
     geometricAlbedo: spec.geometricAlbedo,
     resolvePx: BODY_GLINT_MAX_PX,

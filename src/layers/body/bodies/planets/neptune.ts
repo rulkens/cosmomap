@@ -6,11 +6,11 @@ import { asSceneBodyId } from '../../../../utils/scene/asSceneBodyId';
 import { NEPTUNE_BLUE } from '../../../../data/bodies/palette';
 
 export const NEPTUNE: LayerBody = {
-  massKg: 1.02409e26,
   body: heliocentricPlanet({
     id: 'neptune',
     label: 'Neptune',
     datumRadiusM: 24622000,
+    massKg: 1.02409e26,
     albedo: [0.3, 0.42, 0.75],
     // NASA NSSDC fact sheet.
     geometricAlbedo: 0.442,

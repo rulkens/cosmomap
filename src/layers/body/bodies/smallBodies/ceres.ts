@@ -11,7 +11,6 @@ const NODE_RATE_DEG_PER_CTY = -1.4529;
 const PERI_RATE_DEG_PER_CTY = 2.6639;
 
 export const CERES: LayerBody = {
-  massKg: 9.38e20,
   // Appended after Vesta: SCENE_PLANETS is append-only (a pick decodes by array position).
   body: smallBody({
     id: 'ceres',
@@ -19,6 +18,7 @@ export const CERES: LayerBody = {
     datumRadiusM: 469700,
     // Radius extremes − datum; the top is the baked mesh's bound, a little over the DSK's.
     reliefM: [-27282, 17341],
+    massKg: 9.38e20,
     albedo: [0.3, 0.29, 0.28],
   }),
   position: {

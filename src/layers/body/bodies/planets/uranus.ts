@@ -6,11 +6,11 @@ import { asSceneBodyId } from '../../../../utils/scene/asSceneBodyId';
 import { URANUS_CYAN } from '../../../../data/bodies/palette';
 
 export const URANUS: LayerBody = {
-  massKg: 8.6811e25,
   body: heliocentricPlanet({
     id: 'uranus',
     label: 'Uranus',
     datumRadiusM: 25362000,
+    massKg: 8.6811e25,
     albedo: [0.6, 0.8, 0.82],
     // NASA NSSDC fact sheet.
     geometricAlbedo: 0.488,

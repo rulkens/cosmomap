@@ -4,8 +4,13 @@ import { satelliteBody } from '../../makers/satelliteBody';
 import { IO_SULFUR } from '../../../../../data/bodies/palette';
 
 export const IO: LayerBody = {
-  massKg: 8.93e22,
-  body: satelliteBody({ id: 'io', label: 'Io', datumRadiusM: 1822000, albedo: [0.6, 0.55, 0.32] }),
+  body: satelliteBody({
+    id: 'io',
+    label: 'Io',
+    datumRadiusM: 1822000,
+    massKg: 8.93e22,
+    albedo: [0.6, 0.55, 0.32],
+  }),
   // Jupiter's Galilean moons. JPL sats/elem (Laplace frame, epoch 2000-01-01.5
   // TDB, JUP365). Columns verbatim: a(km) e ω° M° i° node° P(d) Papsis(yr)
   // Pnode(yr), pole RA/Dec. P is the anomalistic mean-motion period — for the

@@ -4,11 +4,11 @@ import { satelliteBody } from '../../makers/satelliteBody';
 import { SAT_ROCK } from '../../../../../data/bodies/palette';
 
 export const PROTEUS: LayerBody = {
-  massKg: 5e19,
   body: satelliteBody({
     id: 'proteus',
     label: 'Proteus',
     datumRadiusM: 210000,
+    massKg: 5e19,
     albedo: [0.096, 0.096, 0.096],
   }),
   position: {

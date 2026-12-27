@@ -1,7 +1,7 @@
 /**
  * trailCentres — the bodies a sampled trail can be drawn around: every heliocentric orbit row
- * with a `massKg`, reaching `TRAIL_REACH_HILL_RADII` Hill radii.
- * Derived, so a new body joins by having a mass on its row.
+ * whose body has a `massKg`, reaching `TRAIL_REACH_HILL_RADII` Hill radii.
+ * Derived, so a new body joins by having a mass.
  */
 
 import { APP_BODY_REGISTRY } from '../../compositions/appBodies';
@@ -17,7 +17,8 @@ import type { TrailCentre } from '../../@types/rendering/sampledTrailRenderer/Tr
 const TRAIL_REACH_HILL_RADII = 1.5;
 
 export const TRAIL_CENTRES: readonly TrailCentre[] = APP_BODY_REGISTRY.flatMap(
-  ({ position, massKg }) => {
+  ({ body, position }) => {
+    const massKg = 'massKg' in body ? body.massKg : undefined;
     if (position.kind !== 'orbit' || massKg === undefined) return [];
     const { id, focusId, semiMajorMpc } = position.elements;
     if (focusId !== 'sun') return [];

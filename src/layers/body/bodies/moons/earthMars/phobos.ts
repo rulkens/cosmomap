@@ -4,7 +4,6 @@ import { satelliteBody } from '../../makers/satelliteBody';
 import { SAT_ROCK } from '../../../../../data/bodies/palette';
 
 export const PHOBOS: LayerBody = {
-  massKg: 1.06e16,
   // reliefM: the shape models' measured radius extremes (8.10–13.94 km, 3.58–8.71 km),
   // so the outer bound — camera floor, glint footprint — encloses the drawn mesh.
   body: satelliteBody({
@@ -12,6 +11,7 @@ export const PHOBOS: LayerBody = {
     label: 'Phobos',
     datumRadiusM: 11000,
     reliefM: [-2901, 2942],
+    massKg: 1.06e16,
     albedo: [0.3, 0.29, 0.28],
     // NASA NSSDC fact sheet.
     geometricAlbedo: 0.07,

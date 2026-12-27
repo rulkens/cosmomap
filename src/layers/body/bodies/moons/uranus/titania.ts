@@ -4,11 +4,11 @@ import { satelliteBody } from '../../makers/satelliteBody';
 import { SAT_ICE } from '../../../../../data/bodies/palette';
 
 export const TITANIA: LayerBody = {
-  massKg: 3.4e21,
   body: satelliteBody({
     id: 'titania',
     label: 'Titania',
     datumRadiusM: 788900,
+    massKg: 3.4e21,
     albedo: [0.27, 0.27, 0.27],
   }),
   position: {

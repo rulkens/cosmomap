@@ -4,11 +4,11 @@ import { satelliteBody } from '../../makers/satelliteBody';
 import { TITAN_ORANGE } from '../../../../../data/bodies/palette';
 
 export const TITAN: LayerBody = {
-  massKg: 1.35e23,
   body: satelliteBody({
     id: 'titan',
     label: 'Titan',
     datumRadiusM: 2575000,
+    massKg: 1.35e23,
     albedo: [0.8, 0.6, 0.35],
     // NASA NSSDC fact sheet.
     geometricAlbedo: 0.22,

@@ -4,12 +4,12 @@ import { satelliteBody } from '../../makers/satelliteBody';
 import { SAT_ICE } from '../../../../../data/bodies/palette';
 
 export const TRITON: LayerBody = {
-  massKg: 2.14e22,
   // Neptunian moon albedos are geometric albedos (NSSDC Neptunian Satellite Fact Sheet).
   body: satelliteBody({
     id: 'triton',
     label: 'Triton',
     datumRadiusM: 1353400,
+    massKg: 2.14e22,
     albedo: [0.719, 0.719, 0.719],
   }),
   // Neptune's moons. JPL sats/elem (epoch 2000-01-01.5 TDB, NEP097) for Triton and Proteus, each

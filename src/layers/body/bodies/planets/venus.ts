@@ -6,11 +6,11 @@ import { asSceneBodyId } from '../../../../utils/scene/asSceneBodyId';
 import { VENUS_CREAM } from '../../../../data/bodies/palette';
 
 export const VENUS: LayerBody = {
-  massKg: 4.8673e24,
   body: heliocentricPlanet({
     id: 'venus',
     label: 'Venus',
     datumRadiusM: 6052000,
+    massKg: 4.8673e24,
     albedo: [0.85, 0.8, 0.6],
     // NASA NSSDC fact sheet.
     geometricAlbedo: 0.689,

@@ -3,7 +3,7 @@ import BodyDetailCardContainer from '../../../body/card/ui/BodyDetailCardContain
 import { CRAFT_FACT_SHEETS } from '../data/craftFactSheets.constants';
 import type { BodyDetailCardProps } from '../../../body/card/ui/BodyDetailCard/BodyDetailCard';
 
-type CraftDetailCardProps = Omit<BodyDetailCardProps, 'facts' | 'massKg' | 'distanceMpc'>;
+type CraftDetailCardProps = Omit<BodyDetailCardProps, 'facts' | 'distanceMpc'>;
 
 /** The missions Layer's `detailCard`: the shared body card with a craft's own facts. */
 function CraftDetailCard(props: CraftDetailCardProps): ReactNode {

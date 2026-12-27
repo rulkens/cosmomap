@@ -4,13 +4,13 @@ import { satelliteBody } from '../../makers/satelliteBody';
 import { SAT_ICE } from '../../../../../data/bodies/palette';
 
 export const MIRANDA: LayerBody = {
-  massKg: 6.59e19,
   // Uranian moon albedos are geometric albedos (NSSDC Uranian Satellite Fact Sheet); the
   // texture build reads them back as the mean of each Schenk mosaic's brightness.
   body: satelliteBody({
     id: 'miranda',
     label: 'Miranda',
     datumRadiusM: 235800,
+    massKg: 6.59e19,
     albedo: [0.32, 0.32, 0.32],
   }),
   // Uranus's moons. JPL sats/elem (Uranus-equatorial frame, epoch 2000-01-01.5 TDB, URA182), which

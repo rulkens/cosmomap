@@ -4,11 +4,11 @@ import { satelliteBody } from '../../makers/satelliteBody';
 import { SAT_ICE } from '../../../../../data/bodies/palette';
 
 export const MIMAS: LayerBody = {
-  massKg: 3.75e19,
   body: satelliteBody({
     id: 'mimas',
     label: 'Mimas',
     datumRadiusM: 198000,
+    massKg: 3.75e19,
     albedo: [0.72, 0.73, 0.73],
   }),
   // Saturn's major moons. JPL sats/elem (Laplace frame, epoch 2000-01-01.5 TDB, SAT441).

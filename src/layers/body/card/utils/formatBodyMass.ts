@@ -1,7 +1,7 @@
-import { EARTH } from '../../bodies/planets/earth';
+import { SCENE_EARTH } from '../../../../data/bodies/sceneEarth';
 import { formatScientific } from '../../../../utils/format/formatScientific';
 
-const EARTH_MASS_KG = EARTH.massKg!;
+const EARTH_MASS_KG = SCENE_EARTH.massKg;
 // Between Ceres (9.4e20 kg) and Pluto (1.3e22 kg).
 const EARTH_MASS_UNIT_FROM_KG = 1e22;
 

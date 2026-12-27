@@ -11,7 +11,6 @@ const NODE_RATE_DEG_PER_CTY = -0.861;
 const PERI_RATE_DEG_PER_CTY = 2.037;
 
 export const VESTA: LayerBody = {
-  massKg: 2.59e20,
   // Appended after Nereid: SCENE_PLANETS is append-only, because a pick decodes to a body by
   // array position (see `bodySelectionRow.ts`'s `resolvePick`).
   body: smallBody({
@@ -20,6 +19,7 @@ export const VESTA: LayerBody = {
     datumRadiusM: 261400,
     // Radius extremes − datum; the top is the baked mesh's bound, a little over the DSK's.
     reliefM: [-49041, 30998],
+    massKg: 2.59e20,
     albedo: [0.45, 0.43, 0.4],
   }),
   position: {

@@ -4,11 +4,11 @@ import { satelliteBody } from '../../makers/satelliteBody';
 import { SAT_ICE } from '../../../../../data/bodies/palette';
 
 export const ARIEL: LayerBody = {
-  massKg: 1.25e21,
   body: satelliteBody({
     id: 'ariel',
     label: 'Ariel',
     datumRadiusM: 578900,
+    massKg: 1.25e21,
     albedo: [0.39, 0.39, 0.39],
   }),
   position: {

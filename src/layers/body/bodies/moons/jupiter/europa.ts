@@ -4,11 +4,11 @@ import { satelliteBody } from '../../makers/satelliteBody';
 import { SAT_ICE } from '../../../../../data/bodies/palette';
 
 export const EUROPA: LayerBody = {
-  massKg: 4.8e22,
   body: satelliteBody({
     id: 'europa',
     label: 'Europa',
     datumRadiusM: 1561000,
+    massKg: 4.8e22,
     albedo: [0.75, 0.75, 0.72],
   }),
   position: {

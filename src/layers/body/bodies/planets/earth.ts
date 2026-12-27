@@ -10,12 +10,12 @@ import { EARTH_BLUE } from '../../../../data/bodies/palette';
 // `EarthBody` carries no flat `albedo` (it is always textured, the Blue Marble riding
 // the keyed `bodyTextures` slot family), where a `PlanetBody` carries one.
 export const EARTH: LayerBody = {
-  massKg: 5.9722e24,
   body: {
     id: asSceneBodyId('earth'),
     label: 'Earth',
     // Mariana Trench to Everest, against the WGS84-ish datum (EARTH_DATUM_RADIUS_M, spec §7.4).
     surface: { datumRadiusM: EARTH_DATUM_RADIUS_M, reliefM: [-430, 8849] },
+    massKg: 5.9722e24,
     resolvePx: BODY_GLINT_MAX_PX,
     glintTint: EARTH_BLUE,
     // NASA NSSDC fact sheet.

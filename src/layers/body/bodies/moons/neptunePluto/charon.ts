@@ -4,11 +4,11 @@ import { satelliteBody } from '../../makers/satelliteBody';
 import { CHARON_GREY } from '../../../../../data/bodies/palette';
 
 export const CHARON: LayerBody = {
-  massKg: 1.59e21,
   body: satelliteBody({
     id: 'charon',
     label: 'Charon',
     datumRadiusM: 606000, // WGCCRE 2015 (Archinal+18), superseding the 2009 report's 605 km.
+    massKg: 1.59e21,
     albedo: [0.4, 0.39, 0.38],
   }),
   // JPL sats/elem/sep.html "Satellites of Pluto" (mean EQUATORIAL elements, epoch 2000-01-01.5

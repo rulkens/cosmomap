@@ -4,11 +4,11 @@ import { satelliteBody } from '../../makers/satelliteBody';
 import { SAT_ROCK } from '../../../../../data/bodies/palette';
 
 export const CALLISTO: LayerBody = {
-  massKg: 1.08e23,
   body: satelliteBody({
     id: 'callisto',
     label: 'Callisto',
     datumRadiusM: 2410000,
+    massKg: 1.08e23,
     albedo: [0.4, 0.38, 0.35],
     // NASA NSSDC fact sheet.
     geometricAlbedo: 0.19,

@@ -2,7 +2,7 @@
 //
 // BodyDetailCard — rendering tests for the rich focused-body panel.
 //
-// The card shows the fact sheet and mass it is handed, plus the radius off the
+// The card shows the fact sheet it is handed, plus radius and mass off the
 // body's own seed, keyed on `target.id`. Asserting on rendered text keeps the
 // contract stable against CSS-modules class mangling. Stars are not bodies —
 // their rows live in StarDetailCard.test.tsx.
@@ -13,8 +13,6 @@ import { createElement } from 'react';
 import BodyDetailCard from '../../../../../../src/layers/body/card/ui/BodyDetailCard/BodyDetailCard';
 import { SCALE_UNITS } from '../../../../../../src/data/scaleUnits';
 import { BODY_FACT_SHEETS } from '../../../../../../src/layers/body/card/data/bodyFactSheets.constants';
-import { JUPITER } from '../../../../../../src/layers/body/bodies/planets/jupiter';
-import { MARS } from '../../../../../../src/layers/body/bodies/planets/mars';
 import type { BodyInfo } from '../../../../../../src/@types/engine/BodyInfo';
 import { SCENE_BODIES } from '../../../../../../src/data/bodies/sceneBodies';
 import { findByIdOrThrow } from '../../../../../../src/utils/object/findByIdOrThrow';
@@ -38,7 +36,6 @@ describe('BodyDetailCard', () => {
       createElement(BodyDetailCard, {
         target: jupiterTarget,
         facts: BODY_FACT_SHEETS.jupiter,
-        massKg: JUPITER.massKg,
       }),
     );
 
@@ -47,7 +44,7 @@ describe('BodyDetailCard', () => {
     expect(
       screen.getByText(`${(JUPITER_RADIUS_M * SCALE_UNITS.M_TO_KM).toLocaleString()} km`),
     ).toBeInTheDocument();
-    // A few fact-sheet rows, and the mass.
+    // A few fact-sheet rows, and the seed's mass.
     expect(screen.getByText('318 M⊕')).toBeInTheDocument();
     expect(screen.getByText('2.53 g')).toBeInTheDocument();
     expect(screen.getByText('9.9 hours')).toBeInTheDocument();
@@ -76,7 +73,6 @@ describe('BodyDetailCard', () => {
       createElement(BodyDetailCard, {
         target: marsTarget,
         facts: BODY_FACT_SHEETS.mars,
-        massKg: MARS.massKg,
         distanceMpc: 1,
       }),
     );

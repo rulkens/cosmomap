@@ -12,7 +12,6 @@ import {
 } from '../../../surfaceTiles/format/data/moonSurfaceParams';
 
 export const MOON: LayerBody = {
-  massKg: 7.35e22,
   body: satelliteBody({
     id: 'moon',
     label: 'Moon',
@@ -24,6 +23,7 @@ export const MOON: LayerBody = {
       MOON_SPHERE_RELIEF_M[0] + MOON_DATUM_OFFSET_M,
       MOON_SPHERE_RELIEF_M[1] + MOON_DATUM_OFFSET_M,
     ],
+    massKg: 7.35e22,
   }),
   position: {
     kind: 'orbit',

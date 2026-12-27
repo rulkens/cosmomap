@@ -1,8 +1,8 @@
 /**
  * BodyDetailCard — rich panel for a focused scene body (Earth, a planet/moon, a
  * mesh body), a craft or an Earth scene, each read as a body; stars have
- * `StarDetailCard`. The engine hands React a lean `BodyInfo`; the fact sheet and mass come from
- * the drawing Layer (neither: radius alone). Camera distance swings as the body orbits, so
+ * `StarDetailCard`. The engine hands React a lean `BodyInfo`; radius and mass come off the body's
+ * seed, the fact sheet from the drawing Layer (no sheet: no text rows). Camera distance swings as the body orbits, so
  * it arrives as the `distanceMpc` prop, never read from the engine here.
  * Optional fields drop their row rather than show a blank.
  */
@@ -39,7 +39,6 @@ export type BodyDetailCardProps = {
   isPinned?: boolean;
   layout?: CardLayout;
   facts?: BodyFactSheet;
-  massKg?: number;
   /**
    * Live camera→body distance in Mpc off the throttled time pub, or null when no
    * distance is published. Rendered as a row on the non-star body branch only.
@@ -54,7 +53,6 @@ function BodyDetailCard({
   isPinned = false,
   layout = 'panel',
   facts,
-  massKg,
   distanceMpc = null,
   onFocus,
   onClose,
@@ -85,6 +83,7 @@ function BodyDetailCard({
     });
   }
   if (distanceMpc != null) leadRows.push({ label: 'Distance', value: formatDistance(distanceMpc) });
+  const massKg = seed !== undefined && 'massKg' in seed ? seed.massKg : undefined;
   if (massKg !== undefined) {
     leadRows.push({
       label: <InfoTip {...TIPS.bodyMass}>Mass</InfoTip>,

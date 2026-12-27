@@ -80,6 +80,7 @@ describe('visibleSlabBodies', () => {
       id: asSceneBodyId('earth'),
       label: 'Earth',
       surface: { datumRadiusM: 6.371e6, reliefM: [0, 0] as const },
+      massKg: 5.9722e24,
       resolvePx: 3,
       glintTint: [0, 0, 1] as [number, number, number],
       geometricAlbedo: 0.4,

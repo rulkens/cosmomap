@@ -3001,7 +3001,7 @@ and where they come from".
 - **Enters CosmoMap:** `src/layers/body/card/data/bodyFactSheets.constants.ts`,
   `src/layers/missions/craft/data/craftFactSheets.constants.ts`, the Sgr A\* row of
   `src/layers/blackHoles/markers/data/blackHoles.ts`, and `massKg` on the body
-  Layer's rows.
+  Layer's body records.
 - **Modified:** Not applicable.
 - **Checked:** 2026-10-07: <https://nssdc.gsfc.nasa.gov/planetary/factsheet/>,
   <https://nssdc.gsfc.nasa.gov/planetary/factsheet/planet_table_ratio.html>

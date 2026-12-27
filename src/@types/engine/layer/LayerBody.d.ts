@@ -5,8 +5,6 @@ import type { BodyPosition } from './BodyPosition';
 
 export type LayerBody = {
   readonly body: SceneBody;
-  /** The card's mass row and, for a Sun orbiter, its trail-centre reach. */
-  readonly massKg?: number;
   readonly position: BodyPosition;
   readonly rotation?: RotationElements;
   /** Set when a celestial body is drawn from a mission shape model instead of a sphere.

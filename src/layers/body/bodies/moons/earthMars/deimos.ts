@@ -4,12 +4,12 @@ import { satelliteBody } from '../../makers/satelliteBody';
 import { SAT_ROCK } from '../../../../../data/bodies/palette';
 
 export const DEIMOS: LayerBody = {
-  massKg: 1.48e15,
   body: satelliteBody({
     id: 'deimos',
     label: 'Deimos',
     datumRadiusM: 6000,
     reliefM: [-2418, 2708],
+    massKg: 1.48e15,
     albedo: [0.32, 0.3, 0.28],
     // NASA NSSDC fact sheet.
     geometricAlbedo: 0.08,

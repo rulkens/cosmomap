@@ -123,13 +123,12 @@ describe('BodyDetailCardContainer', () => {
 
 // Each Layer's wrapper looks up its own sheet; the card's optional props would hide a miss.
 describe('the Layers hand the card their own facts', () => {
-  it('gives a planet its sheet and row mass', () => {
+  it('gives a planet its sheet', () => {
     const { store } = createAppStore();
     render(createElement(SceneBodyDetailCard, { target: jupiter, isPinned: true }), {
       wrapper: makeWrapper(store),
     });
 
-    expect(screen.getByText('318 M⊕')).toBeInTheDocument();
     expect(screen.getByText('9.9 hours')).toBeInTheDocument();
   });
 

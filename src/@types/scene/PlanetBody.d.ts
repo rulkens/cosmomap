@@ -20,6 +20,8 @@ export type PlanetBody = {
   readonly id: SceneBodyId;
   readonly label: string;
   readonly surface: BodySurface;
+  /** The card's mass row and, for a Sun orbiter, its trail-centre reach. */
+  readonly massKg?: number;
   readonly albedo: Vec3; // flat lit colour (no texture yet), linear RGB
   /** Measured geometric albedo for the body's brightness as a point; absent ⇒ the tint's luminance. */
   readonly geometricAlbedo?: number;

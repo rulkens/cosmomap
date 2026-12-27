@@ -6,11 +6,11 @@ import { asSceneBodyId } from '../../../../utils/scene/asSceneBodyId';
 import { MERCURY_GREY } from '../../../../data/bodies/palette';
 
 export const MERCURY: LayerBody = {
-  massKg: 3.301e23,
   body: heliocentricPlanet({
     id: 'mercury',
     label: 'Mercury',
     datumRadiusM: 2440000,
+    massKg: 3.301e23,
     albedo: [0.3, 0.29, 0.27],
     // NASA NSSDC fact sheet.
     geometricAlbedo: 0.142,

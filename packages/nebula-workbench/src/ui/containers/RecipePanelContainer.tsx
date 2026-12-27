@@ -3,6 +3,7 @@ import { useAppDispatch, useAppSelector } from '../../state/hooks';
 import { gestureEnded, redone, undone } from '../../state/slices/recipeSlice';
 import { sectionToggled } from '../../state/slices/uiSlice';
 import RecipePanel from '../RecipePanel/RecipePanel';
+import BakeContainer from './BakeContainer';
 import DepthMapContainer from './DepthMapContainer';
 import DustSectionContainer from './DustSectionContainer';
 import LayerListContainer from './LayerListContainer';
@@ -25,7 +26,12 @@ function RecipePanelContainer(): ReactNode {
       onUndo={undo}
       onRedo={redo}
       onGestureEnd={() => dispatch(gestureEnded())}
-      footer={<RecipeActionsContainer />}
+      footer={
+        <>
+          <RecipeActionsContainer />
+          <BakeContainer />
+        </>
+      }
     >
       <DepthMapContainer />
       <PointFieldsContainer />

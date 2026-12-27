@@ -9,10 +9,12 @@ export type CompareSectionProps = {
   readonly onToggle: () => void;
   readonly id: string;
   readonly choice: NebulaVolumeChoice;
+  /** Changes when a new draft lands. */
+  readonly stamp: number;
 };
 
-function CompareSection({ open, onToggle, id, choice }: CompareSectionProps): ReactNode {
-  const fitError = useFitError(id, choice);
+function CompareSection({ open, onToggle, id, choice, stamp }: CompareSectionProps): ReactNode {
+  const fitError = useFitError(id, choice, stamp);
 
   return (
     <CollapsibleSection title="COMPARE" open={open} onToggle={onToggle}>

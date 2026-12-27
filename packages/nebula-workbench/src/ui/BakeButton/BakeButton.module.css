@@ -1,0 +1,21 @@
+.root {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.bake {
+  composes: blockButton from '@cosmomap/shared/src/components/common/shared.module.css';
+}
+
+.note {
+  display: flex;
+  align-items: start;
+  gap: 8px;
+  font-size: var(--font-size-md);
+  color: var(--color-fg-faint);
+}
+
+.note code {
+  color: var(--color-fg-base);
+}

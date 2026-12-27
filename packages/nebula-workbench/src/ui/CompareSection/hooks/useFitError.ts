@@ -6,6 +6,7 @@ import { nebulaBakeUrl } from '../../../utils/nebulaBakeUrl';
 export function useFitError(
   id: string,
   choice: NebulaVolumeChoice,
+  stamp: number,
 ): Readonly<Record<string, number>> | null {
   const [fitError, setFitError] = useState<Readonly<Record<string, number>> | null>(null);
 
@@ -21,7 +22,7 @@ export function useFitError(
     return () => {
       stale = true;
     };
-  }, [id, choice]);
+  }, [id, choice, stamp]);
 
   return fitError;
 }

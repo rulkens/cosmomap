@@ -1,5 +1,6 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
 import type { AppState } from '../../@types/state/AppState';
+import bakeReducer from './slices/bakeSlice';
 import lookReducer from './slices/lookSlice';
 import nebulaReducer from './slices/nebulaSlice';
 import postReducer from './slices/postSlice';
@@ -14,6 +15,7 @@ export function createNebulaStore(preloaded?: Partial<AppState>) {
       look: lookReducer,
       post: postReducer,
       recipe: recipeReducer,
+      bake: bakeReducer,
       ui: uiReducer,
     }),
     preloadedState: preloaded,

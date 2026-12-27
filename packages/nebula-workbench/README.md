@@ -17,7 +17,8 @@ level 0, so it is softer up close than the app.
 **Views.** `Sun` looks as the telescope did. Drag rotates, right-drag pans, the wheel zooms.
 
 **Recipe.** The left panel shows the depth points on the image. Click to add one to the picked
-layer, drag to move, ⌫ to delete; ⌘Z undoes. "Save recipe" writes `recipe.json`, and only the full bake
+layer, drag to move, ⌫ to delete; ⌘Z undoes. "Bake draft" bakes the edited recipe into the raw
+cache and shows it; "Save recipe" writes `recipe.json`, and only the full bake
 (`npm run bake-nebula -- <id> --finest 0`) reaches the app.
 
 **Compare with image.** The bake's starless image over the volume, left of a line you drag (or move

@@ -1,0 +1,21 @@
+.root {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: var(--font-size-md);
+  overflow-wrap: anywhere;
+}
+
+/* The seconds never wrap. */
+.root > :last-child {
+  white-space: nowrap;
+}
+
+/* One line while it runs, so the panel does not jump with each. */
+.line {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  min-width: 0;
+}

@@ -23,8 +23,9 @@ export function connectEngineBridge(store: AppStore, engine: NebulaEngineHandle)
     if (next.ui.viewNonce !== before?.ui.viewNonce) engine.setView(next.ui.view);
     if (next.ui.autoRotate !== before?.ui.autoRotate) engine.setAutoRotate(next.ui.autoRotate);
 
-    const { id, choice } = next.nebula;
-    if (id && (id !== before?.nebula.id || choice !== before.nebula.choice)) {
+    const { id, choice, draftStamp } = next.nebula;
+    const rebaked = choice === 'draft' && draftStamp !== before?.nebula.draftStamp;
+    if (id && (id !== before?.nebula.id || choice !== before.nebula.choice || rebaked)) {
       const wanted = () => {
         const now = store.getState().nebula;
         return now.id === id && now.choice === choice;

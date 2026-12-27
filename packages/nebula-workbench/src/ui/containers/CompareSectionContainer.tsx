@@ -9,6 +9,8 @@ function CompareSectionContainer(): ReactNode {
   const id = useAppSelector((state) => state.nebula.id);
   const choice = useAppSelector((state) => state.nebula.choice);
 
+  const stamp = useAppSelector((state) => state.nebula.draftStamp);
+
   if (!id) return null;
   return (
     <CompareSection
@@ -16,6 +18,7 @@ function CompareSectionContainer(): ReactNode {
       onToggle={() => dispatch(sectionToggled('compare'))}
       id={id}
       choice={choice}
+      stamp={stamp}
     />
   );
 }

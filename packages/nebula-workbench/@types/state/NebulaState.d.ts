@@ -8,4 +8,6 @@ export type NebulaState = {
   /** `<id>:<choice>` of the volume on screen, once it has landed. */
   readonly onScreen: string | null;
   readonly error: string | null;
+  /** Counts the drafts baked this session, so a re-bake under the same name reloads. */
+  readonly draftStamp: number;
 };

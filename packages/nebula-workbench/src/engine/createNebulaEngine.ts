@@ -76,6 +76,9 @@ export async function createNebulaEngine(
     zoomRate: 0.0012,
     spinRate: 0.12,
   });
+  camera.setInsets(0, insetRightPx);
+  // NDC x of the view's centre: the camera's shift is signed for a projection term, hence the minus.
+  const shiftNdcX = (): number => -camera.shiftX(canvas.clientWidth);
 
   let volume: NebulaVolume | null = null;
   let frame: NebulaBoxFrame | null = null;
@@ -137,7 +140,7 @@ export async function createNebulaEngine(
     const rect = unmoved
       ? sunImageRect(
           { width: canvas.clientWidth, height: canvas.clientHeight },
-          insetRightPx,
+          shiftNdcX(),
           image.sizePx,
           Math.tan(placed!.fovRad / 2),
           image.tan,
@@ -159,13 +162,7 @@ export async function createNebulaEngine(
     camera.setPanRate((2 * Math.tan(fovRad / 2)) / Math.max(1, canvas.clientHeight));
     const { eye, target } = camera.update(dt, now);
     const matrices =
-      frame &&
-      nebulaCameraMatrices(
-        frame,
-        { eye, target, fovRad },
-        at.sizePx,
-        -insetRightPx / Math.max(1, canvas.clientWidth),
-      );
+      frame && nebulaCameraMatrices(frame, { eye, target, fovRad }, at.sizePx, shiftNdcX());
     // In f32, so a damped camera counts as still once the GPU can no longer see it move.
     const pose = matrices ? `${matrices.viewProj.join()};${at.sizePx.join()}` : '';
     stillFrames = pose === lastPose ? stillFrames + 1 : 0;
@@ -210,22 +207,34 @@ export async function createNebulaEngine(
     async setVolume(id, choice) {
       const request = ++latest;
       const load = choice === 'shipped' ? loadShippedVolume : loadDraftVolume;
-      const [response, next] = await Promise.all([
+      // Both settle before either throws, so a failed recipe cannot strand the loaded texture.
+      const [fetched, loaded] = await Promise.allSettled([
         fetch(`/api/nebula/${id}/recipe`, { signal: abort.signal }),
         load(device, id, abort.signal),
       ]);
-      const recipe = (await response.json()) as NebulaRecipe;
-      if (request !== latest || abort.signal.aborted) {
+      if (loaded.status === 'rejected') throw loaded.reason;
+      const next = loaded.value;
+      try {
+        if (fetched.status === 'rejected') throw fetched.reason;
+        if (!fetched.value.ok) throw new Error(`recipe: ${fetched.value.status}`);
+        const recipe = (await fetched.value.json()) as NebulaRecipe;
+        if (request !== latest || abort.signal.aborted) {
+          next.texture.destroy();
+          return;
+        }
+        const [width, height] = recipe.image.sizePx;
+        const halfRad = ((recipe.image.widthArcmin / 60) * (Math.PI / 180) * (height / width)) / 2;
+        const nextImage = { sizePx: [width, height] as const, tan: Math.tan(halfRad) };
+        const nextFrame = nebulaBoxFrame(next.modelMatrix);
+        volume?.texture.destroy();
+        volume = next;
+        volumeStamp++;
+        image = nextImage;
+        frame = nextFrame;
+      } catch (error) {
         next.texture.destroy();
-        return;
+        throw error;
       }
-      volume?.texture.destroy();
-      volume = next;
-      volumeStamp++;
-      const [width, height] = recipe.image.sizePx;
-      const halfRad = ((recipe.image.widthArcmin / 60) * (Math.PI / 180) * (height / width)) / 2;
-      image = { sizePx: [width, height], tan: Math.tan(halfRad) };
-      frame = nebulaBoxFrame(next.modelMatrix);
       // A shipped/draft swap keeps the camera; only another nebula moves it.
       if (shownId !== id) place();
       shownId = id;
@@ -241,6 +250,7 @@ export async function createNebulaEngine(
       place();
     },
     setAutoRotate: camera.setAutoRotate,
+    setInsetLeft: (px) => camera.setInsets(px, insetRightPx),
     onImageRect(listener) {
       rectListeners.add(listener);
       lastRect = '';

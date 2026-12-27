@@ -259,8 +259,12 @@ export default tseslint.config(
   // Build pipeline + dev sub-apps → tsconfig.tools.json (not auto-discovered,
   // since the nearest tsconfig.json up-tree excludes tools/).
   {
-    files: ['tools/**/*.{ts,tsx}', 'packages/mcpm-workbench/**/*.{ts,tsx}'],
-    ignores: ['packages/mcpm-workbench/tests/**'],
+    files: [
+      'tools/**/*.{ts,tsx}',
+      'packages/mcpm-workbench/**/*.{ts,tsx}',
+      'packages/nebula-workbench/**/*.{ts,tsx}',
+    ],
+    ignores: ['packages/mcpm-workbench/tests/**', 'packages/nebula-workbench/tests/**'],
     plugins,
     languageOptions: {
       parser: tseslint.parser,

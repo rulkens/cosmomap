@@ -2,19 +2,19 @@
  * buildVolumePyramid.ts <field | nebula id> — one volume's `volume-pyramid/v2/` files from its
  * whole-grid block-mean `.npy` levels: a sidecar plus each whole level in every format of its channel
  * kind (spec §4–§5). Mean first, code second: the extractors average in linear units and
- * `encodeVolumeLevel` codes each channel against its `codeTop` on its `codeCurve`; four channels
- * interleave just before compression. The level files are checked against `volumePyramidLevels`,
+ * `codeVolumeLevel` codes each channel against its `codeTop` on its `codeCurve`; interleaving four
+ * channels just before compression. The level files are checked against `volumePyramidLevels`,
  * the loader's own sizes.
  *
  * Needs basisu v2.50.0 (`brew install basis_universal`). CLI: `npm run build-mcpm` / `build-nebula`.
  */
 
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { readNpy } from '../parsers/npyReader';
-import { rawDataPath } from '../utils/io/rawDataRegistry';
-import { encodeVolumeLevel } from './utils/encodeVolumeLevel';
-import { interleaveChannels } from './utils/interleaveChannels';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { readVolumeLevel } from './utils/readVolumeLevel';
+import { codeVolumeLevel } from './utils/codeVolumeLevel';
+import { nebulaVolumeSidecar } from './utils/nebulaVolumeSidecar';
+import { volumeRowGeometry } from './utils/volumeRowGeometry';
 import { basisuEncodeLevel } from './utils/basisuEncodeLevel';
 import { basisuVersionLine } from './utils/basisuVersionLine';
 import { volumePyramidFieldRow } from './utils/volumePyramidFieldRow';
@@ -27,31 +27,12 @@ import { VOLUME_PYRAMID_FORMATS } from '../../src/data/volume/volumePyramidForma
 import { VOLUME_PYRAMID_DATA_PREFIX } from '../../src/data/volume/volumePyramidDataPrefix';
 import { volumePyramidLevelPath } from '../../src/utils/volume/volumePyramidLevelPath';
 import { volumePyramidLevels } from '../../src/utils/volume/volumePyramidLevels';
-import type { VolumeChannelSource } from '../@types/volumes/VolumeChannelSource';
 import type { VolumePyramidFieldRow } from '../@types/volumes/VolumePyramidFieldRow';
 import type { NebulaVolumeSidecar } from '../../src/layers/nebulae/@types/NebulaVolumeSidecar';
-import type { VolumeChannelCoding } from '../../src/layers/nebulae/@types/VolumeChannelCoding';
-import type { VolumePyramidGeometry } from '../../src/@types/data/volume/VolumePyramidGeometry';
 import type { VolumePyramidSidecar } from '../../src/@types/data/volume/VolumePyramidSidecar';
 import type { Vec3 } from '../../packages/shared/src/@types/math/Vec3';
 
 const shift = (v: Vec3, k: number): Vec3 => [v[0] >> k, v[1] >> k, v[2] >> k];
-
-function readLevel(
-  { npy: { dir, stem } }: VolumeChannelSource,
-  gridDims: Vec3,
-  k: 1 | 2 | 3,
-): Float32Array | Float64Array {
-  const path = join(rawDataPath(dir), `${stem}_d${2 ** k}.npy`);
-  const buf = readFileSync(path);
-  const npy = readNpy(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength));
-  const want = shift(gridDims, k);
-  if (npy.shape.join('x') !== want.join('x')) {
-    throw new Error(`${path}: shape ${npy.shape.join('x')}, expected ${want.join('x')}`);
-  }
-  if (npy.values instanceof Uint16Array) throw new Error(`${path}: f16, expected f32 or f64`);
-  return npy.values;
-}
 
 function peakOf(values: Float32Array | Float64Array): number {
   let peak = -Infinity;
@@ -77,22 +58,9 @@ function checkCropRule({ gridDims, dataBox: { originVox, dims } }: VolumePyramid
   if (broken.length > 0) throw new Error(`crop rule: ${broken.join('; ')}`);
 }
 
-const codingOf = ({ codeCurve, codeTop }: VolumeChannelSource): VolumeChannelCoding => ({
-  curve: codeCurve,
-  top: codeTop.value,
-});
-
 async function buildVolumePyramid(row: VolumePyramidFieldRow): Promise<void> {
   checkCropRule(row);
-  const geometry: VolumePyramidGeometry = {
-    gridDims: row.gridDims,
-    unit: row.unit,
-    voxelSize: row.voxelSize,
-    origin: row.origin,
-    frame: row.frame,
-    rotation: row.rotation,
-    dataBox: row.dataBox,
-  };
+  const geometry = volumeRowGeometry(row);
   const boxAt = (k: number) => ({
     originVox: shift(row.dataBox.originVox, k),
     dims: shift(row.dataBox.dims, k),
@@ -102,20 +70,9 @@ async function buildVolumePyramid(row: VolumePyramidFieldRow): Promise<void> {
 
   // Per level: the box's codes and the first channel's raw peak.
   const coded = wholeLevels.map((k) => {
-    const values = row.sources.map((source) => readLevel(source, row.gridDims, k));
+    const values = row.sources.map((source) => readVolumeLevel(source, row.gridDims, k));
     const encode = (box: VolumePyramidFieldRow['dataBox']): Uint8Array =>
-      interleaveChannels(
-        row.sources.map(({ codeTop, codeCurve, zeroBelowRaw }, c) =>
-          encodeVolumeLevel(
-            values[c]!,
-            shift(row.gridDims, k),
-            box,
-            codeTop.value,
-            codeCurve,
-            zeroBelowRaw,
-          ),
-        ),
-      );
+      codeVolumeLevel(row, values, k, box);
     const codes = encode(boxAt(k));
     if (cropped && k === wholeLevels[0]) {
       const visible = visibleCount(encode({ originVox: [0, 0, 0], dims: shift(row.gridDims, k) }));
@@ -143,7 +100,7 @@ async function buildVolumePyramid(row: VolumePyramidFieldRow): Promise<void> {
           codeCurve: row.sources[0].codeCurve,
           codeTop: row.sources[0].codeTop.value,
         }
-      : { ...geometry, emission: codingOf(row.sources[0]), extinction: codingOf(row.sources[3]) };
+      : nebulaVolumeSidecar(row);
 
   const rows: Record<string, string | number>[] = [];
   for (const { format, gpuFormat } of VOLUME_PYRAMID_FORMATS[row.channels]) {

@@ -5,8 +5,6 @@ import type { VolumeChannelSource } from './VolumeChannelSource';
 export type VolumePyramidFieldRow = VolumePyramidGeometry & {
   /** The source row's `binBaseName`, never retyped where a source row can be read. */
   readonly id: string;
-  /** The block-mean levels built whole. */
-  readonly wholeLevels: readonly (1 | 2 | 3)[];
 } & (
     | { readonly channels: 'r'; readonly sources: readonly [VolumeChannelSource] }
     | {

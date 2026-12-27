@@ -21,6 +21,8 @@ import { volumePyramidFieldRow } from './utils/volumePyramidFieldRow';
 import { CROP_RULE_MULTIPLE } from './data/cropRuleMultiple';
 import { MAX_CROP_LOSS } from './data/maxCropLoss';
 import { VISIBLE_CODE } from './data/visibleCode';
+import { WHOLE_LEVELS_BY_CHANNELS } from './data/wholeLevelsByChannels';
+import { deleteBrickFiles } from './utils/deleteBrickFiles';
 import { VOLUME_PYRAMID_FORMATS } from '../../src/data/volume/volumePyramidFormats';
 import { VOLUME_PYRAMID_DATA_PREFIX } from '../../src/data/volume/volumePyramidDataPrefix';
 import { volumePyramidLevelPath } from '../../src/utils/volume/volumePyramidLevelPath';
@@ -95,10 +97,11 @@ async function buildVolumePyramid(row: VolumePyramidFieldRow): Promise<void> {
     originVox: shift(row.dataBox.originVox, k),
     dims: shift(row.dataBox.dims, k),
   });
+  const wholeLevels = WHOLE_LEVELS_BY_CHANNELS[row.channels];
   const cropped = row.dataBox.dims.some((d, a) => d !== row.gridDims[a]);
 
   // Per level: the box's codes and the first channel's raw peak.
-  const coded = row.wholeLevels.map((k) => {
+  const coded = wholeLevels.map((k) => {
     const values = row.sources.map((source) => readLevel(source, row.gridDims, k));
     const encode = (box: VolumePyramidFieldRow['dataBox']): Uint8Array =>
       interleaveChannels(
@@ -114,7 +117,7 @@ async function buildVolumePyramid(row: VolumePyramidFieldRow): Promise<void> {
         ),
       );
     const codes = encode(boxAt(k));
-    if (cropped && k === row.wholeLevels[0]) {
+    if (cropped && k === wholeLevels[0]) {
       const visible = visibleCount(encode({ originVox: [0, 0, 0], dims: shift(row.gridDims, k) }));
       const loss = (visible - visibleCount(codes)) / visible;
       console.log(
@@ -144,7 +147,7 @@ async function buildVolumePyramid(row: VolumePyramidFieldRow): Promise<void> {
 
   const rows: Record<string, string | number>[] = [];
   for (const { format, gpuFormat } of VOLUME_PYRAMID_FORMATS[row.channels]) {
-    for (const level of volumePyramidLevels(geometry, row.wholeLevels[0]!, gpuFormat)) {
+    for (const level of volumePyramidLevels(geometry, wholeLevels[0]!, gpuFormat)) {
       const started = performance.now();
       const { codes } = coded.find(({ k }) => k === level.level)!;
       const bytes =
@@ -172,6 +175,8 @@ async function buildVolumePyramid(row: VolumePyramidFieldRow): Promise<void> {
     `public/data/${VOLUME_PYRAMID_DATA_PREFIX}/${row.id}.json`,
     JSON.stringify(sidecar),
   );
+  // A nebula's bricks decode with this sidecar's tops, which every bake moves.
+  if (row.channels === 'rgba') deleteBrickFiles('public/data', row.id);
   console.table(rows);
   if ('levelMax' in sidecar) {
     console.log(`[buildVolumePyramid] ${row.id}: levelMax ${sidecar.levelMax.join(', ')}`);

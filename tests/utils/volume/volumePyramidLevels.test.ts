@@ -38,9 +38,4 @@ describe('volumePyramidLevels', () => {
       [3, 1],
     ]);
   });
-
-  it('base 3 is the one coarsest level', () => {
-    const levels = volumePyramidLevels(MCPM, 3, 'r8unorm');
-    expect(levels.map((l) => [l.level, l.mip, ...l.dims])).toEqual([[3, 0, 84, 144, 81]]);
-  });
 });

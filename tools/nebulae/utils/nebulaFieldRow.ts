@@ -41,7 +41,6 @@ export function nebulaFieldRow(id: string): VolumePyramidFieldRow {
       source('b', emission.peaks[2], emission.top),
       source('ext', extinction.peak, extinction.top),
     ],
-    wholeLevels: [2, 3],
     gridDims,
     unit: 'pc',
     voxelSize: voxelPc,

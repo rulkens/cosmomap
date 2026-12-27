@@ -7,11 +7,9 @@ export type VolumeChannelSource = {
   readonly npy: { readonly dir: RawDataKey; readonly stem: string };
   /** The `_d1` file's peak. A d2 file cannot know it, so the brick build checks it. */
   readonly nativePeak: number;
-  /** Code 255's raw value: the `quantile` of the native grid's positive voxels (1 = the peak, or
-   *  a top the bake has already clipped to), so a few dense voxels need not starve the codes. The
-   *  brick build checks that exactly the voxels past the quantile's rank lie above `value`. */
+  /** Code 255's raw value: this `quantile` of the native grid's positive voxels (1 = the peak or a
+   *  clipped top). The brick build checks it against the voxel count above `value`. */
   readonly codeTop: { readonly value: number; readonly quantile: number };
-  /** Copied to the sidecar, which is how a reader learns it. */
   readonly codeCurve: VolumeCodeCurve;
   readonly zeroBelowRaw: number;
 };

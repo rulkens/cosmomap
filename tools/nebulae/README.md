@@ -25,8 +25,9 @@ npm run build-nebula-bricks -- pillars-of-creation       # level 0 bricks → pu
 ```
 
 The bake needs PyTorch, NumPy, SciPy, scikit-image and Pillow in the repo's `.venv` (or `NEBULA_PYTHON`), and is
-quick only on a GPU (`mps`). The builders need `basisu` (docs/DATA.md, "Cosmic-web volumes"). Delete
-`*_d1.npy` once the bricks are built; `--finest 0` makes them again.
+quick only on a GPU (`mps`). The builders need `basisu` (docs/DATA.md, "Cosmic-web volumes"). After
+a bake for the app, run both builders, in this order: the bricks are decoded with the sidecar's tops,
+so `build-nebula` deletes the old ones. Delete `*_d1.npy` once the bricks are built; `--finest 0` makes them again.
 
 ## How the bake works
 

@@ -18,7 +18,8 @@ const TWOMRS_GRID: Vec3 = [672, 672, 632];
 const TWOMRS_ORIGIN_MPC: Vec3 = [-240.5420150756836, -246.93067169189453, -251.3658447265625];
 const TWOMRS_PEAK = 4080;
 
-/** Keyed by the builder's CLI argument; the one place a field name is written. Nebulae have their rows built from their bake (`nebulaFieldRow`). Boxes obey the crop rule (spec §4); the builder checks. */
+/** Keyed by the builder's CLI argument; the one place a field name is written. A nebula's row comes
+ *  from its bake (`nebulaFieldRow`). Boxes obey the crop rule (spec §4); the builder checks. */
 export const VOLUME_PYRAMID_FIELDS: Readonly<Record<string, VolumePyramidFieldRow>> = {
   mcpm: {
     id: MCPM_ENTRY.binBaseName,
@@ -32,7 +33,6 @@ export const VOLUME_PYRAMID_FIELDS: Readonly<Record<string, VolumePyramidFieldRo
         zeroBelowRaw: 0,
       },
     ],
-    wholeLevels: [1, 2, 3],
     gridDims: MCPM_GRID,
     unit: 'Mpc',
     voxelSize: MCPM_VOXEL_MPC,
@@ -56,7 +56,6 @@ export const VOLUME_PYRAMID_FIELDS: Readonly<Record<string, VolumePyramidFieldRo
         zeroBelowRaw: Math.expm1(0.2 * Math.log1p(TWOMRS_PEAK)),
       },
     ],
-    wholeLevels: [1, 2, 3],
     gridDims: TWOMRS_GRID,
     unit: 'Mpc',
     voxelSize: 0.75,
@@ -78,7 +77,6 @@ export const VOLUME_PYRAMID_FIELDS: Readonly<Record<string, VolumePyramidFieldRo
         zeroBelowRaw: DUST_ZERO_BELOW_RAW,
       },
     ],
-    wholeLevels: [1, 2, 3],
     gridDims: [1248, 1248, 1248],
     unit: 'pc',
     voxelSize: 2,

@@ -58,7 +58,7 @@ export const FIELD_CALIBRATION = {
     // stand in for the young tier (`youngDiscFade`).
     youngDiscFadeGone: 0.06,
     youngDiscFadeFull: 0.17,
-    debugViews: { dust: 0, ismMap: 0, orientation: 0, bubble: 0 },
+    debugViews: { dust: 0, ismMap: 0, orientation: 0 },
     galaxyWeight: 1,
     ismMapChannels: {
       gasWeight: 1,

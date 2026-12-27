@@ -2,9 +2,7 @@
  * buildSfEventCatalog — the shared star-formation placement truth: a pure
  * function of (geometry, starFormation, seed) → flat SF-event data. No
  * engine state, no clock, no global RNG — a Worker/GPU-compute-pass
- * candidate. Dust bubbles (`buildDustBubblePlacements.ts`) and HII star-forming
- * knots (`buildHiiShellsAndYoungWithSegments.ts`) both read this one catalog so cavities and their
- * glow correlate instead of being two independent sprinkles.
+ * candidate. HII star-forming knots (`buildHiiShellsAndYoungWithSegments.ts`) read it.
  */
 import { distance3 } from '../../../../../utils/math/distance3';
 import { mulberry32 } from '../../../../../../packages/shared/src/utils/random/mulberry32';

@@ -13,9 +13,6 @@ export type GalaxyRenderTargets = {
   readonly aggregateTex: GPUTexture;
   /** The field module's targets, `dustView` included. Rebuilt per read; each view is stable until its reallocation. */
   readonly fieldTargets: Required<GalaxyFieldRenderTargets>;
-  /** The textures behind `fieldTargets.field` and `.dustMap`, for the probe's `readTextureChannelSum`. */
-  readonly fieldTex: GPUTexture;
-  readonly dustMapTex: GPUTexture;
   readonly bloomMips: readonly GPUTexture[];
   /** Pixel size of a target at `divisor` — also what the passes pack as `viewportPx`. */
   reducedSize(divisor: number): Vec2;

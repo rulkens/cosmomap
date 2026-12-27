@@ -9,7 +9,7 @@ import type { GalaxyFieldModel } from '../../@types/GalaxyFieldModel';
 import type { GalaxyFieldRenderer } from '../../@types/GalaxyFieldRenderer';
 
 /**
- * What a stage row, a dispatch-input builder or the probe reads. The volumes, ISM and
+ * What a stage row or a dispatch-input builder reads. The volumes, ISM and
  * placement renderers arrive ready: the runner does not call a row until all three are compiled.
  */
 export type FieldStageContext = {

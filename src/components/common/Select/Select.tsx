@@ -3,7 +3,7 @@
  * customizable select (`appearance: base-select`) where the browser has it, a plain
  * one without icons elsewhere. Named by its row's `<label>` or `aria-label`.
  * React 19.2 rejects elements inside `<select>` other than `<option>`, and inside
- * `<option>` other than text (a dev console error, which fails the GPU probe), so the
+ * `<option>` other than text (a dev console error), so the
  * select's `<button>` and each option's icon slot are made here and filled through
  * portals. The button draws the chosen option from `value` over hidden copies of every
  * option, so the control is as wide as its longest option whatever is chosen.

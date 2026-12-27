@@ -6,7 +6,7 @@
  * keeps drawing until the new one commits.
  *
  * Rationale (four edges, queue, idle-guard):
- * `docs/superpowers/specs/2026-09-09-layer-composition-design.md` §9(d) "Demand-loop rationale".
+ * `docs/superpowers/specs/completed/2026-09-09-layer-composition-design.md` §9(d) "Demand-loop rationale".
  */
 
 import { buildDemandCtx } from './buildDemandCtx';

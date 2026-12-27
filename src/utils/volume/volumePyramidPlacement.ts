@@ -1,12 +1,12 @@
 import type { VolumePyramidGeometry } from '../../@types/data/volume/VolumePyramidGeometry';
-import type { GpuVolume } from '../../@types/rendering/GpuVolume';
+import type { PlacedVolume } from '../../@types/rendering/PlacedVolume';
 import { VOLUME_UNIT_TO_MPC } from '../../../packages/shared/src/data/volume/volumeUnitToMpc';
 
 /** The one place a pyramid's lengths become Mpc; every runtime reader takes them from here. */
 export function volumePyramidPlacement(
   geometry: VolumePyramidGeometry,
   baseLevel: 1 | 2,
-): Pick<GpuVolume, 'placement' | 'nativeBox'> {
+): Pick<PlacedVolume, 'placement' | 'nativeBox'> {
   const { gridDims, unit, voxelSize, origin, frame, rotation, dataBox } = geometry;
   const { originVox, dims } = dataBox;
   const toMpc = VOLUME_UNIT_TO_MPC[unit];

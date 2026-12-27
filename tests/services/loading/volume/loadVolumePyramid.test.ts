@@ -18,7 +18,7 @@ vi.mock(
 import { loadVolumePyramid } from '../../../../src/services/loading/volume/loadVolumePyramid';
 
 // Base 1: L1 8×8×4 (256 B), L2 4×4×2 (32 B), L3 2×2×1 (4 B).
-const SIDECAR: VolumePyramidGeometry = {
+const GEOMETRY: VolumePyramidGeometry = {
   gridDims: [16, 16, 8],
   unit: 'Mpc',
   voxelSize: 1,
@@ -67,7 +67,7 @@ function load(
   device: ReturnType<typeof mockDevice>,
   signal = new AbortController().signal,
   baseLevel: 1 | 2 = 1,
-  geometry: VolumePyramidGeometry = SIDECAR,
+  geometry: VolumePyramidGeometry = GEOMETRY,
 ) {
   const progress: Array<[number, number]> = [];
   const promise = loadVolumePyramid(
@@ -126,7 +126,7 @@ describe('loadVolumePyramid', () => {
   it('an ASTC device writes each level whole in 6×6 blocks: 16 B per block, rows per image in block rows', async () => {
     // Base 2 of a 48×48×8 box: L2 12×12×2 is 2×2 blocks per slice (64 B), L3 6×6×1 one block.
     const geometry: VolumePyramidGeometry = {
-      ...SIDECAR,
+      ...GEOMETRY,
       gridDims: [48, 48, 8],
       dataBox: { originVox: [0, 0, 0], dims: [48, 48, 8] },
     };

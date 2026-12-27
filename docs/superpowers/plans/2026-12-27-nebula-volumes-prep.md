@@ -12,7 +12,7 @@
 
 - One PR from branch `worktree-pillars-of-creation-volume`, serial dispatches in this worktree.
 - Commit with explicit `git add <paths>`. New files follow `.claude/rules/` (one symbol per file, types in `@types/`).
-- `public/data` in this worktree is a symlink into the main checkout. No task writes there.
+- No task writes to `public/data`; the shipped sidecars are Task 4's.
 - Out of scope: the RGBA encoder in `basisuEncodeLevel`, the builders' RGBA path, `baseLevel: 3`, anything named nebula.
 
 ## Review focus
@@ -141,7 +141,7 @@ type DustVolume = PlacedVolume & { readonly codeTop: number };
 
 **Files:** none in the repo.
 
-- [ ] Before Task 1: from this worktree's own dev server, shots at `dust-sun-ophiuchus`, the same pose in the glow view, and one cosmic-web pose with the density on, plus `npm run perf -- --url <server>` at `dust-sun-ophiuchus`, `dust-radcliffe-500pc` and `full-survey`.
+- [x] Before Task 1: from this worktree's own dev server, shots at `dust-sun-ophiuchus`, the same pose in the glow view, and one cosmic-web pose with the density on, plus `npm run perf -- --url <server>` at `dust-sun-ophiuchus`, `dust-radcliffe-500pc` and `full-survey`.
 - [ ] Owner, in the main checkout (the manifest builder refuses linked trees), after Task 2:
 
 ```bash
@@ -149,7 +149,7 @@ node -e 'const fs=require("fs"),d="public/data/volume-pyramid/v2/";for(const f o
 ```
 
   Three sidecars get a new hash; every other file keeps its name. Older branches ignore the extra field.
-- [ ] Repeat the shots and the perf run. Images must match apart from per-frame noise; GPU ms within run-to-run noise. A slower march halts the landing.
+- [x] Repeat the shots and the perf run. Images must match apart from per-frame noise; GPU ms within run-to-run noise. A slower march halts the landing.
 - [ ] Owner syncs R2 (`npm run sync-r2-secure`) **before** the merge, since `main` deploys on merge. The running site ignores the extra field.
 
 ## Definition of Done

@@ -1,9 +1,17 @@
 /**
- * createCosmicWebDensityFetcher — an scfd request fetches `<binBaseName>.scfd` and uploads the
+ * createCosmicWebDensityFetcher — a pyramid gets the gain of the base level it loads; an scfd request fetches `<binBaseName>.scfd` and uploads the
  * decoded cube into one 3D texture. fetchWithProgress is stubbed, so no network call is made.
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
+vi.mock('../../../../../src/services/loading/volume/fetchVolumePyramidSidecar', () => ({
+  fetchVolumePyramidSidecar: vi.fn(() =>
+    Promise.resolve({ levelMax: [100, 80, 40, 10], codeTop: 100 }),
+  ),
+}));
+vi.mock('../../../../../src/services/loading/volume/loadVolumePyramid', () => ({
+  loadVolumePyramid: vi.fn(() => Promise.resolve({})),
+}));
 vi.mock('../../../../../packages/shared/src/services/loading/fetchWithProgress', () => ({
   dataUrl: (path: string) => `/data/${path}`,
   fetchWithProgress: vi.fn(),
@@ -85,5 +93,14 @@ describe('createCosmicWebDensityFetcher', () => {
     );
     expect(volume.placement.origin.map((o) => +o.toPrecision(12))).toEqual([-1.25, 0, 0.5]);
     expect(volume.placement.voxelSize).toBeCloseTo(0.002, 15);
+  });
+
+  it('gives a pyramid the gain of the base level it loads', async () => {
+    const volume = await createCosmicWebDensityFetcher(mockDevice() as unknown as GPUDevice)(
+      { storage: 'pyramid', binBaseName: 'mcpm', baseLevel: 2 },
+      new AbortController().signal,
+      () => {},
+    );
+    expect(volume.gain).toBeCloseTo(Math.log1p(100) / Math.log1p(40), 10);
   });
 });

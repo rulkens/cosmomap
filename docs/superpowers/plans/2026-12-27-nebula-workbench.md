@@ -1,6 +1,6 @@
 # Nebula workbench: implementation plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: superpowers:subagent-driven-development, under `docs/superpowers/conventions/sdd-execution.md`. Steps use checkbox (`- [ ]`) syntax.
+> **For agentic workers:** REQUIRED SUB-SKILL: superpowers:subagent-driven-development, under `docs/superpowers/conventions/sdd-execution.md`. Steps use checkbox (`- [x]`) syntax.
 
 **Goal:** a local dev app that shows a nebula volume, tunes its look and its recipe's depths, re-bakes it, compares it with the telescope image, and saves both files.
 
@@ -49,8 +49,8 @@ and what they drag along: `PerfReport`, `PassTiming`, `ToneMapCurve`, `src/data/
 
 `src/components/SettingsPanel/CollapsibleSection.tsx` is another component and stays.
 
-- [ ] Commit `refactor(shared): the bench components move to the shared package` (moves only).
-- [ ] `Hud` loses its galaxy props, in its own commit:
+- [x] Commit `refactor(shared): the bench components move to the shared package` (moves only).
+- [x] `Hud` loses its galaxy props, in its own commit:
 
 ```ts
 type HudProps = {
@@ -61,8 +61,8 @@ type HudProps = {
 };
 ```
 
-- [ ] The loading and fallback cards in the galaxy bench's `Viewport` become `packages/shared/src/components/GpuBootStatus`, props `{ status: GpuBootState; loadingLabel: string; errorDetail: string }` with `GpuBootState = 'loading' | 'live' | 'no-webgpu' | 'no-adapter' | 'error'`; the galaxy bench uses it. Same commit or its own.
-- [ ] Done when: `typecheck:fast`, `tests/conventions`, the moved tests and `npm run galaxy-renderer:probe` pass.
+- [x] The loading and fallback cards in the galaxy bench's `Viewport` become `packages/shared/src/components/GpuBootStatus`, props `{ status: GpuBootState; loadingLabel: string; errorDetail: string }` with `GpuBootState = 'loading' | 'live' | 'no-webgpu' | 'no-adapter' | 'error'`; the galaxy bench uses it. Same commit or its own.
+- [x] Done when: `typecheck:fast`, `tests/conventions`, the moved tests and `npm run galaxy-renderer:probe` pass.
 
 ### Task 2: Shared bench engine pieces
 
@@ -78,14 +78,14 @@ tools/galaxy-renderer/src/engine/timing/{createFrameTimer,
 
 with the types they read (`ViewPose` and the like → `tools/@types/`). Leave a file where it is if it turns out to carry galaxy-specific constants, and say so in the reply.
 
-- [ ] Commit `refactor(tools): the bench's camera, loop and timers are tool helpers`.
+- [x] Commit `refactor(tools): the bench's camera, loop and timers are tool helpers`.
 
 ### Task 2b: `move-files` follows imports by name
 
 **Files:** `packages/move-files/src/{isRelativeSpecifier,resolveReference,spellReference,findTsReferences,findCssReferences}.ts` as needed, its tests, its README
 
-- [ ] Failing test first: moving a file inside `packages/shared/src` rewrites `@cosmomap/shared/src/<old>` in a TypeScript importer, a CSS `composes` and an `import()` type to `@cosmomap/shared/src/<new>`, still by name. Moving it out of the package rewrites the import to a relative path.
-- [ ] Commit `fix(move-files): imports of the shared package by name`.
+- [x] Failing test first: moving a file inside `packages/shared/src` rewrites `@cosmomap/shared/src/<old>` in a TypeScript importer, a CSS `composes` and an `import()` type to `@cosmomap/shared/src/<new>`, still by name. Moving it out of the package rewrites the import to a relative path.
+- [x] Commit `fix(move-files): imports of the shared package by name`.
 
 ### Task 3: The draft volume and the dev endpoint
 
@@ -118,8 +118,8 @@ npm run bake-nebula -- <id> --draft    reads  data/raw/nebulae/cache/<id>/draft/
 - One bake at a time: a second gets 409. Closing the request stops the bake's process.
 - `child_process.spawn` with an argument array, never a shell string.
 
-- [ ] Tests, over a temporary data folder: `refuses an id that is not a recipe folder` (`../x`, an unknown name) → 404; `refuses a write from another origin` → 403 and the file is unchanged; `a bad recipe leaves the file alone` → 400 and the bytes are the same; `a saved look reads back`.
-- [ ] Commit `feat(nebula): draft bakes and the workbench's dev endpoint`.
+- [x] Tests, over a temporary data folder: `refuses an id that is not a recipe folder` (`../x`, an unknown name) → 404; `refuses a write from another origin` → 403 and the file is unchanged; `a bad recipe leaves the file alone` → 400 and the bytes are the same; `a saved look reads back`.
+- [x] Commit `feat(nebula): draft bakes and the workbench's dev endpoint`.
 
 ### Task 4: The package, its engine and the look
 
@@ -156,13 +156,13 @@ type NebulaView = 'sun' | 'side' | 'back' | 'close' | { readonly pose: ViewPose 
 
 **Convention tests** (first commit of the package, before the engine and the UI, so each later file is checked as it lands):
 
-- Add the package as a root or row, with an empty `allowed`, to `componentFilePurity`, `componentFolder`, `componentPropsName`, `concernFolderShape`, `constantFileName`, `constantsFileSuffix`, `filenameMatchesExport`, `noInlineTypes` (`src`, `plugin`, `tests`), `noJsImportSpecifiers`, `oneSymbolPerFile`, `relativeImportsResolve`, `rendererFactoryIsOneCall`, `rendererFileHoldsOnlyFactory`, `rendererNoModuleState`, `renderFolderFunctionKinds`, `storeBoundary` (containers in `src/ui/containers`, root `src/ui/App/App.tsx`) and `typeFilesAreDeclarations`. `docAboveDeclaration` picks packages up by itself.
+- Add the package as a root or row, with an empty `allowed`, to `componentFilePurity`, `componentFolder`, `componentPropsName`, `concernFolderShape`, `constantsFileSuffix` (not `constantFileName`: the two ask opposite suffixes, and that one is the interim rule for the older bench), `filenameMatchesExport`, `noInlineTypes` (`src`, `plugin`, `tests`), `noJsImportSpecifiers`, `oneSymbolPerFile`, `relativeImportsResolve`, `rendererFactoryIsOneCall`, `rendererFileHoldsOnlyFactory`, `rendererNoModuleState`, `renderFolderFunctionKinds`, `storeBoundary` (containers in `src/ui/containers`, root `src/ui/App/App.tsx`) and `typeFilesAreDeclarations`. `docAboveDeclaration` picks packages up by itself.
 - A test whose roots are fixed to `src` gains a root; its rule does not change. If a rule cannot apply to a package, name the test in the reply rather than adding an exemption.
 - Name files by the rules in `.claude/rules/` from the start. The galaxy bench predates some of them: copy its structure, not its exceptions.
 
-- [ ] Boundary test on the pattern of `mcpmWorkbenchBoundary.test.ts`, with an exact list. It also fails on a relative path into `packages/shared`, on an `@cosmomap/shared/…` path that names no file, and when `node_modules/@cosmomap/shared` is not this checkout's `packages/shared` (the message says: run `npm ci`).
-- [ ] `npm run nebula-workbench:probe` opens the page headless and fails on any WebGPU error, as `galaxy-renderer:probe` does.
-- [ ] Commits: `feat(nebula-workbench): the package and its engine`, `feat(nebula-workbench): the look`.
+- [x] Boundary test on the pattern of `mcpmWorkbenchBoundary.test.ts`, with an exact list. It also fails on a relative path into `packages/shared`, on an `@cosmomap/shared/…` path that names no file, and when `node_modules/@cosmomap/shared` is not this checkout's `packages/shared` (the message says: run `npm ci`).
+- [x] `npm run nebula-workbench:probe` opens the page headless and fails on any WebGPU error, as `galaxy-renderer:probe` does.
+- [x] Commits: `feat(nebula-workbench): the package and its engine`, `feat(nebula-workbench): the look`.
 
 ### Task 5: Compare with the image
 
@@ -173,7 +173,7 @@ type NebulaView = 'sun' | 'side' | 'back' | 'close' | { readonly pose: ViewPose 
 - The section shows the bake's own mean colour error per level from `bake.json`, labelled as measured before the tone curve.
 - The wipe follows the canvas on resize without a jump.
 
-- [ ] Commit `feat(nebula-workbench): a wipe against the telescope image`.
+- [x] Commit `feat(nebula-workbench): a wipe against the telescope image`.
 
 ### Task 6: The recipe's depths, and the bake
 
@@ -188,8 +188,8 @@ type NebulaView = 'sun' | 'side' | 'back' | 'close' | { readonly pose: ViewPose 
 - Below it: "Coarse bake. Run `bake-nebula -- <id> --finest 0` for the app's volume." with a copy button.
 - "Save recipe" and "Revert" act as in the look section. Undo and redo cover recipe edits, one step per drag.
 
-- [ ] Test `one drag is one undo step`, `revert gives the saved recipe back`, `a point never leaves the image or zRangePc`.
-- [ ] Commits: `feat(nebula-workbench): edit the recipe's depths`, `feat(nebula-workbench): bake a draft`.
+- [x] Test `one drag is one undo step`, `revert gives the saved recipe back`, `a point never leaves the image or zRangePc`.
+- [x] Commits: `feat(nebula-workbench): edit the recipe's depths`, `feat(nebula-workbench): bake a draft`.
 
 ### Task 7: Checks (controller)
 

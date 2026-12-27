@@ -3,7 +3,7 @@ import Button from '@cosmomap/shared/src/components/common/Button/Button';
 import CollapsibleSection from '@cosmomap/shared/src/components/common/CollapsibleSection/CollapsibleSection';
 import ParamSlider from '@cosmomap/shared/src/components/common/ParamSlider/ParamSlider';
 import type { NebulaLook } from '../../../../../src/@types/data/nebula/NebulaLook';
-import { LOOK_SLIDERS } from './data/lookSliders.constant';
+import { LOOK_SLIDERS } from './data/lookSliders.constants';
 import styles from './LookSection.module.css';
 
 export type LookSectionProps = {

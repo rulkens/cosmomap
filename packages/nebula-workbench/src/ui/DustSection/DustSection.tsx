@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import CollapsibleSection from '@cosmomap/shared/src/components/common/CollapsibleSection/CollapsibleSection';
 import ParamSlider from '@cosmomap/shared/src/components/common/ParamSlider/ParamSlider';
 import type { NebulaRecipe } from '../../../../../src/@types/data/nebula/NebulaRecipe';
-import { DUST_SLIDERS } from './data/dustSliders.constant';
+import { DUST_SLIDERS } from './data/dustSliders.constants';
 
 export type DustSectionProps = {
   readonly open: boolean;

@@ -1,10 +1,9 @@
 /**
- * In a `data/` folder under `src/`, a file whose exports are all SCREAMING_SNAKE `const`s is named
- * `<thing>.constants.ts`, and a `*.constants.ts` file exports nothing else (BACKLOG, "Constants
- * files"). `allowed` is today's debt, the data/ files nobody has renamed yet; it only shrinks: a
- * listed file must still fail.
- */
-import { basename } from 'node:path';
+ * In a `data/` folder of the app or the nebula bench, a file whose exports are all SCREAMING_SNAKE
+ * `const`s is named `<thing>.constants.ts`, and a `*.constants.ts` file exports nothing else
+ * (BACKLOG, "Constants files"). `allowed` is the debt of today, the data/ files nobody has renamed
+ * yet; it only shrinks: a listed file must still fail.
+ */import { basename } from 'node:path';
 import { Node, VariableDeclarationKind } from 'ts-morph';
 import { describe, expect, it } from 'vitest';
 import { exportedDeclarations } from '../helpers/conventions/exportedDeclarations';
@@ -452,7 +451,8 @@ function suffixProblems(file: string): string[] {
   return [];
 }
 
-const files = walkFiles('src', ['.ts'])
+const files = ['src', 'packages/nebula-workbench/src']
+  .flatMap((root) => walkFiles(root, ['.ts']))
   .filter((f) => /(^|\/)data\//.test(f) && !/\.(test|d)\.ts$/.test(f))
   .sort();
 const listed = new Set(ALLOWED);

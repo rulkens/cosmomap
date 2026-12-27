@@ -12,7 +12,7 @@ import RecipePanelContainer from '../containers/RecipePanelContainer';
 import ViewSectionContainer from '../containers/ViewSectionContainer';
 import ControlsPanel from '../ControlsPanel/ControlsPanel';
 import Viewport from '../Viewport/Viewport';
-import { PANEL_WIDTH_PX } from './data/panelWidthPx.constant';
+import { PANEL_WIDTH_PX } from './data/panelWidthPx.constants';
 import type { NebulaEngineHandle } from '../../../@types/engine/NebulaEngineHandle';
 import styles from './App.module.css';
 

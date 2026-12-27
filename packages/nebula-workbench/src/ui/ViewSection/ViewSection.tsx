@@ -7,8 +7,8 @@ import TonemapSelect from '@cosmomap/shared/src/components/TonemapSelect/Tonemap
 import type { NebulaPost } from '../../../@types/engine/NebulaPost';
 import type { NebulaView } from '../../../@types/engine/NebulaView';
 import type { NebulaVolumeChoice } from '../../../@types/engine/NebulaVolumeChoice';
-import { CAMERA_VIEWS } from './data/cameraViews.constant';
-import { VOLUME_CHOICES } from './data/volumeChoices.constant';
+import { CAMERA_VIEWS } from './data/cameraViews.constants';
+import { VOLUME_CHOICES } from './data/volumeChoices.constants';
 import styles from './ViewSection.module.css';
 
 export type ViewSectionProps = {

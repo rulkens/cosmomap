@@ -30,7 +30,7 @@ import { nebulaBoxFrame } from './camera/nebulaBoxFrame';
 import { nebulaCameraMatrices } from './camera/nebulaCameraMatrices';
 import { nebulaViewCamera } from './camera/nebulaViewCamera';
 import { sunImageRect } from './camera/sunImageRect';
-import { TIMING_SLOTS } from './data/timingSlots.constant';
+import { TIMING_SLOTS } from './data/timingSlots.constants';
 import { createNebulaRenderers } from './frame/createNebulaRenderers';
 import { createNebulaTargets } from './frame/createNebulaTargets';
 import { encodeNebulaFrame } from './frame/encodeNebulaFrame';

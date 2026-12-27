@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import CollapsibleSection from '@cosmomap/shared/src/components/common/CollapsibleSection/CollapsibleSection';
 import ParamSlider from '@cosmomap/shared/src/components/common/ParamSlider/ParamSlider';
 import type { Vec3 } from '@cosmomap/shared/src/@types/math/Vec3';
-import { LIGHT_SLIDERS } from './data/lightSliders.constant';
+import { LIGHT_SLIDERS } from './data/lightSliders.constants';
 
 export type LightSectionProps = {
   readonly open: boolean;

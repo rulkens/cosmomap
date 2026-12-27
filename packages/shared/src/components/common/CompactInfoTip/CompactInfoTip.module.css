@@ -79,7 +79,6 @@
   bottom: auto;
   top: 50%;
   transform: translateY(-50%);
-  width: max-content;
 }
 
 .tipLeft {

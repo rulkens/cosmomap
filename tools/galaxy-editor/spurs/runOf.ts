@@ -1,4 +1,4 @@
-import type { GalaxyCurveNode } from '../../../../../../@types/galaxy/GalaxyCurveNode';
+import type { GalaxyCurveNode } from '../../../src/@types/galaxy/GalaxyCurveNode';
 
 /** A drawn curve's length, in R. */
 export function runOf(nodes: readonly GalaxyCurveNode[]): number {

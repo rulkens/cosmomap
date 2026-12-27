@@ -1,7 +1,7 @@
-import type { GalaxyCurveNode } from '../../../../../../@types/galaxy/GalaxyCurveNode';
-import { fewestNodes } from '../../../../../../utils/galaxy/structure/curves/nodes/fewestNodes';
-import { sampleCurve } from '../../../../../../utils/galaxy/structure/curves/nodes/sampleCurve';
-import { INVENTED_ARMS } from '../../../data/inventedArms.constants';
+import type { GalaxyCurveNode } from '../../../src/@types/galaxy/GalaxyCurveNode';
+import { fewestNodes } from '../../../src/utils/galaxy/structure/curves/nodes/fewestNodes';
+import { sampleCurve } from '../../../src/utils/galaxy/structure/curves/nodes/sampleCurve';
+import { INVENTED_ARMS } from './inventedArms.constant';
 
 /**
  * A drawn curve in fewer points, its smooth line within `INVENTED_ARMS.sparse`. Its ends stay, and

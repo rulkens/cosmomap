@@ -1,5 +1,5 @@
-import { mulberry32 } from '../../../../../../../packages/shared/src/utils/random/mulberry32';
-import type { GalaxyArmCurve } from '../../../../../../@types/galaxy/GalaxyArmCurve';
+import { mulberry32 } from '../../../packages/shared/src/utils/random/mulberry32';
+import type { GalaxyArmCurve } from '../../../src/@types/galaxy/GalaxyArmCurve';
 
 /** A drawn arm's own random stream: the same arm in the same place draws the same spurs. */
 export function spurStream({ nodes }: GalaxyArmCurve): () => number {

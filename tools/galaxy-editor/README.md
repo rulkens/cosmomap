@@ -7,5 +7,6 @@ The app never uses it, so it lives here, and `src/` cannot import it.
 - `edit/`: commands on a drawing, and the pointer's hold on it
 - `curves/`: curve and outline geometry only the editor needs
 - `draw/`: SVG paths and handle places
+- `spurs/`: the spur a picked arm is given
 - `components/`: the SVG overlay, toolbar, arm list and key help
 - `@types/`: the contracts between the editor and its host

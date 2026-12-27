@@ -1,11 +1,11 @@
-import type { GalaxyArmCurve } from '../../../../../../@types/galaxy/GalaxyArmCurve';
-import type { GalaxyCurveNode } from '../../../../../../@types/galaxy/GalaxyCurveNode';
-import { INVENTED_ARMS } from '../../../data/inventedArms.constants';
+import type { GalaxyArmCurve } from '../../../src/@types/galaxy/GalaxyArmCurve';
+import type { GalaxyCurveNode } from '../../../src/@types/galaxy/GalaxyCurveNode';
+import { INVENTED_ARMS } from './inventedArms.constant';
 import { armClassOf } from './armClassOf';
 import { armWindingOf } from './armWindingOf';
-import { shadedNodes } from '../arms/shadedNodes';
-import { sparseNodes } from '../arms/sparseNodes';
-import { spiralCurve } from '../arms/spiralCurve';
+import { shadedNodes } from './shadedNodes';
+import { sparseNodes } from './sparseNodes';
+import { spiralCurve } from './spiralCurve';
 import { spurStream } from './spurStream';
 
 /** One branch off `arm` at `root`, outwards, with the middle of the generator's opening and length. */

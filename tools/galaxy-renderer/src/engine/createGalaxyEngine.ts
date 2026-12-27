@@ -33,7 +33,7 @@ import type { FieldHostTuning } from '../../../../src/layers/milkyWay/field/host
 import { createGalaxyRenderTargets } from './gpu/createGalaxyRenderTargets';
 import type { TargetDivisors } from '../../@types/engine/TargetDivisors';
 import { readTextureChannelSum } from './gpu/readTextureChannelSum';
-import { createOrbitCameraInput } from './camera/createOrbitCameraInput';
+import { createOrbitCameraInput } from '../../../utils/camera/createOrbitCameraInput';
 import { createPassTimingWindows } from '../../../utils/perf/createPassTimingWindows';
 import { beginClearPass } from '../../../../src/services/gpu/lib/beginClearPass';
 import { encodeBloom } from '../../../../src/services/gpu/renderers/bloom/render/encode/encodeBloom';

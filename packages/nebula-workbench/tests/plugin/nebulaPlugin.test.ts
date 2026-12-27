@@ -110,6 +110,20 @@ describe('nebulaPlugin', () => {
     expect(readFileSync(file, 'utf8')).toBe(RECIPE);
   });
 
+  it('a draft with no bake.json is no draft', async () => {
+    await serve();
+    mkdirSync(join(root, 'eagle', 'draft'), { recursive: true });
+    writeFileSync(join(root, 'eagle', 'draft', 'sidecar.json'), '{}');
+    const listed = async () => JSON.parse((await call('GET', '/api/nebula')).text);
+
+    expect(await listed()).toContainEqual({ id: 'eagle', hasDraft: false });
+    expect((await call('GET', '/api/nebula/eagle/draft/sidecar.json')).status).toBe(404);
+
+    writeFileSync(join(root, 'eagle', 'draft', 'bake.json'), '{}');
+    expect(await listed()).toContainEqual({ id: 'eagle', hasDraft: true });
+    expect((await call('GET', '/api/nebula/eagle/draft/sidecar.json')).status).toBe(200);
+  });
+
   it('runs one bake at a time, and stops it when its request closes', async () => {
     let started!: (signal: AbortSignal) => void;
     const running = new Promise<AbortSignal>((done) => (started = done));

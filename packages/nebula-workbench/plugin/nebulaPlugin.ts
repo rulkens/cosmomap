@@ -65,6 +65,10 @@ export function nebulaPlugin(options: NebulaPluginOptions = {}): Plugin {
       .filter((entry) => entry.isDirectory())
       .map((entry) => entry.name);
 
+  // The bake deletes bake.json first and writes it last, so a stopped one leaves files behind it.
+  const hasDraft = (id: string): boolean =>
+    ['bake.json', 'sidecar.json'].every((name) => existsSync(join(cacheRoot, id, 'draft', name)));
+
   async function runBake(id: string, req: IncomingMessage, res: ServerResponse): Promise<void> {
     const stop = new AbortController();
     res.on('close', () => stop.abort());
@@ -93,7 +97,7 @@ export function nebulaPlugin(options: NebulaPluginOptions = {}): Plugin {
     if (path === PREFIX && method === 'GET') {
       const listing: NebulaListing[] = (await nebulaIds()).map((id) => ({
         id,
-        hasDraft: existsSync(join(cacheRoot, id, 'draft', 'sidecar.json')),
+        hasDraft: hasDraft(id),
       }));
       sendJson(res, 200, listing);
       return;
@@ -129,7 +133,7 @@ export function nebulaPlugin(options: NebulaPluginOptions = {}): Plugin {
     } else if (isFile) {
       const [kind, name] = what.split('/') as [string, string];
       const file = join(cacheRoot, id, kind === 'draft' ? 'draft' : '', name);
-      if (!existsSync(file)) {
+      if (!existsSync(file) || (kind === 'draft' && !hasDraft(id))) {
         sendJson(res, 404, { error: 'not baked' });
         return;
       }

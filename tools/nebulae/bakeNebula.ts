@@ -7,7 +7,7 @@
  */
 
 import { spawn } from 'node:child_process';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
@@ -63,6 +63,9 @@ if (!existsSync(imagePath)) {
 }
 const seed = parseStructureSeed(readFileSync(rawDataPath('structures.seed'), 'utf8'));
 const row = findByIdOrThrow(seed, id, 'bakeNebula: structure seed');
+
+// The last draft's sidecar would pass for this one's if the run stopped after its bake.json.
+if (values.draft) rmSync(join(out, 'sidecar.json'), { force: true });
 
 const python = spawn(
   findPython(),

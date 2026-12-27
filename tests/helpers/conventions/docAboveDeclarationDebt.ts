@@ -1790,7 +1790,6 @@ export const DOC_ABOVE_DECLARATION_DEBT: ReadonlySet<string> = new Set([
   'tools/galaxy-renderer/src/data/galaxySharedParamKeys.ts',
   'tools/galaxy-renderer/src/data/hubbleStagePatches.ts',
   'tools/galaxy-renderer/src/data/referenceGalaxies.ts',
-  'tools/utils/camera/createOrbitCameraInput.ts',
   'tools/galaxy-renderer/src/engine/frame/debugGalaxyWeight.ts',
   'tools/galaxy-renderer/src/engine/frame/debugViewWeights.ts',
   'tools/galaxy-renderer/src/engine/frame/deriveMilkyWayFade.ts',

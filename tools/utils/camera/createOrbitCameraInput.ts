@@ -1,16 +1,8 @@
-/**
- * createOrbitCameraInput — the orbit camera and the pointer/wheel input that
- * drives it. They live together because every field here is written by a
- * handler and read by the frame loop a tick later; `createGalaxyEngine` holds
- * only the returned handle and reads the resolved view out of `update`.
- *
- * `update` takes `now` rather than reading the clock, which is what makes the
- * idle gate and the interaction timeout reachable from a test. The handlers do
- * call `performance.now()` — a real event has a real time to report.
- */
 import type { Vec3 } from '../../../packages/shared/src/@types/math/Vec3';
+import type { OrbitCameraInput } from '../../@types/camera/OrbitCameraInput';
+import type { OrbitCameraInputOptions } from '../../@types/camera/OrbitCameraInputOptions';
+import type { OrbitCameraView } from '../../@types/camera/OrbitCameraView';
 import type { ViewPose } from '../../@types/camera/ViewPose';
-
 import { exponentialZoomDistance } from './exponentialZoomDistance';
 import { orbitDragDelta } from './orbitDragDelta';
 import { lensShift } from './lensShift';
@@ -18,35 +10,21 @@ import { orbitEye } from './orbitEye';
 import { panAxes } from './panAxes';
 
 /**
- * One frame's resolved view. `dist` is the DAMPED distance, which is what the
- * near/far planes must track — using the live one would snap the frustum a
- * frame ahead of the image and clip through the disc mid-zoom.
+ * The orbit camera of one bench canvas and the pointer and wheel input that drives it, together
+ * because every field is written by a handler and read by the frame loop a tick later.
+ *
+ * `update` takes `now` rather than reading the clock, which makes the idle gate reachable from a
+ * test. The handlers do call `performance.now()`: a real event has a real time to report.
  */
-type ResolvedView = {
-  readonly eye: Vec3;
-  readonly target: Vec3;
-  readonly fov: number;
-  readonly dist: number;
-};
-
-type OrbitCameraInput = {
-  /** Advance the damped camera and return this frame's resolved view. */
-  update(dt: number, now: number): ResolvedView;
-  setView(pose: Partial<ViewPose>, snap?: boolean): void;
-  setAutoRotate(on: boolean): void;
-  setInsets(left: number, right: number): void;
-  getCamera(): ViewPose;
-  /** Horizontal lens shift for the current insets — see `lensShift`. */
-  shiftX(clientWidthPx: number): number;
-  dispose(): void;
-};
-
 export function createOrbitCameraInput(
   canvas: HTMLCanvasElement,
-  options: { readonly autoRotate: boolean },
+  options: OrbitCameraInputOptions,
 ): OrbitCameraInput {
   // ---- camera state (orbit) ----
-  const cam = { az: 0.5, el: 1.05, dist: 31, target: [0, 0, 0] as Vec3, fov: (45 * Math.PI) / 180 };
+  const { start, minDist, maxDist } = options;
+  // Copied: a pan writes into the target.
+  const target: Vec3 = start.target ? [...start.target] : [0, 0, 0];
+  const cam = { az: start.az, el: start.el, dist: start.dist, target, fov: options.fovRad };
   const camAnim = { az: cam.az, el: cam.el, dist: cam.dist }; // damped shadow copy
   let autoRotate = options.autoRotate;
   let insetL = 0;
@@ -71,12 +49,12 @@ export function createOrbitCameraInput(
     if (panning) {
       // Right/middle-drag pans: shift the orbit target along the camera's right & up axes.
       const { right, up } = panAxes(camAnim.az, camAnim.el);
-      const s = camAnim.dist * 0.0016; // screen-constant pan speed
+      const s = camAnim.dist * options.panRate; // screen-constant pan speed
       const dx = (e.clientX - lx) * s;
       const dy = (e.clientY - ly) * s;
       for (let i = 0; i < 3; i++) cam.target[i] = cam.target[i]! + (-right[i]! * dx + up[i]! * dy);
     } else {
-      const { dYaw, dPitch } = orbitDragDelta(e.clientX - lx, e.clientY - ly, 0.006);
+      const { dYaw, dPitch } = orbitDragDelta(e.clientX - lx, e.clientY - ly, options.dragRate);
       cam.az += dYaw;
       cam.el += dPitch;
       cam.el = Math.max(-1.5, Math.min(1.5, cam.el));
@@ -92,24 +70,10 @@ export function createOrbitCameraInput(
   };
   const onWheel = (e: WheelEvent): void => {
     e.preventDefault();
-    // Exponential, so a notch is a constant RATIO — the only zoom that behaves
-    // the same at 3000 units out and at 0.02. The rate keeps a full traverse a
-    // similar number of notches across the full five-decade range (0.02 to 8000).
-    cam.dist = exponentialZoomDistance(cam.dist, e.deltaY, 0.0018);
-    // The floor is deep inside the disc, where sprites resolve into individual
-    // billboards — the regime the app hits on descent and the one worth tuning
-    // against. It works only because the near plane tracks `dist`.
-    //
-    // The CEILING is set by the apparent-size fade band, not by taste: the disc
-    // is 21 generator units across, so at 400 it still spans tens of pixels and
-    // the band (edges at 12 / 8 px) could not fire at any reachable zoom. That
-    // band is keyed on PIXELS: apparent diameter is ~25.35 * viewportHeight /
-    // dist, so a taller canvas needs a further camera to reach the same px. At
-    // dpr 2 an 8 px disc is ~5700 units, so a 3000 ceiling would leave the band
-    // never firing on a retina display — and the FADE section untestable there.
-    // 8000 clears it with margin, and the far plane (dist * 2 + 200) still
-    // contains the cloud there.
-    cam.dist = Math.max(0.02, Math.min(8000, cam.dist));
+    // Exponential, so a notch is a constant RATIO: the only zoom that behaves the same at
+    // the far limit and the near one.
+    cam.dist = exponentialZoomDistance(cam.dist, e.deltaY, options.zoomRate);
+    cam.dist = Math.max(minDist, Math.min(maxDist, cam.dist));
     lastInteract = performance.now();
   };
   const onContextMenu = (e: Event): void => e.preventDefault(); // allow right-drag to pan
@@ -120,8 +84,8 @@ export function createOrbitCameraInput(
   canvas.addEventListener('contextmenu', onContextMenu);
 
   return {
-    update(dt: number, now: number): ResolvedView {
-      if (autoRotate && now - lastInteract > 2500 && !dragging) cam.az += dt * 0.12;
+    update(dt: number, now: number): OrbitCameraView {
+      if (autoRotate && now - lastInteract > 2500 && !dragging) cam.az += dt * options.spinRate;
       const k = Math.min(1, dt * 10);
       camAnim.az += (cam.az - camAnim.az) * k;
       camAnim.el += (cam.el - camAnim.el) * k;

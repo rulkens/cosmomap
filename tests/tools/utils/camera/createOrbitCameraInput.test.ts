@@ -1,5 +1,5 @@
 /**
- * createOrbitCameraInput — the galaxy tool's orbit camera. The engine around it
+ * createOrbitCameraInput: the benches' orbit camera. The engine around it
  * has no GPU test coverage, but this module is plain CPU state, so the timing
  * behaviours that a refactor would quietly break are pinned here: the idle gate
  * before auto-rotate resumes, both halves of the auto-rotate toggle, the
@@ -46,6 +46,18 @@ function makeCanvas() {
 
 const ORIGIN: Vec3 = [0, 0, 0];
 
+const OPTIONS = {
+  autoRotate: false,
+  start: { az: 0.5, el: 1.05, dist: 31 },
+  fovRad: 0.8,
+  minDist: 0.02,
+  maxDist: 8000,
+  dragRate: 0.006,
+  panRate: 0.0016,
+  zoomRate: 0.0018,
+  spinRate: 0.12,
+};
+
 let win: ReturnType<typeof makeRecorder>;
 let originalWindow: unknown;
 
@@ -71,7 +83,7 @@ describe('createOrbitCameraInput — idle gate before auto-rotate', () => {
   it('holds azimuth inside the 2500 ms gate and advances past it', () => {
     const { canvas } = makeCanvas();
     const t0 = performance.now();
-    const camera = createOrbitCameraInput(canvas, { autoRotate: true });
+    const camera = createOrbitCameraInput(canvas, { ...OPTIONS, autoRotate: true });
     const az0 = camera.getCamera().az;
 
     // Construction counts as an interaction, so a frame 1 s later is still gated.
@@ -85,7 +97,7 @@ describe('createOrbitCameraInput — idle gate before auto-rotate', () => {
   it('does not spin while a drag is held, however long it has been idle', () => {
     const { canvas, rec } = makeCanvas();
     const t0 = performance.now();
-    const camera = createOrbitCameraInput(canvas, { autoRotate: true });
+    const camera = createOrbitCameraInput(canvas, { ...OPTIONS, autoRotate: true });
 
     rec.fire('pointerdown', { button: 0, clientX: 0, clientY: 0, pointerId: 1 });
     const az0 = camera.getCamera().az;
@@ -103,7 +115,7 @@ describe('createOrbitCameraInput — setAutoRotate', () => {
   it('snaps the damped azimuth onto the live one when stopping (no coast)', () => {
     const { canvas } = makeCanvas();
     const t0 = performance.now();
-    const camera = createOrbitCameraInput(canvas, { autoRotate: true });
+    const camera = createOrbitCameraInput(canvas, { ...OPTIONS, autoRotate: true });
 
     // Spin long enough for the damped shadow to settle into its constant lag.
     let now = t0 + 3000;
@@ -131,7 +143,7 @@ describe('createOrbitCameraInput — setAutoRotate', () => {
   it('starts spinning immediately rather than waiting out the gate', () => {
     const { canvas } = makeCanvas();
     const t0 = performance.now();
-    const camera = createOrbitCameraInput(canvas, { autoRotate: false });
+    const camera = createOrbitCameraInput(canvas, OPTIONS);
     const az0 = camera.getCamera().az;
 
     camera.setAutoRotate(true);
@@ -144,7 +156,7 @@ describe('createOrbitCameraInput — setAutoRotate', () => {
 describe('createOrbitCameraInput — wheel zoom', () => {
   it('moves by a constant ratio per notch at any distance', () => {
     const { canvas, rec } = makeCanvas();
-    const camera = createOrbitCameraInput(canvas, { autoRotate: false });
+    const camera = createOrbitCameraInput(canvas, OPTIONS);
 
     camera.setView({ dist: 10 });
     wheel(rec, 100);
@@ -163,7 +175,7 @@ describe('createOrbitCameraInput — wheel zoom', () => {
 
   it('clamps at both ends of the five-decade range', () => {
     const { canvas, rec } = makeCanvas();
-    const camera = createOrbitCameraInput(canvas, { autoRotate: false });
+    const camera = createOrbitCameraInput(canvas, OPTIONS);
 
     for (let i = 0; i < 100; i++) wheel(rec, 1000);
     expect(camera.getCamera().dist).toBe(8000);
@@ -173,11 +185,25 @@ describe('createOrbitCameraInput — wheel zoom', () => {
   });
 });
 
+describe('createOrbitCameraInput — pan', () => {
+  it("leaves the options' start target alone", () => {
+    const { canvas, rec } = makeCanvas();
+    const start = { ...OPTIONS.start, target: [1, 2, 3] as Vec3 };
+    const camera = createOrbitCameraInput(canvas, { ...OPTIONS, start });
+
+    rec.fire('pointerdown', { button: 2, clientX: 0, clientY: 0, pointerId: 1 });
+    rec.fire('pointermove', { clientX: 50, clientY: 50 });
+
+    expect(camera.getCamera().target).not.toEqual([1, 2, 3]);
+    expect(start.target).toEqual([1, 2, 3]);
+  });
+});
+
 describe('createOrbitCameraInput — damping', () => {
   it('converges toward a new pose over many frames instead of snapping', () => {
     const { canvas } = makeCanvas();
     let now = performance.now();
-    const camera = createOrbitCameraInput(canvas, { autoRotate: false });
+    const camera = createOrbitCameraInput(canvas, OPTIONS);
 
     camera.setView({ dist: 100 });
     const first = camera.update(0.016, now).dist;
@@ -198,7 +224,7 @@ describe('createOrbitCameraInput — damping', () => {
 describe('createOrbitCameraInput — dispose', () => {
   it('removes the window pointerup listener as well as the canvas ones', () => {
     const { canvas, rec } = makeCanvas();
-    const camera = createOrbitCameraInput(canvas, { autoRotate: false });
+    const camera = createOrbitCameraInput(canvas, OPTIONS);
     expect(win.has('pointerup')).toBe(true);
 
     camera.dispose();

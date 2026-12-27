@@ -128,7 +128,6 @@ export const INLINE_TYPE_FILES: ReadonlySet<string> = new Set([
   'tools/flow/verifyFlowField.ts',
   'tools/galaxy-renderer/probeGpuErrors.ts',
   'tools/galaxy-renderer/src/data/paramSpec.ts',
-  'tools/utils/camera/createOrbitCameraInput.ts',
   'tools/galaxy-renderer/src/engine/field/createArmRidgeDebugSample.ts',
   'tools/galaxy-renderer/src/engine/frame/deriveFrameView.ts',
   'tools/galaxy-renderer/src/engine/ismMap/createIsmMapDustCdfScanDebugSample.ts',

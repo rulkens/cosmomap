@@ -34,6 +34,7 @@ import { createGalaxyRenderTargets } from './gpu/createGalaxyRenderTargets';
 import type { TargetDivisors } from '../../@types/engine/TargetDivisors';
 import { readTextureChannelSum } from './gpu/readTextureChannelSum';
 import { createOrbitCameraInput } from '../../../utils/camera/createOrbitCameraInput';
+import { GALAXY_ORBIT_CAMERA } from '../data/galaxyOrbitCamera.constants';
 import { createPassTimingWindows } from '../../../utils/perf/createPassTimingWindows';
 import { beginClearPass } from '../../../../src/services/gpu/lib/beginClearPass';
 import { encodeBloom } from '../../../../src/services/gpu/renderers/bloom/render/encode/encodeBloom';
@@ -263,7 +264,10 @@ export async function createGalaxyEngine(
   });
 
   // ---- camera state (orbit) ----
-  const camera = createOrbitCameraInput(canvas, { autoRotate: opts.autoRotate !== false });
+  const camera = createOrbitCameraInput(canvas, {
+    ...GALAXY_ORBIT_CAMERA,
+    autoRotate: opts.autoRotate !== false,
+  });
 
   // The targets module never reads the render bag, so every divisor is handed
   // at once.

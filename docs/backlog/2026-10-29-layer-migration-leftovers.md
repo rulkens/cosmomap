@@ -3,7 +3,7 @@
 **Readiness:** `needs-design` (each J-item needs a consented contract member). Surveyed at
 `742f6e21b`; J-items and S1 re-checked 2026-12-27.
 
-**Answer.** **Nothing is left that can move without a contract change**; about **440 lines sit
+**Answer.** **Nothing is left that can move without a contract change**; about **190 lines sit
 behind missing joints**. About **13k lines (including ~6k WESL) stay in core for a legitimate
 reason**: shared infrastructure or shaders by rule.
 
@@ -16,7 +16,6 @@ means a pure-move candidate. Core-reached files were then swept by content keywo
 
 | # | Item | Layer | Class | LOC | Blocker / joint |
 |---|------|-------|-------|-----|-----------------|
-| J7 | Palette famous/alias/structure arms | galaxyCatalog, structure | NEEDS-JOINT | ~250 | `LayerSearchEntry` lacks thumbnail and description |
 | J10 | Earth places palette (`earthPlaces`, flyTo action) | body | NEEDS-JOINT | ~140 | `LayerSearchEntry` is focus-only; second core reader `nearestEarthPlace` (sky view) |
 | J12 | `starSphereRangeM` in core `deriveView` | starCatalog | NEEDS-JOINT | 38 | NEAR0 range is core-sized; no Layer range contribution |
 | J13 | `bodySlabRosterIds` (which bodies draw on a slab) | body | NEEDS-JOINT | 14 | core assumes every planet or mesh body has a slab; per-body slab on `LayerBody` (backlog) |
@@ -29,7 +28,7 @@ means a pure-move candidate. Core-reached files were then swept by content keywo
 | S7 | Body infrastructure per spec §4, shared places, labels/markers/selection ring, tours, featured tabs, tier | shared | STAYS | n/a | shared by ≥2 Layers or engine infrastructure |
 | S8 | Receding focus mode (`recedingFocusSubsystem`, was J6) | shared | STAYS | ~190 | generic over `RecedingFocusRow`; `structure` and `stellarStreams` supply `focusRegion` |
 
-Totals: NEEDS-JOINT ~440. STAYS ~13,100 including ~6,000 WESL (S3 to S6 not
+Totals: NEEDS-JOINT ~190. STAYS ~13,100 including ~6,000 WESL (S3 to S6 not
 re-measured on 2026-12-27).
 
 Known items, refined:
@@ -41,12 +40,6 @@ Known items, refined:
 **Ruled 2026-10-29:** `tools/` may import a Layer's format and registry files.
 
 ## NEEDS-JOINT: a contract member or seam is missing. Each one needs the user's yes.
-
-### J7. Palette famous / alias / structure arms: ~250
-`ScoredRow` kinds `famous` / `alias` / `structure` in `utils/palette/rankPaletteMatches` and
-`CommandPalette/paletteRows` use thumbnails (`/images/famous/<id>.webp`, `structureShotUrl`),
-description matching and capped lists. **Joint:** widen `LayerSearchEntry` (`thumbnail?`,
-`description?`).
 
 ### J10. Earth places palette: ~140
 `data/palette/earthPlaces` 141 + the `flyTo` palette action. `LayerSearchEntry.id` is a focus id

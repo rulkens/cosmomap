@@ -59,7 +59,7 @@ Items with a **→ details** link have a full write-up in [`backlog/`](backlog/)
 
 - [ ] **Faster `npm run shot`** `deferred` — one shot is ~5 s, 1 s of it a fixed idle wait; measured breakdown and four options. → [details](backlog/2026-10-05-shot-speed.md)
 - [ ] **`capture-featured cosmicWeb` no longer reproduces its committed thumbnail** `ready` — on main (seen 2026-10-05, same before and after #842) the exhibit card comes out as a different view (wider, off-centre); `body-earth`, `body-hubble` and `body-voyager1` still match.
-- [ ] **Remaining Layer seams** `needs-design` — J5–J12 (body facts, palette arms, places) need contract members; J13 is the per-body slab item. → [details](backlog/2026-10-29-layer-migration-leftovers.md)
+- [ ] **Remaining Layer seams** `needs-design` — J10 and J12 (places, star-sphere range) need contract members; J13 is the per-body slab item. → [details](backlog/2026-10-29-layer-migration-leftovers.md)
 - [ ] **Galaxies-only engine** `needs-design` — a second composition means swapping `src/compositions/app*.ts` at build time. → [details](backlog/2026-12-27-galaxies-only-engine.md)
 - [ ] **Scene workbench on the engine core** `needs-design` — the workbench still runs its own engine. → [details](backlog/2026-12-27-scene-workbench-on-core.md)
 - [ ] **Narrow what a Layer pass is handed** `needs-design` — one `PassState` serves core and Layer passes, so it is wide. → [details](backlog/2026-12-27-narrow-layer-pass-contract.md)

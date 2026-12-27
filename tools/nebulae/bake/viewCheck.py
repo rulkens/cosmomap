@@ -9,9 +9,7 @@ from PIL import Image
 
 import colour
 import output
-import shape
 from grid import COARSE, Grid, box_to_ray
-from solve import down
 
 FRONT_HEIGHT = 700
 AROUND_DEG = ((0, 0), (35, 8), (-35, 8), (80, 5), (180, 0))  # yaw, pitch
@@ -19,13 +17,6 @@ CAMERA_PC = 6.0
 FIELD = 0.62  # tan of the full vertical field of view
 DEPTH_PC = 3.2  # marched either side of the target
 CLOSEUP_PX = 200  # image pixels across the close view
-
-
-def surface_of(grid: Grid, recipe: dict, warm, device) -> np.ndarray:
-    depths = shape.layer_depths(recipe, grid.ray_shape(COARSE)[1:], COARSE)
-    linear = np.zeros((*depths.shape[1:], 3), np.float32)
-    maps = shape.surface_maps(linear, down(warm), depths, recipe, grid.voxel_pc, COARSE, device)
-    return maps.soft
 
 
 def _srgb(linear: torch.Tensor) -> np.ndarray:
@@ -64,11 +55,6 @@ def _orbit(volume, centre, half, yaw, pitch, size, distance, field, depth, steps
         if device.type == "mps" and i % 20 == 0:
             torch.mps.synchronize()
     return _srgb(light)
-
-
-def _level(out: Path, factor: int, device) -> torch.Tensor:
-    levels = [np.load(output.level_path(out, c, factor)) for c in output.CHANNELS]
-    return torch.tensor(np.stack(levels), device=device)
 
 
 def _box(grid: Grid) -> tuple:
@@ -123,7 +109,7 @@ def _closeup(grid: Grid, recipe: dict, out: Path, device) -> Image.Image:
 
 
 def write_images(grid: Grid, recipe: dict, image: Path, out: Path, finest: int, device) -> None:
-    volume = _level(out, COARSE, device)
+    volume = output.level_volume(out, COARSE, device)
     _front(grid, image, volume, device).save(out / "front.png")
     centre, half = _box(grid)
     views = [

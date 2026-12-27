@@ -21,7 +21,7 @@ import output
 import refine
 import viewCheck
 from grid import COARSE, Grid, box_to_ray, ray_to_box
-from solve import down, solve
+from solve import solve
 from starless import starless_image
 
 
@@ -44,14 +44,9 @@ def run_key(args) -> str:
     return digest.hexdigest()
 
 
-def level_volume(out: Path, factor: int, device) -> torch.Tensor:
-    levels = [np.load(output.level_path(out, c, factor)) for c in output.CHANNELS]
-    return torch.tensor(np.stack(levels), device=device)
-
-
 def level_fit_error(grid: Grid, out: Path, level: int, target, device) -> float:
     cell = 2**level
-    rays = box_to_ray(grid, level_volume(out, cell, device), cell)
+    rays = box_to_ray(grid, output.level_volume(out, cell, device), cell)
     cell_pc = cell * grid.voxel_pc
     through = colour.transmittance(rays[3] * cell_pc)
     projected = (rays[:3] * through).sum(1) * cell_pc
@@ -68,7 +63,10 @@ def main() -> None:
     recipe = json.loads(args.recipe.read_text())
     grid = Grid.of(recipe, args.distance_pc)
     args.out.mkdir(parents=True, exist_ok=True)
+    # The builders trust the channel files bake.json describes: it is gone until they all match again.
+    (args.out / "bake.json").unlink(missing_ok=True)
     if args.finest == 0:
+        refine.drop_other_runs(args.out, run_key(args))
         refine.check_free_space(args.out)
     say(f"grid {grid.dims}, voxel {grid.voxel_pc * 1000:.3f} mpc, {device.type}")
 
@@ -83,15 +81,15 @@ def main() -> None:
         box = ray_to_box(grid, solved.volume, COARSE, z).cpu().numpy()
         written = output.write_coarse_levels(args.out, box)
     else:
-        written = refine.refine(
-            grid, recipe, solved, linear, warm, args.out, run_key(args), device, say
-        )
+        written = refine.refine(grid, recipe, solved, linear, warm, args.out, device, say)
     say("volumes written")
 
     levels = [0, 2, 3] if args.finest == 0 else [2, 3]
-    soft = viewCheck.surface_of(grid, recipe, warm, device)
-    target = colour.target_of(down(linear), soft, 1, device)
-    fit = {str(n): round(level_fit_error(grid, args.out, n, target, device), 4) for n in levels if n}
+    fit = {
+        str(n): round(level_fit_error(grid, args.out, n, solved.target, device), 4)
+        for n in levels
+        if n
+    }
     if args.finest == 0:
         fit["0"] = round(written["fitError"], 4)
     say("fit error", fit)

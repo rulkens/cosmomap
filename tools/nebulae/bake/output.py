@@ -2,6 +2,7 @@
 from pathlib import Path
 
 import numpy as np
+import torch
 
 from grid import block_mean
 
@@ -33,6 +34,11 @@ def save_level(out: Path, channel: str, factor: int, values: np.ndarray) -> None
     part = out / f"{channel}_d{factor}.part.npy"
     np.save(part, np.ascontiguousarray(values, np.float32))
     part.replace(level_path(out, channel, factor))
+
+
+def level_volume(out: Path, factor: int, device) -> torch.Tensor:
+    levels = [np.load(level_path(out, c, factor)) for c in CHANNELS]
+    return torch.tensor(np.stack(levels), device=device)
 
 
 def write_coarse_levels(out: Path, box: np.ndarray) -> dict:

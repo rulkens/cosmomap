@@ -29,6 +29,7 @@ class Solve:
     near: torch.Tensor
     far: torch.Tensor
     colours: colour.Colours
+    target: colour.Target
     volume: torch.Tensor  # (r, g, b, extinction per pc; z, row, col)
 
 
@@ -104,5 +105,5 @@ def solve(grid: Grid, recipe: dict, linear, warm, device, say) -> Solve:
     volume = torch.cat([emission(), (peak * rho)[None]])
     return Solve(
         torch.tensor(depths, device=device), n1, n2, warp_u, warp_v, keep, half_light, near, far,
-        colours, volume,
+        colours, target, volume,
     )

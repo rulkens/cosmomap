@@ -49,10 +49,14 @@ Pillars: 0.158 at level 0, 0.162 at level 2, 0.203 at level 3. Look at `front.pn
 right), `views.png` (0°, ±35°, 80°, 180°) and `closeup.png` (level 2 left, level 0 right) after every
 bake.
 
-The `slabs/` folder lets an interrupted level 0 run continue. It is safe to delete.
+`bake.json` is written last, so without it the volumes are unfinished. An interrupted level 0 run
+leaves a `slabs/` folder and goes on from it; the folder is safe to delete.
 
 ## Adding a nebula
 
-A seed row, a `recipe.json`, a `look.json`, an entry in `fetchNebulaImages.ts`, a place in
-`src/data/places/`, and a source row in the `nebulae` Layer. No code in the bake is specific to one
-nebula.
+1. A row in `structure_anchors.seed.json`, a `recipe.json` and a `look.json`. The fetch and the bake
+   find the recipe by its folder.
+2. A place in `src/data/places/`, its `PlaceId` and its row in `SCENE_ANCHORS`.
+3. In the `nebulae` Layer: a source row and a band in `visibility.ts`.
+
+No code in the bake is specific to one nebula.

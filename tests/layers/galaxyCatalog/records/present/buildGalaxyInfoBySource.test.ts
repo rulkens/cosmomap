@@ -17,7 +17,7 @@ import { extractGalaxyRow } from '../../../../../src/layers/galaxyCatalog/record
 import { DESI_TRACER_CLASS } from '../../../../../src/layers/galaxyCatalog/records/data/sourceClass';
 import type { GalaxyCatalog } from '../../../../../packages/shared/src/@types/data/galaxyCatalog/GalaxyCatalog';
 import { fallbackOrientation } from '../../../../../src/utils/random/fallbackOrientation';
-import { cartesianToRaDecZ } from '../../../../../src/utils/math/cartesianToRaDecZ';
+import { cartesianToRaDecZ } from '../../../../../src/layers/galaxyCatalog/records/utils/cartesianToRaDecZ';
 import { FAMOUS_GALAXY_NAMES } from '../../../../../src/layers/galaxyCatalog/famousGalaxies/data/famousGalaxyNames.generated';
 import { makeGalaxyCatalog } from '../../../../fixtures/makeGalaxyCatalog';
 import { C_KM_S, PC_TO_LY } from '../../../../../packages/shared/src/utils/math/constants';

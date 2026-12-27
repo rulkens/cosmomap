@@ -10,7 +10,7 @@ import type { GalaxyCatalogRuntime } from '../../@types/GalaxyCatalogRuntime';
 import { labelSource } from '../../../../utils/labels/labelSource';
 import { COSMO } from '../../../../services/engine/frame/slabs';
 import { SCALE_UNITS } from '../../../../data/scaleUnits';
-import { famousDisplayName } from '../../../../services/engine/helpers/famousDisplayName';
+import { famousDisplayName } from '../utils/famousDisplayName';
 import { famousGalaxyNamesFor } from '../utils/famousGalaxyNamesFor';
 
 export function famousGalaxyLabelSource(

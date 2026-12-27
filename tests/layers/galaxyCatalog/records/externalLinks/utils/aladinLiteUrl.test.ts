@@ -7,7 +7,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { aladinLiteUrl } from '../../../src/utils/math/aladinLiteUrl';
+import { aladinLiteUrl } from '../../../../../../src/layers/galaxyCatalog/records/externalLinks/utils/aladinLiteUrl';
 
 describe('aladinLiteUrl', () => {
   it('builds the canonical Aladin Lite URL', () => {

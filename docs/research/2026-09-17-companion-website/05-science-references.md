@@ -9,7 +9,7 @@ Two curated spines already exist: `ATTRIBUTIONS.md` (per-dataset citation, licen
 **Cosmology / distances**
 
 - Planck 2018 (arXiv:1807.06209) → `src/utils/math/redshiftToDistanceMpc.ts`, `constants.ts`; also the 14.3 Gpc horizon (`horizonShellRenderer.ts`).
-- Hogg 1999 (astro-ph/9905116), Pen 1999 → `src/utils/math/lookbackTimeGyr.ts`, `hubbleVelocityKmS.ts`.
+- Hogg 1999 (astro-ph/9905116), Pen 1999 → `src/layers/galaxyCatalog/records/utils/lookbackTimeGyr.ts`, `hubbleVelocityKmS.ts`.
 - Davis & Lineweaver 2004 → `hubbleVelocityKmS.ts`.
 - Schmidt 1968 (1/V_max) → `src/utils/math/vMaxWeight.ts`.
 - Górski et al. 2005 (HEALPix) → `src/utils/math/healpixNest.ts`.

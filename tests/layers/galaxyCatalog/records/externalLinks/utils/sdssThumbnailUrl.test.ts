@@ -6,7 +6,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { sdssThumbnailUrl } from '../../../src/utils/math/sdssThumbnailUrl';
+import { sdssThumbnailUrl } from '../../../../../../src/layers/galaxyCatalog/records/externalLinks/utils/sdssThumbnailUrl';
 
 describe('sdssThumbnailUrl', () => {
   it('builds the canonical DR18 ImgCutout URL with the default 160 px size', () => {

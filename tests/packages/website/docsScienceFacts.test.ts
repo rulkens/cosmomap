@@ -14,7 +14,7 @@ import {
   HUBBLE_TIME_GYR,
   PC_TO_LY,
 } from '../../../packages/shared/src/utils/math/constants';
-import { lookbackTimeGyr } from '../../../src/utils/math/lookbackTimeGyr';
+import { lookbackTimeGyr } from '../../../src/layers/galaxyCatalog/records/utils/lookbackTimeGyr';
 import { redshiftToDistanceMpc } from '../../../packages/shared/src/utils/math/redshiftToDistanceMpc';
 
 const PAGE = readFileSync(

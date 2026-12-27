@@ -9,7 +9,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { sdssExplorerUrl } from '../../../src/utils/math/sdssExplorerUrl';
+import { sdssExplorerUrl } from '../../../../../../src/layers/galaxyCatalog/records/externalLinks/utils/sdssExplorerUrl';
 
 describe('sdssExplorerUrl', () => {
   it('produces a DR18 Quick Look URL for a small objID', () => {

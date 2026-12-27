@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { dssThumbnailUrl } from '../../../src/utils/math/dssThumbnailUrl';
+import { dssThumbnailUrl } from '../../../../../../src/layers/galaxyCatalog/records/externalLinks/utils/dssThumbnailUrl';
 
 describe('dssThumbnailUrl', () => {
   it('respects a custom arcmin field — 4 arcmin → fov=0.0666… deg', () => {

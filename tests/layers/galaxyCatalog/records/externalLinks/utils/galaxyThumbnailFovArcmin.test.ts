@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { galaxyThumbnailFovArcmin } from '../../../src/utils/math/galaxyThumbnailFovArcmin';
+import { galaxyThumbnailFovArcmin } from '../../../../../../src/layers/galaxyCatalog/records/externalLinks/utils/galaxyThumbnailFovArcmin';
 
 /**
  * The thumbnail field of view should track the galaxy's apparent angular size

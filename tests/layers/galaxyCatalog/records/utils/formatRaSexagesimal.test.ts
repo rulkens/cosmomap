@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { formatRaSexagesimal } from '../../../src/utils/math/formatRaSexagesimal';
+import { formatRaSexagesimal } from '../../../../../src/layers/galaxyCatalog/records/utils/formatRaSexagesimal';
 
 describe('formatRaSexagesimal', () => {
   it('formats 188.7365° as 12h34m56.76s', () => {

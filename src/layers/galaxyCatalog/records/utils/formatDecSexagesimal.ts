@@ -8,7 +8,7 @@
  * Intended for display in the hover / info-card UI alongside formatRaSexagesimal.
  */
 
-import { decomposeSexagesimal, pad } from './_sexagesimal';
+import { decomposeSexagesimal, pad } from '../../../../utils/math/_sexagesimal';
 
 /**
  * Format Declination (decimal degrees, [-90, 90]) as sexagesimal

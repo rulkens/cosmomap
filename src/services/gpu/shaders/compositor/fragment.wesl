@@ -15,9 +15,12 @@ import package::lib::tonemap::applyAces;
 import package::lib::film::filmGrain;
 import package::lib::film::caSpectrum;
 import package::lib::film::cellNoise;
+import package::lib::util::hash21Hq;
 
 // Set to true by the film variant's pipeline for a draw whose tone carries a film look.
 override FILM: bool = false;
+// Off for a float target, which has no 8-bit step to hide.
+override DITHER: bool = true;
 
 @group(0) @binding(0) var srcTex: texture_2d<f32>;
 @group(0) @binding(1) var srcSamp: sampler;
@@ -120,6 +123,12 @@ fn fs(in: FullscreenOut) -> @location(0) vec4<f32> {
   var out = mapped + tint * peak * uniforms.hdrHeadroom;
   if (FILM) {
     out = filmGrade(out, in.uv);
+  }
+  // Half a step of an 8-bit target each way, so a faint light fades out without contour lines.
+  // An empty pixel stays empty.
+  if (DITHER) {
+    let noise = vec3<f32>((hash21Hq(in.pos.xy) - 0.5) / 255.0);
+    out = select(out, max(out + noise, vec3<f32>(0.0)), out > vec3<f32>(0.0));
   }
 
   // replace forces opaque 1.0 (the premultiplied swap chain relies on it);

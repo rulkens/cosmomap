@@ -138,10 +138,10 @@ describe('createCompositorRenderer', () => {
     await make(device, 'replace', SWAP, false);
     expect(
       pipelineLabelled(device, `compositor-pipeline-replace:${SWAP}:film`).fragment!.constants,
-    ).toEqual({ FILM: 1 });
+    ).toMatchObject({ FILM: 1 });
     expect(
       pipelineLabelled(device, `compositor-pipeline-replace:${SWAP}:plain`).fragment!.constants,
-    ).toBeUndefined();
+    ).toMatchObject({ FILM: 0 });
   });
 });
 
@@ -234,6 +234,14 @@ describe('drawComposite', () => {
     );
     expect(destroys).toHaveLength(1);
     expect(destroys[0]).toHaveBeenCalled();
+  });
+
+  it('turns the dither off for a float target, the HDR canvas', async () => {
+    const device = fakeGpuDevice();
+    await make(device, 'replace', HDR, false);
+    expect(
+      pipelineLabelled(device, `compositor-pipeline-replace:${HDR}:plain`).fragment!.constants,
+    ).toMatchObject({ DITHER: 0 });
   });
 });
 

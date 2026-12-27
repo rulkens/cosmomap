@@ -7,7 +7,7 @@ import type { CompositorOptions } from '../../../../../../@types/rendering/Compo
 import { COMPOSITE_BLENDS } from '../../data/compositeBlends.constants';
 import { COMPOSITOR_LAYOUT } from '../layouts/compositorLayout';
 
-/** Blend, target format and the FILM override are baked in: one pipeline per variant. */
+/** Blend, target format and the overrides are baked in: one pipeline per variant. */
 export function compositorPipeline(opts: CompositorOptions): RenderPipelineSpec {
   const { blend, dstFormat, film } = opts;
   return {
@@ -17,7 +17,8 @@ export function compositorPipeline(opts: CompositorOptions): RenderPipelineSpec 
     fragment: {
       module: FRAGMENT,
       entryPoint: 'fs',
-      constants: film ? { FILM: 1 } : undefined,
+      // A float target (the HDR canvas) has no 8-bit step to hide.
+      constants: { FILM: film ? 1 : 0, DITHER: dstFormat.endsWith('float') ? 0 : 1 },
       targets: [{ format: dstFormat, blend: COMPOSITE_BLENDS[blend].blend }],
     },
     primitive: { topology: 'triangle-list' },

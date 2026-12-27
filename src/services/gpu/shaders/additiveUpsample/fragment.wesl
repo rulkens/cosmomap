@@ -1,53 +1,9 @@
-// additiveUpsample/fragment.wesl — sample a reduced-resolution offscreen
-// with a 4-tap rotated-grid low-pass kernel and emit the result for
-// blending into HDR: added, or laid over it premultiplied (overUpsamplePipeline).
+// Low-passes a reduced-resolution offscreen into HDR, added or laid over premultiplied
+// (additiveUpsample and overUpsample pipelines). Magnifying alone would show each producer's
+// per-texel sampling noise (march jitter, sparse sprites) over several screen pixels.
 //
-// ## Why filter, not just magnify
-//
-// Every caller renders its contribution at a fraction of screen
-// resolution and pays for it in high-frequency error: whatever noise the
-// producing pass carries per offscreen texel is magnified along with the
-// signal, because each texel now covers several screen pixels.
-//
-// The scalar-volume raymarch is the sharpest instance of that.  It
-// jitters its step phase per fragment from a blue-noise mask to break
-// the otherwise-visible step grid — an unbiased-integral trick where the
-// jitter averages out across many rays but shows up on any single
-// fragment as grain.  Aggressive downsampling then magnifies it.  Other
-// sources arrive with their own error term (a sparse sum of glow
-// billboards is noisy wherever the sprite count per texel is low), so
-// the filter is not volume-specific bookkeeping; it is what makes
-// reduced-resolution rendering viable at all.
-//
-// A small spatial low-pass cuts that error's variance roughly in
-// proportion to the kernel footprint.  It costs nothing in signal
-// fidelity because the sources this pass serves are bandlimited well
-// below the offscreen's Nyquist limit — volumetric accumulation and glow
-// haze are smooth by construction, so the only thing above that band is
-// the sampling error we are trying to remove.  Hand this pass a source
-// with genuine high-frequency detail and the filter WOULD soften it;
-// that is the contract's second clause, not an oversight.
-//
-// ## Why a 4-tap rotated grid
-//
-// Each tap is offset ±0.5 texel in u and v.  The GPU's linear sampler
-// turns each tap into a 2×2 weighted texel read; four taps at the
-// corners overlap into a roughly 3×3 effective footprint.  That's
-// equivalent to ≈9 texture reads of variance reduction for only 4
-// actual sampler invocations — the best-bang-for-buck spatial filter
-// on a hardware-bilinear-capable rgba16float target.
-//
-// ## Why this is safe to filter
-//
-// Every contributor draws into the offscreen with additive blending
-// '(one, one)' for color AND alpha, so the offscreen holds a plain
-// per-fragment SUM rather than an order-dependent composite.  A sum is
-// linear, and a low-pass of a sum is the sum of the low-passes —
-// averaging four bilinear-filtered samples therefore reconstructs the
-// same quantity, just band-limited. A premultiplied (radiance, opacity) mean is linear too, so
-// the over blend may filter it alike.  The pipeline's own additive blend
-// ((one, one) for both color and alpha) then adds that value to HDR.
-// Break the additivity at either end and the equivalence goes with it.
+// Contract on the source: linear and premultiplied, so filtering it equals filtering what it sums;
+// and smooth at the offscreen's resolution, because real detail that fine is blurred here too.
 
 import package::lib::fullscreenTri::FullscreenOut;
 import package::additiveUpsample::lowPass::upsampleLowPass;

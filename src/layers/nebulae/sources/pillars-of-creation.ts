@@ -10,6 +10,5 @@ export const PILLARS_OF_CREATION_ENTRY = {
   bearsLabel: false, // the structure row of the same name carries the label and the ring
   bearsMarker: false,
   binBaseName: 'pillars-of-creation',
-  place: 'pillars-of-creation',
   look,
 } as const satisfies NebulaVolumeSourceEntry;

@@ -114,7 +114,7 @@ Axes: x image right, y image **up**, z towards the Sun. The image is centred in 
 **Rules:** check free disk before `--finest 0` (needs 40 GB) and refuse with the number; write `.npy` files as memmaps; run on `mps`, `cpu` when absent; seeds from the recipe only; Python started with `-I` semantics for paths (no import from the raw folder).
 
 - [x] Port and split the prototype; run `--finest 2`; `fitError` at level 2 ≤ 0.16. Look at `front.png` against the prototype's `front_vs_webb.png` and at `views.png` (0°, ±35°, 80°, 180°): solid pillars, no streaks along the line of sight.
-- [x] Run `--finest 0`; `fitError` at levels 2 and 3 from its means ≤ 0.16.
+- [ ] Run `--finest 0`; `fitError` at levels 2 and 3 from its means ≤ 0.16. **Missed:** 0.162 at level 2, 0.203 at level 3 (the small tier's only level). Built with it; accepting level 3 is the owner's call.
 - [x] No unit tests: the fit error and the two images are the check. Commit `feat(nebula): bake a nebula volume from an image and a recipe`.
 
 ### Task 3: Four channels through the builders
@@ -171,8 +171,6 @@ function nebulaRotation(raDeg: number, decDeg: number, rollDeg: number): Vec4;
 type NebulaVolumeSourceEntry = SourceEntryBase & {
   readonly type: 'nebulaVolume';
   readonly binBaseName: string;
-  /** The place its distance band is measured from. */
-  readonly place: PlaceId;
   readonly look: NebulaLook;
 };
 type NebulaVolume = PlacedVolume & Pick<NebulaVolumeSidecar, 'emission' | 'extinction'>;
@@ -182,7 +180,7 @@ type NebulaeSettings = { enabled: boolean }; // true at start
 - Visibility: one show entry, key `nebulae`, band `pillars: { from: 'pillars-of-creation', out: [150 pc, 250 pc] }`. Asset rows: near gate on that band, `edge: 'out'`, `lead` 1.2, `release` 2; `gates: 'nebulae'`; plus the jitter mask, as `interstellarDustAssetRows`.
 - The slot refuses a sidecar whose curves are not `cbrt`, naming the file.
 - Base level: `{ small: 3, medium: 2, large: 2 }`; region bricks `{ small: 5, medium: 5, large: 8 }`; channels `rgba`.
-- [x] Test `no two nebulae's bands overlap`: over the source rows, the distance between places exceeds the sum of the outer band edges; with one row it also asserts that the band's `from` is the row's `place`.
+- [x] Test `no two nebulae's bands overlap`: over the source rows, the distance between places exceeds the sum of the outer band edges; and every row has a band.
 - [x] Commit `feat(nebulae): the source row, its slot and its band`.
 
 ### Task 5: The march and the composite
@@ -193,7 +191,7 @@ type NebulaeSettings = { enabled: boolean }; // true at start
 - Create: `src/services/gpu/shaders/nebula/{io,vertex,fragment}.wesl`, `src/layers/nebulae/march/{@types/*,render/nebulaRenderer.ts,render/{pipelines,layouts,uniforms,draw}/*,data/*,passes/{nebulaPass,nebulaUpsamplePass}.ts,present/deriveNebulaLiveness.ts}`, `src/layers/nebulae/{layer,create,destroy,frame}.ts`, `src/services/gpu/renderers/upsample/render/{overUpsampleRenderer.ts,pipelines/overUpsamplePipeline.ts}`
 - Modify: `src/compositions/app.ts`, `src/data/rendering/frameSections.ts`, `docs/RENDERER.md`, the frame-order tests
 
-**Uniforms** (`NebulaUniforms`, written through its generated layout): `cam` (viewProj, viewportPx, pxPerRad), `modelMatrix`, `invModelMatrix`, `cameraPosWorld`, `emissionTop`, `extinctionTop`, `exposure`, `emissionScale`, `extinctionScale`, `steps`, `jitterIndex`, `baseVoxelMpc`, `stepBiasMpc`, `fade`. One block per view slot.
+**Uniforms** (`NebulaUniforms`, written through its generated layout): `cam` (viewProj, viewportPx, pxPerRad), `modelMatrix`, `invModelMatrix`, `cameraPosWorld`, `emissionTop`, `extinctionTop`, `exposure`, `emissionScale`, `extinctionScale`, `steps`, `jitterIndex`, `baseVoxelMpc`, `fade`. One block per view slot.
 
 **March:** the box cube with front faces culled, as `scalarVolume`. Ray parameter `t` in Mpc. Per step:
 
@@ -211,10 +209,10 @@ out     = vec4(L · exposure, 1 − T) · fade
 Step edges are log-spaced with a bias, so steps grow with distance and never fall under about a voxel:
 
 ```
-t_i = (tMin + b) · ((tMax + b) / (tMin + b))^(i / steps) − b      b = stepBiasMpc = steps · voxelMpc
+t_i = (tMin + b) · ((tMax + b) / (tMin + b))^(i / steps) − b      b = steps · baseVoxelMpc
 ```
 
-`voxelMpc` is the native voxel while a region draws, else the base voxel. One sample per step at the blue-noise phase inside it; `Δs` is the step's own length. Steps `{ small: 64, medium: 128, large: 192 }`, sample cap `{ small: 8, medium: 16, large: 16 }`.
+The base voxel, also while a region draws: a bias on the native voxel made the step rule jump when a region arrived and stretched the far steps. The phase covers each step over the frames, so the running mean still resolves native voxels. One sample per step at the blue-noise phase inside it; `Δs` is the step's own length. Steps `{ small: 64, medium: 128, large: 192 }`, sample cap `{ small: 8, medium: 16, large: 16 }`.
 
 **Target and order:** `nebula`, `HDR_TARGET_FORMAT`, scale 2, clear 0, `retained`; `restartPlanner: 'nebula-accumulation'`. A SCENE plan line `nebula-accumulation`, a PRELUDE plan line `nebulae-region`, a render line for `nebula` on NEAR0 beside `dust-glow`'s, and `'nebula-upsample'` between `'star-upsample'` and `'structure-markers-near'` with a comment on why there.
 

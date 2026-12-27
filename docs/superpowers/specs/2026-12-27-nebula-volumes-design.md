@@ -262,7 +262,8 @@ out = (L · exposure, 1 − T)
 - The closed form keeps brightness independent of step length.
 - Codes are filtered, then decoded, as the dust march does.
 - Extinction is grey: the image's colours already include the nebula's own reddening.
-- Steps grow with distance: about one voxel of the level being read, never more than the tier's cap.
+- Steps grow with distance, from about one voxel of the base level, never more than the tier's cap. The
+  running mean's phase resolves the finer streamed voxels.
 - The march stops when T drops under 0.01.
 - `extinctionScale` changes how much dust hides. It does not change the baked shadows; the workbench
   labels it so.
@@ -333,7 +334,7 @@ Level 0 is baked from the command line only.
 ## Copy
 
 The card says in plain words that the front is Webb's image, that the distances between pillars
-are measured, and that the backs, the Ridge and the fourth pillar's depth are modelled. It also says that
+are measured, and that the backs and the depth of the dust below are modelled. It also says that
 the colours are infrared. Text goes through the `copy` skill.
 
 ## Performance

@@ -10,9 +10,9 @@ import type { StillAnchor } from '../../@types/engine/frame/StillAnchor';
 
 // A running mean smeared by under a quarter pixel is indistinguishable from a restarted one.
 const STILL_SHIFT_PX = 0.25;
-// 0.01 pc: eye travel is priced as parallax on content this far away, the nearest a reader
-// accumulates (a nebula's gas, with the camera inside it).
-const PARALLAX_FLOOR_MPC = 1e-8;
+// 1 pc: eye travel is priced as parallax on content this far away. A reader that accumulates nearer
+// content keys its own mean on the eye (`nebulaAccumulationKey`).
+const PARALLAX_FLOOR_MPC = 1e-6;
 
 export function stillFramesOf(
   anchor: StillAnchor | undefined,

@@ -1,6 +1,6 @@
-import type { VolumePyramidRequest } from '../../../@types/data/volume/VolumePyramidRequest';
+import type { VolumePyramidLoad } from '../../../@types/data/volume/VolumePyramidLoad';
 import { cubeModelMatrices } from '../../../utils/math/cubeModelMatrices';
-import type { GpuVolume } from '../../../@types/rendering/GpuVolume';
+import type { PlacedVolume } from '../../../@types/rendering/PlacedVolume';
 import { TEXTURE_BYTES_PER_TEXEL } from '../../../data/gpu/textureBytesPerTexel';
 import { levelByteLength } from '../../../utils/gpu/memory/levelByteLength';
 import { scopedGpuCall } from '../../../utils/gpu/scopedGpuCall';
@@ -12,10 +12,9 @@ import {
   dataUrl,
   fetchWithProgress,
 } from '../../../../packages/shared/src/services/loading/fetchWithProgress';
-import { fetchVolumePyramidSidecar } from './fetchVolumePyramidSidecar';
 
 /**
- * loadVolumePyramid — a volume pyramid into one `GpuVolume`: the sidecar, one texture in the best
+ * loadVolumePyramid — a volume pyramid into one `PlacedVolume`: one texture in the best
  * format the device takes, then the level files coarse to fine, each held whole for one writeTexture.
  * Peak CPU is about twice the largest level for a moment (MCPM ASTC L1 ≈ 55 MB, r8 ≈ 125 MB), the
  * price of no streaming code; nothing is kept after. Each write passes its error check before the
@@ -25,15 +24,14 @@ import { fetchVolumePyramidSidecar } from './fetchVolumePyramidSidecar';
  */
 export async function loadVolumePyramid(
   device: GPUDevice,
-  req: VolumePyramidRequest,
+  load: VolumePyramidLoad,
   signal: AbortSignal,
   onProgress: (loaded: number, total: number) => void,
-): Promise<GpuVolume> {
-  const { binBaseName, baseLevel } = req;
-  const sidecar = await fetchVolumePyramidSidecar(binBaseName, signal);
+): Promise<PlacedVolume> {
+  const { binBaseName, baseLevel, channels, geometry } = load;
 
-  const { format, gpuFormat, blockEdge } = pickVolumePyramidFormat(device.features, 'r');
-  const levels = volumePyramidLevels(sidecar, baseLevel, gpuFormat);
+  const { format, gpuFormat, blockEdge } = pickVolumePyramidFormat(device.features, channels);
+  const levels = volumePyramidLevels(geometry, baseLevel, gpuFormat);
   const bytesPerTexel = TEXTURE_BYTES_PER_TEXEL[gpuFormat]!; // volumePyramidLevels threw otherwise
   const total = levels.reduce((sum, level) => sum + level.byteLength, 0);
   const [width, height, depthOrArrayLayers] = levels[0]!.dims;
@@ -79,7 +77,7 @@ export async function loadVolumePyramid(
       );
       done += byteLength;
     }
-    const placed = volumePyramidPlacement(sidecar, baseLevel);
+    const placed = volumePyramidPlacement(geometry, baseLevel);
     return { texture: target, ...placed, ...cubeModelMatrices(placed.placement) };
   } catch (error) {
     texture?.destroy();

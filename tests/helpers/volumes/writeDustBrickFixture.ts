@@ -40,6 +40,7 @@ export function writeDustBrickFixture(dataDir: string): void {
     voxelSize: 2,
     origin: [-96, -48, -48],
     frame: 'galactic',
+    rotation: [0, 0, 0, 1],
     dataBox: { originVox: [0, 0, 0], dims },
     levelMax: [DUST_FIXTURE_RHO, DUST_FIXTURE_RHO, DUST_FIXTURE_RHO, DUST_FIXTURE_RHO],
     codeCurve: DUST_CODE_CURVE,

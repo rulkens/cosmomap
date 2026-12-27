@@ -23,6 +23,7 @@ const SIDECAR: VolumePyramidSidecar = {
   voxelSize: 1,
   origin: [0, 0, 0],
   frame: 'equatorial-cartesian',
+  rotation: [0, 0, 0, 1],
   dataBox: { originVox: [0, 0, 0], dims: [96, 96, 96] },
   levelMax: [1, 1, 1, 1],
   codeCurve: 'log1p',

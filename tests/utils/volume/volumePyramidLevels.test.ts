@@ -8,6 +8,7 @@ const MCPM: VolumePyramidSidecar = {
   voxelSize: 0.78131,
   origin: [-517.61536, -485.3478, -83.12184],
   frame: 'equatorial-cartesian',
+  rotation: [0, 0, 0, 1],
   dataBox: { originVox: [40, 40, 40], dims: [672, 1152, 648] },
   levelMax: [134143.296875, 81543.546875, 40429.76953125, 12616.5263671875],
   codeCurve: 'log1p',

@@ -116,14 +116,14 @@ type DustVolume = PlacedVolume & { readonly codeTop: number };
 - `fetchVolumePyramidSidecar` throws when `rotation` is absent; the message holds the URL and the word `rotation`.
 - The three field rows get `rotation: [0, 0, 0, 1]`. `buildVolumePyramid` writes the row's geometry fields and the coding fields, nothing else, into the JSON.
 
-- [ ] Tests first:
+- [x] Tests first:
   - `volumePyramidGain.test.ts`: move the gain case out of `volumePyramidPlacement.test.ts` with its four values unchanged (1.044, 1.1131, 1.0706, 1.1807).
   - `volumePyramidPlacement.test.ts`, `a rotated box turns about the frame's origin, not its corner`: a unit-Mpc cube of 8³ native voxels of 1 Mpc with `origin: [-4, -4, -104]` (centre 100 along −z) and `rotation: [0, Math.SQRT1_2, 0, Math.SQRT1_2]`, frame `equatorial-cartesian`; `buildCubeModelMatrix(placement)` takes `[0.5, 0.5, 0.5]` to `[-100, 0, 0]` within 1e-4.
   - `fetchVolumePyramidSidecar.test.ts`, `refuses a sidecar without a rotation, naming the file`.
   - `createDustVolumeSlot.test.ts`: delete `commits the pyramid at gain 1`; the other two cases stay.
-- [ ] Implement; add `rotation` to every sidecar literal in the tests listed above.
-- [ ] `loadVolumePyramid.test.ts`: the fetch order case expects the three level files only.
-- [ ] `npm run typecheck:fast`; run the listed tests plus `tests/tools/volumes` and `tests/layers/{interstellarDust,cosmicWebDensity}`. Commit `refactor(volume): a sidecar's box is apart from its values, and carries a rotation`.
+- [x] Implement; add `rotation` to every sidecar literal in the tests listed above.
+- [x] `loadVolumePyramid.test.ts`: the fetch order case expects the three level files only.
+- [x] `npm run typecheck:fast`; run the listed tests plus `tests/tools/volumes` and `tests/layers/{interstellarDust,cosmicWebDensity}`. Commit `refactor(volume): a sidecar's box is apart from its values, and carries a rotation`.
 
 ### Task 3: `sampleVolume` returns the whole texel
 

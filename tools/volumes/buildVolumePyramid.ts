@@ -75,6 +75,7 @@ async function buildVolumePyramid(row: VolumePyramidFieldRow): Promise<void> {
     voxelSize: row.voxelSize,
     origin: row.origin,
     frame: row.frame,
+    rotation: row.rotation,
     dataBox: row.dataBox,
     levelMax: [row.nativePeak, ...values.map(peakOf)] as [number, number, number, number],
     codeCurve: row.codeCurve,

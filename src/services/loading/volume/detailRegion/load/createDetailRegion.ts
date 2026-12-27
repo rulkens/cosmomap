@@ -7,7 +7,7 @@
 import type { ArchiveEntry } from '../../../../../@types/archive/ArchiveEntry';
 import type { ArchiveIndex } from '../../../../../@types/archive/ArchiveIndex';
 import type { VolumePyramidFormatRow } from '../../../../../@types/data/volume/VolumePyramidFormatRow';
-import type { VolumePyramidSidecar } from '../../../../../@types/data/volume/VolumePyramidSidecar';
+import type { VolumePyramidGeometry } from '../../../../../@types/data/volume/VolumePyramidGeometry';
 import type { Vec3 } from '../../../../../../packages/shared/src/@types/math/Vec3';
 import { mat4, vec3 } from 'wgpu-matrix';
 import { ARCHIVE_FETCH_DEADLINE_MS } from '../../../../../data/archive/archiveFetchDeadlineMs';
@@ -57,7 +57,10 @@ export function createDetailRegion(deps: DetailRegionDeps): DetailRegion {
         abort.signal,
         AbortSignal.timeout(ARCHIVE_FETCH_DEADLINE_MS),
       ]);
-      const sidecar = await fetchVolumePyramidSidecar(deps.binBaseName, signal);
+      const sidecar = await fetchVolumePyramidSidecar<VolumePyramidGeometry>(
+        deps.binBaseName,
+        signal,
+      );
       const url = dataUrl(volumeBrickArchivePath(deps.binBaseName, format.format));
       const res = await fetch(url, { signal });
       if (!res.ok) throw new HttpError(res.status, url);
@@ -92,7 +95,7 @@ export function createDetailRegion(deps: DetailRegionDeps): DetailRegion {
 
 function runDetailRegion(
   deps: DetailRegionDeps,
-  sidecar: VolumePyramidSidecar,
+  sidecar: VolumePyramidGeometry,
   format: VolumePyramidFormatRow,
   index: ArchiveIndex,
   grid: Vec3,

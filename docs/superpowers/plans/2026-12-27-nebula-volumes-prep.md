@@ -61,11 +61,11 @@ The `r` rows keep their values and get `bricks: true`. The `rgba` rows, in this 
 
 The BC7 block is mode 6 with everything at zero; basisu decodes it to RGBA 0. An all-zero BC7 block names a reserved mode, and basisu decodes it to noise, so the comment on the row says why the `40` is there. `TEXTURE_BYTES_PER_TEXEL['bc7-rgba-unorm']` is `16 / 16`.
 
-- [ ] Rewrite the `pickVolumePyramidFormat` tests' helper to take channels; the four existing cases run on `'r'`.
-- [ ] Add `RGBA takes BC7 where a single channel takes BC4` (BC pair present: `'rgba'` → `bc7`, `'r'` → `bc4`) and `RGBA without features picks rgba8`.
-- [ ] Add to `createDetailRegion.test.ts`: `a format without bricks builds no region and fetches no index`: a device without features, `channels: 'rgba'`; assert one fetch at most (the sidecar), `frame()` returns `{ draw: null, busy: false }` once settled, no `console.warn`.
-- [ ] Implement. `loadVolumePyramid` passes `'r'` for now; Task 2 makes it an input. Both Layers' hosts pass `channels: 'r'`. `initGpu` asks for the features of both lists. The two builders loop over `VOLUME_PYRAMID_FORMATS.r`.
-- [ ] `npm run typecheck:fast`; run the four test files. Commit `refactor(volume): pyramid formats are listed per channel kind`.
+- [x] Rewrite the `pickVolumePyramidFormat` tests' helper to take channels; the four existing cases run on `'r'`.
+- [x] Add `RGBA takes BC7 where a single channel takes BC4` (BC pair present: `'rgba'` → `bc7`, `'r'` → `bc4`) and `RGBA without features picks rgba8`.
+- [x] Add to `createDetailRegion.test.ts`: `a format without bricks builds no region and fetches no index`: a device without features, `channels: 'rgba'`; assert one fetch at most (the sidecar), `frame()` returns `{ draw: null, busy: false }` once settled, no `console.warn`.
+- [x] Implement. `loadVolumePyramid` passes `'r'` for now; Task 2 makes it an input. Both Layers' hosts pass `channels: 'r'`. `initGpu` asks for the features of both lists. The two builders loop over `VOLUME_PYRAMID_FORMATS.r`.
+- [x] `npm run typecheck:fast`; run the four test files. Commit `refactor(volume): pyramid formats are listed per channel kind`.
 
 ### Task 2: The box apart from the value coding, with a rotation
 

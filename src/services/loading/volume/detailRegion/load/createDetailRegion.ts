@@ -41,6 +41,10 @@ import { createBrickTextureStore } from './createBrickTextureStore';
 import { fetchVolumeBrick } from './fetchVolumeBrick';
 
 export function createDetailRegion(deps: DetailRegionDeps): DetailRegion {
+  const format = pickVolumePyramidFormat(deps.device.features, deps.channels);
+  // No level 0 in this format, so nothing to stream: the base is all there is.
+  if (!format.bricks) return { frame: () => ({ draw: null, busy: false }), destroy() {} };
+
   const abort = new AbortController();
   let running: DetailRegion | null = null;
   let loading = true;
@@ -54,7 +58,6 @@ export function createDetailRegion(deps: DetailRegionDeps): DetailRegion {
         AbortSignal.timeout(ARCHIVE_FETCH_DEADLINE_MS),
       ]);
       const sidecar = await fetchVolumePyramidSidecar(deps.binBaseName, signal);
-      const format = pickVolumePyramidFormat(deps.device.features);
       const url = dataUrl(volumeBrickArchivePath(deps.binBaseName, format.format));
       const res = await fetch(url, { signal });
       if (!res.ok) throw new HttpError(res.status, url);

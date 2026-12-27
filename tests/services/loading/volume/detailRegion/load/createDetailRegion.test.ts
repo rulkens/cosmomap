@@ -28,7 +28,7 @@ const SIDECAR: VolumePyramidSidecar = {
   codeCurve: 'log1p',
   codeTop: 1,
 };
-const ASTC = VOLUME_PYRAMID_FORMATS[0]!;
+const ASTC = VOLUME_PYRAMID_FORMATS.r[0]!;
 const emptyIndex = (count: number) =>
   encodeArchiveIndex(
     Array.from({ length: count }, (_, key) => ({ key, part: 0, offset: 0, length: 0 })),
@@ -67,6 +67,7 @@ function setup(
     device: device as unknown as GPUDevice,
     attach,
     requestRender,
+    channels: 'r',
     id: 'mcpm',
     binBaseName: 'mcpm',
     bricksPerAxis: 2,
@@ -86,6 +87,24 @@ describe('createDetailRegion', () => {
     expect(region.frame([48, 48, 48], 1000, 2, 16)).toEqual({ draw: null, busy: false });
     expect(warn).toHaveBeenCalledOnce();
     expect(device.createTexture).not.toHaveBeenCalled();
+    warn.mockRestore();
+  });
+
+  // Bug caught: a device without compression asking for an index nobody builds, and warning.
+  it('a format without bricks builds no region and fetches no index', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const region = createDetailRegion({
+      device: { features: new Set() } as unknown as GPUDevice,
+      channels: 'rgba',
+      attach: vi.fn(),
+      requestRender: vi.fn(),
+      id: 'mcpm',
+      binBaseName: 'mcpm',
+      bricksPerAxis: 2,
+    });
+    expect(region.frame([48, 48, 48], 1000, 1, 0)).toEqual({ draw: null, busy: false });
+    expect(fetch.mock).not.toHaveBeenCalled();
+    expect(warn).not.toHaveBeenCalled();
     warn.mockRestore();
   });
 

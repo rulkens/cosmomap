@@ -6,7 +6,7 @@ import { createBrickTextureStore } from '../../../../../../src/services/loading/
 import { brickId } from '../../../../../../src/utils/volume/brickId';
 
 const GRID: Vec3 = [14, 24, 14];
-const row = (format: string) => VOLUME_PYRAMID_FORMATS.find((r) => r.format === format)!;
+const row = (format: string) => VOLUME_PYRAMID_FORMATS.r.find((r) => r.format === format)!;
 const key = (x: number, y: number, z: number) => String(brickId([x, y, z], GRID));
 
 function mockDevice() {

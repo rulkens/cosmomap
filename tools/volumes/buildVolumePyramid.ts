@@ -106,7 +106,7 @@ async function buildVolumePyramid(row: VolumePyramidFieldRow): Promise<void> {
     throw new Error(`crop loss ${(loss * 100).toFixed(3)}% > ${MAX_CROP_LOSS * 100}%`);
 
   const rows: Record<string, string | number>[] = [];
-  for (const { format, gpuFormat } of VOLUME_PYRAMID_FORMATS) {
+  for (const { format, gpuFormat } of VOLUME_PYRAMID_FORMATS.r) {
     for (const level of volumePyramidLevels(sidecar, 1, gpuFormat)) {
       const started = performance.now();
       const levelR8 = r8[level.level - 1]!;

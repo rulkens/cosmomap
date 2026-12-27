@@ -32,7 +32,7 @@ export async function loadVolumePyramid(
   const { binBaseName, baseLevel } = req;
   const sidecar = await fetchVolumePyramidSidecar(binBaseName, signal);
 
-  const { format, gpuFormat, blockEdge } = pickVolumePyramidFormat(device.features);
+  const { format, gpuFormat, blockEdge } = pickVolumePyramidFormat(device.features, 'r');
   const levels = volumePyramidLevels(sidecar, baseLevel, gpuFormat);
   const bytesPerTexel = TEXTURE_BYTES_PER_TEXEL[gpuFormat]!; // volumePyramidLevels threw otherwise
   const total = levels.reduce((sum, level) => sum + level.byteLength, 0);

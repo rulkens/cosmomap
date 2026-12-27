@@ -50,6 +50,7 @@ export async function create(deps: LayerCoreDeps): Promise<CosmicWebDensityRunti
     ) as CosmicWebDensityRuntime['slots'],
     regions: createDetailRegionHost<CosmicWebDensityFieldId>({
       device: deps.ctx.device,
+      channels: 'r',
       requestRender: deps.requestRender,
       rows: COSMIC_WEB_DENSITY_SOURCE_ROWS,
       attachOf: (id) => (texture) => {

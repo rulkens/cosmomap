@@ -9,7 +9,7 @@ import type { ReactNode, Ref } from 'react';
 import type { DockTimeLabel } from '../../@types/time/DockTimeLabel';
 import DockItem from './DockItem';
 import HomeIcon from '../icons/HomeIcon/HomeIcon';
-import InfoIcon from '../icons/InfoIcon/InfoIcon';
+import InfoIcon from '../../../packages/shared/src/components/icons/InfoIcon/InfoIcon';
 import LayersIcon from '../icons/LayersIcon/LayersIcon';
 import SearchIcon from '../icons/SearchIcon/SearchIcon';
 import TimeIcon from '../icons/TimeIcon/TimeIcon';

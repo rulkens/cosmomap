@@ -22,7 +22,7 @@
     "license": "CC BY 4.0",
     "author": "ESO"
   },
-  "processedAt": "2026-12-25T13:16:15.015Z",
+  "processedAt": "2026-12-25T14:47:37.386Z",
   "source": {
     "width": 3840,
     "height": 4500
@@ -34,7 +34,7 @@
     ],
     "radiusPx": 1189.0653493925442,
     "paDeg": 122.3984127892686,
-    "axisRatio": 0.610942024905572,
+    "axisRatio": 0.6781,
     "deproject": true
   }
 }

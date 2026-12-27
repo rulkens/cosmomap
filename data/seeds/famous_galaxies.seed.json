@@ -563,7 +563,7 @@
     "diameterKpc": 28.80886292689657,
     "type": "SABc",
     "description": "NGC 253, the Sculptor Galaxy, is an intermediate spiral and one of the brightest galaxies in the sky, in the constellation Sculptor. A starburst galaxy undergoing intense star formation, it harbours several super star clusters in its core, and was discovered by Caroline Herschel in 1783. As the dominant member of the Sculptor Group, it is one of the most easily observed galaxies after Andromeda.",
-    "axisRatio": 0.17100153150902875,
+    "axisRatio": 0.323,
     "positionAngleDeg": 52.48,
     "magK": 3.779
   },
@@ -581,7 +581,7 @@
     "diameterKpc": 45.21953761317447,
     "type": "SBb",
     "description": "NGC 1097 is a barred spiral and Seyfert galaxy about 45 million light-years away in the constellation Fornax, discovered by William Herschel in 1790. A glowing ring of star-forming regions surrounds its central 140-million-solar-mass black hole, and four faint optical jets of stars appear to emanate from the nucleus. It is interacting with the satellite galaxy NGC 1097A.",
-    "axisRatio": 0.610942024905572,
+    "axisRatio": 0.6781,
     "positionAngleDeg": 133.88,
     "magB": 10.14,
     "magK": 6.321
@@ -620,7 +620,7 @@
     "diameterKpc": 11.442636904386763,
     "type": "Scd",
     "description": "NGC 300 is a spiral galaxy in the constellation Sculptor, discovered by James Dunlop in 1826. One of the closest galaxies to the Local Group, it shares many characteristics with the Triangulum Galaxy and lies in the foreground of the Sculptor Group, forming a likely pair with NGC 55.",
-    "axisRatio": 0.6729766562843178,
+    "axisRatio": 0.7789,
     "positionAngleDeg": 113.23,
     "magB": 8.765,
     "magV": 8.661,
@@ -990,7 +990,7 @@
     "diameterKpc": 34.20787662604185,
     "type": "SABb",
     "description": "M51 is the canonical face-on grand-design spiral, currently interacting with the dwarf companion NGC 5195.  Hubble's most-photographed galaxy after M31.",
-    "axisRatio": 0.8511380382023764,
+    "axisRatio": 0.9302,
     "positionAngleDeg": 163,
     "magB": 8.608,
     "magK": 5.512
@@ -1141,7 +1141,7 @@
     "diameterKpc": 34.255169215152115,
     "type": "Sb",
     "description": "Messier 66 or M66, also known as NGC 3627, is an intermediate spiral galaxy located around 31 million light years from Earth in the equatorial half of the Leo constellation. This galaxy is a member of the Leo Triplet, a small group of galaxies that includes M65 and NGC 3628. M66 has a morphological classification of SABb, indicating that is has a spiral shape with a weak bar feature and loosely wound arms.",
-    "axisRatio": 0.4487453899331322,
+    "axisRatio": 0.5658,
     "positionAngleDeg": 168.15,
     "magB": 9.735,
     "magK": 5.888

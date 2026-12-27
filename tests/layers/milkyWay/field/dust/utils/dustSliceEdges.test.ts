@@ -31,4 +31,10 @@ describe('dustSliceEdges', () => {
     expect(t2).toBeCloseTo(1.4142135623731, 12);
     expect(t3).toBeCloseTo(3.7606030930864, 12);
   });
+
+  it('follows the disc plane only from above the dust', () => {
+    expect(dustSliceEdges(25, 10).planeShare).toBe(0);
+    expect(dustSliceEdges(25, 10, 0.1).planeShare).toBe(0);
+    expect(dustSliceEdges(25, 10, -12).planeShare).toBe(1);
+  });
 });

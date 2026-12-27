@@ -7,10 +7,9 @@ import { milkyWayFieldAlpha } from '../present/milkyWayFieldAlpha';
 import { deriveFieldView } from '../utils/deriveFieldView';
 import { fieldRenderTargetsOf } from '../utils/fieldRenderTargetsOf';
 import { spanTimestampWrites } from '../utils/spanTimestampWrites';
-import { milkyWayInverseModelCached } from '../../cloud/render/milkyWayInverseModelCached';
 import { MILKY_WAY_FIELD_COMPUTE_NAME } from '../data/milkyWayFieldComputeName';
 import { fieldRenderersFor } from '../utils/fieldRenderersFor';
-import { encodeField } from '../utils/encodeField';
+import { FIELD_MODELS } from '../data/fieldModels.constants';
 
 /**
  * the `mw-field` row: every field pass the planner's
@@ -30,20 +29,22 @@ export function milkyWayFieldCompute(
     // Declared only while the field part is on, so a field that is off compiles nothing; the
     // executor waits (and the frame votes loading) until both are compiled.
     encodeRenderers: (state) => fieldRenderersFor(runtime, state),
-    encode(encoder, ctx, state, claim, renderers, fade) {
+    encode(encoder, ctx, state, claim, _renderers, fade) {
       const alpha = milkyWayFieldAlpha(runtime, planner, state, ctx, fade);
       if (alpha === null) return;
       // Non-null: the gate above declines a null value.
-      const { tuning, plan } = ctx.snapshot.plans.get(planner, ctx)!;
-      encodeField(encoder, runtime.field, runtime.fieldState, renderers, {
+      const { tuning, model, plan } = ctx.snapshot.plans.get(planner, ctx)!;
+      const windowUnfinished = FIELD_MODELS[model].encode(encoder, runtime.fieldHost, {
         tuning,
         plan,
-        camera: deriveFieldView(ctx, milkyWayInverseModelCached()),
+        camera: deriveFieldView(ctx, runtime.fieldInverseModel),
         exposure: state.settings.milkyWay.field.exposure,
         fade: alpha,
         targets: fieldRenderTargetsOf(ctx.snapshot.renderTargets),
         timestampWrites: spanTimestampWrites(claim, plan),
       });
+      // The window bakes a few tiles a frame, and nothing else wakes the loop at rest.
+      if (windowUnfinished) runtime.requestRender();
     },
   });
 }

@@ -34,6 +34,9 @@ vi.mock('../../../../../../src/layers/milkyWay/field/volumes/utils/releaseFieldV
 vi.mock('../../../../../../src/services/gpu/resources/clearBuffer', () => ({
   clearBuffer: () => {},
 }));
+vi.mock('../../../../../../src/services/gpu/resources/releaseKeyed', () => ({
+  releaseKeyed: () => {},
+}));
 
 import type { FieldRig } from '../../../../../../src/layers/milkyWay/field/stages/@types/FieldRig';
 import type { FieldState } from '../../../../../../src/layers/milkyWay/field/stages/@types/FieldState';

@@ -38,20 +38,20 @@ export type CollapsibleSectionProps = {
    * Renders this section as a SUB-section of whatever CollapsibleSection it
    * sits inside — nesting itself is plain composition (put one in
    * `children`); this prop only carries the diminished header/indented-body
-   * look and a `data-nested` marker. `probeGpuErrors.ts`'s root-level sweep
-   * excludes that marker, so a nested section whose parent already defaults
-   * open doesn't get queued twice.
+   * look.
    *
    * Give a nested section its OWN `openSections` key, never the parent's —
    * reusing one makes two fold buttons drive the same boolean.
    *
    * `'nested'` vs `'group'`: `'nested'` marks a section that IS contained
-   * (styles itself as the sub-tier, tags itself for the probe). `'group'`
+   * (styles itself as the sub-tier). `'group'`
    * marks a section whose CHILDREN are themselves sections (insets the body
    * only, leaving its own header at full weight). Absent, a section is
    * neither.
    */
   readonly variant?: 'nested' | 'group';
+  /** The section has no say right now: dimmed, folded shut, and its master toggle gone. */
+  readonly inactive?: boolean;
   readonly children: ReactNode;
 };
 
@@ -63,14 +63,19 @@ function CollapsibleSection({
   onHeaderToggleChange,
   copyPayload,
   variant,
+  inactive = false,
   children,
 }: CollapsibleSectionProps): ReactNode {
-  const hasHeaderToggle = headerToggle !== undefined && onHeaderToggleChange !== undefined;
+  const hasHeaderToggle =
+    !inactive && headerToggle !== undefined && onHeaderToggleChange !== undefined;
+  const shown = open && !inactive;
   const nested = variant === 'nested';
   const group = variant === 'group';
   return (
     <div className={styles.root}>
-      <div className={cx(styles.header, nested && styles.nestedHeader)}>
+      <div
+        className={cx(styles.header, nested && styles.nestedHeader, inactive && styles.inactive)}
+      >
         {hasHeaderToggle && (
           <input
             type="checkbox"
@@ -84,15 +89,15 @@ function CollapsibleSection({
           type="button"
           className={styles.foldButton}
           onClick={onToggle}
-          aria-expanded={open}
-          data-nested={nested || undefined}
+          aria-expanded={shown}
+          disabled={inactive}
         >
           <span className={styles.headerTitle}>{title}</span>
           <span className={styles.chevron} aria-hidden>
-            {open ? '▾' : '▸'}
+            {shown ? '▾' : '▸'}
           </span>
         </button>
-        {copyPayload && (
+        {copyPayload && !inactive && (
           <CopyButton
             className={styles.copyButton}
             text={JSON.stringify(copyPayload, null, 2)}
@@ -101,7 +106,7 @@ function CollapsibleSection({
           />
         )}
       </div>
-      {open && (
+      {shown && (
         <div className={cx(styles.body, nested && styles.nestedBody, group && styles.groupBody)}>
           {children}
         </div>

@@ -1,0 +1,4 @@
+/* Said to a screen reader as the count moves; the button's own name is not announced. */
+.status {
+  composes: status from '../ViewLink/ViewLink.module.css';
+}

@@ -31,5 +31,15 @@ export default defineConfig(({ command }) => ({
   envDir: resolve(import.meta.dirname, '../../'),
   build: { outDir: resolve(distDir, toolPages.galaxyRenderer), emptyOutDir: true },
   server: { port: DEV_PORTS.galaxyRenderer },
-  plugins: [weslStaticPlugin({ weslToml: resolve(import.meta.dirname, 'wesl.toml') }), react()],
+  plugins: [
+    weslStaticPlugin({ weslToml: resolve(import.meta.dirname, 'wesl.toml') }),
+    react(),
+    // Outside `root`, so unwatched: without this a new galaxy document needs a server restart.
+    {
+      name: 'watch-galaxy-documents',
+      configureServer: (server) => {
+        server.watcher.add(resolve(import.meta.dirname, '../../data/raw/galaxy-dust/documents'));
+      },
+    },
+  ],
 }));

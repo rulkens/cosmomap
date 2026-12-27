@@ -42,7 +42,7 @@ export function deriveArmCloudCount(
   tuning: GalaxyFieldTuning,
 ): number {
   if (
-    geometry.numArms <= 0 ||
+    geometry.structureSource.pattern.numArms <= 0 ||
     tuning.arms.cloud.elongation <= 0 ||
     tuning.arms.cloud.sizeScale <= 0 ||
     tuning.arms.cloud.coverage <= 0
@@ -53,12 +53,12 @@ export function deriveArmCloudCount(
     Math.PI * tuning.arms.cloud.elongation * tuning.arms.cloud.sizeScale ** 2 * MEAN_SIZE_FRAC_SQ;
 
   let total = 0;
-  for (const arm of geometry.arms) {
+  for (const arm of geometry.structureSource.pattern.arms) {
     const logStart = arm.spanStartLogR;
-    const rStart = geometry.armStartRadius * Math.exp(logStart);
+    const rStart = geometry.structureSource.pattern.armStartRadius * Math.exp(logStart);
     const rEnd = arm.fadeRadius;
     if (rEnd <= rStart) continue;
-    const logEnd = Math.log(rEnd / geometry.armStartRadius);
+    const logEnd = Math.log(rEnd / geometry.structureSource.pattern.armStartRadius);
     const duSample = (logEnd - logStart) / (ARM_COVERAGE_SAMPLES - 1);
 
     let prevPoint = armRidgeCurvePoint(logStart, geometry, arm);
@@ -67,7 +67,7 @@ export function deriveArmCloudCount(
     let armIntegral = 0;
     for (let i = 1; i < ARM_COVERAGE_SAMPLES; i++) {
       const logR = logStart + duSample * i;
-      const radius = geometry.armStartRadius * Math.exp(logR);
+      const radius = geometry.structureSource.pattern.armStartRadius * Math.exp(logR);
       const point = armRidgeCurvePoint(logR, geometry, arm);
       const integrand =
         armFadeEnvelope(radius, geometry, arm) / armCrossSigma(radius, geometry, tuning);

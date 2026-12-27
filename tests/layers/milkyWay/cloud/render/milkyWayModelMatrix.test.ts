@@ -180,7 +180,7 @@ describe('the placed Milky Way against the sky', () => {
   });
 
   it('trails its arms under rotation that is clockwise seen from the NGP', () => {
-    for (const arm of geometry.arms) {
+    for (const arm of geometry.structureSource.pattern.arms) {
       for (const logR of [0.2, 0.6, 1.0]) {
         const [inner, outer] = [logR, logR + 0.05].map((r) => {
           const p = galactic(armRidgeCurvePoint(r, geometry, arm));

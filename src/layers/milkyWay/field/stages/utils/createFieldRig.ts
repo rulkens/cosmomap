@@ -11,7 +11,8 @@ export function createFieldRig(
   formats: {
     readonly hdrFormat: GPUTextureFormat;
     readonly dustMapFormat: GPUTextureFormat;
-    readonly overlays?: boolean;
+    /** The canvas format the tool's overlays also draw to; absent, no overlay renderer. */
+    readonly overlayCanvasFormat?: GPUTextureFormat;
   },
 ): FieldRig {
   return {
@@ -19,6 +20,16 @@ export function createFieldRig(
     volumes: createFieldVolumesRenderer(device),
     ism: createIsmMapRenderer(device),
     placement: createPlacementRenderer(device),
-    ...(formats.overlays ? { overlay: createFieldOverlayRenderer(device, formats.hdrFormat) } : {}),
+    map: { current: null },
+    formats,
+    ...(formats.overlayCanvasFormat
+      ? {
+          overlay: createFieldOverlayRenderer(
+            device,
+            formats.hdrFormat,
+            formats.overlayCanvasFormat,
+          ),
+        }
+      : {}),
   };
 }

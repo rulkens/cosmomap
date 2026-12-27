@@ -3,10 +3,10 @@ import type { FrameContentPlanner } from '../../../../@types/engine/frame/FrameC
 import type { MilkyWayRuntime } from '../../@types/MilkyWayRuntime';
 import type { FieldPlannerValue } from '../host/@types/FieldPlannerValue';
 import { passDef } from '../../../../services/engine/frame/passDef';
+import { FIELD_MODELS } from '../data/fieldModels.constants';
 import { extinctionInputOf } from '../../../../utils/rendering/extinctionInputOf';
 import { drawUpsample } from '../../../../services/gpu/renderers/upsample/render/draw/drawUpsample';
 import { drawExtinctedUpsample } from '../../../../services/gpu/renderers/upsample/render/draw/drawExtinctedUpsample';
-import { encodeFieldComposites } from '../host/render/encodeFieldComposites';
 import { milkyWayFieldAlpha } from '../present/milkyWayFieldAlpha';
 import { fieldRenderTargetsOf } from '../utils/fieldRenderTargetsOf';
 import { fieldRenderersFor } from '../utils/fieldRenderersFor';
@@ -38,15 +38,21 @@ export function milkyWayFieldPass(
     }),
     draw({ pass, ctx, state, renderers: { extinctedUpsample, upsample }, sampled }) {
       // Non-null: `enabled` declines a null value.
-      const { plan } = ctx.snapshot.plans.get(planner, ctx)!;
+      const { model, plan } = ctx.snapshot.plans.get(planner, ctx)!;
       const extinction = extinctionInputOf(
         sampled[EXTINCTION_TARGET_ID],
         state.settings.extinction,
       );
-      encodeFieldComposites(plan, fieldRenderTargetsOf(ctx.snapshot.renderTargets), (view) => {
-        if (extinction === null) drawUpsample(pass, upsample, view);
-        else drawExtinctedUpsample(pass, extinctedUpsample, view, extinction);
-      });
+      FIELD_MODELS[model].composite(
+        pass,
+        (p, view) => {
+          if (extinction === null) drawUpsample(p, upsample, view);
+          else drawExtinctedUpsample(p, extinctedUpsample, view, extinction);
+        },
+        runtime.fieldHost,
+        plan,
+        fieldRenderTargetsOf(ctx.snapshot.renderTargets),
+      );
     },
   });
 }

@@ -6,6 +6,7 @@ import { bindGroup } from '../../../../../../packages/shared/src/services/gpu/pi
 import { sampler } from '../../../../../services/gpu/resources/sampler';
 import type { GalaxyFieldDef } from '../../@types/GalaxyFieldDef';
 import type { IsmMapDef } from '../../ismMap/@types/IsmMapDef';
+import { ismTexture } from '../../ismMap/resident/utils/ismTexture';
 import { FIELD_VOLUME_SAMPLER } from '../../volumes/render/samplers/fieldVolumeSampler';
 import type { FieldFrameTextures } from '../@types/FieldFrameTextures';
 import { DUST_MAP_LAYOUT } from '../layouts/dustMapLayout';
@@ -25,7 +26,7 @@ export const drawFieldDustMap: DrawFn<
       comps: ensureBufferBytes(device, resources.fieldComps, 0),
       grid: ism.resources.mapGrid,
       ismCartesianSmp: resources.dustMapSampler,
-      ismCartesianTex: textures.cartesian,
+      ismCartesianTex: ismTexture(ism, 'cartesian'),
       dustNoiseTex: textures.dustNoise,
       dustNoiseSmp: sampler(device, FIELD_VOLUME_SAMPLER),
       // The Larson renorm scale: only dustMap/fragment imports it.

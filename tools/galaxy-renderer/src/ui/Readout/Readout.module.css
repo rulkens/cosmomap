@@ -1,0 +1,37 @@
+/* On the labels' edge. */
+.root {
+  padding-inline-start: calc(var(--space-5) + 1px);
+  line-height: 1.55;
+  color: var(--color-fg-muted);
+}
+
+.title {
+  color: var(--color-fg-label);
+  margin-bottom: var(--space-1);
+}
+
+.list {
+  margin: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.row dt {
+  color: var(--color-fg-dim);
+}
+
+.row dd {
+  margin: 0;
+  color: var(--color-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.total {
+  composes: row;
+  margin-top: var(--space-2);
+  font-weight: 600;
+}

@@ -16,11 +16,11 @@ export function skyFrame(
     width,
     height,
     wrap: null,
-    toPanel: (angle, radius) =>
+    toScreen: (angle, radius) =>
       discToPhoto(disc, alignment, radius * Math.cos(angle), radius * Math.sin(angle)),
-    fromPanel: (px, py, near) => {
+    fromScreen: (px, py, near) => {
       const [x, y] = photoToDisc(disc, alignment, px, py);
-      return { angle: nearestAngle(Math.atan2(y, x), near), radius: Math.hypot(x, y) };
+      return { angle: nearestAngle(Math.atan2(y, x), near.angle), radius: Math.hypot(x, y) };
     },
   };
 }

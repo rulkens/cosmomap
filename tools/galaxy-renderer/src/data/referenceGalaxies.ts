@@ -142,6 +142,8 @@ export const REFERENCE_GALAXIES: readonly ReferenceGalaxy[] = [
         diskThickness: 0.4,
         youngStars: 0.25,
         radius: 1.0,
+        // A seed whose lenticular draws the dust ring and no bar.
+        seed: 10,
       },
       legacy: {
         spriteDust: 0.25,

@@ -4,6 +4,7 @@ import { CATEGORY_CODE } from './categoryCode.constants';
 import { grainScale } from './grainScale';
 import { generationArrayCount } from '../shared/generationArrayCount';
 import type { ExtraGalaxySpec } from '../../../../@types/galaxy/ExtraGalaxySpec';
+import type { GalaxyFieldArmRecord } from '../../../../@types/galaxy/GalaxyFieldArmRecord';
 import type { GalaxyDescription } from '../../../../@types/galaxy/GalaxyDescription';
 import type { GalaxyParams } from '../../../../@types/galaxy/GalaxyParams';
 import type { PopulationRange } from '../../../../@types/galaxy/PopulationRange';
@@ -32,7 +33,7 @@ function rangeVec4(r: PopulationRange): Vec4 {
   return [r.start, r.iterations, r.stride, r.popId];
 }
 
-function armLanes(arm: GalaxyDescription['arms'][number]): number[] {
+function armLanes(arm: GalaxyFieldArmRecord): number[] {
   return [
     ...[arm.phase, arm.pitch, arm.weight, arm.fadeRadius],
     ...[arm.meanderAmp, arm.meanderFreq, arm.meanderPhase, arm.age],
@@ -54,7 +55,9 @@ export function generationUniformValues(
   budget: StarBudget,
   extra: ExtraGalaxySpec | null,
 ) {
-  const { category, outerRadius, arms } = description;
+  const { category, outerRadius } = description;
+  const { pattern } = description.structureSource;
+  const { arms } = pattern;
   const starLayout = carveStarLayout(category, params, budget);
   const dustLayout = carveDustLayout(category, params, budget);
   const legacy = params.legacy;
@@ -99,17 +102,17 @@ export function generationUniformValues(
     dustAmount: legacy?.spriteDust ?? 1,
     dustNoiseAmt: legacy?.dustNoise ?? 0.6,
     noiseFreq: (2.4 * (legacy?.dustNoiseScale ?? 1)) / outerRadius,
-    clumpAmount: description.clumpAmount,
+    clumpAmount: pattern.clumpAmount,
     ringRadius: outerRadius * (legacy?.dustRing ?? 0.72),
     ringWidth: outerRadius * (legacy?.dustRingWidth ?? 0.12),
     ringStrength: legacy?.dustRingStrength ?? 0,
 
     subArmAmount: legacy?.subArms ?? 0,
-    waveAmount: description.waveAmount,
-    armStartRadius: description.armStartRadius,
-    armWidthFactor: description.armWidthFactor,
-    armFullRadius: description.armFullRadius,
-    armInnerRampW: description.armInnerRampW,
+    waveAmount: pattern.waveAmount,
+    armStartRadius: pattern.armStartRadius,
+    armWidthFactor: pattern.armWidthFactor,
+    armFullRadius: pattern.armFullRadius,
+    armInnerRampW: pattern.armInnerRampW,
     weightSum: arms.reduce((sum, arm) => sum + arm.weight, 0),
 
     globularSize: legacy?.globularSize ?? 1,
@@ -127,7 +130,7 @@ export function generationUniformValues(
     seed: description.seed,
     noiseSeed: (((params.shared.seed ?? 0) | 0) ^ 0x9e3779b9) >>> 0,
     category: CATEGORY_CODE[category],
-    numArms: description.numArms,
+    numArms: pattern.numArms,
     starCapacity: starLayout.capacity,
     dustCapacity: dustLayout.capacity,
     starRangeCount: starLayout.ranges.length,

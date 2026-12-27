@@ -42,10 +42,14 @@ export const FIELD_CALIBRATION = {
     // Breaks the grain's tile repeat while staying under one tile
     // (starGrain.wesl's own doc); 0 makes the repeat visible again.
     starGrainWarpAmp: 0.04,
+    colourStrength: 1,
     // The level under which a component's column is not drawn, in target
     // units. The owner's pick: it dims the far arms by a few 8-bit steps
     // for about 1 ms a frame. 1e-4 keeps the canvas within one step.
     cutFloor: 1e-3,
+    // The Map model's map sizes: finer costs memory, and the window GPU time too.
+    dustShapeSize: 512,
+    dustWindowSize: 256,
     // One static value could not serve both regimes; `deriveFieldFrameLanes`
     // blends them by camera distance.
     starGrainFeatureScaleNear: 6,
@@ -58,7 +62,7 @@ export const FIELD_CALIBRATION = {
     // stand in for the young tier (`youngDiscFade`).
     youngDiscFadeGone: 0.06,
     youngDiscFadeFull: 0.17,
-    debugViews: { dust: 0, ismMap: 0, orientation: 0, bubble: 0 },
+    debugViews: { dust: 0, ismMap: 0, orientation: 0 },
     galaxyWeight: 1,
     ismMapChannels: {
       gasWeight: 1,

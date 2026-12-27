@@ -1,15 +1,16 @@
-import { useCallback, type ReactNode, memo } from 'react';
-import type { TraceMark } from '../../../../@types/galaxyStructure/TraceMark';
+import { useCallback, useMemo, type ReactNode, memo } from 'react';
+import type { DiscMark } from '../../../../../src/@types/galaxy/edit/DiscMark';
 import type { ProposedShape } from '../../../@types/discFinder/ProposedShape';
 import type { TraceImages } from '../../../@types/trace/TraceImages';
 import { selectCentre } from '../../state/document/selectCentre';
 import { selectCurves } from '../../state/document/selectCurves';
 import { selectDisc } from '../../state/document/selectDisc';
-import { curvePicked, hoverChanged, selectionChanged } from '../../state/selection/selectionSlice';
+import { hoverChanged } from '../../state/selection/selectionSlice';
 import { settingsChanged } from '../../state/view/viewSlice';
 import { useTraceDispatch, useTraceSelector, useTraceStore } from '../../store/hooks';
 import TracePanels from '../../trace/components/TracePanels/TracePanels';
 import type { createTraceDrag } from '../../trace/utils/createTraceDrag';
+import { runStructureCommand } from '../../trace/utils/runStructureCommand';
 import { NO_CURVES } from './data/noCurves.constant';
 
 export type TracePanelsContainerProps = {
@@ -31,34 +32,36 @@ function TracePanelsContainer({ images, drag, proposed }: TracePanelsContainerPr
     s.view.settings.auto && s.document.history.now.arms ? s.document.base.traceCurves : NO_CURVES,
   );
   const centre = useTraceSelector(selectCentre);
-  const selection = useTraceSelector((s) => s.selection);
+  const drawing = useMemo(() => ({ arms: curves, centre }), [curves, centre]);
+  const editing = useTraceSelector((s) => s.selection);
   const resetKey = useTraceSelector((s) => `${s.list.activeId}-${s.view.zoomReset}`);
 
   const scrollWidth = useCallback(
-    (curve: number, node: number, factor: number): void => {
+    (node: number, factor: number): void => {
       // A scroll begun before Tab is still on its point.
-      if (!store.getState().view.hidden) drag.scrollWidth(curve, node, factor);
+      if (!store.getState().view.hidden) drag.scrollWidth(node, factor);
     },
     [store, drag],
   );
   const clickAt = useCallback(
-    (at: TraceMark): void => {
+    (at: DiscMark, on: string | null): void => {
       const { selection, view } = store.getState();
-      if (selection.draft && !view.hidden) {
-        dispatch(selectionChanged({ draft: [...selection.draft, at] }));
+      if (selection.tool === 'draw' && !view.hidden) {
+        runStructureCommand(store, { type: 'draftPoint', at, on });
       }
     },
-    [store, dispatch],
+    [store],
   );
   const togglePolar = useCallback(
     () => void dispatch(settingsChanged({ polar: !store.getState().view.settings.polar })),
     [store, dispatch],
   );
-  const hover = useCallback(
-    (curve: number | null) => void dispatch(hoverChanged(curve)),
-    [dispatch],
+  const hover = useCallback((id: string | null) => void dispatch(hoverChanged(id)), [dispatch]);
+  const pick = useCallback(
+    (id: string) =>
+      runStructureCommand(store, { type: 'press', pick: { type: 'curve', id, node: null } }),
+    [store],
   );
-  const pick = useCallback((curve: number) => void dispatch(curvePicked(curve)), [dispatch]);
 
   return (
     <TracePanels
@@ -66,12 +69,11 @@ function TracePanelsContainer({ images, drag, proposed }: TracePanelsContainerPr
       disc={disc}
       alignment={alignment}
       view={view}
-      curves={curves}
+      drawing={drawing}
       ghosts={ghosts}
-      centre={centre}
       proposed={proposed}
       drag={drag}
-      selection={selection}
+      editing={editing}
       onWidthScroll={scrollWidth}
       hidden={hidden}
       resetKey={resetKey}

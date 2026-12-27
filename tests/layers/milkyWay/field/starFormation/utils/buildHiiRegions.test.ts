@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { MILKY_WAY_GALAXY_PARAMS } from '../../../../../../src/data/milkyWay/milkyWayGalaxyParams';
 import { describeGalaxy } from '../../../../../../src/services/engine/galaxyGenerator/shared/describeGalaxy';
 import { armRidgeAngle } from '../../../../../../src/layers/milkyWay/field/arms/utils/armRidgeAngle';
-import { DEFAULT_GALAXY_STAR_FORMATION_PARAMS } from '../../../../../../src/layers/milkyWay/field/starFormation/data/defaultGalaxyStarFormationParams';
+import { DEFAULT_GALAXY_STAR_FORMATION_PARAMS } from '../../../../../../src/layers/milkyWay/field/starFormation/data/defaultGalaxyStarFormationParams.constants';
 import { DEFAULT_GALAXY_FIELD_TUNING } from '../../../../../../src/layers/milkyWay/field/mixture/utils/galaxyFieldMixture';
 import { buildHiiRegions } from '../../../../../../src/layers/milkyWay/field/starFormation/utils/buildHiiRegions';
 import { buildHiiRegionsWithSegments } from '../../../../../../src/layers/milkyWay/field/starFormation/utils/buildHiiRegionsWithSegments';
@@ -153,9 +153,9 @@ describe('buildHiiRegions', () => {
         const [x, , z] = component.center;
         const radius = Math.hypot(x, z);
         const angle = Math.atan2(z, x);
-        const logR = Math.log(radius / geometry.armStartRadius);
+        const logR = Math.log(radius / geometry.structureSource.pattern.armStartRadius);
         let minDist = Infinity;
-        for (const arm of geometry.arms) {
+        for (const arm of geometry.structureSource.pattern.arms) {
           const ridgeAngle = armRidgeAngle(logR, geometry, arm);
           const raw = angle - ridgeAngle;
           const wrapped = raw - 2 * Math.PI * Math.round(raw / (2 * Math.PI));

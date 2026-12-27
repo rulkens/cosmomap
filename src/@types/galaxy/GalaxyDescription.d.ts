@@ -1,14 +1,14 @@
 /**
  * GalaxyDescription — what one galaxy IS, independent of how it gets drawn:
- * derived lengths, orientations, per-arm personalities and how its light
+ * derived lengths, orientations, arm structure source and how its light
  * divides across populations. `describeGalaxy` is its only producer and owns
  * every shared RNG draw; `generationUniformValues` (v1) and
  * `buildGalaxyFieldMixture` (v2) both read it rather than re-deriving — a
  * second draw sequence would silently misalign the field against the sprites.
  */
 import type { GalaxyCategory } from './GalaxyCategory';
-import type { GalaxyFieldArmRecord } from './GalaxyFieldArmRecord';
 import type { GalaxyLightDecomposition } from './GalaxyLightDecomposition';
+import type { GalaxyStructureSource } from './GalaxyStructureSource';
 import type { HiiPalette } from './HiiPalette';
 import type { Vec3 } from '../../../packages/shared/src/@types/math/Vec3';
 
@@ -61,26 +61,12 @@ export type GalaxyDescription = {
   readonly warpStartRadius: number;
   /** Bar in-plane rotation about the pole, radians — an RNG draw, not a formula. */
   readonly barTiltRad: number;
-  /** Number of arms the generator drew, `gen.armTable`'s live prefix (max 8). */
-  readonly numArms: number;
-  /** Radius below which every arm is flat/absent — `armStarSample`'s smooth-start floor. */
-  readonly armStartRadius: number;
-  /** Radial span over which an arm's brightness ramps up from `armStartRadius`. */
-  readonly armInnerRampW: number;
-  /** Radius past which an arm's brightness begins its outer fade toward its own `fadeRadius`. */
-  readonly armFullRadius: number;
-  /** Perpendicular/angular scatter factor shared by every arm's cross-section. */
-  readonly armWidthFactor: number;
-  /** High-frequency wave-modulation amount added to every arm's ridge angle. */
-  readonly waveAmount: number;
-  /** Along-arm clump/gap modulation amount; 0 disables both `clumpMod` and the gap-survival term. */
-  readonly clumpAmount: number;
+  /** Where the arms come from: a traced image's curves or the spiral pattern. */
+  readonly structureSource: GalaxyStructureSource;
   /** Blue-star fraction, also nudges the ridge blobs' colour young/old. */
   readonly youngFraction: number;
   /** `hiiPalette(params.metallicity)` — one palette both tiers shade their HII knots from. */
   readonly hiiPalette: HiiPalette;
-  /** Per-arm phase/pitch/weight/meander/clump/wave records, always `numArms` long — zeroed for a category that draws no arms. */
-  readonly arms: readonly GalaxyFieldArmRecord[];
   /** Where an irregular's star-forming clumps sit, model units — RNG draws. Empty for every other category. */
   readonly irregularClumpCenters: readonly Vec3[];
   /**

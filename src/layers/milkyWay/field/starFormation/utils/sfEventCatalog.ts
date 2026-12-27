@@ -1,11 +1,3 @@
-/**
- * buildSfEventCatalog — the shared star-formation placement truth: a pure
- * function of (geometry, starFormation, seed) → flat SF-event data. No
- * engine state, no clock, no global RNG — a Worker/GPU-compute-pass
- * candidate. Dust bubbles (`buildDustBubblePlacements.ts`) and HII star-forming
- * knots (`buildHiiShellsAndYoungWithSegments.ts`) both read this one catalog so cavities and their
- * glow correlate instead of being two independent sprinkles.
- */
 import { distance3 } from '../../../../../utils/math/distance3';
 import { mulberry32 } from '../../../../../../packages/shared/src/utils/random/mulberry32';
 import { armRidgeCurvePoint } from '../../arms/utils/armRidgeCurvePoint';
@@ -27,6 +19,14 @@ const MAX_EVENTS = 512;
 // preset at ~125 events — inside the 120-180 target band.
 const RATE_SCALE = 3;
 
+/**
+ * buildSfEventCatalog — the shared star-formation placement truth: a pure
+ * function of (geometry, starFormation, seed) → flat SF-event data. No
+ * engine state, no clock, no global RNG — a Worker/GPU-compute-pass
+ * candidate. Dust bubbles (`buildDustBubblePlacements.ts`) and HII star-forming
+ * knots (`buildHiiShellsAndYoungWithSegments.ts`) both read this one catalog so cavities and their
+ * glow correlate instead of being two independent sprinkles.
+ */
 export function buildSfEventCatalog(
   geometry: GalaxyDescription,
   starFormation: GalaxyStarFormationParams,
@@ -36,9 +36,9 @@ export function buildSfEventCatalog(
   const rng = mulberry32(seed);
   const events: SfEvent[] = [];
 
-  geometry.arms.forEach((arm, armIndex) => {
+  geometry.structureSource.pattern.arms.forEach((arm, armIndex) => {
     const logStart = arm.spanStartLogR;
-    const logEnd = Math.log(arm.fadeRadius / geometry.armStartRadius);
+    const logEnd = Math.log(arm.fadeRadius / geometry.structureSource.pattern.armStartRadius);
     if (logEnd <= logStart) return;
     const step = (logEnd - logStart) / STEPS_PER_ARM;
     // Midpoint sample per step; arc length between consecutive step edges
@@ -47,7 +47,7 @@ export function buildSfEventCatalog(
     let edgePoint = armRidgeCurvePoint(logStart, geometry, arm);
     for (let i = 0; i < STEPS_PER_ARM; i++) {
       const logR = logStart + step * (i + 0.5);
-      const radius = geometry.armStartRadius * Math.exp(logR);
+      const radius = geometry.structureSource.pattern.armStartRadius * Math.exp(logR);
       const nextEdgePoint = armRidgeCurvePoint(logStart + step * (i + 1), geometry, arm);
       const arcLength = distance3(edgePoint, nextEdgePoint);
       edgePoint = nextEdgePoint;

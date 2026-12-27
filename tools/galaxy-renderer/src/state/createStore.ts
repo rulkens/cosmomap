@@ -12,23 +12,23 @@
 
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
 
-import galaxyReducer from './slices/galaxySlice';
-import renderReducer from './slices/renderSlice';
-import lodReducer from './slices/lodSlice';
-import fieldTuningReducer from './slices/fieldTuningSlice';
+import viewReducer from './slices/viewSlice';
+import debugReducer from './slices/debugSlice';
 import compareReducer from './slices/compareSlice';
 import extrasReducer from './slices/extrasSlice';
+import structureReducer from './slices/structureSlice';
 import uiReducer from './slices/uiSlice';
+import documentReducer from './slices/documentSlice';
 import type { AppState } from '../../@types/state/AppState';
 
 const rootReducer = combineReducers({
-  galaxy: galaxyReducer,
-  render: renderReducer,
-  lod: lodReducer,
-  fieldTuning: fieldTuningReducer,
+  document: documentReducer,
+  view: viewReducer,
+  debug: debugReducer,
   compare: compareReducer,
   extras: extrasReducer,
   ui: uiReducer,
+  structure: structureReducer,
 });
 
 // Compile-time trip-wire: the reducer map's combined state and `AppState`

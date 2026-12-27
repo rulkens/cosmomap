@@ -11,7 +11,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { describeGalaxy } from '../../../../../../src/services/engine/galaxyGenerator/shared/describeGalaxy';
-import { DEFAULT_GALAXY_STAR_FORMATION_PARAMS } from '../../../../../../src/layers/milkyWay/field/starFormation/data/defaultGalaxyStarFormationParams';
+import { DEFAULT_GALAXY_STAR_FORMATION_PARAMS } from '../../../../../../src/layers/milkyWay/field/starFormation/data/defaultGalaxyStarFormationParams.constants';
 import {
   DEFAULT_GALAXY_FIELD_TUNING,
   buildGalaxyFieldMixture,

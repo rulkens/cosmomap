@@ -2,6 +2,7 @@ import type { FieldModelReply } from '../@types/FieldModelReply';
 import type { GalaxyFieldModel } from '../@types/GalaxyFieldModel';
 import type { GalaxyFieldMixtureInput } from '../mixture/@types/GalaxyFieldMixtureInput';
 import { reuseEqualInput } from '../model/utils/reuseEqualInput';
+import { createGalaxyMapModel } from '../mapModel/createGalaxyMapModel';
 import { createGalaxyFieldModel } from './createGalaxyFieldModel';
 
 /**
@@ -15,7 +16,8 @@ export function createFieldModelWorker(): (
   input: GalaxyFieldMixtureInput,
   base: number,
 ) => FieldModelReply {
-  const graph = createGalaxyFieldModel();
+  const field = createGalaxyFieldModel();
+  const map = createGalaxyMapModel();
   // A random base: a respawned worker restarts here, so a base minted by its predecessor cannot
   // match a seq of its own and is answered in full.
   const epoch = Math.floor(Math.random() * 2 ** 30);
@@ -24,6 +26,7 @@ export function createFieldModelWorker(): (
 
   return (input, base) => {
     previousInput = reuseEqualInput(previousInput, input);
+    const graph = previousInput.model === 'map' ? map : field;
     const model = graph(previousInput);
     const since = last !== null && last.seq === base ? last.model : null;
     const changed = Object.fromEntries(

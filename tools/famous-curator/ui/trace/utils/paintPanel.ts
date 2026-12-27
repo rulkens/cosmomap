@@ -1,5 +1,8 @@
 import type { PanelFrame } from '../../../@types/trace/PanelFrame';
 
+/** Which turn a pixel's angle is read on. */
+const NEAR = { angle: Math.PI, radius: 0 };
+
 /**
  * Fills a canvas by asking `colour` what lies under each of its pixels, in disc-plane polar
  * coordinates. A null leaves the pixel transparent.
@@ -17,7 +20,7 @@ export function paintPanel(
   const sy = frame.height / height;
   for (let row = 0; row < height; row++) {
     for (let col = 0; col < width; col++) {
-      const at = frame.fromPanel((col + 0.5) * sx, (row + 0.5) * sy, Math.PI);
+      const at = frame.fromScreen((col + 0.5) * sx, (row + 0.5) * sy, NEAR);
       const rgba = colour(at.angle, at.radius);
       if (rgba) image.data.set(rgba, (row * width + col) * 4);
     }

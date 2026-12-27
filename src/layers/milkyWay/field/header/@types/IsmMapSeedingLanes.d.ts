@@ -1,6 +1,6 @@
 /**
  * IsmMapSeedingLanes — the ISM-map "seeding" debug view's three scalars,
- * `bubbleView`'s free .y/.z/.w lanes (io.wesl). Not a channel isolation like
+ * `seedingView`'s own .y/.z/.w lanes (io.wesl). Not a channel isolation like
  * `IsmMapChannelWeights`: this is the exact composite density
  * `dustParticleCloud.ts`'s S1 CDF sampler consumes, rendered so placement can
  * be judged directly. Mirrors `dustParticleCloud.ts`'s density callback in

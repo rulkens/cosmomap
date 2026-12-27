@@ -12,7 +12,7 @@ export type TraceCursorProps = {
 function TraceCursor({ store, frame, px }: TraceCursorProps): ReactNode {
   const at = useSyncExternalStore(store.subscribe, store.get);
   if (!at) return null;
-  const [rawX, y] = frame.toPanel(at.angle, at.radius);
+  const [rawX, y] = frame.toScreen(at.angle, at.radius);
   const x = frame.wrap ? ((rawX % frame.wrap) + frame.wrap) % frame.wrap : rawX;
   return (
     <path

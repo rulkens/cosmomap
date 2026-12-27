@@ -1,0 +1,395 @@
+[
+ {
+  "id": "m51",
+  "galaxy": "NGC 5194",
+  "name": "M51",
+  "type": "grand design SAbc (interacting)",
+  "heldOut": false,
+  "raDeg": 202.4696,
+  "decDeg": 47.1952,
+  "inclinationDeg": 22,
+  "positionAngleDeg": 173,
+  "distanceMpc": 8.6,
+  "r25Arcsec": 233,
+  "geometrySource": "Colombo+2014 ApJ 784 4 (PAWS), arXiv:1401.3759; distance McQuinn+2016; R25 from Walter+2008 AJ 136 2563 table 1 (VizieR J/AJ/136/2563)",
+  "pixelScaleArcsec": 0.75,
+  "discRadiusPx": 453,
+  "maskDisc": [
+   [
+    -0.72,
+    0.32,
+    0.382
+   ]
+  ],
+  "stepSeen": "wide cutout looked at",
+  "method": "infrared-nonstellar",
+  "files": [
+   {
+    "name": "irac4.fits",
+    "role": "image",
+    "url": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc5194/IRAC/ngc5194_v7.phot.4.fits",
+    "licence": "NASA Spitzer data served by IRSA: public, no formal licence, acknowledgement requested",
+    "credit": "SINGS (Kennicutt+2003, PASP 115, 928), NASA/JPL-Caltech, via IRSA"
+   },
+   {
+    "name": "irac1.fits",
+    "role": "starlight",
+    "url": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc5194/IRAC/ngc5194_v7.phot.1.fits",
+    "licence": "NASA Spitzer data served by IRSA: public, no formal licence, acknowledgement requested",
+    "credit": "SINGS (Kennicutt+2003, PASP 115, 928), NASA/JPL-Caltech, via IRSA"
+   },
+   {
+    "name": "gaia-wide.tsv",
+    "role": "stars",
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=I%2F355%2Fgaiadr3&-c=202.4696+47.1952&-c.rs=408&-out=RA_ICRS%2CDE_ICRS%2CGmag%2CPlx%2Ce_Plx%2CpmRA%2Ce_pmRA%2CpmDE%2Ce_pmDE&Gmag=%3C20.5&-out.max=100000",
+    "licence": "CC BY-NC 3.0 IGO (Gaia data licence); used only to mask stars",
+    "credit": "ESA/Gaia/DPAC, Gaia DR3, via VizieR (CDS)"
+   }
+  ]
+ },
+ {
+  "id": "ngc4535",
+  "galaxy": "NGC 4535",
+  "name": "NGC 4535",
+  "type": "multi-arm barred SABc",
+  "heldOut": false,
+  "raDeg": 188.5846,
+  "decDeg": 8.1981,
+  "inclinationDeg": 44.7,
+  "positionAngleDeg": 179.7,
+  "distanceMpc": 15.77,
+  "r25Arcsec": 245,
+  "geometrySource": "Leroy+2021 ApJS 257 43 (VizieR J/ApJS/257/43), from Lang+2020",
+  "pixelScaleArcsec": 0.75,
+  "discRadiusPx": 440,
+  "maskDisc": [[0.311, -0.822, 0.075], [-0.533, -0.611, 0.06], [-0.833, -0.4, 0.09]],
+  "stepSeen": "wide cutout looked at",
+  "method": "optical-attenuation",
+  "files": [
+   {
+    "name": "r.fits",
+    "role": "image",
+    "licence": "CC BY 4.0",
+    "credit": "Legacy Surveys / D. Lang (Perimeter Institute)"
+   },
+   {
+    "name": "gaia-wide.tsv",
+    "role": "stars",
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=I%2F355%2Fgaiadr3&-c=188.5846+8.1981&-c.rs=396&-out=RA_ICRS%2CDE_ICRS%2CGmag%2CPlx%2Ce_Plx%2CpmRA%2Ce_pmRA%2CpmDE%2Ce_pmDE&Gmag=%3C20.5&-out.max=100000",
+    "licence": "CC BY-NC 3.0 IGO (Gaia data licence); used only to mask stars",
+    "credit": "ESA/Gaia/DPAC, Gaia DR3, via VizieR (CDS)"
+   }
+  ]
+ },
+ {
+  "id": "ngc0628",
+  "galaxy": "NGC 628",
+  "name": "M74",
+  "type": "grand design SAc",
+  "heldOut": false,
+  "raDeg": 24.1739,
+  "decDeg": 15.7836,
+  "inclinationDeg": 8.9,
+  "positionAngleDeg": 20.7,
+  "distanceMpc": 9.84,
+  "r25Arcsec": 296,
+  "geometrySource": "Leroy+2021 ApJS 257 43 (VizieR J/ApJS/257/43), from Lang+2020",
+  "pixelScaleArcsec": 0.75,
+  "discRadiusPx": 560,
+  "maskDisc": [],
+  "stepSeen": "wide cutout looked at",
+  "method": "infrared-nonstellar",
+  "files": [
+   {
+    "name": "irac4.fits",
+    "role": "image",
+    "url": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc0628/IRAC/ngc0628_v7.phot.4.fits",
+    "licence": "NASA Spitzer data served by IRSA: public, no formal licence, acknowledgement requested",
+    "credit": "SINGS (Kennicutt+2003, PASP 115, 928), NASA/JPL-Caltech, via IRSA"
+   },
+   {
+    "name": "irac1.fits",
+    "role": "starlight",
+    "url": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc0628/IRAC/ngc0628_v7.phot.1.fits",
+    "licence": "NASA Spitzer data served by IRSA: public, no formal licence, acknowledgement requested",
+    "credit": "SINGS (Kennicutt+2003, PASP 115, 928), NASA/JPL-Caltech, via IRSA"
+   },
+   {
+    "name": "gaia-wide.tsv",
+    "role": "stars",
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=I%2F355%2Fgaiadr3&-c=24.1739+15.7836&-c.rs=504&-out=RA_ICRS%2CDE_ICRS%2CGmag%2CPlx%2Ce_Plx%2CpmRA%2Ce_pmRA%2CpmDE%2Ce_pmDE&Gmag=%3C20.5&-out.max=100000",
+    "licence": "CC BY-NC 3.0 IGO (Gaia data licence); used only to mask stars",
+    "credit": "ESA/Gaia/DPAC, Gaia DR3, via VizieR (CDS)"
+   }
+  ]
+ },
+ {
+  "id": "ngc3351",
+  "galaxy": "NGC 3351",
+  "name": "NGC 3351",
+  "type": "SBb",
+  "heldOut": false,
+  "raDeg": 160.9908,
+  "decDeg": 11.7036,
+  "inclinationDeg": 45.1,
+  "positionAngleDeg": 193.2,
+  "distanceMpc": 9.96,
+  "r25Arcsec": 217,
+  "geometrySource": "Leroy+2021 ApJS 257 43 (VizieR J/ApJS/257/43), from Lang+2020",
+  "pixelScaleArcsec": 0.75,
+  "discRadiusPx": 391,
+  "maskDisc": [],
+  "maskBand": [[-0.933, 0.244, 0.956, -0.267, 0.035]],
+  "stepSeen": "wide cutout looked at",
+  "method": "infrared-nonstellar",
+  "files": [
+   {
+    "name": "irac4.fits",
+    "role": "image",
+    "url": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc3351/IRAC/ngc3351_v7.phot.4.fits",
+    "licence": "NASA Spitzer data served by IRSA: public, no formal licence, acknowledgement requested",
+    "credit": "SINGS (Kennicutt+2003, PASP 115, 928), NASA/JPL-Caltech, via IRSA"
+   },
+   {
+    "name": "irac1.fits",
+    "role": "starlight",
+    "url": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc3351/IRAC/ngc3351_v7.phot.1.fits",
+    "licence": "NASA Spitzer data served by IRSA: public, no formal licence, acknowledgement requested",
+    "credit": "SINGS (Kennicutt+2003, PASP 115, 928), NASA/JPL-Caltech, via IRSA"
+   },
+   {
+    "name": "gaia-wide.tsv",
+    "role": "stars",
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=I%2F355%2Fgaiadr3&-c=160.9908+11.7036&-c.rs=352&-out=RA_ICRS%2CDE_ICRS%2CGmag%2CPlx%2Ce_Plx%2CpmRA%2Ce_pmRA%2CpmDE%2Ce_pmDE&Gmag=%3C20.5&-out.max=100000",
+    "licence": "CC BY-NC 3.0 IGO (Gaia data licence); used only to mask stars",
+    "credit": "ESA/Gaia/DPAC, Gaia DR3, via VizieR (CDS)"
+   }
+  ]
+ },
+ {
+  "id": "ngc5248",
+  "galaxy": "NGC 5248",
+  "name": "NGC 5248",
+  "type": "SABbc",
+  "heldOut": false,
+  "raDeg": 204.3833,
+  "decDeg": 8.8853,
+  "inclinationDeg": 47.4,
+  "positionAngleDeg": 109.2,
+  "distanceMpc": 14.87,
+  "r25Arcsec": 122,
+  "geometrySource": "Leroy+2021 ApJS 257 43 (VizieR J/ApJS/257/43), from Lang+2020",
+  "pixelScaleArcsec": 0.75,
+  "discRadiusPx": 317,
+  "maskDisc": [],
+  "stepSeen": "wide cutout looked at",
+  "method": "optical-attenuation",
+  "files": [
+   {
+    "name": "r.fits",
+    "role": "image",
+    "licence": "CC BY 4.0",
+    "credit": "Legacy Surveys / D. Lang (Perimeter Institute)"
+   },
+   {
+    "name": "gaia-wide.tsv",
+    "role": "stars",
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=I%2F355%2Fgaiadr3&-c=204.3833+8.8853&-c.rs=286&-out=RA_ICRS%2CDE_ICRS%2CGmag%2CPlx%2Ce_Plx%2CpmRA%2Ce_pmRA%2CpmDE%2Ce_pmDE&Gmag=%3C20.5&-out.max=100000",
+    "licence": "CC BY-NC 3.0 IGO (Gaia data licence); used only to mask stars",
+    "credit": "ESA/Gaia/DPAC, Gaia DR3, via VizieR (CDS)"
+   }
+  ]
+ },
+ {
+  "id": "ngc1300",
+  "galaxy": "NGC 1300",
+  "name": "NGC 1300",
+  "type": "barred grand design SBbc",
+  "heldOut": false,
+  "raDeg": 49.9208,
+  "decDeg": -19.4111,
+  "inclinationDeg": 31.8,
+  "positionAngleDeg": 278.0,
+  "distanceMpc": 18.99,
+  "r25Arcsec": 178,
+  "geometrySource": "Leroy+2021 ApJS 257 43 (VizieR J/ApJS/257/43), from Lang+2020",
+  "pixelScaleArcsec": 0.75,
+  "discRadiusPx": 344,
+  "maskDisc": [],
+  "stepSeen": "wide cutout looked at",
+  "method": "optical-attenuation",
+  "files": [
+   {
+    "name": "r.fits",
+    "role": "image",
+    "licence": "CC BY 4.0",
+    "credit": "Legacy Surveys / D. Lang (Perimeter Institute)"
+   },
+   {
+    "name": "gaia-wide.tsv",
+    "role": "stars",
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=I%2F355%2Fgaiadr3&-c=49.9208-19.4111&-c.rs=310&-out=RA_ICRS%2CDE_ICRS%2CGmag%2CPlx%2Ce_Plx%2CpmRA%2Ce_pmRA%2CpmDE%2Ce_pmDE&Gmag=%3C20.5&-out.max=100000",
+    "licence": "CC BY-NC 3.0 IGO (Gaia data licence); used only to mask stars",
+    "credit": "ESA/Gaia/DPAC, Gaia DR3, via VizieR (CDS)"
+   }
+  ]
+ },
+ {
+  "id": "ngc1365",
+  "galaxy": "NGC 1365",
+  "name": "NGC 1365",
+  "type": "barred SBb",
+  "heldOut": false,
+  "raDeg": 53.4017,
+  "decDeg": -36.1403,
+  "inclinationDeg": 55.4,
+  "positionAngleDeg": 201.1,
+  "distanceMpc": 19.57,
+  "r25Arcsec": 360,
+  "geometrySource": "Leroy+2021 ApJS 257 43 (VizieR J/ApJS/257/43), from Lang+2020",
+  "pixelScaleArcsec": 0.75,
+  "discRadiusPx": 600,
+  "maskDisc": [],
+  "stepSeen": "wide cutout looked at",
+  "method": "optical-attenuation",
+  "files": [
+   {
+    "name": "r.fits",
+    "role": "image",
+    "licence": "CC BY 4.0",
+    "credit": "Legacy Surveys / D. Lang (Perimeter Institute)"
+   },
+   {
+    "name": "gaia-wide.tsv",
+    "role": "stars",
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=I%2F355%2Fgaiadr3&-c=53.4017-36.1403&-c.rs=540&-out=RA_ICRS%2CDE_ICRS%2CGmag%2CPlx%2Ce_Plx%2CpmRA%2Ce_pmRA%2CpmDE%2Ce_pmDE&Gmag=%3C20.5&-out.max=100000",
+    "licence": "CC BY-NC 3.0 IGO (Gaia data licence); used only to mask stars",
+    "credit": "ESA/Gaia/DPAC, Gaia DR3, via VizieR (CDS)"
+   }
+  ]
+ },
+ {
+  "id": "ngc4254",
+  "galaxy": "NGC 4254",
+  "name": "M99",
+  "type": "multi-arm SAc",
+  "heldOut": false,
+  "raDeg": 184.7067,
+  "decDeg": 14.4167,
+  "inclinationDeg": 34.4,
+  "positionAngleDeg": 68.1,
+  "distanceMpc": 13.1,
+  "r25Arcsec": 151,
+  "geometrySource": "Leroy+2021 ApJS 257 43 (VizieR J/ApJS/257/43), from Lang+2020",
+  "pixelScaleArcsec": 0.75,
+  "discRadiusPx": 292,
+  "maskDisc": [],
+  "stepSeen": "wide cutout looked at",
+  "method": "infrared-nonstellar",
+  "files": [
+   {
+    "name": "irac4.fits",
+    "role": "image",
+    "url": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc4254/IRAC/ngc4254_v7.phot.4.fits",
+    "licence": "NASA Spitzer data served by IRSA: public, no formal licence, acknowledgement requested",
+    "credit": "SINGS (Kennicutt+2003, PASP 115, 928), NASA/JPL-Caltech, via IRSA"
+   },
+   {
+    "name": "irac1.fits",
+    "role": "starlight",
+    "url": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc4254/IRAC/ngc4254_v7.phot.1.fits",
+    "licence": "NASA Spitzer data served by IRSA: public, no formal licence, acknowledgement requested",
+    "credit": "SINGS (Kennicutt+2003, PASP 115, 928), NASA/JPL-Caltech, via IRSA"
+   },
+   {
+    "name": "gaia-wide.tsv",
+    "role": "stars",
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=I%2F355%2Fgaiadr3&-c=184.7067+14.4167&-c.rs=263&-out=RA_ICRS%2CDE_ICRS%2CGmag%2CPlx%2Ce_Plx%2CpmRA%2Ce_pmRA%2CpmDE%2Ce_pmDE&Gmag=%3C20.5&-out.max=100000",
+    "licence": "CC BY-NC 3.0 IGO (Gaia data licence); used only to mask stars",
+    "credit": "ESA/Gaia/DPAC, Gaia DR3, via VizieR (CDS)"
+   }
+  ]
+ },
+ {
+  "id": "ic5332",
+  "galaxy": "IC 5332",
+  "name": "IC 5332",
+  "type": "flocculent SABc",
+  "heldOut": false,
+  "raDeg": 353.6146,
+  "decDeg": -36.1011,
+  "inclinationDeg": 26.9,
+  "positionAngleDeg": 74.4,
+  "distanceMpc": 9.01,
+  "r25Arcsec": 183,
+  "geometrySource": "Leroy+2021 ApJS 257 43 (VizieR J/ApJS/257/43), from Lang+2020",
+  "pixelScaleArcsec": 0.75,
+  "discRadiusPx": 427,
+  "maskDisc": [[-0.796, -0.289, 0.078], [0.413, 0.786, 0.06], [0.469, 0.715, 0.036], [0.24, 0.77, 0.027], [-0.014, -0.572, 0.033], [0.112, -0.602, 0.036]],
+  "stepSeen": "wide cutout looked at",
+  "method": "optical-attenuation",
+  "files": [
+   {
+    "name": "r.fits",
+    "role": "image",
+    "licence": "CC BY 4.0",
+    "credit": "Legacy Surveys / D. Lang (Perimeter Institute)"
+   },
+   {
+    "name": "gaia-wide.tsv",
+    "role": "stars",
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=I%2F355%2Fgaiadr3&-c=353.6146-36.1011&-c.rs=384&-out=RA_ICRS%2CDE_ICRS%2CGmag%2CPlx%2Ce_Plx%2CpmRA%2Ce_pmRA%2CpmDE%2Ce_pmDE&Gmag=%3C20.5&-out.max=100000",
+    "licence": "CC BY-NC 3.0 IGO (Gaia data licence); used only to mask stars",
+    "credit": "ESA/Gaia/DPAC, Gaia DR3, via VizieR (CDS)"
+   }
+  ]
+ },
+ {
+  "id": "ngc4321",
+  "galaxy": "NGC 4321",
+  "name": "M100",
+  "type": "grand design SABbc",
+  "heldOut": false,
+  "raDeg": 185.7287,
+  "decDeg": 15.8222,
+  "inclinationDeg": 38.5,
+  "positionAngleDeg": 156.2,
+  "distanceMpc": 15.21,
+  "r25Arcsec": 183,
+  "geometrySource": "Leroy+2021 ApJS 257 43 (VizieR J/ApJS/257/43), from Lang+2020",
+  "pixelScaleArcsec": 0.75,
+  "discRadiusPx": 400,
+  "maskDisc": [
+   [
+    -0.764,
+    0.955,
+    0.15
+   ]
+  ],
+  "stepSeen": "wide cutout looked at",
+  "method": "infrared-nonstellar",
+  "files": [
+   {
+    "name": "irac4.fits",
+    "role": "image",
+    "url": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc4321/IRAC/ngc4321_v7.phot.4.fits",
+    "licence": "NASA Spitzer data served by IRSA: public, no formal licence, acknowledgement requested",
+    "credit": "SINGS (Kennicutt+2003, PASP 115, 928), NASA/JPL-Caltech, via IRSA"
+   },
+   {
+    "name": "irac1.fits",
+    "role": "starlight",
+    "url": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc4321/IRAC/ngc4321_v7.phot.1.fits",
+    "licence": "NASA Spitzer data served by IRSA: public, no formal licence, acknowledgement requested",
+    "credit": "SINGS (Kennicutt+2003, PASP 115, 928), NASA/JPL-Caltech, via IRSA"
+   },
+   {
+    "name": "gaia-wide.tsv",
+    "role": "stars",
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=I%2F355%2Fgaiadr3&-c=185.7287+15.8222&-c.rs=360&-out=RA_ICRS%2CDE_ICRS%2CGmag%2CPlx%2Ce_Plx%2CpmRA%2Ce_pmRA%2CpmDE%2Ce_pmDE&Gmag=%3C20.5&-out.max=100000",
+    "licence": "CC BY-NC 3.0 IGO (Gaia data licence); used only to mask stars",
+    "credit": "ESA/Gaia/DPAC, Gaia DR3, via VizieR (CDS)"
+   }
+  ]
+ }
+]

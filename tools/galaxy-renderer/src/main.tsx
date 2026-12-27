@@ -14,12 +14,17 @@ import '../../../packages/shared/src/styles/global.css';
 import { createRoot } from 'react-dom/client';
 import { Provider } from 'react-redux';
 import App from './ui/App/App';
+import { openViewLink } from './link/openViewLink';
 import { createGalaxyStore } from './state/createStore';
 
 const root = document.getElementById('root');
 if (!root) throw new Error('Galaxy Renderer: #root element not found');
 
 const store = createGalaxyStore();
+
+await openViewLink(window.location.search + window.location.hash, store);
+// A pasted link that differs only in its fragment does not reload by itself.
+window.addEventListener('hashchange', () => window.location.reload());
 
 createRoot(root).render(
   <Provider store={store}>

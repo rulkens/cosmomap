@@ -1,0 +1,116 @@
+{
+  "version": 3,
+  "id": "dust-ngc4535",
+  "disc": {
+    "sourceWidth": 1000,
+    "sourceHeight": 1000,
+    "centerPx": [499.5, 499.5],
+    "radiusPx": 500,
+    "paDeg": 0,
+    "axisRatio": 1
+  },
+  "alignment": { "rotationDeg": 0, "scale": 1 },
+  "tracer": null,
+  "arms": [
+    {
+      "kind": "arm",
+      "parent": null,
+      "significance": 1,
+      "nodes": [
+        { "angle": 2.14288, "radius": 0.44446, "width": 0.03987, "contrast": 4.46065 },
+        { "angle": 2.30819, "radius": 0.44694, "width": 0.04302, "contrast": 4.47559 },
+        { "angle": 2.67423, "radius": 0.44247, "width": 0.047, "contrast": 4.1408 },
+        { "angle": 2.98647, "radius": 0.44905, "width": 0.04217, "contrast": 3.00699 },
+        { "angle": 3.14091, "radius": 0.44888, "width": 0.03759, "contrast": 3.29592 },
+        { "angle": 3.29636, "radius": 0.47536, "width": 0.04888, "contrast": 4.0415 },
+        { "angle": 3.51512, "radius": 0.51266, "width": 0.06726, "contrast": 4.32073 },
+        { "angle": 3.71217, "radius": 0.52618, "width": 0.09045, "contrast": 3.83939 },
+        { "angle": 3.82907, "radius": 0.57616, "width": 0.11453, "contrast": 4.63669 },
+        { "angle": 3.92419, "radius": 0.62815, "width": 0.17547, "contrast": 5.6633 },
+        { "angle": 4.06307, "radius": 0.67773, "width": 0.18855, "contrast": 6.6538 },
+        { "angle": 4.15859, "radius": 0.69527, "width": 0.14333, "contrast": 6.7901 },
+        { "angle": 4.42118, "radius": 0.77059, "width": 0.06829, "contrast": 0.67715, "unsure": true },
+        { "angle": 4.57664, "radius": 0.81203, "width": 0.06894, "contrast": 2.0592, "unsure": true }
+      ],
+      "id": "arm-1",
+      "look": null
+    },
+    {
+      "kind": "arm",
+      "parent": null,
+      "significance": 1,
+      "nodes": [
+        { "angle": 5.31356, "radius": 0.39551, "width": 0.06195, "contrast": 3.36893 },
+        { "angle": 5.55605, "radius": 0.41935, "width": 0.05467, "contrast": 3.5844 },
+        { "angle": 5.95557, "radius": 0.42236, "width": 0.0374, "contrast": 5.06972 },
+        { "angle": 6.11294, "radius": 0.45337, "width": 0.06911, "contrast": 5.00876 },
+        { "angle": 6.26818, "radius": 0.46633, "width": 0.09717, "contrast": 1.76481 },
+        { "angle": 6.43841, "radius": 0.48973, "width": 0.06605, "contrast": 1.71282 },
+        { "angle": 6.59221, "radius": 0.48022, "width": 0.03106, "contrast": 5.02294 },
+        { "angle": 6.66545, "radius": 0.50611, "width": 0.06021, "contrast": 6.36456 },
+        { "angle": 6.76467, "radius": 0.53406, "width": 0.09568, "contrast": 7.44346 },
+        { "angle": 6.91279, "radius": 0.54168, "width": 0.10998, "contrast": 2.76972 },
+        { "angle": 7.09684, "radius": 0.60191, "width": 0.11155, "contrast": 5.89985 },
+        { "angle": 7.33968, "radius": 0.63397, "width": 0.04801, "contrast": 3.25284 },
+        { "angle": 7.44695, "radius": 0.68241, "width": 0.05884, "contrast": 2.75742, "unsure": true },
+        { "angle": 7.53742, "radius": 0.71304, "width": 0.07246, "contrast": 3.29047, "unsure": true },
+        { "angle": 7.67158, "radius": 0.7418, "width": 0.0866, "contrast": 4.04383, "unsure": true },
+        { "angle": 7.81396, "radius": 0.75982, "width": 0.07411, "contrast": 0.90294, "unsure": true },
+        { "angle": 7.97034, "radius": 0.81923, "width": 0.16967, "contrast": 1.05336, "unsure": true }
+      ],
+      "id": "arm-2",
+      "look": null
+    },
+    {
+      "kind": "arm",
+      "parent": null,
+      "significance": 1,
+      "nodes": [
+        { "angle": 4.36332, "radius": 0.54651, "width": 0.05771, "contrast": -0.29237, "unsure": true },
+        { "angle": 4.49281, "radius": 0.57265, "width": 0.06101, "contrast": 0.74501, "unsure": true },
+        { "angle": 4.72404, "radius": 0.61872, "width": 0.06702, "contrast": 2.45085, "unsure": true },
+        { "angle": 5.03387, "radius": 0.66446, "width": 0.07681, "contrast": 0.9506, "unsure": true },
+        { "angle": 5.30022, "radius": 0.70159, "width": 0.08277, "contrast": -0.05505, "unsure": true },
+        { "angle": 5.63147, "radius": 0.73988, "width": 0.08048, "contrast": -0.18279, "unsure": true },
+        { "angle": 5.85881, "radius": 0.7676, "width": 0.08184, "contrast": 0.2132, "unsure": true },
+        { "angle": 6.10662, "radius": 0.79975, "width": 0.08747, "contrast": 1.32676, "unsure": true },
+        { "angle": 6.20562, "radius": 0.8129, "width": 0.08972, "contrast": 1.77219, "unsure": true }
+      ],
+      "id": "arm-3",
+      "look": null
+    },
+    {
+      "kind": "filament",
+      "parent": null,
+      "significance": 1,
+      "nodes": [
+        { "angle": 1.5708, "radius": 0.12, "width": 0.0224, "contrast": 1.8366, "unsure": true },
+        { "angle": 1.83317, "radius": 0.2033, "width": 0.02244, "contrast": 5.60731, "unsure": true },
+        { "angle": 1.95226, "radius": 0.2502, "width": 0.02134, "contrast": 4.73054, "unsure": true },
+        { "angle": 2.1293, "radius": 0.42, "width": 0.0139, "contrast": 4.52727, "unsure": true }
+      ],
+      "id": "filament-1",
+      "look": null
+    },
+    {
+      "kind": "filament",
+      "parent": null,
+      "significance": 1,
+      "nodes": [
+        { "angle": 5.58505, "radius": 0.14, "width": 0.04016, "contrast": 2.0459, "unsure": true },
+        { "angle": 5.23503, "radius": 0.18658, "width": 0.03364, "contrast": 4.82121, "unsure": true },
+        { "angle": 5.06922, "radius": 0.22058, "width": 0.02584, "contrast": 3.32792, "unsure": true },
+        { "angle": 5.0232, "radius": 0.26363, "width": 0.02719, "contrast": 4.31601, "unsure": true },
+        { "angle": 4.9978, "radius": 0.2999, "width": 0.02886, "contrast": 5.13941, "unsure": true },
+        { "angle": 5.09913, "radius": 0.36877, "width": 0.03276, "contrast": 2.3651, "unsure": true },
+        { "angle": 5.23599, "radius": 0.4, "width": 0.04366, "contrast": 3.7447, "unsure": true }
+      ],
+      "id": "filament-2",
+      "look": null
+    }
+  ],
+  "centre": [
+    { "a": 0.07, "b": 0.06, "angle": 0 },
+    { "a": 0.41, "b": 0.085, "angle": 2.11185 }
+  ]
+}

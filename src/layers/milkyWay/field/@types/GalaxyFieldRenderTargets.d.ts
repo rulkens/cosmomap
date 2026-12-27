@@ -1,3 +1,4 @@
+import type { Size } from '../../../../@types/rendering/Size';
 import type { DustTransmitTarget } from '../dust/@types/DustTransmitTarget';
 import type { FieldTarget } from './FieldTarget';
 import type { AppFieldTargetId } from './AppFieldTargetId';
@@ -11,6 +12,8 @@ import type { AppFieldTargetId } from './AppFieldTargetId';
  */
 export type GalaxyFieldRenderTargets = Readonly<Record<AppFieldTargetId, FieldTarget>> & {
   readonly dustTransmit: DustTransmitTarget;
+  /** The HDR target the composites draw into. */
+  readonly screenPx: Size;
   readonly extras?: FieldTarget;
   readonly dustView?: FieldTarget;
 };

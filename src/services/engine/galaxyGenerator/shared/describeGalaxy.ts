@@ -191,7 +191,8 @@ export function describeGalaxy(params: GalaxyParams): GalaxyDescription {
   // the field's arm ridges, its SF events and its HII regions along with the
   // sprites.
   const arms: GalaxyFieldArmRecord[] = Array.from({ length: numArms }, () => ZERO_ARM());
-  if (category === 'spiral' || category === 'barred') {
+  const traced = params.shared.tracedCurves;
+  if (!traced && (category === 'spiral' || category === 'barred')) {
     const clumpStream = mulberry32(((params.shared.clumpSeed ?? 0) | 0 || 911) >>> 0);
     const waveStream = mulberry32(((params.shared.waveSeed ?? 0) | 0 || 777) >>> 0);
     // Same value for every ordinary arm — it names WHERE logR=0's span
@@ -247,6 +248,17 @@ export function describeGalaxy(params: GalaxyParams): GalaxyDescription {
     }
   }
 
+  const pattern = {
+    numArms,
+    armStartRadius,
+    armInnerRampW: Math.max(bulgeRadius * 0.6, outerRadius * 0.14),
+    armFullRadius,
+    armWidthFactor: 0.1 * (params.legacy?.armWidth ?? 1),
+    waveAmount: params.shared.armWave ?? 0,
+    clumpAmount: params.shared.armClump ?? 0.5,
+    arms,
+  };
+
   return {
     category,
     // Globular clusters are outside the split entirely — 90-star knots at
@@ -269,16 +281,11 @@ export function describeGalaxy(params: GalaxyParams): GalaxyDescription {
     warpStrength: params.shared.warpStrength ?? 0,
     warpTwist: params.shared.warpTwist ?? 0,
     warpStartRadius: outerRadius * (params.shared.warpStart ?? 0.3),
-    numArms,
-    armStartRadius,
-    armInnerRampW: Math.max(bulgeRadius * 0.6, outerRadius * 0.14),
-    armFullRadius,
-    armWidthFactor: 0.1 * (params.legacy?.armWidth ?? 1),
-    waveAmount: params.shared.armWave ?? 0,
-    clumpAmount: params.shared.armClump ?? 0.5,
     youngFraction: params.shared.youngStars ?? 0.5,
     hiiPalette: hiiPalette(params.shared.metallicity ?? 0.5),
-    arms,
+    structureSource: traced
+      ? { kind: 'traced', curves: traced, pattern }
+      : { kind: 'spiral', pattern },
     irregularClumpCenters,
     lenticularCloudCenters,
     seed: normalizeGenerationSeed(params.shared.seed) >>> 0,

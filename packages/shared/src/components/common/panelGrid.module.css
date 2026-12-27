@@ -1,0 +1,19 @@
+/*
+ * panelGrid.module.css — the three columns of a control panel: info | control | action. One parent
+ * declares them; every wrapper below composes `row`, which hands them on, so each column has one x.
+ * A child with no column of its own sits under the controls.
+ */
+
+.row {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-items: center;
+  row-gap: var(--row-gap);
+  min-inline-size: 0;
+}
+
+:where(.row) > * {
+  grid-column: 2;
+  min-inline-size: 0;
+}

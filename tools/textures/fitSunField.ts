@@ -10,7 +10,7 @@ import type { LonLatBounds } from '../../src/layers/body/surfaceTiles/format/@ty
 import type { AlbedoRecipe } from './@types/AlbedoRecipe';
 import { SURFACE_EQUIRECT_BASE_WIDTH_PX } from '../../src/layers/body/surfaceTiles/format/data/surfaceTileParams';
 import { srgbToLinear } from '../../src/utils/color/srgbToLinear';
-import { gaussianBlurFloat32 } from '../utils/image/gaussianBlurFloat32';
+import { gaussianBlurFloat32 } from '../../src/utils/image/gaussianBlurFloat32';
 import { fitShadingGradient } from '../utils/textures/fitShadingGradient';
 import { sampleSlope } from '../utils/textures/sampleSlope';
 import { readSlopeLattice } from './readSlopeLattice';

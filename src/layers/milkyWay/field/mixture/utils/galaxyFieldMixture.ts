@@ -9,6 +9,7 @@
  * LOD tier or sprite constant can move them.
  */
 
+import { DISC_FLARE_FLOOR } from '../data/discFlareFloor.constants';
 import { deriveArmCloudCount } from '../../armClouds/utils/deriveArmCloudCount';
 import { armRidgeCurvePoint } from '../../arms/utils/armRidgeCurvePoint';
 import { buildArmSpurs } from '../../arms/utils/buildArmSpurs';
@@ -16,7 +17,7 @@ import { deriveArmSpurCloudCount } from '../../armClouds/utils/deriveArmSpurClou
 import { DEFAULT_GALAXY_DUST_PARAMS } from '../../dust/data/defaultGalaxyDustParams';
 import { DEFAULT_GALAXY_ISM_MAP_FLUID_PARAMS } from '../../ismMap/data/defaultGalaxyIsmMapFluidParams';
 import { DEFAULT_GALAXY_ISM_MAP_PARAMS } from '../../ismMap/data/defaultGalaxyIsmMapParams';
-import { DEFAULT_GALAXY_STAR_FORMATION_PARAMS } from '../../starFormation/data/defaultGalaxyStarFormationParams';
+import { DEFAULT_GALAXY_STAR_FORMATION_PARAMS } from '../../starFormation/data/defaultGalaxyStarFormationParams.constants';
 import { DISC_SIGMA_RATIOS, DISC_SURFACE_WEIGHTS } from '../data/discSurfaceFit';
 import { sampleArmRidgeNodes } from '../../arms/utils/sampleArmRidgeNodes';
 import { cross3 } from '../../../../../../packages/shared/src/utils/math/cross3';
@@ -36,6 +37,8 @@ import type { GalaxyDescription } from '../../../../../@types/galaxy/GalaxyDescr
 import type { GalaxyFieldTuning } from '../@types/GalaxyFieldTuning';
 import type { Vec3 } from '../../../../../../packages/shared/src/@types/math/Vec3';
 import { armColor } from '../../arms/utils/armColor';
+import { BULGE_COLOR } from '../data/bulgeColor.constants';
+import { HALO_COLOR } from '../data/haloColor.constants';
 import { armExcessSurfaceShape } from '../../arms/utils/armExcessSurfaceShape';
 import { armCrossSigma } from '../../arms/utils/armCrossSigma';
 import { TAU_ROOT3 } from '../../starFormation/data/tauRoot3';
@@ -116,12 +119,7 @@ const TAU_ROOT = Math.sqrt(2 * Math.PI);
  */
 const DISC_COLOR_INNER = [1.0, 0.87, 0.66] as const;
 const DISC_COLOR_OUTER = [0.68, 0.8, 1.0] as const;
-const HALO_COLOR = [1.0, 0.92, 0.78] as const;
 const BAR_COLOR = [1.0, 0.8, 0.56] as const;
-const BULGE_COLOR = [1.0, 0.76, 0.47] as const;
-
-/** `buildDisk`'s vertical flare: diskHeight * (0.6 + bulgeRadius/(R + bulgeRadius)). */
-const DISC_FLARE_FLOOR = 0.6;
 
 /**
  * The disc's azimuthally-averaged surface brightness at R, from the disc
@@ -539,7 +537,7 @@ function deriveArmBlobCount(
   for (let i = 0; i < n; i++) {
     const logR = logStart + duSample * i;
     points.push(armRidgeCurvePoint(logR, geometry, arm));
-    radii.push(geometry.armStartRadius * Math.exp(logR));
+    radii.push(geometry.structureSource.pattern.armStartRadius * Math.exp(logR));
   }
 
   let duMax = Infinity;
@@ -635,8 +633,10 @@ function pushArmRidges(
   cloudShare: number,
   spurShare: number,
 ): number {
-  if (!tuning.arms.enabled || geometry.numArms <= 0 || discFlux <= 0) return 0;
-  const { armStartRadius, diskHeight, outerRadius } = geometry;
+  if (!tuning.arms.enabled || geometry.structureSource.pattern.numArms <= 0 || discFlux <= 0)
+    return 0;
+  const { diskHeight, outerRadius } = geometry;
+  const { armStartRadius } = geometry.structureSource.pattern;
   const sharpness = Math.max(1, tuning.arms.blobSharpness);
   const hLight = discLightScaleLength(geometry);
   const K = tuning.arms.contrast;
@@ -652,12 +652,13 @@ function pushArmRidges(
   // across them — makes cap overflow structurally impossible rather than a
   // silent packFieldUniforms clamp.
   const perArmBudget = Math.floor(
-    (GALAXY_FIELD_MAX_COMPONENTS - out.length - reservedComponents) / geometry.numArms,
+    (GALAXY_FIELD_MAX_COMPONENTS - out.length - reservedComponents) /
+      geometry.structureSource.pattern.numArms,
   );
 
   let armExcessFlux = 0;
 
-  for (const arm of geometry.arms) {
+  for (const arm of geometry.structureSource.pattern.arms) {
     const logStart = arm.spanStartLogR;
     const rStart = armStartRadius * Math.exp(logStart);
     const rEnd = arm.fadeRadius;
@@ -696,7 +697,7 @@ function pushArmRidges(
       // lambda_i(R) is then the Gaussian tube's cross-section integral of that
       // excess — sqrt(2*pi)*sigmaAcross is a 1D Gaussian's own integral.
       const sigmaDisc =
-        discSurfaceBrightness(geometry.armFullRadius, discFlux, hLight) *
+        discSurfaceBrightness(geometry.structureSource.pattern.armFullRadius, discFlux, hLight) *
         armExcessSurfaceShape(radius, geometry, hLight, tuning.arms.excessScaleRatio);
       const lambda = (Ki - 1) * sigmaDisc * TAU_ROOT * sigmaAcross;
       const blobFlux = lambda * spacing * (mod / modMean);
@@ -891,7 +892,7 @@ export function buildGalaxyFieldMixture(
   const cloudShare = armCloudCount > 0 ? clampedArmCloudShare(tuning) : 0;
 
   // Spur ROOTS are geometry, not flux — derived once here regardless of the
-  // spur pill, the same way `geometry.arms` itself is built whether or not
+  // spur pill, the same way `geometry.structureSource.pattern.arms` itself is built whether or not
   // any tier ends up rendering them. `spurCloudCount` gates on the pill; the
   // roots array staying non-empty when the pill is off costs nothing (no
   // component reserved, no flux spent).

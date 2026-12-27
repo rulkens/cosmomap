@@ -1,60 +1,69 @@
 /**
- * MultiGalaxySection — the background-scatter perf test: an enable
- * checkbox, a 1–200 satellite-count slider, and a regenerate button.
- * Section-collapse chrome is the caller's concern — `ControlsPanel` wraps
- * this in a `CollapsibleSection`, so this component only owns what's
- * inside the body.
- *
- * Reads/writes the `extras` slice directly rather than taking props: the
- * count slider fires on every drag tick, and debouncing that into a single
- * `setExtras` call is `engineBridge`'s job, not this component's.
+ * MultiGalaxySection — the background-scatter perf test. It reads and writes the `extras` slice
+ * itself: debouncing the count slider's ticks is `engineBridge`'s job.
  */
 import type { ReactNode } from 'react';
-import Button from '../../../../../packages/shared/src/components/common/Button/Button';
+import ToolButton from '../../../../../packages/shared/src/components/common/ToolButton/ToolButton';
+import DiceIcon from '../../../../../packages/shared/src/components/icons/DiceIcon/DiceIcon';
 import { useAppDispatch, useAppSelector } from '../../state/hooks';
 import { extrasToggled, extrasCountSet, extrasRegenerated } from '../../state/slices/extrasSlice';
-import ParamSlider from '../../../../../packages/shared/src/components/common/ParamSlider/ParamSlider';
+import PanelSlider from '../PanelSlider/PanelSlider';
+import { sectionToggled } from '../../state/slices/uiSlice';
+import PanelSection from '../PanelSection/PanelSection';
+import ToggleRow from '../ToggleRow/ToggleRow';
 import styles from './MultiGalaxySection.module.css';
+import { EXTRAS_COUNT_RANGE } from '../../data/extrasCountRange.constants';
+import { useRestore } from '../../state/useRestore';
+import GalaxiesIcon from '../../../../../packages/shared/src/components/icons/GalaxiesIcon/GalaxiesIcon';
 
 function MultiGalaxySection(): ReactNode {
   const dispatch = useAppDispatch();
   const extras = useAppSelector((state) => state.extras);
+  const open = useAppSelector((state) => state.ui.openSections.multi);
+
+  const onReset = useRestore(['extras.enabled', 'extras.count']);
 
   return (
-    <div className={styles.root}>
-      <label className={styles.toggleRow}>
-        <span>
-          Background galaxies <span className={styles.hint}>(perf test)</span>
-        </span>
-        <input
-          type="checkbox"
-          className={styles.checkbox}
+    <PanelSection
+      title="MULTIPLE GALAXIES"
+      icon={<GalaxiesIcon size={14} />}
+      onReset={onReset}
+      open={open}
+      variant="nested"
+      onToggle={() => dispatch(sectionToggled('multi'))}
+      // `regenNonce` is a reroll trigger, not a value: the preset wire format drops it too.
+      copyPayload={{ extras: { enabled: extras.enabled, count: extras.count } }}
+    >
+      <div className={styles.root}>
+        <ToggleRow
+          label="Background galaxies"
+          info="A performance test: random galaxies of 40 to 200 thousand stars around this one. Zoom out to see them and watch the frame rate."
+          path="extras.enabled"
           checked={extras.enabled}
-          onChange={(e) => dispatch(extrasToggled(e.target.checked))}
+          onChange={(enabled) => dispatch(extrasToggled(enabled))}
         />
-      </label>
 
-      {extras.enabled && (
-        <div className={styles.body}>
-          <ParamSlider
-            label="Distant galaxies"
-            value={extras.count}
-            min={1}
-            max={200}
-            step={1}
-            format={(v) => String(Math.round(v))}
-            onChange={(v) => dispatch(extrasCountSet(Math.round(v)))}
-            path="extras.count"
-          />
-          <Button className={styles.regenButton} onClick={() => dispatch(extrasRegenerated())}>
-            ⟲ Regenerate distant galaxies
-          </Button>
-          <div className={styles.explainer}>
-            Each is a random galaxy (40–200k stars). Zoom out to see them; watch the FPS badge.
+        {extras.enabled && (
+          <div className={styles.body}>
+            <PanelSlider
+              label="Distant galaxies"
+              value={extras.count}
+              {...EXTRAS_COUNT_RANGE}
+              step={1}
+              format={(v) => String(Math.round(v))}
+              onChange={(v) => dispatch(extrasCountSet(Math.round(v)))}
+              path="extras.count"
+            />
+            <ToolButton
+              label="Regenerate distant galaxies"
+              text="Regenerate distant galaxies"
+              icon={<DiceIcon size={14} />}
+              onClick={() => dispatch(extrasRegenerated())}
+            />
           </div>
-        </div>
-      )}
-    </div>
+        )}
+      </div>
+    </PanelSection>
   );
 }
 

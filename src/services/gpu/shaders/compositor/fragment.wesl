@@ -12,12 +12,16 @@ import package::lib::tonemap::applyReinhard;
 import package::lib::tonemap::applyAsinh;
 import package::lib::tonemap::applyGamma2;
 import package::lib::tonemap::applyAces;
+import package::lib::highlightShoulder::shouldered;
 import package::lib::film::filmGrain;
 import package::lib::film::caSpectrum;
 import package::lib::film::cellNoise;
+import package::lib::util::hash21Hq;
 
 // Set to true by the film variant's pipeline for a draw whose tone carries a film look.
 override FILM: bool = false;
+// Off for a float target, which has no 8-bit step to hide.
+override DITHER: bool = true;
 
 @group(0) @binding(0) var srcTex: texture_2d<f32>;
 @group(0) @binding(1) var srcSamp: sampler;
@@ -93,18 +97,23 @@ fn fs(in: FullscreenOut) -> @location(0) vec4<f32> {
   }
 
   let scaled = sample.rgb * uniforms.exposure;
+  // A part of the curve, so what the curve gets; the HDR spill below keeps the true light.
+  var held = scaled;
+  if (uniforms.shoulder > 0.0) {
+    held = shouldered(scaled, uniforms.shoulder);
+  }
   var mapped: vec3<f32>;
   if (uniforms.curve == 0u) {
-    mapped = applyLinear(scaled);
+    mapped = applyLinear(held);
   } else if (uniforms.curve == 1u) {
-    mapped = applyReinhard(scaled, uniforms.whitepointSq);
+    mapped = applyReinhard(held, uniforms.whitepointSq);
   } else if (uniforms.curve == 2u) {
-    mapped = applyAsinh(scaled, uniforms.asinhSoftness);
+    mapped = applyAsinh(held, uniforms.asinhSoftness);
   } else if (uniforms.curve == 3u) {
-    mapped = applyGamma2(scaled);
+    mapped = applyGamma2(held);
   } else {
     // 4u (ACES), and any unknown value.
-    mapped = applyAces(scaled);
+    mapped = applyAces(held);
   }
 
   // Every curve clamps into [0,1]; on an extended-range swap the energy ABOVE
@@ -120,6 +129,12 @@ fn fs(in: FullscreenOut) -> @location(0) vec4<f32> {
   var out = mapped + tint * peak * uniforms.hdrHeadroom;
   if (FILM) {
     out = filmGrade(out, in.uv);
+  }
+  // Half a step of an 8-bit target each way, so a light's last step to black has no edge.
+  // Black stays black: an additive or over draw of an empty layer must add nothing.
+  if (DITHER) {
+    let noise = vec3<f32>((hash21Hq(in.pos.xy) - 0.5) / 255.0);
+    out = select(out, max(out + noise, vec3<f32>(0.0)), out > vec3<f32>(0.0));
   }
 
   // replace forces opaque 1.0 (the premultiplied swap chain relies on it);

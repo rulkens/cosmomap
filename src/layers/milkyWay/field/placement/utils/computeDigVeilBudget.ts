@@ -5,8 +5,7 @@
  * loop, and deliberately no `cdf.total > 0` gate: the CDF lives GPU-side
  * only, so that gate is `placeDigVeil.wesl`'s own per-invocation
  * zero-amplitude guard (this always reserves the full
- * `complexes x childrenPerComplex` count) — kept out of
- * `createIsmMapPlaceDigVeil.ts` so `probeGpuErrors.ts` can import it plain.
+ * `complexes x childrenPerComplex` count).
  */
 import {
   DIG_COMPLEX_SPREAD_PC,

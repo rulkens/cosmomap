@@ -3,12 +3,14 @@
  * slider ranges are in §4 of the 2026-11-13 film-look spec.
  */
 
+import { CINEMATIC_COLOUR_STRENGTH } from './cinematicColourStrength.constants';
 import type { FilmSettings } from '../../@types/settings/FilmSettings';
 
 export const DEFAULT_FILM: FilmSettings = {
   enabled: false,
   letterbox: true,
   letterboxAspect: 2.39,
+  colourStrength: CINEMATIC_COLOUR_STRENGTH,
   grade: {
     contrast: 1.1,
     lift: 0.02,

@@ -1,0 +1,8 @@
+/* Said to a screen reader; a sighted user sees the icon change. */
+.status {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

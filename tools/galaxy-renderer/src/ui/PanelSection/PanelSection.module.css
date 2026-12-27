@@ -1,0 +1,114 @@
+.root {
+  composes: row from '../../../../../packages/shared/src/components/common/panelGrid.module.css';
+  margin-top: calc(var(--section-gap) - var(--row-gap));
+}
+
+/* A section inside a section is a group of it. */
+.nested {
+  composes: root;
+  margin-top: calc(var(--group-gap) - var(--row-gap));
+}
+
+.header {
+  composes: row from '../../../../../packages/shared/src/components/common/panelGrid.module.css';
+  composes: sectionHeader from '../../../../../packages/shared/src/components/common/shared.module.css';
+  min-block-size: var(--control-height);
+}
+
+/* Headings are what the eye finds first, so they are as bright as a value. */
+.root .header,
+.nested .header {
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--color-fg);
+}
+
+/* Icon in the info column, name on the labels' edge. */
+.foldButton {
+  grid-row: 1;
+  grid-column: 1 / 3;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: center;
+  min-block-size: var(--control-height);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-align: start;
+  color: inherit;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .foldButton:hover:not(:disabled) {
+    color: var(--color-fg);
+  }
+}
+
+.foldButton:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.icon {
+  display: flex;
+  justify-content: center;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-inline-size: 0;
+  padding-inline-start: calc(var(--space-5) + 1px);
+}
+
+.title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chevron {
+  display: flex;
+  flex: none;
+}
+
+.chevronOpen {
+  transform: rotate(90deg);
+}
+
+.actions {
+  grid-row: 1;
+  grid-column: 2;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  min-block-size: var(--control-height);
+}
+
+.headerToggle {
+  composes: pillToggle from '../../../../../packages/shared/src/components/SettingsPanel/pillToggle.module.css';
+  margin: 0 var(--space-3);
+}
+
+/* Compounded to outrank `.header`'s own colour whichever rule comes first. */
+.header.inactive {
+  opacity: 0.4;
+}
+
+.header.inactive .foldButton {
+  cursor: default;
+}
+
+.nested .nestedHeader {
+  color: var(--color-fg-muted);
+}
+
+.body {
+  composes: row from '../../../../../packages/shared/src/components/common/panelGrid.module.css';
+}

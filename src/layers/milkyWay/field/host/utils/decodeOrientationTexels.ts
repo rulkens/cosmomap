@@ -7,7 +7,7 @@
  * The double-angle packing (not (cos theta, sin theta)) is what lets the
  * pair be interpolated across the pi wrap — a filament has no head/tail.
  */
-import { f16ToFloat } from '../../../../../../packages/shared/src/utils/math/f16ToFloat';
+import { f16ToFloatLut } from '../../../../../utils/math/f16ToFloatLut';
 
 export function decodeOrientationTexels(
   padded: Uint16Array,
@@ -21,8 +21,8 @@ export function decodeOrientationTexels(
     for (let a = 0; a < az; a++) {
       const src = row * rowStrideU16 + a * 4; // 4 u16 lanes/texel
       const dst = (row * az + a) * 2;
-      data[dst] = f16ToFloat(padded[src]!);
-      data[dst + 1] = f16ToFloat(padded[src + 1]!);
+      data[dst] = f16ToFloatLut(padded[src]!);
+      data[dst + 1] = f16ToFloatLut(padded[src + 1]!);
     }
   }
   return data;

@@ -103,11 +103,9 @@ function makeFakeEngine(): {
     })),
     grab,
     getCamera: vi.fn<GalaxyEngineHandle['getCamera']>(() => ({ az: 0, el: 0, dist: 1 })),
-    getIsmMapTexture: vi.fn<GalaxyEngineHandle['getIsmMapTexture']>(),
-    getIsmMapData: vi.fn<GalaxyEngineHandle['getIsmMapData']>(),
-    // Nothing under test here ever reaches `handle.probe` (debug-only, sole
-    // consumer is probeGpuErrors.ts) — an empty stand-in satisfies the type.
-    probe: {} as GalaxyEngineHandle['probe'],
+    getViewProj: vi.fn(() => null),
+    setMapPreview: vi.fn(),
+    setDocument: vi.fn(),
     dispose: vi.fn<GalaxyEngineHandle['dispose']>(),
   };
 
@@ -192,15 +190,15 @@ describe('runCompareFit', () => {
     const partial = makeFakeEngine();
     const partialStore = createGalaxyStore();
     const originalDispatch = partialStore.dispatch.bind(partialStore);
-    let paramsPatchedCount = 0;
+    let appliedCount = 0;
     vi.spyOn(partialStore, 'dispatch').mockImplementation(((action: { type: string }) => {
       const result = originalDispatch(action as Parameters<typeof originalDispatch>[0]);
-      if (action.type === 'galaxy/paramsPatched') {
-        paramsPatchedCount++;
+      if (action.type === 'document/galaxyParamsApplied') {
+        appliedCount++;
         // Fire the stop request from a dispatch-triggered observer, exactly
         // as the compare panel's "stop" button would: a store write, not a
         // direct call into the fit loop.
-        if (paramsPatchedCount === 2) originalDispatch(fitStopRequested());
+        if (appliedCount === 2) originalDispatch(fitStopRequested());
       }
       return result;
     }) as typeof partialStore.dispatch);

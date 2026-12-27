@@ -3,4 +3,6 @@ export type FieldHeaderRenderLanes = {
   readonly hiiNearFadeStart: number;
   readonly hiiNearFadeEnd: number;
   readonly starGrainWarpAmp: number;
+  /** 1 = the measured colour; `colourStrength.wesl` has the law. */
+  readonly colourStrength: number;
 };

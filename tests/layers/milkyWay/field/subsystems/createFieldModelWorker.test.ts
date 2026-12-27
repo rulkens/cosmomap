@@ -22,6 +22,7 @@ const armsMoved = (): GalaxyFieldMixtureInput => {
 
 const ALL = [
   'armForcing',
+  'brightness',
   'centralField',
   'digBudget',
   'dustBudget',
@@ -29,6 +30,9 @@ const ALL = [
   'fieldPack',
   'fluidEvents',
   'hiiPack',
+  'lightMap',
+  'mapDust',
+  'mapDustNumbers',
 ];
 
 describe('the field-model worker', () => {

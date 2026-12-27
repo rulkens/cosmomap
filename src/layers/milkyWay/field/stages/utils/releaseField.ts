@@ -7,8 +7,8 @@ import { releaseFieldVolumes } from '../../volumes/utils/releaseFieldVolumes';
 
 /**
  * The field's off edge: aborts the bakes in flight, frees every lazily held GPU resource (volumes,
- * ISM textures, scan tables, probe staging, the grown component buffers) and aborts the fluid run, forgets what the
- * stage rows ran, so switching back on rebuilds from scratch. A switch back to v1 pays nothing.
+ * ISM textures, scan tables, dust refiner buffers, the grown component buffers) and aborts the
+ * fluid run, forgets what the stage rows ran, so switching back on rebuilds from scratch. A switch back to v1 pays nothing.
  */
 export function releaseField(rig: FieldRig, state: FieldState): void {
   state.bake.abort?.abort();

@@ -1,20 +1,16 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import {
-  curveDrawn,
-  doneToggled,
-  undone,
-} from '../../../../tools/famous-curator/ui/state/document/documentSlice';
+import { doneToggled } from '../../../../tools/famous-curator/ui/state/document/documentSlice';
 import {
   galaxyRequested,
   viewClosed,
   viewOpened,
 } from '../../../../tools/famous-curator/ui/state/list/listSlice';
-import {
-  curvePicked,
-  selectionChanged,
-} from '../../../../tools/famous-curator/ui/state/selection/selectionSlice';
+import { selectionChanged } from '../../../../tools/famous-curator/ui/state/selection/selectionSlice';
+import { runStructureCommand } from '../../../../tools/famous-curator/ui/trace/utils/runStructureCommand';
 import { createTraceStore } from '../../../../tools/famous-curator/ui/store/createTraceStore';
+import { pressKey } from './pressKey';
+import { sessionOf } from './sessionOf';
 import { traceStoreWith } from './traceStoreWith';
 
 vi.mock('../../../../tools/famous-curator/ui/trace/utils/loadTraceImages', () => ({
@@ -98,33 +94,45 @@ describe('trace view sagas', () => {
     expect(writes()).toEqual(['PUT /api/trace/annotation/m1']);
   });
 
-  it('keeps the held curve selected when a join removes an earlier one', () => {
-    const store = traceStoreWith([curve('arm-1', 0), curve('arm-2', 0.4)]);
-    store.dispatch(selectionChanged({ curve: 1, pending: 'join' }));
-    store.dispatch(curvePicked(0));
-    expect(store.getState().document.history.now.arms!.map((c) => c.id)).toEqual(['arm-2']);
-    expect(store.getState().selection.curve).toBe(0);
+  const pickArm = (id: string) => ({ type: 'curve', id, node: null }) as const;
+
+  it('a join keeps the held arm picked whichever comes first in the list', () => {
+    for (const [held, hit] of [
+      ['arm-1', 'arm-2'],
+      ['arm-2', 'arm-1'],
+    ] as const) {
+      const store = traceStoreWith([curve('arm-1', 0), curve('arm-2', 0.4)]);
+      store.dispatch(selectionChanged({ pick: pickArm(held), tool: 'join' }));
+      runStructureCommand(store, { type: 'press', pick: pickArm(hit) });
+      expect(store.getState().document.history.now.arms!.map((c) => c.id)).toEqual([held]);
+      expect(store.getState().selection).toMatchObject({ pick: pickArm(held), tool: 'select' });
+    }
   });
 
   it('makes the second curve picked the parent of the held one', () => {
     const store = traceStoreWith([curve('arm-1', 0), curve('arm-2', 0.4)]);
-    store.dispatch(selectionChanged({ curve: 1, pending: 'parent' }));
-    store.dispatch(curvePicked(0));
+    store.dispatch(selectionChanged({ pick: pickArm('arm-2'), tool: 'parent' }));
+    runStructureCommand(store, { type: 'press', pick: pickArm('arm-1') });
     expect(store.getState().document.history.now.arms![1]!.parent).toBe('arm-1');
-    expect(store.getState().selection).toMatchObject({ curve: 1, pending: null });
+    expect(store.getState().selection).toMatchObject({ pick: pickArm('arm-2'), tool: 'select' });
   });
 
   it('survives undoing the arm a join is waiting on, and still saves', async () => {
     const store = await opened();
-    const points = [0, 0.4].map((angle) => ({ angle, radius: 0.5 }));
-    store.dispatch(curveDrawn(points));
-    store.dispatch(curveDrawn(points.map((p) => ({ ...p, angle: p.angle + 1 }))));
-    store.dispatch(selectionChanged({ curve: 1, pending: 'join' }));
-    store.dispatch(undone());
-    expect(store.getState().selection).toMatchObject({ curve: null, pending: null });
+    for (const at of [0, 1]) {
+      runStructureCommand(store, { type: 'tool', tool: 'draw' });
+      for (const angle of [at, at + 0.4]) {
+        const point = { angle, radius: 0.5 };
+        runStructureCommand(store, { type: 'draftPoint', at: point, on: null });
+      }
+      runStructureCommand(store, { type: 'finishDraft' });
+    }
+    store.dispatch(selectionChanged({ pick: pickArm('arm-2'), tool: 'join' }));
+    pressKey(sessionOf(store), 'Undo');
+    expect(store.getState().selection).toMatchObject({ pick: null, tool: 'select' });
     // What a stale selection would have asked for.
-    store.dispatch(selectionChanged({ curve: 1, pending: 'join' }));
-    store.dispatch(curvePicked(0));
+    store.dispatch(selectionChanged({ pick: pickArm('arm-2'), tool: 'join' }));
+    runStructureCommand(store, { type: 'press', pick: pickArm('arm-1') });
     store.dispatch(viewClosed());
     expect(writes()).toEqual(['PUT /api/trace/annotation/m1']);
   });

@@ -31,7 +31,7 @@ const ENGINE_TIMEOUT_MS = 60_000;
 /** The engine handle appears when generation is submitted; its readbacks land later. */
 const BOOT_SETTLE_MS = 4000;
 const WARN_DRIFT_MS = 0.3;
-const FIELD_OFF: Partial<RenderSettings> = { analyticField: false };
+const FIELD_OFF: Partial<RenderSettings> = { model: 'sprites' };
 
 function selectPoses(only: string | undefined): readonly FieldPerfPose[] {
   const poses = FIELD_PERF_POSES.filter(({ name }) => only === undefined || name === only);

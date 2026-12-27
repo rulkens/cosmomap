@@ -1,0 +1,26 @@
+.root {
+  /* Room for the printed key beside a 16 px icon. */
+  --control-height: 36px;
+  display: grid;
+  grid-template-columns: var(--control-height);
+  align-content: start;
+  gap: var(--space-1);
+}
+
+.root hr {
+  inline-size: 100%;
+  margin: var(--space-2) 0;
+  border: none;
+  border-block-start: 1px solid var(--border-divider);
+}
+
+/* A phone, or a low window, is too short for one column. */
+@media (max-width: 700px), (max-height: 790px) {
+  .root {
+    grid-template-columns: repeat(2, var(--control-height));
+  }
+
+  .root hr {
+    grid-column: 1 / -1;
+  }
+}

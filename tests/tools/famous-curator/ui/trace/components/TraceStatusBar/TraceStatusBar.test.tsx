@@ -14,7 +14,9 @@ it('offers both ways out of a file changed elsewhere', () => {
       onReload={onReload}
       done={false}
       savable
-      tool="select"
+      hint=""
+      canFinish={false}
+      keys={[]}
       onDone={vi.fn()}
       onFinish={vi.fn()}
     />,

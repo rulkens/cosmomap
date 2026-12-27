@@ -36,7 +36,14 @@ import type { GpuHandleConstructDeps } from '../../../../../../src/@types/engine
 import type { ToneMap } from '../../../../../../src/@types/rendering/ToneMap';
 
 // A basic tone-map for draws where the exact bytes don't matter.
-const TONE: ToneMap = { exposure: 1, curve: 1, hdrKnee: 0, hdrHeadroom: 0, film: null };
+const TONE: ToneMap = {
+  exposure: 1,
+  curve: 1,
+  hdrKnee: 0,
+  hdrHeadroom: 0,
+  shoulder: 0,
+  film: null,
+};
 
 // SWAP mirrors the swap chain on macOS; HDR the rgba16float buffer.
 const SWAP: GPUTextureFormat = 'bgra8unorm';
@@ -200,6 +207,7 @@ describe('drawComposite', () => {
       ...TONE,
       hdrKnee: 4,
       hdrHeadroom: 0.25,
+      shoulder: 0,
       film: { grade, seed: 7 },
     });
 
@@ -234,6 +242,14 @@ describe('drawComposite', () => {
     );
     expect(destroys).toHaveLength(1);
     expect(destroys[0]).toHaveBeenCalled();
+  });
+
+  it('turns the dither off for a float target, the HDR canvas', async () => {
+    const device = fakeGpuDevice();
+    await make(device, 'replace', HDR, false);
+    expect(
+      pipelineLabelled(device, `compositor-pipeline-replace:${HDR}:plain`).fragment!.constants,
+    ).toEqual({ DITHER: 0 });
   });
 });
 

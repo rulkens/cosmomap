@@ -18,7 +18,7 @@ const INERT_DUST: FieldDust = {
   // `carve: 0` is the mandatory identity (dustMap.wesl branches out); the
   // other two lanes are then unread.
   carve: { carve: 0, sharpness: 0.5, stretch: 1 },
-  slices: { t1: 0, t2: 0, t3: 0 },
+  slices: { t1: 0, t2: 0, t3: 0, planeShare: 0 },
   mapHeightPx: 0,
   detail: 0,
 };
@@ -81,7 +81,7 @@ export function fieldHeaderValues(input: FieldHeaderInput): FieldHeaderValues {
       dust.noise.cloudOffset,
       dust.noise.contrastExp,
     ],
-    dustSlices: [dust.slices.t1, dust.slices.t2, dust.slices.t3, 0],
+    dustSlices: [dust.slices.t1, dust.slices.t2, dust.slices.t3, dust.slices.planeShare],
     // Named lane by lane, NOT iterated over `debugViews`: a loop would hang the GPU layout on
     // JS object key order.
     debugView: [debugViews.dust, debugViews.ismMap, debugViews.orientation, galaxyWeight],
@@ -91,13 +91,8 @@ export function fieldHeaderValues(input: FieldHeaderInput): FieldHeaderValues {
       ismMapChannels.activityWeight,
       ismMapChannels.dustWeight,
     ],
-    // .yzw are ismMapPresent.wesl's seeding view.
-    bubbleView: [
-      debugViews.bubble,
-      ismMapSeeding.weight,
-      ismMapSeeding.cap,
-      ismMapSeeding.globalMean,
-    ],
+    // ismMapPresent.wesl's seeding view; .x is unused.
+    seedingView: [0, ismMapSeeding.weight, ismMapSeeding.cap, ismMapSeeding.globalMean],
     // .yzw are the HII tier's lanes.
     dustDetail: [
       dust.detail,
@@ -123,5 +118,6 @@ export function fieldHeaderValues(input: FieldHeaderInput): FieldHeaderValues {
       input.armCloudRange?.start ?? 0,
       input.armCloudRange?.end ?? 0,
     ],
+    colourStrength: input.colourStrength ?? 1,
   };
 }

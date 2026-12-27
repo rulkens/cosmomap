@@ -33,6 +33,10 @@ const EDGE: f32 = 0.0183156; // exp(-4)
 // A dot deposits I_peak * rPx^2 * K_GAUSS of screen luminance.
 const K_GAUSS: f32 = 0.7268;
 
+// starGlowProfile's full width at half maximum over its rim radius,
+// sqrt(ln(2 / (1 + EDGE))), for a caller that sizes a dot by its visible width.
+const STAR_GLOW_FWHM: f32 = 0.8216;
+
 // The glow both fragment stages paint: the Gaussian shifted down by EDGE and
 // rescaled, so it reaches exactly 0 at the rim (no hard-edged disc on saturated
 // peaks) with g(0) = 1. Changing its shape means re-deriving K_GAUSS.

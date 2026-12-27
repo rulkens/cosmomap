@@ -8,10 +8,11 @@ import { createMilkyWayCloudRenderer } from './cloud/render/milkyWayCloudRendere
 import { MILKY_WAY_ENTRY } from './sources/milky-way';
 import { createExtinctedUpsampleRenderer } from '../../services/gpu/renderers/upsample/render/extinctedUpsampleRenderer';
 import { createAdditiveUpsampleRenderer } from '../../services/gpu/renderers/upsample/render/additiveUpsampleRenderer';
-import { createFieldRig } from './field/stages/utils/createFieldRig';
-import { createFieldState } from './field/stages/utils/createFieldState';
-import { createFieldModelSlot } from './field/model/utils/createFieldModelSlot';
+import { createGalaxyFieldHost } from './field/host/utils/createGalaxyFieldHost';
 import { milkyWayFieldHostTuningFor } from './field/host/utils/milkyWayFieldHostTuningFor';
+import { loadMilkyWayDocument } from './field/host/utils/loadMilkyWayDocument';
+import { milkyWayPresetInverseModel } from './field/host/utils/milkyWayPresetInverseModel';
+import { milkyWayInverseModelCached } from './cloud/render/milkyWayInverseModelCached';
 import { DUST_MAP_FORMAT } from './field/host/data/dustMapFormat';
 
 /**
@@ -34,11 +35,13 @@ export async function create(deps: LayerCoreDeps): Promise<MilkyWayRuntime> {
   const upsampleRenderer = createAdditiveUpsampleRenderer(deps.ctx.device, {
     targetFormat: HDR_TARGET_FORMAT,
   });
-  const field = createFieldRig(deps.ctx.device, {
-    hdrFormat: HDR_TARGET_FORMAT,
-    dustMapFormat: DUST_MAP_FORMAT,
-  });
-  const fieldTuningFor = milkyWayFieldHostTuningFor();
+  const fieldHost = createGalaxyFieldHost(
+    deps.ctx.device,
+    { hdrFormat: HDR_TARGET_FORMAT, dustMapFormat: DUST_MAP_FORMAT },
+    deps.requestRender,
+  );
+  const preset = import.meta.env.DEV ? await loadMilkyWayDocument() : null;
+  const fieldTuningFor = milkyWayFieldHostTuningFor(preset);
   return {
     pickCode,
     pickRenderer,
@@ -48,10 +51,9 @@ export async function create(deps: LayerCoreDeps): Promise<MilkyWayRuntime> {
     cloudRenderer,
     extinctedUpsampleRenderer,
     upsampleRenderer,
-    field,
-    fieldState: createFieldState(field.ism, deps.requestRender),
-    fieldModelSlot: createFieldModelSlot(deps.requestRender),
+    fieldHost,
     fieldTuningFor,
+    fieldInverseModel: preset ? milkyWayPresetInverseModel() : milkyWayInverseModelCached(),
     requestRender: deps.requestRender,
   };
 }

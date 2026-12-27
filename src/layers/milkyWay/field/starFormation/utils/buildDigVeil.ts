@@ -80,7 +80,7 @@ function buildArmProximityEnvelope(
   geometry: GalaxyDescription,
   tuning: GalaxyFieldTuning,
 ): (radius: number, angle: number) => number {
-  const arms = geometry.arms;
+  const arms = geometry.structureSource.pattern.arms;
   if (arms.length === 0) return () => 0;
   const ageWeights = arms.map((arm) => armAgeWeight(arm));
   const maxAgeWeight = Math.max(...ageWeights);
@@ -92,7 +92,7 @@ function buildArmProximityEnvelope(
 
   function refresh(radius: number): void {
     cachedRadius = radius;
-    const logR = Math.log(radius / geometry.armStartRadius);
+    const logR = Math.log(radius / geometry.structureSource.pattern.armStartRadius);
     const sigma = armCrossSigma(radius, geometry, tuning);
     invSigma = sigma > 0 ? 1 / sigma : 0;
     for (let i = 0; i < arms.length; i++) {

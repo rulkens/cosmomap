@@ -79,8 +79,9 @@ export function deriveArmSpurs(
   tuning: GalaxyArmSpurTuning,
   rng: () => number,
 ): readonly GalaxyFieldArmRecord[] {
+  const { pattern } = geometry.structureSource;
   const logStart = arm.spanStartLogR;
-  const logEnd = Math.log(arm.fadeRadius / geometry.armStartRadius);
+  const logEnd = Math.log(arm.fadeRadius / pattern.armStartRadius);
   if (!(logEnd > logStart)) return [];
 
   const step = (logEnd - logStart) / SPUR_WALK_STEPS;
@@ -90,12 +91,12 @@ export function deriveArmSpurs(
 
   const spurs: GalaxyFieldArmRecord[] = [];
   let arcSinceRoot = 0;
-  let nextTarget = jitteredSpacing(geometry.armStartRadius * Math.exp(logStart));
+  let nextTarget = jitteredSpacing(pattern.armStartRadius * Math.exp(logStart));
   let prevPoint = armRidgeCurvePoint(logStart, geometry, arm);
 
   for (let i = 1; i <= SPUR_WALK_STEPS; i++) {
     const logR = logStart + step * i;
-    const radius = geometry.armStartRadius * Math.exp(logR);
+    const radius = pattern.armStartRadius * Math.exp(logR);
     const point = armRidgeCurvePoint(logR, geometry, arm);
     arcSinceRoot += distance3(prevPoint, point);
     prevPoint = point;

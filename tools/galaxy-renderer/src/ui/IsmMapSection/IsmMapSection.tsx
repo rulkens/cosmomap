@@ -13,12 +13,17 @@ import type { GalaxyIsmMapGeneratorKind } from '../../../../../src/layers/milkyW
 import type { GalaxyIsmMapParams } from '../../../../../src/layers/milkyWay/field/ismMap/@types/GalaxyIsmMapParams';
 import type { OrientationDiagnostics } from '../../../@types/engine/OrientationDiagnostics';
 import { useAppDispatch, useAppSelector } from '../../state/hooks';
-import { fieldTuningPatched } from '../../state/slices/fieldTuningSlice';
+import { fieldTuningPatched } from '../../state/slices/documentSlice';
 import { sectionToggled } from '../../state/slices/uiSlice';
-import CollapsibleSection from '../../../../../src/components/common/CollapsibleSection/CollapsibleSection';
-import ParamSlider from '../../../../../packages/shared/src/components/common/ParamSlider/ParamSlider';
-import SliderGroup from '../../../../../src/components/common/SliderGroup/SliderGroup';
-import styles from './IsmMapSection.module.css';
+import PanelSection from '../PanelSection/PanelSection';
+import Select from '../../../../../src/components/common/Select/Select';
+import PanelRow from '../PanelRow/PanelRow';
+import Readout from '../Readout/Readout';
+import PanelSlider from '../PanelSlider/PanelSlider';
+import PanelGroup from '../PanelGroup/PanelGroup';
+import { useRestore } from '../../state/useRestore';
+import CloudMapIcon from '../../../../../packages/shared/src/components/icons/CloudMapIcon/CloudMapIcon';
+import FluidIcon from '../../../../../packages/shared/src/components/icons/FluidIcon/FluidIcon';
 
 type FluidSliderKey = keyof GalaxyIsmMapFluidParams;
 
@@ -41,7 +46,7 @@ type FluidSliderGroupSpec = {
 
 const roundedSteps = (v: number): string => String(Math.round(v));
 
-// Mirrors the FLUID panel's own six `SliderGroup` clusters — one entry here
+// Mirrors the FLUID panel's own six `PanelGroup` clusters — one entry here
 // per cluster, in on-screen order.
 const FLUID_SLIDER_GROUPS: readonly FluidSliderGroupSpec[] = [
   {
@@ -267,6 +272,12 @@ const FLUID_SLIDER_GROUPS: readonly FluidSliderGroupSpec[] = [
   },
 ];
 
+const GENERATORS: readonly GalaxyIsmMapGeneratorKind[] = ['none', 'fluid'];
+const GENERATOR_LABELS: Readonly<Record<GalaxyIsmMapGeneratorKind, string>> = {
+  none: 'No simulation',
+  fluid: 'Fluid (advection)',
+};
+
 export type IsmMapSectionProps = {
   /** Null until the engine's first report — see `OrientationDiagnostics`'s own doc. */
   readonly diagnostics: OrientationDiagnostics | null;
@@ -274,8 +285,8 @@ export type IsmMapSectionProps = {
 
 function IsmMapSection({ diagnostics }: IsmMapSectionProps): ReactNode {
   const dispatch = useAppDispatch();
-  const ismMap = useAppSelector((state) => state.fieldTuning.ismMap);
-  const fluid = useAppSelector((state) => state.fieldTuning.ismMapFluid);
+  const ismMap = useAppSelector((state) => state.document.look.field.tuning.ismMap);
+  const fluid = useAppSelector((state) => state.document.look.field.tuning.ismMapFluid);
   const open = useAppSelector((state) => state.ui.openSections.ismMap);
   const fluidOpen = useAppSelector((state) => state.ui.openSections.ismMapFluid);
 
@@ -287,7 +298,7 @@ function IsmMapSection({ diagnostics }: IsmMapSectionProps): ReactNode {
   };
 
   const renderFluidSlider = (spec: FluidSliderSpec): ReactNode => (
-    <ParamSlider
+    <PanelSlider
       key={spec.key}
       label={spec.label}
       value={fluid[spec.key]}
@@ -296,70 +307,73 @@ function IsmMapSection({ diagnostics }: IsmMapSectionProps): ReactNode {
       step={spec.step}
       format={spec.format}
       onChange={(v) => patchFluid({ [spec.key]: spec.round ? Math.round(v) : v })}
-      path={`fieldTuning.ismMapFluid.${spec.key}`}
+      path={`document.look.field.tuning.ismMapFluid.${spec.key}`}
       info={spec.info}
     />
   );
 
+  const restoreGenerator = useRestore(['document.look.field.tuning.ismMap.generator']);
+  const onReset = useRestore([
+    'document.look.field.tuning.ismMap',
+    'document.look.field.tuning.ismMapFluid',
+  ]);
+
+  const resetFluid = useRestore(['document.look.field.tuning.ismMapFluid']);
+
   return (
-    <CollapsibleSection
+    <PanelSection
       title="INTERSTELLAR MEDIUM (ISM)"
+      icon={<CloudMapIcon size={14} />}
+      onReset={onReset}
       open={open}
       onToggle={() => dispatch(sectionToggled('ismMap'))}
       copyPayload={{ fieldTuning: { ismMap } }}
     >
-      <div className={styles.root}>
-        <label className={styles.toggleRow}>
-          <span>Generator</span>
-          <select
-            className={styles.select}
-            value={ismMap.generator}
-            onChange={(e) =>
-              patchIsmMap({ generator: e.target.value as GalaxyIsmMapGeneratorKind })
-            }
-          >
-            <option value="none">No simulation</option>
-            <option value="fluid">Fluid (advection)</option>
-          </select>
-        </label>
-        {ismMap.generator !== 'none' && (
-          <div className={styles.readout}>
-            <div className={styles.readoutHeader}>orientation coupling · live</div>
-            <div className={styles.row}>
-              <span className={styles.slot}>readback landed</span>
-              <span className={styles.value}>
-                {diagnostics ? `yes (gen ${diagnostics.generation})` : '—'}
-              </span>
-            </div>
-            <div className={styles.row}>
-              <span className={styles.slot}>coherence mean / max</span>
-              <span className={styles.value}>
-                {diagnostics
-                  ? `${diagnostics.meanCoherence.toFixed(3)} / ${diagnostics.maxCoherence.toFixed(3)}`
-                  : '—'}
-              </span>
-            </div>
-          </div>
-        )}
-      </div>
+      <PanelRow
+        label="Generator"
+        info="What makes the dust map the field is drawn over."
+        onReset={restoreGenerator}
+      >
+        <Select
+          aria-label="Generator"
+          value={ismMap.generator}
+          options={GENERATORS}
+          labels={GENERATOR_LABELS}
+          onChange={(generator) => patchIsmMap({ generator })}
+        />
+      </PanelRow>
+      {ismMap.generator !== 'none' && (
+        <Readout
+          title="Orientation coupling · live"
+          rows={[
+            ['readback landed', diagnostics ? `yes (gen ${diagnostics.generation})` : '—'],
+            [
+              'coherence mean / max',
+              diagnostics
+                ? `${diagnostics.meanCoherence.toFixed(3)} / ${diagnostics.maxCoherence.toFixed(3)}`
+                : '—',
+            ],
+          ]}
+        />
+      )}
       {ismMap.generator === 'fluid' && (
-        <CollapsibleSection
+        <PanelSection
           title="FLUID"
+          icon={<FluidIcon size={14} />}
+          onReset={resetFluid}
           open={fluidOpen}
           onToggle={() => dispatch(sectionToggled('ismMapFluid'))}
           copyPayload={{ fieldTuning: { ismMapFluid: fluid } }}
           variant="nested"
         >
-          <div className={styles.root}>
-            {FLUID_SLIDER_GROUPS.map((group) => (
-              <SliderGroup key={group.title} title={group.title}>
-                {group.sliders.map(renderFluidSlider)}
-              </SliderGroup>
-            ))}
-          </div>
-        </CollapsibleSection>
+          {FLUID_SLIDER_GROUPS.map((group) => (
+            <PanelGroup key={group.title} title={group.title}>
+              {group.sliders.map(renderFluidSlider)}
+            </PanelGroup>
+          ))}
+        </PanelSection>
       )}
-    </CollapsibleSection>
+    </PanelSection>
   );
 }
 

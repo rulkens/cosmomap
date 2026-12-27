@@ -19,21 +19,16 @@ createRafLoop.ts        the rAF driver
 
 sprites/   encodeStarPass, encodeTransmittanceDust, packCloudUniforms,
            toMilkyWayCloudTuning, generateGalaxy
-field/     createArmRidgeDebugSample — the one field-tier module still local
-           to the tool; the pipelines, packers and encode passes it debugs
-           moved to src/layers/milkyWay/field/render/
-ismMap/     createIsmMapDustCdfScanDebugSample, orientationCoherenceStats —
-           diagnostic paths the matcher/probe drive; the generator and its
-           placement/orientation chain moved to
-           src/layers/milkyWay/field/ismMap/, its readbacks and decoders to
+ismMap/    orientationCoherenceStats; the generator and its placement/orientation
+           chain are in src/layers/milkyWay/field/ismMap/, its decoders in
            src/layers/milkyWay/field/host/
 
-model/     createGalaxyModel — what a galaxy IS: the v1 sprites, bubbles and
+model/     createGalaxyModel — what a galaxy IS: the v1 sprites and
            readback diagnostics, plus what the field host is tuned from
 frame/     deriveFrameView, fieldHostRender + the pure per-frame arithmetic
-post/      toBloomPassInputs (feeds the app's encodeBloom), packGradeUniforms, gradeIsActive
-gpu/       createGalaxyRenderTargets, readTextureChannelSum — the field/ISM
-           render targets stay HERE, tool-owned
+post/      toBloomPassInputs (feeds the app's encodeBloom), the tool-only grade
+gpu/       createGalaxyRenderTargets — the field/ISM render targets stay HERE,
+           tool-owned
 camera/    orbit input
 timing/    the frame median + the per-pass GPU spans (`timingSlots.ts`)
 probe/     the headless readback paths the matcher drives

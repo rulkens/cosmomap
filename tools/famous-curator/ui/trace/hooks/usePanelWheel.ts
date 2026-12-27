@@ -6,22 +6,19 @@ import { wheelWidthFactor } from '../../../../../src/utils/input/wheelWidthFacto
 export function usePanelWheel(
   svg: RefObject<SVGSVGElement | null>,
   zoomAt: (clientX: number, clientY: number, deltaY: number) => void,
-  onWidthScroll: (curve: number, node: number, factor: number) => void,
+  onWidthScroll: (node: number, factor: number) => void,
   onWidthScrollEnd: () => void,
 ): void {
   useEffect(() => {
     const node = svg.current!;
-    const gesture = createWheelGesture<{ curve: number; node: number }>(onWidthScrollEnd);
+    const gesture = createWheelGesture<number>(onWidthScrollEnd);
     // Not React's `onWheel`, which is passive and cannot stop the page scrolling.
     const onWheel = (e: WheelEvent): void => {
       e.preventDefault();
       const point = (e.target as Element).closest<SVGElement>('[data-point]');
-      const under = point
-        ? { curve: Number(point.dataset.curveIndex), node: Number(point.dataset.point) }
-        : null;
-      const held = gesture.step(e.ctrlKey, under);
-      if (held) {
-        onWidthScroll(held.curve, held.node, wheelWidthFactor(e.deltaY, e.deltaMode));
+      const held = gesture.step(e.ctrlKey, point ? Number(point.dataset.point) : null);
+      if (held !== null) {
+        onWidthScroll(held, wheelWidthFactor(e.deltaY, e.deltaMode));
         return;
       }
       zoomAt(e.clientX, e.clientY, e.deltaY);

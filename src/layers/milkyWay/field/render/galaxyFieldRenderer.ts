@@ -17,7 +17,8 @@ import { hiiYoungPipeline } from './pipelines/hiiYoungPipeline';
 /**
  * galaxyFieldRenderer: the v2 analytic field's draw as a value. Allocates only the five small
  * header uniforms and two one-record component buffers; the bigger memory lives with the ISM
- * and volume renderers and is filled by jobs when the field first shows.
+ * and volume renderers and is filled by jobs when the field first shows. What only Map draws
+ * with is `createMapDrawRenderer`'s: boot neither allocates nor compiles it.
  */
 export function createGalaxyFieldRenderer(
   device: GPUDevice,
@@ -29,9 +30,9 @@ export function createGalaxyFieldRenderer(
     rendererDef({
       label: 'galaxyField',
       pipelines: {
-        fieldSplat: fieldSplatPipeline(hdrFormat),
+        fieldSplat: fieldSplatPipeline({ hdrFormat, mapLanes: false }),
         hiiYoung: hiiYoungPipeline(hdrFormat),
-        hiiErosion: hiiErosionPipeline(hdrFormat),
+        hiiErosion: hiiErosionPipeline({ hdrFormat, mapLanes: false }),
         hiiExtras: hiiExtrasPipeline(hdrFormat),
         dustMap: dustMapPipeline(dustMapFormat),
         dustTransmit: dustTransmitPipeline(dustMapFormat),

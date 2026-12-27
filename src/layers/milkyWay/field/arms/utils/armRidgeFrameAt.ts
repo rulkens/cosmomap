@@ -4,13 +4,17 @@ import { warpSurfaceFrame } from '../../mixture/utils/warpSurfaceFrame';
 import type { GalaxyFieldArmRecord } from '../../../../../@types/galaxy/GalaxyFieldArmRecord';
 import type { GalaxyDescription } from '../../../../../@types/galaxy/GalaxyDescription';
 import type { Vec3 } from '../../../../../../packages/shared/src/@types/math/Vec3';
-import type { ArmRidgeFrame } from '../@types/ArmRidgeFrame';
+import type { GalaxyCurveFrame } from '../../structure/@types/GalaxyCurveFrame';
 import { armRidgeAngle } from './armRidgeAngle';
 import { armRidgeCurvePoint } from './armRidgeCurvePoint';
 
 /** The arm's true warped centre at a given radius — see `armRidgeCurvePoint`. */
 function armCurvePos(radius: number, geometry: GalaxyDescription, arm: GalaxyFieldArmRecord): Vec3 {
-  return armRidgeCurvePoint(Math.log(radius / geometry.armStartRadius), geometry, arm);
+  return armRidgeCurvePoint(
+    Math.log(radius / geometry.structureSource.pattern.armStartRadius),
+    geometry,
+    arm,
+  );
 }
 
 /**
@@ -24,8 +28,8 @@ export function armRidgeFrameAt(
   logR: number,
   geometry: GalaxyDescription,
   arm: GalaxyFieldArmRecord,
-): ArmRidgeFrame {
-  const radius = geometry.armStartRadius * Math.exp(logR);
+): GalaxyCurveFrame {
+  const radius = geometry.structureSource.pattern.armStartRadius * Math.exp(logR);
   const angle = armRidgeAngle(logR, geometry, arm);
   const point = armRidgeCurvePoint(logR, geometry, arm);
   const ahead = armCurvePos(radius * 1.01, geometry, arm);

@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import type { GalaxyCurveNode } from '../../../../../../src/@types/galaxy/GalaxyCurveNode';
-import type { TraceMark } from '../../../../../@types/galaxyStructure/TraceMark';
+import type { DiscMark } from '../../../../../../src/@types/galaxy/edit/DiscMark';
 import type { PanelFrame } from '../../../../@types/trace/PanelFrame';
 import { usePanelPointer } from '../../hooks/usePanelPointer';
 import { usePanelView } from '../../hooks/usePanelView';
@@ -24,16 +24,16 @@ export type TracePanelProps = {
   /** Changes when the content does, to drop the zoom. */
   readonly resetKey: string;
   readonly children: (px: number) => ReactNode;
-  /** Takes the pointer's place, its release and the end of a width scroll. */
+  /** Takes the pointer's place and release, a press near the line and a width scroll's end. */
   readonly drag: ReturnType<typeof createTraceDrag>;
-  readonly onClickAt: (at: TraceMark) => void;
+  /** A press that did not pan, and the curve under it. */
+  readonly onClickAt: (at: DiscMark, on: string | null) => void;
   /** Draws the picture alone. */
   readonly hidden: boolean;
   /** The selected line, when a press on it would add a point. */
   readonly line: readonly GalaxyCurveNode[] | null;
-  readonly onInsert: (at: number) => void;
   /** A wheel step over a point of the selected curve. */
-  readonly onWidthScroll: (curve: number, node: number, factor: number) => void;
+  readonly onWidthScroll: (node: number, factor: number) => void;
 };
 
 function TracePanel(props: TracePanelProps): ReactNode {

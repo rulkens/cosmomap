@@ -7,9 +7,12 @@ export function fieldMixtureInputOf(tuning: FieldHostTuning): GalaxyFieldMixture
     geometry: tuning.geometry,
     fieldTuning: tuning.field,
     seed: tuning.seed,
+    galaxy: tuning.galaxy,
+    mapLook: tuning.mapLook,
     extras: tuning.extras,
     sigmaDerivTexels: tuning.render.orientationSigmaDerivTexels,
     sigmaIntegTexels: tuning.render.orientationSigmaIntegTexels,
     orientationViewWanted: tuning.render.debugViews.orientation > 0,
+    model: tuning.model,
   };
 }

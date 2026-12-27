@@ -15,9 +15,9 @@ import { FIELD_CALIBRATION } from '../../../../src/layers/milkyWay/field/data/fi
 /**
  * the tool's boot compositing knobs. Every knob the
  * app also has is seeded from the app's OWN default constant, never a
- * hand-copied number, so a look tuned here transfers. The three tool-only
- * knobs (`saturation`, `vignette`, `gammaEncode`) default to IDENTITY, where
- * the engine skips the `grade/` trailer. `starIntensity` seeds from the
+ * hand-copied number, so a look tuned here transfers. The tool-only grade
+ * knobs default to IDENTITY, where the engine skips their passes, except
+ * `whiteBalanceK`, which is on. `starIntensity` seeds from the
  * Milky Way tuning's `exposure` (the star sprite's emission factor), NOT
  * `DEFAULT_EXPOSURE` (the post-chain multiplier). The fade block is the one
  * deliberate break from app parity.
@@ -26,7 +26,12 @@ export const DEFAULT_RENDER_SETTINGS: RenderSettings = {
   exposure: DEFAULT_EXPOSURE,
   bloom: DEFAULT_BLOOM_STRENGTH,
   bloomThreshold: DEFAULT_BLOOM_THRESHOLD,
+  // Measured 2026-12-25: at it the average of m51, m109, m81 and ngc1300 is white. Re-measure if
+  // the tone curve or the map's light colours change.
+  whiteBalanceK: 5300,
+  tint: 0,
   saturation: 1,
+  contrast: 1,
   vignette: 0,
   gammaEncode: false,
   tonemap: DEFAULT_TONE_MAP_CURVE,
@@ -50,16 +55,17 @@ export const DEFAULT_RENDER_SETTINGS: RenderSettings = {
   starGrainFeatureScaleFar: FIELD_CALIBRATION.render.starGrainFeatureScaleFar,
   starGrainWarpAmp: FIELD_CALIBRATION.render.starGrainWarpAmp,
   cutFloor: FIELD_CALIBRATION.render.cutFloor,
+  dustWindow: true,
+  dustShapeSize: FIELD_CALIBRATION.render.dustShapeSize,
+  dustWindowSize: FIELD_CALIBRATION.render.dustWindowSize,
+  dustSharpen: true,
   youngDiscFadeGone: FIELD_CALIBRATION.render.youngDiscFadeGone,
   youngDiscFadeFull: FIELD_CALIBRATION.render.youngDiscFadeFull,
   orientationSigmaDerivTexels: FIELD_CALIBRATION.render.orientationSigmaDerivTexels,
   orientationSigmaIntegTexels: FIELD_CALIBRATION.render.orientationSigmaIntegTexels,
   analyticExposure: FIELD_CALIBRATION.exposure,
-  // The legacy star bag is OFF at boot: an unattenuated sprite field in front
-  // of the dust map misreads what the dust is doing. Gates the STAR draws
-  // only; the legacy sprite DUST is `legacyDustEnabled` below.
-  spriteField: false,
-  analyticField: true,
+  colourStrength: FIELD_CALIBRATION.render.colourStrength,
+  model: 'map',
   // 0 at boot: the JWST view crossfades in a debug presentation of the dust
   // map, which is not the default look.
   dustViewIntensity: 0,
@@ -75,11 +81,6 @@ export const DEFAULT_RENDER_SETTINGS: RenderSettings = {
   // 0, unlike the raw-channel weights above: a composite overlay's identity
   // is dark (`RenderSettings.ismMapSeedingViewWeight`).
   ismMapSeedingViewWeight: 0,
-  // Also the pass gate: the placement rebuild only runs while this is above 0
-  // (createGalaxyModel.ts's rebuildBubblePlacements).
-  bubbleViewIntensity: 0,
-  legacyDustEnabled: false,
-  dustCloudEnabled: true,
   // ON at boot, which costs nothing: at the boot camera both bands read 1. A
   // fade that had to be switched on would leave the tool tuning a regime the
   // app never shows.

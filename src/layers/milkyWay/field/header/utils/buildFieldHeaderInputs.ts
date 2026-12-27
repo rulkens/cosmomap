@@ -79,6 +79,7 @@ export function buildFieldHeaderInputs(deps: FieldHeaderInputsDeps): FieldHeader
     // ismMapPresent.wesl binds ONLY this header (createIsmMapOutput.ts's
     // presentBindGroup).
     ismMapSeeding: render.ismMapSeeding,
+    colourStrength: render.colourStrength,
     // Real only on THIS header: arm/spur cloud components exist only in
     // fieldComps, never hiiComps.
     armCloudRange: model.armCloudReservation
@@ -129,6 +130,7 @@ export function buildFieldHeaderInputs(deps: FieldHeaderInputsDeps): FieldHeader
     },
     starGrainFeatureScale,
     starGrainWarpAmp: render.starGrainWarpAmp,
+    colourStrength: render.colourStrength,
     cutFloor: frame.cutFloor,
     debugViews,
     galaxyWeight,

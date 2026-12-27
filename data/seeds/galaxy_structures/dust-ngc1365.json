@@ -1,0 +1,77 @@
+{
+  "version": 3,
+  "id": "dust-ngc1365",
+  "disc": {
+    "sourceWidth": 1000,
+    "sourceHeight": 1000,
+    "centerPx": [499.5, 499.5],
+    "radiusPx": 500,
+    "paDeg": 0,
+    "axisRatio": 1
+  },
+  "alignment": { "rotationDeg": 0, "scale": 1 },
+  "tracer": null,
+  "arms": [
+    {
+      "kind": "arm",
+      "parent": null,
+      "significance": 1,
+      "nodes": [
+        { "angle": 5.09636, "radius": 0.62, "width": 0.08397, "contrast": 4.15796, "unsure": true },
+        { "angle": 4.94409, "radius": 0.71224, "width": 0.11226, "contrast": 5.52472, "unsure": true },
+        { "angle": 4.62496, "radius": 0.75424, "width": 0.11957, "contrast": 1.08798 },
+        { "angle": 4.21965, "radius": 0.75715, "width": 0.12059, "contrast": 1.99892, "unsure": true },
+        { "angle": 4.04916, "radius": 0.75, "width": 0.13937, "contrast": 4.04518, "unsure": true }
+      ],
+      "id": "arm-1",
+      "look": null
+    },
+    {
+      "kind": "arm",
+      "parent": null,
+      "significance": 1,
+      "nodes": [
+        { "angle": 0.95993, "radius": 0.795, "width": 0.10271, "contrast": -0.44729, "unsure": true },
+        { "angle": 1.13465, "radius": 0.84837, "width": 0.09694, "contrast": 1.06476 },
+        { "angle": 1.51067, "radius": 0.93155, "width": 0.09943, "contrast": 5.55564, "unsure": true },
+        { "angle": 1.55063, "radius": 0.92874, "width": 0.09995, "contrast": 5.50348, "unsure": true },
+        { "angle": 1.6653, "radius": 0.87065, "width": 0.10952, "contrast": 2.96932, "unsure": true },
+        { "angle": 1.78024, "radius": 0.81, "width": 0.11956, "contrast": 0.43515, "unsure": true }
+      ],
+      "id": "arm-2",
+      "look": null
+    },
+    {
+      "kind": "filament",
+      "parent": null,
+      "significance": 1,
+      "nodes": [
+        { "angle": 2.61799, "radius": 0.12, "width": 0.02263, "contrast": 2.85992, "unsure": true },
+        { "angle": 2.42915, "radius": 0.20661, "width": 0.02723, "contrast": 24.52702, "unsure": true },
+        { "angle": 2.15075, "radius": 0.37142, "width": 0.02941, "contrast": 9.59856, "unsure": true },
+        { "angle": 1.97214, "radius": 0.54999, "width": 0.02941, "contrast": 4.25803, "unsure": true },
+        { "angle": 1.88496, "radius": 0.65, "width": 0.03001, "contrast": 3.02402, "unsure": true }
+      ],
+      "id": "filament-1",
+      "look": null
+    },
+    {
+      "kind": "filament",
+      "parent": null,
+      "significance": 1,
+      "nodes": [
+        { "angle": 5.75959, "radius": 0.12, "width": 0.03193, "contrast": 2.93979, "unsure": true },
+        { "angle": 5.58422, "radius": 0.17329, "width": 0.03071, "contrast": 3.33904, "unsure": true },
+        { "angle": 5.25594, "radius": 0.38249, "width": 0.0228, "contrast": 4.89779, "unsure": true },
+        { "angle": 5.14865, "radius": 0.52499, "width": 0.02286, "contrast": 4.28608, "unsure": true },
+        { "angle": 5.09636, "radius": 0.6, "width": 0.02394, "contrast": 5.03126, "unsure": true }
+      ],
+      "id": "filament-2",
+      "look": null
+    }
+  ],
+  "centre": [
+    { "a": 0.13, "b": 0.09, "angle": -0.95993 },
+    { "a": 0.66, "b": 0.17, "angle": 1.93732 }
+  ]
+}

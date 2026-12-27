@@ -34,15 +34,15 @@ import { ISM_MAP_RINGS } from '../../../../../../src/layers/milkyWay/field/ismMa
 function referenceForcing(geometry: GalaxyDescription, tuning: GalaxyFieldTuning): Float32Array {
   const { rMin, rMax } = ismMapGridRadius(geometry);
   const out = new Float32Array(ISM_MAP_AZ * ISM_MAP_RINGS);
-  if (geometry.numArms <= 0) return out;
+  if (geometry.structureSource.pattern.numArms <= 0) return out;
 
   for (let ring = 0; ring < ISM_MAP_RINGS; ring++) {
     const r = ismMapRingRadius(ring, ISM_MAP_RINGS, rMin, rMax);
-    if (r <= geometry.armStartRadius) continue;
-    const logR = Math.log(r / geometry.armStartRadius);
+    if (r <= geometry.structureSource.pattern.armStartRadius) continue;
+    const logR = Math.log(r / geometry.structureSource.pattern.armStartRadius);
     const sigmaAcross = Math.max(armCrossSigma(r, geometry, tuning), 1e-4);
 
-    for (const arm of geometry.arms) {
+    for (const arm of geometry.structureSource.pattern.arms) {
       const envelope = armFadeEnvelope(r, geometry, arm);
       if (envelope <= 0) continue;
       const point = armRidgeCurvePoint(logR, geometry, arm);
@@ -177,7 +177,8 @@ describe('buildGalaxyIsmMapArmForcing — arm spur coupling (arms.spurs.gasWeigh
     // parent arm's (deriveArmSpurs.ts's continuity invariant) — raising
     // gasWeight must strictly raise the forcing there.
     const spur = spurArms[0]!;
-    const rootRadius = geometry.armStartRadius * Math.exp(spur.spanStartLogR);
+    const rootRadius =
+      geometry.structureSource.pattern.armStartRadius * Math.exp(spur.spanStartLogR);
     const rootAngle = armRidgeAngle(spur.spanStartLogR, geometry, spur);
     const rootRing = ismMapRingIndexForRadius(rootRadius, ISM_MAP_RINGS, rMin, rMax);
     const rootAz =
@@ -189,7 +190,9 @@ describe('buildGalaxyIsmMapArmForcing — arm spur coupling (arms.spurs.gasWeigh
     // gate this coupling depends on) — an entire ring there must be
     // byte-identical whether gasWeight is 0 or 1, regardless of azimuth.
     const minSpurStartRadius = Math.min(
-      ...spurArms.map((s) => geometry.armStartRadius * Math.exp(s.spanStartLogR)),
+      ...spurArms.map(
+        (s) => geometry.structureSource.pattern.armStartRadius * Math.exp(s.spanStartLogR),
+      ),
     );
     const belowRing = ismMapRingIndexForRadius(
       minSpurStartRadius * 0.99,

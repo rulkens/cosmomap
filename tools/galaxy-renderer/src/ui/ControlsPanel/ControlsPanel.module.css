@@ -2,6 +2,11 @@
    strength, edge colour) — see ComparePanel.module.css's `.root` for why
    this reproduces the look rather than adopting `Panel` itself. */
 .root {
+  --control-height: var(--space-12);
+  /* The three vertical distances: between rows, between groups, between sections. */
+  --row-gap: var(--space-3);
+  --group-gap: var(--space-8);
+  --section-gap: var(--space-12);
   position: absolute;
   top: 0;
   right: 0;
@@ -18,60 +23,56 @@
 
 .scroll {
   flex: 1;
-  overflow-y: auto;
-  padding: 22px 22px 40px;
-}
-
-.randomizeButton {
-  composes: blockButton from '../../../../../packages/shared/src/components/common/shared.module.css';
-  margin-bottom: 16px;
-}
-
-.newSeedButton {
-  composes: blockButton from '../../../../../packages/shared/src/components/common/shared.module.css';
-  margin-top: 4px;
-}
-
-.toneWrap {
-  margin-top: 2px;
-  margin-bottom: 9px;
-}
-
-.toneLabel {
+  overflow: hidden auto;
+  padding: var(--space-8) var(--space-4) var(--space-12);
+  display: grid;
+  /* info | control | action */
+  grid-template-columns: var(--control-height) minmax(0, 1fr) var(--control-height);
+  column-gap: var(--space-2);
+  row-gap: var(--row-gap);
+  align-content: start;
+  align-items: center;
   font-family: var(--font-family-mono);
-  font-size: var(--font-size-xl);
+  font-size: var(--font-size-md);
   color: var(--color-fg-base);
-  margin-bottom: 5px;
 }
 
-/* Composes from `shared.module.css`, which also backs `FadeSection`'s
-   checkbox rows — shared vocabulary, local class names so the markup here
-   stays unchanged. */
-.toggleRow {
-  composes: toggleRow from '../../../../../packages/shared/src/components/common/shared.module.css';
+:where(.scroll) > * {
+  grid-column: 2;
+  min-inline-size: 0;
 }
 
-.toggleLabel {
-  composes: toggleLabel from '../../../../../packages/shared/src/components/common/shared.module.css';
+/* One height for every control, whichever component draws it. */
+.scroll [role='slider'] {
+  min-block-size: var(--control-height);
 }
 
-.checkbox {
-  composes: checkbox from '../../../../../packages/shared/src/components/common/shared.module.css';
+.scroll select {
+  box-sizing: border-box;
+  block-size: var(--control-height);
+  padding-inline: var(--space-5);
 }
 
-.infoIcon {
-  padding: 0;
-  border: none;
-  background: transparent;
-  cursor: help;
-  font-size: var(--font-size-lg);
-  line-height: 1;
-  opacity: 0.55;
-  color: var(--color-fg-faint);
-  flex: none;
+/* One line each, so no row grows in a narrow panel; the name gives way to the value. */
+.scroll [role='slider'] > span {
+  white-space: nowrap;
 }
 
-.infoIcon:hover,
-.infoIcon:focus-visible {
-  opacity: 0.85;
+.scroll [role='slider'] > span:first-of-type {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* A value is read more often than its name, so it is the stronger of the two. */
+.scroll [role='slider'] > span:last-of-type,
+.scroll select {
+  color: var(--color-fg);
+}
+
+/* On a phone the panel covers the galaxy, so curve editing puts it away until Done. */
+@media (max-width: 700px) {
+  .editing {
+    display: none;
+  }
 }

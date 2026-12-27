@@ -83,6 +83,7 @@ export const encodeBloom: EncodeFn<BloomDef, [inputs: BloomPassInputs]> = (
     const src = `bloom${level - 1}`;
     const pass = open(`bloom${level}`, 'clear');
     drawBloomDownsample(pass, bloom, viewOf(src), level, squeezedTexel(src), level === 1);
+    if (level === 1) inputs.drawGlow?.(pass);
     pass.end();
   }
 

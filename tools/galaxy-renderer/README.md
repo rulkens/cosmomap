@@ -27,10 +27,38 @@ full port registry).
 - **Right-drag / middle-drag** — pan the orbit target.
 - **Wheel** — zoom in/out (damped, clamped range).
 - **Idle** — after 2.5 s without input, auto-rotate resumes.
+- **Edit structure** (Map, the pencil under the galaxy) — see below.
 - **Controls panel** (right) — Hubble-type chips, the analytic-field / arms /
   HII / star-formation / dust-cloud sections, the debug-view crossfades, every
   generator/render/LOD slider, a randomize-everything button, the multi-galaxy
   perf-test toggle, and the JSON preset row.
+
+## Edit structure
+
+Arms, spurs, filaments, the bulge and the bar, edited with the same code as the trace tool
+(`src/utils/galaxy/structure/`); the picture follows in steps. The button toggles the mode, and the panel
+then holds only what editing needs.
+
+- **Toolbar and keys**: one action table. `?` in the panel lists every key.
+- **Pointer**: a point, handle, outline or the picked line edits; a press anywhere else turns the camera.
+  The wheel over a point sets its width and zooms elsewhere.
+- **Whole arm**: the handle beside its middle, `Shift`+drag on the picked line, or `m` then drag.
+- **`f`** looks straight down the disc. Near edge-on nothing can be edited.
+- **`Esc`** steps back one level (draft, drag, tool, point, curve), then leaves.
+- **Bulge**: always round here, so either handle sets its radius; squeezed under an axis ratio of 0.6 a
+  lone bulge becomes the bar.
+
+Edits are lost on loading another galaxy; a view link or a downloaded preset keeps them.
+
+## View links
+
+The address bar names the view: galaxy (`preset`, with a hash of the file, `h`, to warn when it has changed), camera (`view`), window (`size`), the compare
+panel (`compare`) and, in the fragment's `set`, only the settings that differ from the preset file's (or, with no
+preset, the default galaxy's): changed arms travel whole by id, never the maps. Over a galaxy whose
+arms have changed since, the arm edits are left out, with a console warning. The chain icon in VIEW copies it. A loaded local file or traced image
+has no link. Not carried: the scatter's random layout, open sections, the structure editor, reference image,
+fit state, and what the panel's resets return to (the preset, or the start galaxy).
+`npm run galaxy-renderer:shot -- '<link>'` renders one without a running bench.
 
 ## Compare workflow
 
@@ -196,12 +224,87 @@ a non-sRGB swap chain with no gamma encode. Every app-side default (exposure,
 bloom strength, bloom threshold, tone curve) is imported from
 `src/data/defaults.ts` rather than restated.
 
-One post pass is deliberately tool-only: `grade/` (saturation, vignette,
-optional `pow(1/2.2)` encode), under the collapsed **TOOL-ONLY GRADE** panel
-section. It is SKIPPED entirely at its identity defaults, so out of the box
-this tool's pass chain is the app's pass chain exactly; moving one of those
-three knobs is a visible departure from parity, kept available because
-matching reference astrophotography sometimes wants it.
+The grade is deliberately tool-only (`grade/`, the VIEW section's **Final
+picture** group): white balance, tint and saturation in a pass on linear light
+before the tone curve, contrast, vignette and an optional `pow(1/2.2)` encode in
+a pass after it. Each pass is skipped while its knobs are neutral, and the first
+also while a debug view stands alone at full weight. White balance is a colour
+temperature (6500 K = as rendered) and is on by default at 5300 K, so this tool's
+picture differs from the app's until it is set to 6500 K.
+
+## Bench
+
+A warm engine for fast tries (`bench/`): one Vite server and headless page per instance, on 5490-5499.
+
+```bash
+B() { npm run -s galaxy-renderer:bench -- "$@"; }   # prints one line of JSON
+B start                       # prints its port: pass --port N on every later command, stop too
+B set --tuning '{"ismMapFluid":{"steps":60}}' --render '{"model":"field"}'  # or .json; --reset
+B set --preset data/raw/galaxy-dust/documents/ngc1300.json  # the galaxy Map draws
+B map dust.f32                # 1536x512 float32 as the ISM map (dust, or 4 channels); --reset
+B export --out dust.f32 --ref <derived/>   # the map + grid json; --ref scores it
+B shot --poses outside,inside,core,perf --ref photo.png   # PNGs + sheet.png beside it
+B link '<view link>'          # that view, at the link's window size (--size WxH@dpr)
+B link '<view link>' --frames 9 --turn 0.5   # sweep on from it: turn the heading (--orbit: round the target)
+B tau --ref <derived/>        # column as raw float32, scored; --mode aligned compares pixels
+B perf --ab '{"render":{"model":"field"}}'   # ms per frame, A/B interleaved, with spread
+B same --presets <dir> --out <dir>    # ten presets x three poses, loaded as the workbench loads them
+B compare <dirA> <dirB>        # same-named PNGs of two folders; exit 1 past one 8-bit step
+B sweep edge                  # frame-to-frame difference through edge-on; popRatio = max/median
+B sweep zoom                  # 60 kpc to 50 pc: sheets, ms, octave contrast of the column, jumps
+B flicker --path turn --step 0.05                      # heading alone, reprojected (also: orbit, strafe); --ref <dir> of a settled, converged run
+B watch shot --poses out-face # repeat on every save
+B stop --port 5490            # also happens after 30 idle minutes
+```
+
+Map draws a galaxy document, not the loose settings: `set --preset` names the file, else it is the
+bare address's galaxy. A timing over an all-black frame is an error.
+With `BENCH_GPU_LOCK=<file>` set, timings hold that file and other commands wait while it exists.
+`B same` + `B compare` is the check that a change keeps the picture. Its app half: `npm run shot` one
+pinned link twice (fixed `t` and `pose`, `--hide-ui --hide-labels --png`), each into a folder of its
+own, then `B compare`. The app's own floor is 2 steps on a few dozen pixels, so judge those by it:
+`#orientation=galactic&t=2026-12-22T17:35:44.522Z&pose=a,0,0,0,-3.2243,0.5,0.06,0` shows the whole
+Milky Way.
+
+Edits to the matcher or to `bench/` outside `bench/page/` need `stop` + `start`. Output: `data/shots/bench/<port>/`.
+
+## Repeat meter
+
+Does a picture show a noise pattern that returns, and where? Needs `uv`.
+
+```bash
+M=tools/galaxy-renderer/bench/repeatMeter.py
+uv run --script $M '<view link>' --sheet marked.png                # shoots the link itself
+uv run --script $M shot.png --link '<view link>' --sheet marked.png  # a screenshot you have
+```
+
+One line per picture, `ok` or `REPEATS`. Exit code 0 = no repeat, 2 = a repeat, 1 = it could not
+look. A run takes 1 to 2 minutes on a busy machine (2 worker processes). The sheet marks the worst window and the copies. The link needs `view=` for periods in pc.
+A `preset=/@fs/…` file must lie in this checkout.
+
+It alarms when either score of the worst window passes its limit:
+
+| score   | what it sees                                                             | limit    |
+| ------- | ------------------------------------------------------------------------ | -------- |
+| lattice | a sharp autocorrelation peak (r ≥ 0.2) that comes from more than 3 spots | 12 sigma |
+| copies  | patches that turn up again nearby, slightly turned or scaled             | 14       |
+
+The limits sit just above what non-repeating pictures scored: 9 Hubble galaxies (lattice 11.0,
+copies 5), 3 renders of dust alone (11.2, 0), 9 phase-randomised copies and 6 lognormal fields (4.5,
+0). On 11 galaxy photos looked at only afterwards, none alarmed (lattice 3.5, copies 1). Do not move
+a limit to pass a render.
+
+**`ok` is not proof.** It misses:
+
+- a repeat mixed with other detail: a bent tile at a 70% share passed;
+- a tile bent and seen from 16 or more times over, or one with fewer than about four copies in the
+  picture;
+- anything outside the workbench's own pixels: it was calibrated on 3456×1828 pictures.
+
+Give it the link when you can: straight UI edges and HUD text in a screenshot can read as a repeat,
+and only the panels at today's places are masked.
+
+It can also flag a repeat too faint for a person to notice: r says nothing about brightness.
 
 ## Measuring performance
 

@@ -17,5 +17,17 @@ export const TASKS = {
   earthMesh: { load: () => import('../../layers/body/earth/tasks/earthMesh.task') },
   deflectionLut: { load: () => import('../../layers/blackHoles/lensing/tasks/deflectionLut.task') },
   sampledTrails: { load: () => import('../../utils/trails/sampledTrails.task') },
+  dustNetInputs: {
+    load: () => import('../../layers/milkyWay/field/dustNet/tasks/dustNetInputs.task'),
+  },
+  dustPatchesLibrary: {
+    load: () => import('../../layers/milkyWay/field/dustPatches/tasks/dustPatchesLibrary.task'),
+  },
+  drawnMaps: {
+    load: () => import('../../layers/milkyWay/field/dustPatches/tasks/drawnMaps.task'),
+  },
   fieldModel: { load: () => import('../../layers/milkyWay/field/tasks/fieldModel.task') },
+  starBlock: { load: () => import('../../layers/milkyWay/field/tasks/starBlock.task') },
+  youngClump: { load: () => import('../../layers/milkyWay/field/tasks/youngClump.task') },
+  inventGalaxy: { load: () => import('../../layers/milkyWay/document/tasks/inventGalaxy.task') },
 } as const satisfies Record<string, TaskRow>;

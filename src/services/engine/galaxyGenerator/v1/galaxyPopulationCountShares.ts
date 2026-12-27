@@ -34,7 +34,8 @@ const ARM_LIGHT_SHARE_OF_DISC = 0.5;
  */
 function armLightShareOfDisc(category: GalaxyCategory, params: GalaxyParams): number {
   if (category === 'irregular') return 1;
-  if (category !== 'spiral' && category !== 'barred') return 0;
+  // Traced arms: v1 has only the spiral law, so it puts no stars in arms at all.
+  if ((category !== 'spiral' && category !== 'barred') || params.shared.tracedCurves) return 0;
   return Math.min(1, Math.max(0, ARM_LIGHT_SHARE_OF_DISC * (params.legacy?.armStrength ?? 1)));
 }
 

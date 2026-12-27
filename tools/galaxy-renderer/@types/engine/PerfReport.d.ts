@@ -12,6 +12,7 @@
  * looking paid off.
  */
 
+import type { GalaxyReadout } from './GalaxyReadout';
 import type { PassTiming } from './PassTiming';
 
 export type PerfReport = {
@@ -30,4 +31,5 @@ export type PerfReport = {
    * `?gpuTimings` URL gate is absent or the adapter lacks `timestamp-query`.
    */
   readonly timingEnabled: boolean;
+  readonly readout: GalaxyReadout;
 };

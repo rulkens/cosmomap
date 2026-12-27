@@ -1,0 +1,69 @@
+.root {
+  composes: row from '../../../../../packages/shared/src/components/common/panelGrid.module.css';
+}
+
+.infoSlot {
+  grid-column: 1;
+  display: grid;
+}
+
+.infoIcon {
+  composes: infoIcon from '../../../../../packages/shared/src/components/common/ParamSlider/ParamSlider.module.css';
+  display: flex;
+}
+
+.body {
+  min-inline-size: 0;
+  min-block-size: var(--control-height);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding-inline: var(--space-5);
+  border: 1px solid transparent;
+  color: var(--color-fg-muted);
+  cursor: pointer;
+}
+
+.body > select {
+  min-inline-size: 0;
+}
+
+/* The shared Select holds hidden copies of every option, which would squeeze the label. */
+.body > select > button {
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
+  overflow: hidden;
+}
+
+/* A select sits flush with the pills' right edge, and is as tall as the row. */
+.plain {
+  composes: body;
+  border-width: 0;
+  padding-inline: calc(var(--space-5) + 1px) 0;
+  cursor: default;
+}
+
+/* A switch row: the panel itself, no box. A boxed row is one to drag. */
+.toggle {
+  composes: body;
+  border-width: 0;
+  padding-inline: calc(var(--space-5) + 1px);
+  border-radius: var(--radius-md);
+  user-select: none;
+}
+
+@media (hover: hover) {
+  .toggle:hover {
+    color: var(--color-fg);
+    background: linear-gradient(to left, var(--surface-control), transparent 60%);
+  }
+}
+
+.label {
+  flex: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

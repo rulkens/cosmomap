@@ -210,6 +210,16 @@ export const DOCS_COMMANDS: readonly DocsCommandGroup[] = [
         does: 'Puts a hash of each built file’s contents into its name and writes the list the app finds the files by. The commands that write catalogue, star, named-object, structure, filament, field and mesh files run it themselves.',
         manual: DATA,
       },
+      {
+        scripts: ['galaxy:magnitudes'],
+        does: 'Writes each galaxy its total light, and the radius of its picture, from its magnitude and one distance.',
+        manual: 'tools/galaxy-dust/writeGalaxyMagnitudes.ts',
+      },
+      {
+        scripts: ['galaxy:assemble'],
+        does: 'Writes one galaxy document for each measured galaxy from its measurement files, and notes what had to be guessed.',
+        manual: 'tools/galaxy-dust/assembleGalaxies.ts',
+      },
     ],
   },
   {
@@ -275,6 +285,16 @@ export const DOCS_COMMANDS: readonly DocsCommandGroup[] = [
       {
         scripts: ['galaxy-renderer:perf'],
         does: 'Opens the running galaxy renderer at fixed views in a headless browser and reports the milliseconds its Milky Way model takes over a frame, and how much of that each part of the model costs.',
+        manual: 'tools/galaxy-renderer/README.md',
+      },
+      {
+        scripts: ['galaxy-renderer:bench'],
+        does: 'Keeps the galaxy renderer warm in the background and renders, scores and times changes to its settings from the command line.',
+        manual: 'tools/galaxy-renderer/README.md',
+      },
+      {
+        scripts: ['galaxy-renderer:shot'],
+        does: 'Renders one link to the galaxy renderer as a picture, without a running bench.',
         manual: 'tools/galaxy-renderer/README.md',
       },
       {
@@ -440,7 +460,6 @@ export const DOCS_COMMANDS_UNLISTED: readonly { why: string; scripts: readonly s
   {
     why: 'they are probes and surveys written for one question',
     scripts: [
-      'galaxy-renderer:probe',
       'mcpm-workbench:probe',
       'scene-workbench:probe',
       'spike-virtual-time',

@@ -1,38 +1,7 @@
 .root {
-}
-
-.toggleRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-family: var(--font-family-mono);
-  font-size: var(--font-size-xl);
-  color: var(--color-fg-base);
-  cursor: pointer;
-}
-
-.hint {
-  color: var(--color-fg-faint);
-}
-
-.checkbox {
-  width: 16px;
-  height: 16px;
-  accent-color: var(--color-accent);
-  cursor: pointer;
+  composes: row from '../../../../../packages/shared/src/components/common/panelGrid.module.css';
 }
 
 .body {
-  margin-top: 12px;
-}
-
-.regenButton {
-  composes: blockButton from '../../../../../packages/shared/src/components/common/shared.module.css';
-}
-
-.explainer {
-  margin-top: 9px;
-  font-size: var(--font-size-lg);
-  color: var(--color-fg-faint);
-  line-height: 1.5;
+  composes: row from '../../../../../packages/shared/src/components/common/panelGrid.module.css';
 }

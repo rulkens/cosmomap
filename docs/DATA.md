@@ -206,6 +206,32 @@ MCPM and Cosmic Web (2MRS) are stored as a `volume-pyramid/v2/` pyramid: three l
 
 The **CF4++ flow field** (`flow`) shares the same SCFD wrapper format but is a velocity overlay, not a density volume (`type: 'flow'`, not `'volume'`): `flowfield.scfd`, built from the Courtois 2025 CF4++ ensemble via `npm run build-flow-field`. Full fetch/build/maintainer flow in [`data/raw/cf4/README.md`](../data/raw/cf4/README.md).
 
+## Galaxy documents (workbench)
+
+One galaxy of the galaxy workbench is one file, `data/raw/galaxy-dust/documents/<id>.json` (version 6, `parseGalaxyDocument`). `npm run galaxy:assemble -- [--dir <galaxy-dust>] [id…]` is its only writer for a measured galaxy: it reads `<id>/measured/`, where each tool owns one file, and takes per value the measured one, else the published one, else the type's typical one. A map nobody measured is left blank for a spiral, painted from its arms when it is drawn, and marked `invented`. `data/seeds/galaxy_young_shares.seed.json` holds the young share of galaxies without light maps of their own.
+
+| File | Written by (`tools/galaxy-dust/`, shapes in `tools/galaxy-shapes/`) |
+| --- | --- |
+| `extent.json` | `fullExtent/measureFullExtent.py` |
+| `photoLight.json` | `extractGalaxyLight.py`, `fullExtent/buildFullExtentMaps.py` |
+| `centre.json` | `splitGalaxyCentres.py` |
+| `dustMap.json` | `writeGalaxyDustGuide.ts` (`nuclearDust.py` before it where a nucleus needs it) |
+| `trace.json` | `writeGalaxyStructures.ts` |
+| `lineLight.json` | `bakeGuideLineLight.py` |
+| `warp.json` | `writeMeasuredWarps.ts` |
+| `shape.json` | `../galaxy-shapes/measureGalaxyShapes.ts` |
+| `youngLight.json` | `placeGalaxyYoung.py` |
+| `outline.json` | `writeGalaxyStructures.ts` |
+| `magnitude.json` | `writeGalaxyMagnitudes.ts` |
+| `spheroid.json` | `photoRebuild/measureSpheroid.py`: a galaxy without a disc |
+| `inclined.json` | `photoRebuild/measureSpheroid.py`, then `writeSteepDisc.ts`: a steep disc |
+
+Names and types come from `data/seeds/galaxy_dust.seed.json` and `famous_galaxies.seed.json`. No tool reads or writes a preset.
+
+### Drawn-arm assets (the app's)
+
+Two files the app fetches for a galaxy with no photo are committed, and rebuilt from the repo root. `python3 tools/galaxy-dust/netpaint/export_templates.py` writes `public/lut/drawnArms/templates.json` from `data/seeds/galaxy_arm_fits.seed.json` alone (fitted numbers that nothing in the tree refits; `netpaint/CONTRACT.md`). `python3 tools/galaxy-dust/patches/export.py data/raw/galaxy-dust` writes `public/lut/dustPatches/library.{bin,json}` from that seed and, for each of the seven galaxies in `patches/light.py`'s `SOURCES`, `<id>/training/{meta.json,channels.npz}` (`harvestGalaxyTraining.py`) and `<id>/measured/{extent,photoLight}.json`. Both need Python with numpy and torch, the library also scipy; both take an output folder as a last argument, to compare before replacing. Byte-for-byte the committed files on torch 2.11, on the CPU.
+
 ## Solar system & Earth imagery
 
 Planet/moon/ring textures and Earth's imagery are gitignored raw pulls with committed README + checksum sidecars, following the same registry pattern as the catalogs. `npm run fetch-textures` (~1.4 GB full pull; `--dev` for a ~7 MB subset) plus `npm run fetch-eox` (EOX s2cloudless tiles, populates `data/raw/eox/`) feed `npm run build-textures` and `npm run build-surface-tiles` (hours for a full bake; `--dev` stops at z5 and skips the EOX and GeoDanmark bands; `--body <id>`, default `earth`, selects a `SURFACE_BODY_BAKES` row). The GeoDanmark z14–19 harvest under `data/raw/geodanmark/` has no fetcher yet — it's a manual demo pull (see its README) — so a fresh checkout without it falls back to EOX's z13 floor over Søndermarken until one is added. Provenance: [`data/raw/textures/README.md`](../data/raw/textures/README.md), [`data/raw/eox/README.md`](../data/raw/eox/README.md), [`data/raw/geodanmark/README.md`](../data/raw/geodanmark/README.md).

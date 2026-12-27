@@ -43,19 +43,19 @@ export const TIMING_SLOTS: readonly string[] = [
   // HUD-short and stop being contiguous). Same unconditional-on-content
   // billing as the three tiers above, off its own target.
   'hii:extras',
-  // The full-res HDR pass: the aggregate's additive upsample, the field's and
-  // the HII tier's, the dust billboards, and each live diagnostic overlay —
-  // all summed additively rather than any one replacing the others. They share
-  // one attachment and so share a pass; separating them would mean reopening
-  // the HDR target with `loadOp: 'load'`, which on a tile-based GPU is a full
-  // tile store plus reload — more cost than the measurement is worth.
+  // The full-res HDR pass: every representation summed additively into one attachment, so they
+  // share a pass. Map's sharpened composite alone is cut in three while timing is on: up to the
+  // sharpening (`scene`), the star points, then the HII upsample and overlays (`scene:rest`).
   'scene',
+  'scene:starPoints',
+  'scene:rest',
   // The whole pyramid as ONE span (begin on the bright pass, end on the fold),
   // which is exactly how the app's frame program bills it (`frameProgram.ts`'s
   // `'bloom'` step and `runBloom`). Matching keeps a number read here
   // comparable to the same number read in the app.
   'bloom',
+  // The tool-only grade either side of the tone curve, each only on frames it ran.
+  'grade:linear',
   'composite',
-  // Tool-only, and only on frames the grade trailer actually ran.
   'grade',
 ];

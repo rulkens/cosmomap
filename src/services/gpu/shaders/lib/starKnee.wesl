@@ -45,6 +45,11 @@
 
 const KNEE: f32 = 8.0;
 
+// The curve with its asymptote given, for a caller whose dots lie over a bright field.
+fn starKneeTo(intensity: f32, limit: f32) -> f32 {
+  return limit * (1.0 - exp(-intensity / limit));
+}
+
 fn starKnee(intensity: f32) -> f32 {
-  return KNEE * (1.0 - exp(-intensity / KNEE));
+  return starKneeTo(intensity, KNEE);
 }

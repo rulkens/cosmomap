@@ -1,6 +1,6 @@
 {
   "extends": "../../tsconfig.json",
-  "include": ["@types", "src", "../../src", "../../tools/utils"],
+  "include": ["@types", "bench", "perf", "src", "../../src", "../../tools/utils"],
   // The root config carries `exclude: ["tools"]` so its own src+tests program
   // never compiles the sub-tools. Exclude patterns resolve against the config
   // that DECLARES them, not the one that extends it, so that pattern points at

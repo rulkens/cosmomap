@@ -24,7 +24,7 @@
 // | 20     | preserveAlpha | u32  | | 60     | softnessPx  | f32  |
 // | 24     | hdrKnee       | f32  | | 64     | squeeze     | f32  |
 // | 28     | hdrHeadroom   | f32  | | 68     | seed        | u32  |
-// | 32     | contrast      | f32  | | 72, 76 | pad         |      |
+// | 32     | contrast      | f32  | | 72     | shoulder    | f32  |
 // | 36     | lift          | f32  | |        |             |      |
 
 struct CompositorUniforms {
@@ -59,6 +59,7 @@ struct CompositorUniforms {
   squeeze: f32,
   // Per-frame grain seed, 'EngineState.frameIndex'.
   seed: u32,
-  _pad0: f32,
+  // The galaxy highlight shoulder's start, in exposed light; 0 = none (lib/highlightShoulder).
+  shoulder: f32,
   _pad1: f32,
 }

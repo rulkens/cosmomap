@@ -3,8 +3,8 @@
  * The runtime keeps its equivalents in a `renderTargets` table carrying volume
  * / foreground rows this tool never draws, so the tool allocates its own `hdr`,
  * `mw-aggregate` and `bloom0..4` rows at the same formats and divisors.
- * `ldrTex` has no runtime counterpart: it is only the intermediate the
- * tool-only grade trailer reads. Each field target's view is made once per
+ * `balancedTex` and `ldrTex` have no runtime counterpart: they are only the
+ * intermediates of the tool-only grade. Each field target's view is made once per
  * allocation: the field module's bind-group cache keys on view identity.
  */
 import type { DustTransmitTarget } from '../../../../../src/layers/milkyWay/field/dust/@types/DustTransmitTarget';
@@ -34,10 +34,11 @@ export function createGalaxyRenderTargets(
 ): GalaxyRenderTargets {
   let sceneTex: GPUTexture;
   let ldrTex: GPUTexture;
+  let balancedTex: GPUTexture;
   let aggregateTex: GPUTexture;
   /**
    * Every field target, keyed by `FieldTargetId` plus the debug `dustView`:
-   * the texture (the probe readbacks copy from it) and the ONE view the field
+   * the texture (the bench copies the dust one) and the ONE view the field
    * module binds. A reallocation replaces both, which is what tells the
    * module's bind-group cache to rebuild.
    */
@@ -95,12 +96,10 @@ export function createGalaxyRenderTargets(
    * star aggregate: sprites carry point-like detail that a coarse divisor
    * destroys, while the field is a sum of wide Gaussians that survives 5x
    * downsampling. Sharing one target made the FILL-bound field pay the
-   * sprites' pixel rate. COPY_SRC beyond production need: the probe's
-   * `requestArmCloudRenderedFluxSum`/`requestArmSpurCloudRenderedFluxSum` draw
-   * an isolated instance range here and read it back.
+   * sprites' pixel rate.
    */
   function allocateField(w: number, h: number): void {
-    allocateFieldRow('field', 'galaxy:fieldTex', w, h, formats.hdr, RA_TB | COPY_SRC);
+    allocateFieldRow('field', 'galaxy:fieldTex', w, h, formats.hdr, RA_TB);
   }
 
   /**
@@ -110,8 +109,8 @@ export function createGalaxyRenderTargets(
    * on one divisor, finer than the field's, since thin lanes decimate into
    * beads at the field's resolution. The field's componentEmission samples
    * the transmit array through a linear sampler instead (see field/io.wesl's
-   * DUST TRANSMIT doc for that trade). COPY_SRC beyond production
-   * need: the probe's `requestDustMapChannelSum` reads the whole map back.
+   * DUST TRANSMIT doc for that trade). COPY_SRC: the bench
+   * reads the whole map back.
    */
   function allocateDust(w: number, h: number): void {
     allocateFieldRow('dustMap', 'galaxy:dustMapTex', w, h, formats.dustMap, RA_TB | COPY_SRC);
@@ -191,6 +190,7 @@ export function createGalaxyRenderTargets(
     const h = canvas.height;
     if (sceneTex) sceneTex.destroy();
     if (ldrTex) ldrTex.destroy();
+    balancedTex?.destroy();
     for (const m of bloomMips) m.destroy();
     sceneTex = device.createTexture({
       label: 'galaxy:sceneTex',
@@ -202,6 +202,12 @@ export function createGalaxyRenderTargets(
       label: 'galaxy:ldrTex',
       size: [w, h],
       format: formats.swap,
+      usage: RA_TB,
+    });
+    balancedTex = device.createTexture({
+      label: 'galaxy:balancedTex',
+      size: [w, h],
+      format: formats.hdr,
       usage: RA_TB,
     });
     // The reduced targets go through the same size comparison as a divisor
@@ -228,6 +234,9 @@ export function createGalaxyRenderTargets(
     get ldrTex(): GPUTexture {
       return ldrTex;
     },
+    get balancedTex(): GPUTexture {
+      return balancedTex;
+    },
     get aggregateTex(): GPUTexture {
       return aggregateTex;
     },
@@ -236,13 +245,11 @@ export function createGalaxyRenderTargets(
         field: row('field').target,
         dustMap: row('dustMap').target,
         dustTransmit,
+        screenPx: { width: canvas.width, height: canvas.height },
         extras: row('extras').target,
         ...mapHiiTiers((kind) => row(kind).target),
         dustView: row('dustView').target,
       };
-    },
-    get fieldTex(): GPUTexture {
-      return row('field').texture;
     },
     get dustMapTex(): GPUTexture {
       return row('dustMap').texture;
@@ -271,6 +278,7 @@ export function createGalaxyRenderTargets(
     destroy(): void {
       if (sceneTex) sceneTex.destroy();
       if (ldrTex) ldrTex.destroy();
+      balancedTex?.destroy();
       if (aggregateTex) aggregateTex.destroy();
       for (const { texture } of fieldRows.values()) texture.destroy();
       dustTransmitTex?.destroy();

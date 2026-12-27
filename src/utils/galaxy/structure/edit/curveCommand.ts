@@ -1,0 +1,109 @@
+import type { StructureCommand } from '../../../../@types/galaxy/edit/StructureCommand';
+import type { StructureDrawing } from '../../../../@types/galaxy/edit/StructureDrawing';
+import type { StructureEditing } from '../../../../@types/galaxy/edit/StructureEditing';
+import type { StructureResult } from '../../../../@types/galaxy/edit/StructureResult';
+import type { StructureRules } from '../../../../@types/galaxy/edit/StructureRules';
+import { meanWidth } from '../curves/meanWidth';
+import { nearestOnCurve } from '../curves/nearestOnCurve';
+import { newCurveId } from '../curves/newCurveId';
+import { insertNode } from '../curves/nodes/insertNode';
+import { moveNode } from '../curves/nodes/moveNode';
+import { setNodeWidth } from '../curves/nodes/setNodeWidth';
+import { splitCurve } from '../curves/splitCurve';
+import { pickedCurve } from './pickedCurve';
+import { structureResult } from './structureResult';
+import { withNodes } from './withNodes';
+
+const KINDS = ['arm', 'spur', 'filament'] as const;
+
+/** What changes the picked curve itself. */
+export function curveCommand(
+  drawing: StructureDrawing,
+  editing: StructureEditing,
+  command: Extract<
+    StructureCommand,
+    {
+      type:
+        | 'movePoint'
+        | 'insertPoint'
+        | 'setPointWidth'
+        | 'scaleWidth'
+        | 'setMeanWidth'
+        | 'split'
+        | 'cycleKind';
+    }
+  >,
+  rules: StructureRules,
+): StructureResult {
+  const { arms } = drawing;
+  const held = pickedCurve(drawing, editing);
+  if (!held) return structureResult(drawing, editing);
+  const { curve, node } = held;
+  const { id, nodes } = curve;
+  const pickAt = (at: number | null) => ({ pick: { type: 'curve', id, node: at } as const });
+  const reshaped = (next: typeof nodes) => withNodes(arms, id, next, rules.spursFollow);
+
+  switch (command.type) {
+    case 'movePoint': {
+      if (node === null) break;
+      const [least, most] = rules.radius;
+      const to = {
+        angle: command.to.angle,
+        radius: Math.min(most, Math.max(least, command.to.radius)),
+      };
+      const was = nodes[node]!;
+      if (to.angle === was.angle && to.radius === was.radius) break;
+      const parent =
+        node === 0 && rules.spursFollow ? arms.find((c) => c.id === curve.parent) : undefined;
+      const at = parent ? nearestOnCurve(parent.nodes, to) : to;
+      return structureResult(drawing, editing, { arms: reshaped(moveNode(nodes, node, at)) });
+    }
+    case 'insertPoint': {
+      const next = insertNode(nodes, command.at);
+      return structureResult(drawing, editing, {
+        arms: reshaped(next),
+        patch: pickAt(Math.floor(command.at) + 1),
+      });
+    }
+    case 'setPointWidth': {
+      if (!nodes[command.node]) break;
+      const next = setNodeWidth(nodes, command.node, command.width);
+      const same = next[command.node]!.width === nodes[command.node]!.width;
+      return structureResult(drawing, editing, {
+        arms: same ? arms : reshaped(next),
+        patch: { ...pickAt(command.node), scrolled: id },
+      });
+    }
+    case 'scaleWidth':
+    case 'setMeanWidth': {
+      const factor =
+        command.type === 'scaleWidth' ? command.factor : command.width / meanWidth(curve);
+      // Only a factor takes the held point alone; a mean is the whole curve's.
+      const only = command.type === 'scaleWidth' ? node : null;
+      const next = nodes.reduce<typeof nodes>(
+        (all, n, i) => (only === null || only === i ? setNodeWidth(all, i, n.width * factor) : all),
+        nodes,
+      );
+      const same = next.every((n, i) => n.width === nodes[i]!.width);
+      return structureResult(drawing, editing, { arms: same ? arms : reshaped(next) });
+    }
+    case 'split': {
+      if (node === null || node <= 0 || node >= nodes.length - 1) break;
+      const taken = [...arms, ...rules.mapCurveIds.map((used) => ({ id: used }))];
+      const outer = newCurveId(taken, curve.kind);
+      // The halves share the point; the inner one, under this id, stays picked.
+      return structureResult(drawing, editing, {
+        arms: splitCurve(arms, id, node, outer),
+        recut: { type: 'split', id, node, outer },
+      });
+    }
+    case 'cycleKind': {
+      const at = (KINDS as readonly (typeof curve.kind)[]).indexOf(curve.kind);
+      const kind = KINDS[(at + 1) % KINDS.length]!;
+      return structureResult(drawing, editing, {
+        arms: arms.map((c) => (c === curve ? { ...c, kind } : c)),
+      });
+    }
+  }
+  return structureResult(drawing, editing);
+}

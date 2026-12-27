@@ -71,10 +71,8 @@ describe('randomGalaxyParams', () => {
   });
 
   it('irregular hii stays <= 0.5', () => {
-    // TYPES has 14 entries (html:541); index 13 is 'Irr'. Pinning the first
-    // rng() draw to 0.95 forces `(rng() * 14) | 0 === 13`, so the type pick
-    // is deterministically 'Irr' while the rest of the draw stays random.
-    const rng = scriptedRng(0.95, mulberry32(1));
+    // 'Irr' is last in the weights, so the first draw near 1 picks it.
+    const rng = scriptedRng(0.99, mulberry32(1));
     const params = randomGalaxyParams(rng, { includeSize: true });
     expect(params.type).toBe('Irr');
     expect(params.legacy?.hii).toBeLessThanOrEqual(0.5);

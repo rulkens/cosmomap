@@ -1,3 +1,4 @@
+import type { FieldStage } from './FieldStage';
 import type { GalaxyFieldStageName } from './GalaxyFieldStageName';
 
 /**
@@ -7,4 +8,6 @@ import type { GalaxyFieldStageName } from './GalaxyFieldStageName';
 export type FieldStageLedger = {
   readonly keys: Map<GalaxyFieldStageName, readonly unknown[]>;
   readonly tokens: Map<GalaxyFieldStageName, object>;
+  /** The table the keys were recorded from (`enterStageTable`). */
+  table?: readonly FieldStage[];
 };

@@ -26,7 +26,7 @@ function distance3(a: readonly number[], b: readonly number[]): number {
 
 describe('deriveArmSpurs', () => {
   const geometry = describeGalaxy(PARAMS);
-  const arm = geometry.arms[0]!;
+  const arm = geometry.structureSource.pattern.arms[0]!;
   const tuning = DEFAULT_GALAXY_FIELD_TUNING.arms.spurs;
 
   it('drops roots in increasing logR, spaced roughly at the jittered spacing law', () => {
@@ -49,8 +49,8 @@ describe('deriveArmSpurs', () => {
       // spacing interval on this preset) — so the measured gap sits close to
       // that jittered target, evaluated at both ends of the interval since
       // the law itself grows with radius across the gap.
-      const prevRadius = geometry.armStartRadius * Math.exp(prevLogR);
-      const radius = geometry.armStartRadius * Math.exp(spur.spanStartLogR);
+      const prevRadius = geometry.structureSource.pattern.armStartRadius * Math.exp(prevLogR);
+      const radius = geometry.structureSource.pattern.armStartRadius * Math.exp(spur.spanStartLogR);
       const loNominal = spurRootSpacing(prevRadius, geometry, tuning) * (1 - tuning.jitter);
       const hiNominal = spurRootSpacing(radius, geometry, tuning) * (1 + tuning.jitter);
       expect(gap).toBeGreaterThan(loNominal * 0.5);
@@ -83,8 +83,13 @@ describe('deriveArmSpurs', () => {
 
   it('produces no spurs on a zeroed (armless-category) arm record', () => {
     const noArms = describeGalaxy({ type: 'E1', shared: {}, legacy: { starCount: 100000 } });
-    expect(noArms.arms.length).toBeGreaterThan(0); // zeroed, not empty — see describeGalaxy's ZERO_ARM
-    const spurs = deriveArmSpurs(noArms.arms[0]!, noArms, tuning, mulberry32(1));
+    expect(noArms.structureSource.pattern.arms.length).toBeGreaterThan(0); // zeroed, not empty — see describeGalaxy's ZERO_ARM
+    const spurs = deriveArmSpurs(
+      noArms.structureSource.pattern.arms[0]!,
+      noArms,
+      tuning,
+      mulberry32(1),
+    );
     expect(spurs).toEqual([]);
   });
 });

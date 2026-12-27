@@ -5,9 +5,9 @@ import { reconcileMilkyWayCloud } from './cloud/utils/reconcileMilkyWayCloud';
 import { milkyWayCamPosModel } from './cloud/render/milkyWayCamPosModel';
 import { selectMilkyWayParts } from './state/milkyWay/selectors';
 import { APP_FIELD_TARGET_IDS } from './field/data/appFieldTargetIds';
-import { fieldDrawable } from './field/stages/utils/fieldDrawable';
-import { planField } from './field/utils/planField';
-import { syncField } from './field/stages/utils/syncField';
+import { FIELD_MODELS } from './field/data/fieldModels.constants';
+import { releaseGalaxyFieldHost } from './field/host/utils/releaseGalaxyFieldHost';
+import { filmColourStrength } from '../../utils/film/filmColourStrength';
 
 /**
  * the once-per-frame reconcile: while v1 is the renderer,
@@ -22,7 +22,8 @@ import { syncField } from './field/stages/utils/syncField';
  * `plan()` of the frame, at the anchor view's eye, so the compute and the
  * composite cannot disagree. The cloud regenerates
  * in a job that awaits its generation pipelines, and the field's ISM landing requests
- * its own frame; the field's compiles and noise bake and the cloud's compiles vote `loading`.
+ * its own frame; the field's compiles, noise bake and near-camera dust window and the cloud's
+ * compiles vote `loading`.
  */
 export function milkyWayPlanner(
   runtime: MilkyWayRuntime,
@@ -38,33 +39,39 @@ export function milkyWayPlanner(
       if (parts.cloud) {
         reconcileMilkyWayCloud(runtime.cloudRenderer, runtime.cloud, settings.cloud.starCount);
       }
-      const tuning = parts.field ? runtime.fieldTuningFor(settings.field.dust) : null;
-      const { pending } = syncField(
-        runtime.field,
-        runtime.fieldState,
-        tuning,
-        runtime.fieldModelSlot,
-        runtime.requestRender,
-      );
-      const { committed } = runtime.fieldState;
+      const tuning = parts.field
+        ? runtime.fieldTuningFor(settings.field.dust, filmColourStrength(state.settings.film))
+        : null;
+      const host = runtime.fieldHost;
+      // Off releases; on, the one row that draws this tuning runs and no other.
+      if (tuning === null) releaseGalaxyFieldHost(host);
+      // A Sprites document draws as Field here.
+      const model = tuning && (tuning.model === 'map' ? 'map' : 'field');
+      const sync = tuning && FIELD_MODELS[model!].sync(host, tuning, runtime.requestRender);
+      // Set by last frame's compute, which runs only while the disk is enabled and drawn.
+      const windowBaking =
+        settings.enabled &&
+        tuning !== null &&
+        tuning.render.dustWindow !== false &&
+        sync!.windowPending;
       return {
         value:
-          tuning === null || committed === null || !fieldDrawable(runtime.field, runtime.fieldState)
+          tuning === null || !sync!.drawable
             ? null
             : {
                 tuning,
-                input: committed.input,
-                plan: planField(
-                  runtime.fieldState,
+                model: model!,
+                plan: FIELD_MODELS[model!].plan(
+                  host,
                   tuning,
                   APP_FIELD_TARGET_IDS,
-                  milkyWayCamPosModel(views[0]!.drawCamPos),
+                  milkyWayCamPosModel(views[0]!.drawCamPos, runtime.fieldInverseModel),
                 ),
               },
         awake: false,
         settling: false,
         // Held while the field compiles or bakes, so capture waits for the field.
-        loading: pending || runtime.cloud.inFlight,
+        loading: (sync?.pending ?? false) || runtime.cloud.inFlight || windowBaking,
       };
     },
   };

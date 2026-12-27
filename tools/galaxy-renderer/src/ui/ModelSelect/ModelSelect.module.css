@@ -1,0 +1,11 @@
+.root {
+  composes: group from '../segments.module.css';
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+.segment {
+  composes: segment from '../segments.module.css';
+  gap: var(--space-3);
+  min-block-size: var(--control-height);
+}

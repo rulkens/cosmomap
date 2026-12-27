@@ -65,6 +65,9 @@ export const REINHARD_WHITEPOINT = 4.0;
 /** Softness for the asinh stretch — higher = more aggressive low-end lift. */
 export const ASINH_SOFTNESS = 10.0;
 
+/** Exposed light where a galaxy's highlight shoulder starts: 0.4 of scene light at `DEFAULT_EXPOSURE`. */
+export const HIGHLIGHT_SHOULDER = 1.2;
+
 /**
  * The post-exposure input at which a curve reaches 1.0 and stops separating
  * values — everything brighter clamps to the same white.

@@ -1,8 +1,9 @@
 /**
  * randomGalaxyParams — port of the spike's `randomParams` method
  * (`Galaxy Renderer.dc.html`): draws a full random `GalaxyParams` by
- * picking a Hubble type uniformly, then sampling every `PARAM_SPEC` key
- * uniformly in its `[min, max]` range and snapping to `step`.
+ * picking a Hubble type by `RANDOM_TYPE_WEIGHTS`, then sampling every `PARAM_SPEC` key
+ * uniformly in its `[min, max]` range and snapping to `step`; `drawGalaxyShape` then
+ * replaces the measured shape values.
  *
  * The RNG is injected rather than reaching for `Math.random()` directly, so
  * the same call sequence is reproducible under test (and, at the UI layer,
@@ -12,28 +13,12 @@
  */
 
 import type { GalaxyParams } from '../../../../src/@types/galaxy/GalaxyParams';
+import { drawGalaxyShape } from './drawGalaxyShape';
 import { GALAXY_LEGACY_PARAM_KEYS } from './galaxyLegacyParamKeys';
 import { PARAM_SPEC, type GalaxyParamKey } from './paramSpec';
+import { RANDOM_TYPE_WEIGHTS } from './randomTypeWeights.constants';
+import { randomWarp } from './randomWarp';
 import { classifyHubbleType } from '../../../../src/services/engine/galaxyGenerator/shared/classifyHubbleType';
-
-// The spike's fixed 14-entry type roster — every Hubble stage the
-// generator knows how to shape, verbatim.
-const TYPES: readonly string[] = [
-  'Sa',
-  'Sb',
-  'Sc',
-  'SBa',
-  'SBb',
-  'SBc',
-  'E0',
-  'E1',
-  'E2',
-  'E3',
-  'E5',
-  'E7',
-  'S0',
-  'Irr',
-];
 
 // PARAM_SPEC carries five keys — hii, dustRing, dustRingWidth,
 // dustRingStrength, armStart — solely to give their sliders a range; the
@@ -50,16 +35,17 @@ export const SLIDER_ONLY_KEYS = new Set<string>([
   'dustRingWidth',
   'dustRingStrength',
   'armStart',
+  // Drawn together by `randomWarp`: uniform draws would warp every disc hard.
+  'warpStrength',
+  'warpTwist',
 ]);
 
 export function randomGalaxyParams(
   rng: () => number,
   opts: { readonly includeSize: boolean },
 ): GalaxyParams {
-  // `rng()` is always < 1, so the index is always in [0, TYPES.length) —
-  // the non-null assertion documents that guarantee rather than working
-  // around a real possibility of an out-of-bounds pick.
-  const type = TYPES[(rng() * TYPES.length) | 0]!;
+  let drawn = rng();
+  const type = (RANDOM_TYPE_WEIGHTS.find(([, weight]) => (drawn -= weight) < 0) ?? ['Irr'])[0]!;
 
   // Mutable accumulators mirror the spike's `for (const k in SPEC)` loop —
   // the PARAM_SPEC key set isn't known until iterated, so a literal object
@@ -79,6 +65,8 @@ export function randomGalaxyParams(
     (isLegacy ? legacyOut : sharedOut)[key] = clamped;
   }
 
+  Object.assign(sharedOut, randomWarp(rng, classifyHubbleType(type)));
+
   // hii is a slider-only PARAM_SPEC key (skipped above), so this explicit,
   // unstepped draw — matching the spike's randomizer — is the
   // only place hii gets a value, with the irregular category's tighter
@@ -89,6 +77,9 @@ export function randomGalaxyParams(
   const asymSeed = (rng() * 1e9) | 0;
   const clumpSeed = (rng() * 1e9) | 0;
   const waveSeed = (rng() * 1e9) | 0;
+  // Shape and size as the type's galaxies are measured, over the uniform draws above.
+  const shape = drawGalaxyShape(type, rng);
+  const { radius, ...shapeShared } = shape.shared;
 
   // No dust/starFormation draw: both live on `GalaxyFieldTuning`, which is
   // scene-wide rather than per-galaxy, so a "randomize this galaxy" click has
@@ -96,7 +87,15 @@ export function randomGalaxyParams(
   // scene-wide look instead of rolling its own.
   return {
     type,
-    shared: { ...sharedOut, seed, asymSeed, clumpSeed, waveSeed },
-    legacy: legacyOut,
+    shared: {
+      ...sharedOut,
+      ...shapeShared,
+      ...(opts.includeSize && { radius }),
+      seed,
+      asymSeed,
+      clumpSeed,
+      waveSeed,
+    },
+    legacy: { ...legacyOut, ...shape.legacy },
   };
 }

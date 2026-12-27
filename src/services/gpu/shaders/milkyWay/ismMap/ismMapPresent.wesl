@@ -90,7 +90,7 @@ fn fs(input: FullscreenOut) -> @location(0) vec4<f32> {
   let dust = texel.w;
   // Presentation palette, NOT physics: one hue band per channel (gas blue,
   // stars yellow, activity magenta, dust green; white is only the seeding
-  // composite), distinct from dustPresent's red-orange and bubble's violet/cyan.
+  // composite), distinct from dustPresent's red-orange.
   // Peaks are deliberately unequal (gas 0.35, activity 1.3 above the Reinhard
   // linear range), so ismMapChannels is how you see the gas at all. Dust is
   // weighted raw, un-clamped: the slider pulls rim overshoot back, not a clip.
@@ -115,8 +115,8 @@ fn fs(input: FullscreenOut) -> @location(0) vec4<f32> {
   // contrast fight against the inner disc. Shown BEFORE texel-area
   // weighting: the CDF multiplies by area, so outer texels weigh more in
   // placement than they glow here.
-  let globalMean = uniforms.bubbleView.w;
-  let cap = uniforms.bubbleView.z;
+  let globalMean = uniforms.seedingView.w;
+  let cap = uniforms.seedingView.z;
   let rings = arrayLength(&ringMeans);
   let ringIdx = u32(clamp(round(ringT * f32(rings - 1u)), 0.0, f32(rings - 1u)));
   let ringMean = ringMeans[ringIdx];
@@ -137,7 +137,7 @@ fn fs(input: FullscreenOut) -> @location(0) vec4<f32> {
   }
   // Neutral white: the only white in the palette, so the composite reads as
   // its own layer.
-  let seedingColor = vec3<f32>(1.3, 1.3, 1.3) * seedingDensity * uniforms.bubbleView.y;
+  let seedingColor = vec3<f32>(1.3, 1.3, 1.3) * seedingDensity * uniforms.seedingView.y;
 
   let color = (gasColor + oldColor + starsColor + dustColor + seedingColor) * edgeFade;
 

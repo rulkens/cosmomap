@@ -37,14 +37,16 @@
 // into. One whole-ray column put a hard 50% floor on obscuration, because the
 // dust's tau centroid sits INSIDE the emitting material; four slices [0,t1),
 // [t1,t2), [t2,t3), [t3,inf) attenuate each slice's emission by only the tau
-// in front of IT. With D = distance(eye, origin) and R = the dust's reach (3x
-// its widest component's sigmaR): tNear = max(D-R, 0.02*R), tFar = D+R,
+// in front of IT. With D = distance(eye, origin) and R = the drawn dust's reach
+// (drawnDustReach.ts): tNear = max(D-R, 0.02*R), tFar = D+R,
 // t_k = tNear*(tFar/tNear)^(k/4). Geometric, not linear: from OUTSIDE the
 // galaxy the [tNear,tFar] band is thin and the spacing degenerates to linear
 // across the span the dust occupies; from INSIDE, the 0.02*R floor engages
 // and the spacing turns logarithmic, right for a view where dust in the
 // observer's own arm matters as much as dust 8 kpc away. Packed once so
 // dustMap/fragment.wesl and dustAttenuation.wesl agree on the same edges.
+//
+// .w is how far sliceEdges.wesl moves the edges onto each ray's mid-plane crossing.
 //
 // debugView: .xyz are the debug views' crossfade weights, each in [0,1];
 // dustPresent, ismMapPresent and orientationPresent each multiply by their
@@ -56,7 +58,7 @@
 // multiply, so zeroing three isolates the fourth. .w (dust) is deliberately
 // unclamped: rims legitimately overshoot to 8.
 //
-// bubbleView: .x is bubblePresent's crossfade weight. .yzw are
+// seedingView: .x is unused. .yzw are
 // ismMapPresent.wesl's "seeding" view, the composite density
 // ismMapDustCdfScan.wesl's evalWeight consumes: .y is the view's weight
 // (CPU-forced to 0 when there is no map or the mean is 0), .z the within-RING
@@ -95,6 +97,8 @@
 // only in an HII header: starGrain.wesl's domain-warp displacement. .zw are
 // armCloudStart/armCloudEnd, real only in the FIELD header: fieldSplat/
 // renorm.wesl applies the arm-cloud scale to instances in that range.
+//
+// colourStrength: colourStrength.wesl's dial, 1 = the measured colour.
 //
 // COMPS (read-only storage, binding 1): every mixture's components back to
 // back (the central galaxy's emission, then each background extra's already
@@ -154,11 +158,12 @@ struct FieldUniforms {
   dustSlices: vec4<f32>,
   debugView: vec4<f32>,
   ismMapChannels: vec4<f32>,
-  bubbleView: vec4<f32>,
+  seedingView: vec4<f32>,
   dustDetail: vec4<f32>,
   dustCarve: vec4<f32>,
   youngStars: vec4<f32>,
   perf: vec4<f32>,
+  colourStrength: f32,
 };
 
 @group(0) @binding(0) var<uniform> uniforms: FieldUniforms;

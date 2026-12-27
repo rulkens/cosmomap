@@ -20,6 +20,14 @@
   z-index: 25;
 }
 
+/* On a phone the centre is the panel: the pill takes the strip of canvas beside it. */
+@media (max-width: 420px) {
+  .autoRotatePill {
+    left: var(--space-1);
+    transform: none;
+  }
+}
+
 .compareToggle {
   position: absolute;
   top: 20px;

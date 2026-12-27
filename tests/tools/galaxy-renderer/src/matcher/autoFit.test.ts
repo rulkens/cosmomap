@@ -100,11 +100,9 @@ function makeFakeEngine(blackOnCall?: number): {
     })),
     grab,
     getCamera: vi.fn<GalaxyEngineHandle['getCamera']>(() => ({ az: 0, el: 0, dist: 1 })),
-    getIsmMapTexture: vi.fn<GalaxyEngineHandle['getIsmMapTexture']>(),
-    getIsmMapData: vi.fn<GalaxyEngineHandle['getIsmMapData']>(),
-    // Nothing under test here ever reaches `handle.probe` (debug-only, sole
-    // consumer is probeGpuErrors.ts) — an empty stand-in satisfies the type.
-    probe: {} as GalaxyEngineHandle['probe'],
+    getViewProj: vi.fn(() => null),
+    setMapPreview: vi.fn(),
+    setDocument: vi.fn(),
     dispose: vi.fn<GalaxyEngineHandle['dispose']>(),
   };
   return { engine, setParams, grab };

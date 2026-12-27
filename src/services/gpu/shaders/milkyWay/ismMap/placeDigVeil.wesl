@@ -11,7 +11,7 @@
 // per-child sigma draw neither dust nor arm cloud has.
 
 import package::milkyWay::field::armRidge::ArmRidgeGeometry;
-import package::milkyWay::field::armRidge::WarpSurfaceFrame;
+import package::milkyWay::field::discWarp::WarpSurfaceFrame;
 import package::milkyWay::field::armRidge::warpHeight;
 import package::milkyWay::field::armRidge::warpSurfaceFrame;
 import package::milkyWay::field::records::FieldComponentRec;

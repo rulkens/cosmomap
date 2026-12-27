@@ -1,20 +1,21 @@
 import { useRef, type PointerEvent } from 'react';
-import type { TraceMark } from '../../../../@types/galaxyStructure/TraceMark';
+import type { DiscMark } from '../../../../../src/@types/galaxy/edit/DiscMark';
+import { useGhostPoint } from '../../../../../src/components/galaxy/StructureDrawing/hooks/useGhostPoint';
 import type { TracePanelProps } from '../components/TracePanel/TracePanel';
 import type { usePanelView } from './usePanelView';
-import { useTraceGhost } from './useTraceGhost';
+import { HOME_MARK } from '../components/TracePanel/data/homeMark.constant';
 
 /** The pointer over a panel: a drag pans, a click picks, a press near the line adds a point. */
 export function usePanelPointer(
   panel: ReturnType<typeof usePanelView>,
-  { frame, line, drag, onClickAt, onInsert }: TracePanelProps,
+  { frame, line, drag, onClickAt }: TracePanelProps,
 ) {
   const pan = useRef<{ x: number; y: number; moved: boolean } | null>(null);
-  const ghost = useTraceGhost(line, frame, panel.px);
+  const ghost = useGhostPoint(line, frame, panel.px);
 
-  const pointAt = (e: PointerEvent): TraceMark => {
+  const pointAt = (e: PointerEvent): DiscMark => {
     const at = panel.toFrame(e.clientX, e.clientY);
-    return frame.fromPanel(at.x, at.y, Math.PI);
+    return frame.fromScreen(at.x, at.y, HOME_MARK);
   };
 
   const handlers = {
@@ -26,7 +27,7 @@ export function usePanelPointer(
       // Neither a pick of what lies under it nor a pan.
       e.stopPropagation();
       ghost.hide();
-      onInsert(hit);
+      drag.pressLine(hit, frame.fromScreen(at.x, at.y, HOME_MARK), e.shiftKey);
     },
     onPointerLeave: ghost.hide,
     onPointerDown: (e: PointerEvent): void => {
@@ -48,7 +49,10 @@ export function usePanelPointer(
       pan.current = { x: e.clientX, y: e.clientY, moved: true };
     },
     onPointerUp: (e: PointerEvent): void => {
-      if (pan.current && !pan.current.moved) onClickAt(pointAt(e));
+      if (pan.current && !pan.current.moved) {
+        const on = (e.target as Element).closest<SVGElement>('[data-curve-id]');
+        onClickAt(pointAt(e), on?.dataset.curveId ?? null);
+      }
       pan.current = null;
       drag.release();
     },

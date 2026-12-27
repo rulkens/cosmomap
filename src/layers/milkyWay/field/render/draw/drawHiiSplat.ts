@@ -7,6 +7,7 @@ import { sampler } from '../../../../../services/gpu/resources/sampler';
 import type { GalaxyFieldDef } from '../../@types/GalaxyFieldDef';
 import { HII_TARGET_PIPELINE } from '../../data/hiiTierDraw.constants';
 import type { IsmMapDef } from '../../ismMap/@types/IsmMapDef';
+import { ismTexture } from '../../ismMap/resident/utils/ismTexture';
 import { FIELD_VOLUME_SAMPLER } from '../../volumes/render/samplers/fieldVolumeSampler';
 import type { FieldFrameTextures } from '../@types/FieldFrameTextures';
 import type { HiiSplatDraw } from '../@types/HiiSplatDraw';
@@ -37,12 +38,12 @@ export const drawHiiSplat: DrawFn<
         comps: hii,
         grid: mapGrid,
         ismCartesianSmp: dustMapSampler,
-        ismCartesianTex: textures.cartesian,
+        ismCartesianTex: ismTexture(ism, 'cartesian'),
         dustNoiseTex: textures.dustNoise,
         dustNoiseSmp: volumeSampler,
         dustTransmitSmp: dustMapSampler,
         dustTransmitTex: textures.dustTransmit,
-        starGrainTex: textures.starGrain,
+        starGrainTex: textures.starGrain!,
         starGrainSmp: volumeSampler,
         warpNoiseTex: textures.warpNoise,
         warpNoiseSmp: volumeSampler,
@@ -56,10 +57,10 @@ export const drawHiiSplat: DrawFn<
         comps: hii,
         grid: mapGrid,
         ismCartesianSmp: dustMapSampler,
-        ismCartesianTex: textures.cartesian,
+        ismCartesianTex: ismTexture(ism, 'cartesian'),
         dustTransmitSmp: dustMapSampler,
         dustTransmitTex: textures.dustTransmit,
-        starGrainTex: textures.starGrain,
+        starGrainTex: textures.starGrain!,
         starGrainSmp: volumeSampler,
         warpNoiseTex: textures.warpNoise,
         warpNoiseSmp: volumeSampler,

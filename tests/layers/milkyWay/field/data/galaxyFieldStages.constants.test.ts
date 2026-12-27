@@ -6,24 +6,28 @@
 import { describe, expect, it } from 'vitest';
 
 import { GALAXY_FIELD_STAGES } from '../../../../../src/layers/milkyWay/field/data/galaxyFieldStages.constants';
+import { MAP_STAGES } from '../../../../../src/layers/milkyWay/field/mapModel/data/mapStages.constants';
 
-describe('GALAXY_FIELD_STAGES', () => {
+describe.each([
+  ['GALAXY_FIELD_STAGES', GALAXY_FIELD_STAGES],
+  ['MAP_STAGES', MAP_STAGES],
+])('%s', (_name, table) => {
   it('names every row exactly once', () => {
-    const names = GALAXY_FIELD_STAGES.map((stage) => stage.name);
+    const names = table.map((stage) => stage.name);
     expect(new Set(names).size).toBe(names.length);
   });
 
   it('points every after-edge at an earlier row', () => {
-    GALAXY_FIELD_STAGES.forEach((stage, index) => {
-      const earlier = GALAXY_FIELD_STAGES.slice(0, index).map((row) => row.name);
+    table.forEach((stage, index) => {
+      const earlier = table.slice(0, index).map((row) => row.name);
       for (const dep of stage.after) expect(earlier, `${stage.name} after ${dep}`).toContain(dep);
     });
   });
 
   it('never makes a sync row wait on a step row', () => {
-    for (const stage of GALAXY_FIELD_STAGES.filter((row) => row.phase === 'sync')) {
+    for (const stage of table.filter((row) => row.phase === 'sync')) {
       for (const dep of stage.after) {
-        expect(GALAXY_FIELD_STAGES.find((row) => row.name === dep)?.phase).toBe('sync');
+        expect(table.find((row) => row.name === dep)?.phase).toBe('sync');
       }
     }
   });

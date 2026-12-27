@@ -29,11 +29,11 @@ const input: FieldHeaderInput = {
     extinctionRgb: [17000, 17001, 17002],
     noise: { tileUnits: 18000, amplitude: 18001, cloudOffset: 18002, contrastExp: 18003 },
     carve: { carve: 28000, sharpness: 28001, stretch: 28002 },
-    slices: { t1: 19000, t2: 19001, t3: 19002 },
+    slices: { t1: 19000, t2: 19001, t3: 19002, planeShare: 19003 },
     mapHeightPx: 16000,
     detail: 24000,
   },
-  debugViews: { dust: 21000, ismMap: 21001, orientation: 21002, bubble: 21003 },
+  debugViews: { dust: 21000, ismMap: 21001, orientation: 21002 },
   galaxyWeight: 22000,
   ismMapChannels: {
     gasWeight: 23000,
@@ -70,10 +70,10 @@ describe('fieldHeaderValues', () => {
     expect(v.counts2).toEqual([32002, 16000, 15000, 15001]);
     expect(v.dustExtinction).toEqual([17000, 17001, 17002, 0]);
     expect(v.dustNoise).toEqual([18000, 18001, 18002, 18003]);
-    expect(v.dustSlices).toEqual([19000, 19001, 19002, 0]);
+    expect(v.dustSlices).toEqual([19000, 19001, 19002, 19003]);
     expect(v.debugView).toEqual([21000, 21001, 21002, 22000]);
     expect(v.ismMapChannels).toEqual([23000, 23001, 23002, 23003]);
-    expect(v.bubbleView).toEqual([21003, 27000, 27001, 27002]);
+    expect(v.seedingView).toEqual([0, 27000, 27001, 27002]);
     expect(v.dustDetail).toEqual([24000, 25000, 25001, 26000]);
     expect(v.dustCarve).toEqual([28000, 28001, 28002, 32003]);
     expect(v.youngStars).toEqual([29000, 29001, 29002, 29003]);
@@ -104,7 +104,7 @@ describe('fieldHeaderValues', () => {
     expect(inert.dustDetail).toEqual([0, 0, 1, 0]);
     // carve 0 is the mandatory identity; sharpness 0.5 and stretch 1 are the identity values.
     expect(inert.dustCarve).toEqual([0, 0.5, 1, 0]);
-    expect(inert.bubbleView).toEqual([21003, 0, 0, 0]);
+    expect(inert.seedingView).toEqual([0, 0, 0, 0]);
     // contrastGamma/invMeanNorm are a neutral (1, 1): a stray nonzero starsWeight would otherwise pow() toward a black hole.
     expect(inert.youngStars).toEqual([1, 1, 0, 0]);
     expect(inert.perf).toEqual([0, 0, 0, 0]);

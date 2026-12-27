@@ -118,7 +118,9 @@ unclear, and no entry here reads them as a licence.
   > Funding for the Sloan Digital Sky Survey IV has been provided by the Alfred P. Sloan Foundation, the U.S. Department of Energy Office of Science, and the Participating Institutions. SDSS-IV acknowledges support and resources from the Center for High Performance Computing at the University of Utah. The SDSS website is www.sdss4.org. SDSS-IV is managed by the Astrophysical Research Consortium for the Participating Institutions of the SDSS Collaboration including the Brazilian Participation Group, the Carnegie Institution for Science, Carnegie Mellon University, Center for Astrophysics | Harvard & Smithsonian, the Chilean Participation Group, the French Participation Group, Instituto de Astrofísica de Canarias, The Johns Hopkins University, Kavli Institute for the Physics and Mathematics of the Universe (IPMU) / University of Tokyo, the Korean Participation Group, Lawrence Berkeley National Laboratory, Leibniz Institut für Astrophysik Potsdam (AIP), Max-Planck-Institut für Astronomie (MPIA Heidelberg), Max-Planck-Institut für Astrophysik (MPA Garching), Max-Planck-Institut für Extraterrestrische Physik (MPE), National Astronomical Observatories of China, New Mexico State University, New York University, University of Notre Dame, Observatário Nacional / MCTI, The Ohio State University, Pennsylvania State University, Shanghai Astronomical Observatory, United Kingdom Participation Group, Universidad Nacional Autónoma de México, University of Arizona, University of Colorado Boulder, University of Oxford, University of Portsmouth, University of Utah, University of Virginia, University of Washington, University of Wisconsin, Vanderbilt University, and Yale University.
 
 - **Upstream:** <https://www.sdss4.org/dr17/>, queried through SkyServer /
-  CasJobs.
+  CasJobs. Also g,r image cutouts through the Legacy Surveys viewer
+  (`layer=sdss`), where Legacy's own sky subtraction breaks a galaxy
+  (`tools/galaxy-dust/photoRebuild/`).
 - **Enters CosmoMap:** `data/raw/sdss/Skyserver_*.csv` → `tools/parsers/sdssCsv.ts`
   → `public/data/galaxy-catalog/`.
 - **Modified:** Yes. Filtered by our SQL, cross-matched, cut to the most
@@ -1490,22 +1492,109 @@ paying a fee."
   <https://raw.githubusercontent.com/nekitmm/starnet/master/README.md>
 - **Not verified:** the terms that come with the StarNet2 command-line download.
 
-### Galaxy dust maps (tool input, not shipped)
+### Galaxy dust database (tool input, not shipped)
 
-<!-- attribution: id=galaxy-dust; keys=galaxy-dust.* -->
+<!-- attribution: id=galaxy-dust; keys=galaxy-dust.*, galaxy-extents.seed, galaxy-magnitudes.seed, galaxy-bars.seed, galaxy-young-shares.seed -->
 
-- **What:** Images and dust maps of galaxies that the curator's trace view shows
-  where a maintainer has put them on their own machine. None is committed.
-- **By:** Per file; the pipeline that fetches them lists each with its credit and
-  is not in the repository yet.
-- **Licence:** Per file, to be listed with the pipeline; nothing is redistributed.
+- **What:** JWST MIRI F770W mosaics, Spitzer IRAC 3.6 and 8 um mosaics,
+  Herschel SPIRE 500 um maps of the Magellanic Clouds, Hubble WFPC2 images,
+  Legacy Surveys cutouts, Gaia DR3 star positions and five owner-supplied
+  images, from which `tools/galaxy-dust` extracts dust maps to test the dust
+  generator against.
+- **By:** PHANGS-JWST (Lee et al. 2023, ApJL 944, L17; Williams et al. 2024,
+  ApJS 273, 13), JWST programme 1783 (FEAST), SINGS (Kennicutt et al. 2003,
+  PASP 115, 928), the Spitzer Enhanced Imaging Products, HERITAGE (Meixner et
+  al. 2013, AJ 146, 62), the Hubble Legacy Archive, the DESI Legacy Imaging
+  Surveys, ESA/Gaia/DPAC.
+- **Licence:** Per file, recorded in `data/seeds/galaxy_dust.seed.json`: PHANGS
+  products CC BY 4.0, other MAST mission data public domain, Legacy Surveys
+  images CC BY 4.0, Gaia data CC BY-NC 3.0 IGO. The Spitzer and HERITAGE files
+  are public IRSA releases with an acknowledgement request and no formal
+  licence. The owner-supplied images have no recorded licence.
 - **Use:** Per item
-- **Attribution:** None until a file is committed or shipped.
-- **Upstream:** None fetched from the repository.
-- **Enters CosmoMap:** `data/raw/galaxy-dust/`, read by the curator's trace view;
-  nothing from it is built into the app.
-- **Modified:** No.
-- **Checked:** 2026-12-23
+- **Attribution:** The `credit` of each file in the seed.
+- **Upstream:** <https://archive.stsci.edu/hlsp/phangs/phangs-jwst>,
+  <https://www.legacysurvey.org/viewer>, <https://vizier.cfa.harvard.edu/>,
+  <https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/>,
+  <https://irsa.ipac.caltech.edu/data/Herschel/HERITAGE/>,
+  <https://hla.stsci.edu/>
+- **Enters CosmoMap:** `npx tsx tools/galaxy-dust/fetchGalaxyDust.ts` →
+  `data/raw/galaxy-dust/`; nothing from it is built into the app. The galaxy
+  workbench ships thirteen galaxies' dust amounts, bulges and bars for its
+  invented spirals (`tools/galaxy-renderer/src/data/galaxyDonors.json`): dust
+  from PHANGS-JWST (CC BY 4.0) and SINGS, light from the Legacy Surveys DR10
+  (D. Lang, CC BY 4.0).
+- **Modified:** Deprojected and reduced to dust column maps.
+- **Also (the wider database):** JWST MIRI F770W level-3 mosaics with their
+  off-galaxy background fields from programmes 3707 (PI Leroy), 1783 (PI
+  Adamo), 2016 (PI Seth), 3429 (PI Clark), 3436 (PI Rosolowsky), 9622 and
+  10046, public domain as MAST mission data; PHANGS-JWST products for seven
+  more galaxies, CC BY 4.0. Each row's `credit` names its programme.
+- **Total magnitudes** (`data/seeds/galaxy_magnitudes.seed.json`): measured by
+  us on Legacy Surveys cutouts (CC BY 4.0), else HyperLEDA's `bt` with its
+  extinction and colour columns (Makarov et al. 2014; no licence stated, see
+  entry: hyperleda). IC 342's foreground extinction is from Fingerhut et al.
+  2007 (arXiv:astro-ph/0610044). Each row's `from` says which.
+- **Irregular library** (`tools/galaxy-renderer/src/data/galaxyIrregulars.bin`): starlight of
+  eight irregular galaxies, derived (stars removed, faded at the edge) from Legacy Surveys
+  DR9/DR10 cutouts, D. Lang (Perimeter Institute), CC BY 4.0.
+- **Photo rebuilds** (`tools/galaxy-dust/photoRebuild/`, not shipped): each galaxy's g,r
+  picture is chosen by test among the Legacy Surveys viewer and the CDS `hips2fits` mosaics of
+  SDSS DR9, Pan-STARRS DR1 (Chambers et al. 2016, arXiv:1612.05560) and SkyMapper
+  (Onken et al. 2019, PASA 36, e033), on the zero point of Gaia DR3 stars. The documents
+  built from them carry the survey's name in `sources`.
+- **Checked:** 2026-12-22
+
+### Galaxy truth sets (not shipped)
+
+<!-- attribution: id=galaxy-truth; keys=galaxy-truth.* -->
+
+- **What:** Volunteer spiral-arm outlines and SDSS images (Galaxy Zoo: 3D),
+  expert morphological types (EFIGI) and colour cutouts (Legacy Surveys), from
+  which `tools/galaxy-truth` builds labelled sets to test galaxy tracing.
+- **By:** Galaxy Zoo: 3D (Masters et al. 2021, MNRAS 507, 3923) with the Sloan
+  Digital Sky Survey; EFIGI (Baillard et al. 2011, A&A 532, A74); the DESI
+  Legacy Imaging Surveys, D. Lang (Perimeter Institute).
+- **Licence:** SDSS public data releases are public domain and SDSS images CC BY
+  4.0; Legacy Surveys images CC BY 4.0. EFIGI, read from VizieR J/A+A/532/A74,
+  states no reuse licence; cite the paper.
+- **Use:** Per item
+- **Attribution:** "Sloan Digital Sky Survey"; "Legacy Surveys / D. Lang
+  (Perimeter Institute)"; cite the two papers.
+- **Upstream:** <https://dr17.sdss.org/sas/dr17/env/MANGA_MORPHOLOGY/galaxyzoo3d/>,
+  <https://vizier.cfa.harvard.edu/>, <https://www.legacysurvey.org/viewer>
+- **Enters CosmoMap:** `tools/galaxy-truth/fetchGalaxyTruth.py` →
+  `data/raw/galaxy-truth/`; nothing from it is built into the app.
+- **Modified:** Outlines reduced to centre lines with widths; images deprojected.
+- **Checked:** 2026-12-22
+
+### Galaxy shape and size tables (tool input, not shipped)
+
+<!-- attribution: id=galaxy-shapes; keys=galaxy-shapes.* -->
+
+- **What:** Sizes, bulge and bar fits, bar and ring features and arm pitch
+  angles of nearby galaxies (S4G), shapes of early-type galaxies (ATLAS3D) and
+  globular-cluster system sizes, from which `tools/galaxy-shapes` measures how
+  each shape value is spread per galaxy type.
+- **By:** Sheth et al. 2010, PASP 122, 1397; Salo et al. 2015, ApJS 219, 4;
+  Herrera-Endoqui et al. 2015, A&A 582, A86; Díaz-García et al. 2019, A&A 631,
+  A94; Cappellari et al. 2011, MNRAS 413, 813; Harris et al. 2013, ApJ 772, 82.
+- **Licence:** Not stated in anything read here; the CDS terms apply: "The data
+  retrieved with VizieR are free of usage in a scientific context", and "The
+  commercial usage of the data is subject to rules depending of the origin".
+- **Use:** No licence stated
+- **Attribution:** Cite the six papers.
+- **Upstream:** <https://vizier.cfa.harvard.edu/> (J/PASP/122/1397, J/ApJS/219/4,
+  J/A+A/582/A86, J/A+A/631/A94, J/MNRAS/413/813, J/ApJ/772/82)
+- **Enters CosmoMap:** `npx tsx tools/galaxy-shapes/fetchShapeTables.ts` →
+  `data/raw/galaxy-shapes/` → `tools/galaxy-shapes/buildShapeDistributions.ts` →
+  constants in `tools/galaxy-renderer/src/data/`. Workbench only; nothing from it
+  is built into the app.
+- **Modified:** Yes. Reduced to percentiles and rank correlations per galaxy type;
+  no table row is kept.
+- **Checked:** 2026-12-22
+- **Not verified:** the six ReadMe files (CDS answered HTTP 404 and the mirror
+  could not serve them).
 
 ## Solar-system textures
 

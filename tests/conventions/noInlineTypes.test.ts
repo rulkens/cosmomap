@@ -3,7 +3,7 @@
  * the one exception. No compiler check enforces this, so it's a sweep, same ratchet idiom as
  * typeFilesAreDeclarations.test.ts: an entry must still exist and still violate, or be removed.
  */
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Node } from 'ts-morph';
 import { describe, expect, it } from 'vitest';
@@ -44,8 +44,12 @@ const files = [
 ];
 expect(files.length).toBeGreaterThan(0);
 
+// What any declaration's text holds, so that only such a file is parsed.
+const MAY_DECLARE = /\b(?:interface\s+[\w$]+|type\s+[\w$]+\s*[=<])/;
+
 /** The first `type`/`interface` at any depth other than a `.tsx` file's `*Props` (componentPropsName.test.ts names those). */
 function inlineTypeLine(file: string): number | undefined {
+  if (!MAY_DECLARE.test(readFileSync(file, 'utf8'))) return undefined;
   const sourceFile = parseOnlyProject.addSourceFileAtPath(file);
   const isTsx = file.endsWith('.tsx');
   return sourceFile

@@ -46,11 +46,7 @@ function componentFlux(component: GalaxyFieldComponent): number {
  * bookkeeping across disc/ridge/cloud/spur is self-consistent. It does NOT
  * check that `placeArmSpurCloud.wesl`/`placeArmCloud.wesl` actually encode
  * that much emission into the amplitudes/covariances they write — a wrong
- * TAU_ROOT3 or swapped sigma in either shader is invisible here. That check
- * lives in `probeGpuErrors.ts`'s `readback:placeArmSpurCloud`/
- * `readback:placeArmCloud` steps (the only place in the repo that can
- * execute WGSL), which sum the GPU-placed records' own reconstructed flux
- * and compare it against this SAME `reservation.flux`.
+ * TAU_ROOT3 or swapped sigma in either shader is invisible here.
  */
 function totalFlux(result: GalaxyFieldMixtureResult): number {
   const componentsFlux = result.components.reduce(

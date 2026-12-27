@@ -1,55 +1,54 @@
 import { useCallback, type ReactNode, memo } from 'react';
+import PickedCurve from '../../../../../src/components/galaxy/PickedCurve/PickedCurve';
 import { centreParts } from '../../../../../src/utils/galaxy/structure/centreParts';
-import { curveWidthSet, strokeEnded } from '../../state/document/documentSlice';
+import { meanWidth } from '../../../../../src/utils/galaxy/structure/curves/meanWidth';
+import { strokeEnded } from '../../state/document/documentSlice';
 import { selectCentre } from '../../state/document/selectCentre';
 import { selectCurves } from '../../state/document/selectCurves';
 import { selectSettledCurves } from '../../state/document/selectSettledCurves';
 import { useTraceDispatch, useTraceSelector, useTraceStore } from '../../store/hooks';
-import TraceSelected from '../../trace/components/TraceSelected/TraceSelected';
-import { meanWidth } from '../../trace/utils/meanWidth';
+import { runStructureCommand } from '../../trace/utils/runStructureCommand';
+import styles from './TraceSelectedContainer.module.css';
 
-export type TraceSelectedContainerProps = {
-  readonly onKey: (key: string) => void;
-};
-
-function TraceSelectedContainer({ onKey }: TraceSelectedContainerProps): ReactNode {
+function TraceSelectedContainer(): ReactNode {
   const dispatch = useTraceDispatch();
   const store = useTraceStore();
   const curves = useTraceSelector(selectSettledCurves);
-  const index = useTraceSelector((s) => s.selection.curve);
-  const held = index === null ? undefined : curves[index];
+  const id = useTraceSelector((s) =>
+    s.selection.pick?.type === 'curve' ? s.selection.pick.id : null,
+  );
+  const held = curves.find((c) => c.id === id);
   // The width slider's own stroke is the one the panel follows.
   const widened = useTraceSelector((s) =>
-    s.document.stroke === 'width' ? selectCurves(s)[s.selection.curve ?? -1] : undefined,
+    s.document.stroke === 'width'
+      ? selectCurves(s).find(
+          (c) => s.selection.pick?.type === 'curve' && c.id === s.selection.pick.id,
+        )
+      : undefined,
   );
   const outline = useTraceSelector((s) => {
-    const centre = selectCentre(s);
-    const picked = s.selection.ellipse === null ? undefined : centre[s.selection.ellipse];
-    if (!picked) return null;
-    return centreParts(centre).bar === picked ? 'bar' : 'bulge';
+    const part = s.selection.pick?.type === 'outline' ? s.selection.pick.part : null;
+    return part && centreParts(selectCentre(s))[part] ? part : null;
   });
   const setWidth = useCallback(
     (width: number): void => {
-      const { selection, view } = store.getState();
-      if (selection.curve === null || view.hidden) return;
-      dispatch(curveWidthSet({ curve: selection.curve, width }));
+      if (store.getState().view.hidden) return;
+      runStructureCommand(store, { type: 'setMeanWidth', width }, 'width');
     },
-    [dispatch, store],
+    [store],
   );
   const endWidth = useCallback(() => void dispatch(strokeEnded()), [dispatch]);
   const widthOf = widened ?? held;
 
   return (
-    <TraceSelected
-      kind={held?.kind ?? null}
-      parent={held?.parent ? curves.findIndex((c) => c.id === held.parent) + 1 : null}
-      width={widthOf ? meanWidth(widthOf) : null}
-      points={held?.nodes.length ?? null}
-      outline={outline}
-      onKey={onKey}
-      onWidth={setWidth}
-      onWidthEnd={endWidth}
-    />
+    <fieldset className={styles.root}>
+      <legend>{outline ? `Selected ${outline}` : 'Selected arm'}</legend>
+      <PickedCurve
+        width={widthOf ? meanWidth(widthOf) : null}
+        onWidth={setWidth}
+        onWidthEnd={endWidth}
+      />
+    </fieldset>
   );
 }
 

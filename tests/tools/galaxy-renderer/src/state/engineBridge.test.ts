@@ -13,8 +13,14 @@ import {
   createGalaxyStore,
   type AppStore,
 } from '../../../../../tools/galaxy-renderer/src/state/createStore';
-import { paramsPatched } from '../../../../../tools/galaxy-renderer/src/state/slices/galaxySlice';
-import { renderPatched } from '../../../../../tools/galaxy-renderer/src/state/slices/renderSlice';
+import {
+  documentOpened,
+  fieldTuningPatched,
+  galaxyParamsApplied,
+  lookModelSet,
+  lookPatched,
+} from '../../../../../tools/galaxy-renderer/src/state/slices/documentSlice';
+import { viewPatched } from '../../../../../tools/galaxy-renderer/src/state/slices/viewSlice';
 import {
   comparePanelToggled,
   fitFinished,
@@ -23,12 +29,10 @@ import {
 } from '../../../../../tools/galaxy-renderer/src/state/slices/compareSlice';
 import { extrasToggled } from '../../../../../tools/galaxy-renderer/src/state/slices/extrasSlice';
 import { autoRotateSet } from '../../../../../tools/galaxy-renderer/src/state/slices/uiSlice';
-import { fieldTuningPatched } from '../../../../../tools/galaxy-renderer/src/state/slices/fieldTuningSlice';
-import { DEFAULT_GALAXY_PARAMS } from '../../../../../tools/galaxy-renderer/src/data/defaultGalaxyParams';
-import { DEFAULT_RENDER_SETTINGS } from '../../../../../tools/galaxy-renderer/src/data/defaultRenderSettings';
-import { DEFAULT_LOD_SETTINGS } from '../../../../../tools/galaxy-renderer/src/data/defaultLodSettings';
+import { renderForEngine } from '../../../../../tools/galaxy-renderer/src/state/document/renderForEngine';
 import { DEFAULT_EXTRAS_STATE } from '../../../../../tools/galaxy-renderer/src/data/defaultExtrasState';
-import { DEFAULT_GALAXY_FIELD_TUNING } from '../../../../../src/layers/milkyWay/field/mixture/utils/galaxyFieldMixture';
+import { DEFAULT_GALAXY_LOOK } from '../../../../../src/layers/milkyWay/document/data/defaultGalaxyLook.constants';
+import { barredGalaxy } from '../../../../layers/milkyWay/document/barredGalaxy';
 import { mulberry32 } from '../../../../../packages/shared/src/utils/random/mulberry32';
 import type { GalaxyEngineHandle } from '../../../../../tools/galaxy-renderer/@types/engine/GalaxyEngineHandle';
 
@@ -62,11 +66,9 @@ function makeFakeEngine(): { engine: GalaxyEngineHandle; mocks: EngineMocks } {
       .fn<GalaxyEngineHandle['grab']>()
       .mockResolvedValue({ S: 0, data: new Uint8ClampedArray() }),
     getCamera: vi.fn<GalaxyEngineHandle['getCamera']>().mockReturnValue({ az: 0, el: 0, dist: 1 }),
-    getIsmMapTexture: vi.fn<GalaxyEngineHandle['getIsmMapTexture']>(),
-    getIsmMapData: vi.fn<GalaxyEngineHandle['getIsmMapData']>(),
-    // Nothing under test here ever reaches `handle.probe` (debug-only, sole
-    // consumer is probeGpuErrors.ts) — an empty stand-in satisfies the type.
-    probe: {} as GalaxyEngineHandle['probe'],
+    getViewProj: vi.fn(() => null),
+    setMapPreview: vi.fn(),
+    setDocument: vi.fn(),
     dispose: vi.fn<GalaxyEngineHandle['dispose']>(),
   };
   return { engine, mocks };
@@ -77,21 +79,24 @@ describe('connectEngineBridge', () => {
 
   beforeEach(() => {
     store = createGalaxyStore();
+    store.dispatch(documentOpened({ version: 6, galaxy: barredGalaxy, look: DEFAULT_GALAXY_LOOK }));
   });
 
-  it('render changes call setRender immediately and never setParams', () => {
+  const arm = (armCount: number) =>
+    galaxyParamsApplied({ patch: { shared: { armCount } }, step: `arm#${armCount}` });
+
+  it('view changes call setRender immediately and never setParams', () => {
     const { engine, mocks } = makeFakeEngine();
     const disconnect = connectEngineBridge(store, engine);
 
-    store.dispatch(renderPatched({ exposure: 1.5 }));
+    store.dispatch(viewPatched({ exposure: 1.5 }));
 
     expect(mocks.setRender).toHaveBeenCalledTimes(2); // initial sync + this change
     expect(mocks.setRender).toHaveBeenLastCalledWith({
-      ...DEFAULT_RENDER_SETTINGS,
+      ...renderForEngine(store.getState()),
       exposure: 1.5,
-      ...DEFAULT_LOD_SETTINGS,
     });
-    expect(mocks.setParams).toHaveBeenCalledTimes(1); // initial sync only — never scheduled
+    expect(mocks.setParams).toHaveBeenCalledTimes(1); // initial sync only
 
     disconnect();
   });
@@ -99,6 +104,7 @@ describe('connectEngineBridge', () => {
   it('view intent fires setView once per nonce', () => {
     const { engine, mocks } = makeFakeEngine();
     const disconnect = connectEngineBridge(store, engine);
+    mocks.setView.mockClear(); // the boot framing
     const pose = { az: 0.6, el: 0.3, dist: 4 };
 
     store.dispatch(viewRequested(pose));
@@ -139,64 +145,60 @@ describe('connectEngineBridge', () => {
     expect(mocks.setParams).toHaveBeenCalledTimes(1); // initial sync only
 
     store.dispatch(fitStarted());
-    store.dispatch(paramsPatched({ shared: { ...DEFAULT_GALAXY_PARAMS.shared, armCount: 9 } }));
-    expect(mocks.setParams).toHaveBeenCalledTimes(2);
-    expect(mocks.setParams).toHaveBeenLastCalledWith(
-      expect.objectContaining({ shared: expect.objectContaining({ armCount: 9 }) }),
-    );
-
+    store.dispatch(arm(5));
     store.dispatch(fitFinished());
-    store.dispatch(paramsPatched({ shared: { ...DEFAULT_GALAXY_PARAMS.shared, armCount: 10 } }));
+    store.dispatch(arm(6));
     expect(mocks.setParams).toHaveBeenCalledTimes(3);
-    expect(mocks.setParams).toHaveBeenLastCalledWith(
-      expect.objectContaining({ shared: expect.objectContaining({ armCount: 10 }) }),
-    );
+    expect(mocks.setParams.mock.lastCall![0].shared.armCount).toBe(6);
 
     disconnect();
   });
 
-  it('fieldTuning slice change calls setFieldTuning with the new object; an unrelated slice change does not', () => {
+  it('a Map-only edit does not regenerate the sprites', () => {
     const { engine, mocks } = makeFakeEngine();
     const disconnect = connectEngineBridge(store, engine);
-    expect(mocks.setFieldTuning).toHaveBeenCalledTimes(1); // initial sync only
+    store.dispatch(lookPatched({ map: { ...DEFAULT_GALAXY_LOOK.map, dustDetail: 0.2 } }));
+    store.dispatch(lookModelSet('field'));
+    expect(mocks.setParams).toHaveBeenCalledTimes(1);
+    disconnect();
+  });
 
-    const patchedTuning = { ...DEFAULT_GALAXY_FIELD_TUNING, disc: { enabled: false } };
-    store.dispatch(fieldTuningPatched(patchedTuning));
+  it('a tuning edit reaches setFieldTuning; a view edit does not', () => {
+    const { engine, mocks } = makeFakeEngine();
+    const disconnect = connectEngineBridge(store, engine);
+    const { disc } = DEFAULT_GALAXY_LOOK.field.tuning;
+
+    store.dispatch(fieldTuningPatched({ disc: { ...disc, enabled: false } }));
     expect(mocks.setFieldTuning).toHaveBeenCalledTimes(2);
-    expect(mocks.setFieldTuning).toHaveBeenLastCalledWith(patchedTuning);
+    expect(mocks.setFieldTuning.mock.lastCall![0].disc).toEqual({ ...disc, enabled: false });
 
-    // Unrelated dispatch must not re-fire setFieldTuning — the bridge gates
-    // on `next.fieldTuning !== prev.fieldTuning` (reference identity), and
-    // this dispatch changes neither that slice nor render.dustCloudEnabled.
-    store.dispatch(renderPatched({ exposure: 1.5 }));
+    store.dispatch(viewPatched({ exposure: 1.5 }));
     expect(mocks.setFieldTuning).toHaveBeenCalledTimes(2);
 
     disconnect();
   });
 
-  it('the DUST CLOUD pill zeroes dust.cloud.count for the engine while the store keeps the user count', () => {
+  it('dust off places no clouds, and the document keeps the count', () => {
     const { engine, mocks } = makeFakeEngine();
     const disconnect = connectEngineBridge(store, engine);
+    const { dust } = DEFAULT_GALAXY_LOOK.field.tuning;
 
-    const userCount = 12345;
-    store.dispatch(
-      fieldTuningPatched({
-        dust: {
-          ...DEFAULT_GALAXY_FIELD_TUNING.dust,
-          cloud: { ...DEFAULT_GALAXY_FIELD_TUNING.dust.cloud, count: userCount },
-        },
-      }),
-    );
-    store.dispatch(renderPatched({ dustCloudEnabled: false }));
+    store.dispatch(fieldTuningPatched({ dust: { ...dust, enabled: false } }));
 
-    expect(mocks.setFieldTuning).toHaveBeenLastCalledWith(
-      expect.objectContaining({
-        dust: expect.objectContaining({ cloud: expect.objectContaining({ count: 0 }) }),
-      }),
-    );
-    // The pill patches only the OUTGOING copy — the stored slice still shows
-    // what the sliders display, so re-enabling the pill restores it exactly.
-    expect(store.getState().fieldTuning.dust.cloud.count).toBe(userCount);
+    expect(mocks.setFieldTuning.mock.lastCall![0].dust!.cloud.count).toBe(0);
+    expect(store.getState().document.look.field.tuning.dust.cloud.count).toBe(dust.cloud.count);
+
+    disconnect();
+  });
+
+  it('the sprite dust pill zeroes the sprite count for the engine alone', () => {
+    const { engine, mocks } = makeFakeEngine();
+    const disconnect = connectEngineBridge(store, engine);
+    const { sprites } = DEFAULT_GALAXY_LOOK;
+    expect(mocks.setParams.mock.lastCall![0].legacy!.spriteDust).toBe(0); // off in a new document
+
+    store.dispatch(lookPatched({ sprites: { ...sprites, dustEnabled: true } }));
+    expect(mocks.setParams.mock.lastCall![0].legacy!.spriteDust).toBe(sprites.legacy.spriteDust);
 
     disconnect();
   });
@@ -206,8 +208,8 @@ describe('connectEngineBridge', () => {
     const disconnect = connectEngineBridge(store, engine);
     disconnect();
 
-    store.dispatch(paramsPatched({ shared: { ...DEFAULT_GALAXY_PARAMS.shared, armCount: 2 } }));
-    store.dispatch(renderPatched({ exposure: 2 }));
+    store.dispatch(arm(2));
+    store.dispatch(viewPatched({ exposure: 2 }));
     store.dispatch(autoRotateSet(false));
     store.dispatch(comparePanelToggled());
     store.dispatch(extrasToggled(true));
@@ -217,5 +219,36 @@ describe('connectEngineBridge', () => {
     expect(mocks.setAutoRotate).toHaveBeenCalledTimes(1);
     expect(mocks.setInsets).toHaveBeenCalledTimes(1);
     expect(mocks.setExtras).toHaveBeenCalledTimes(0);
+  });
+
+  it('frames an opened galaxy by its radius, keeping the angle', () => {
+    const { engine, mocks } = makeFakeEngine();
+    const disconnect = connectEngineBridge(store, engine);
+    const open = (radiusKpc: number) =>
+      store.dispatch(
+        documentOpened({
+          version: 6,
+          galaxy: { ...barredGalaxy, radiusKpc },
+          look: DEFAULT_GALAXY_LOOK,
+        }),
+      );
+    const framed = () => mocks.setView.mock.lastCall![0];
+
+    open(10);
+    const small = framed().dist!;
+    open(20);
+
+    expect(framed().dist!).toBeCloseTo(2 * small);
+    expect(framed()).toMatchObject({ target: [0, 0, 0] });
+    expect(framed()).not.toHaveProperty('az');
+    disconnect();
+  });
+
+  it('leaves a link its own pose at boot', () => {
+    const { engine, mocks } = makeFakeEngine();
+    const disconnect = connectEngineBridge(store, engine, { linkedView: true });
+
+    expect(mocks.setView).not.toHaveBeenCalled();
+    disconnect();
   });
 });

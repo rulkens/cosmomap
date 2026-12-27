@@ -1,0 +1,5 @@
+/* The thumb's side says on or off without the colour. */
+.switch {
+  composes: pillToggle from '../../../../../packages/shared/src/components/SettingsPanel/pillToggle.module.css';
+  margin: 0;
+}

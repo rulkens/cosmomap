@@ -48,19 +48,22 @@ const ALLOWED: Allowed[] = [
   },
 ];
 
+/** SkyMapper is a sky survey, not the old name. */
+const OLD_NAME = /skymap(?!per)/i;
+
 const git = (args: string[]) =>
   execFileSync('git', args, { encoding: 'utf8', maxBuffer: 1 << 28 }).split('\n');
 
 /** One `git grep` over the text files, not a read per file: the repo holds large data files. */
 function offenders(): string[] {
   const live = (file: string) => !HISTORY.some((re) => re.test(file));
-  const names = git(['ls-files']).filter((file) => live(file) && /skymap/i.test(file));
+  const names = git(['ls-files']).filter((file) => live(file) && OLD_NAME.test(file));
   const lines = git(['grep', '-I', '-n', '-i', 'skymap']).filter((hit) => {
     const [file = '', , ...rest] = hit.split(':');
     if (!live(file)) return false;
     const tokens = ALLOWED.filter((entry) => entry.files.includes(file)).map((e) => e.token);
     const text = tokens.reduce((acc, token) => acc.split(token).join(''), rest.join(':'));
-    return /skymap/i.test(text);
+    return OLD_NAME.test(text);
   });
   return [...names.map((name) => `${name} (the file name)`), ...lines].filter(Boolean);
 }

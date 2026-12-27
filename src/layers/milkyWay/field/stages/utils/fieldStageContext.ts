@@ -11,5 +11,17 @@ export function fieldStageContext(rig: FieldRig, state: FieldState): FieldStageC
   const placement = ready(device, rig.placement);
   if (!state.committed || !volumes || !ism || !placement) return null;
   const { input, model } = state.committed;
-  return { device, input, model, field: rig.field, volumes, ism, placement, ismMap: state.ismMap };
+  return {
+    device,
+    input,
+    model,
+    field: rig.field,
+    volumes,
+    ism,
+    placement,
+    // Field's dust is the fluid's; only Map's row holds a refined column.
+    map: null,
+    dust: null,
+    ismMap: state.ismMap,
+  };
 }

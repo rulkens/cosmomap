@@ -17,6 +17,7 @@ const mirrored = (end: number, inner: number): number => 2 * end - inner;
  * centripetal Catmull-Rom in the disc plane, so it goes through every point, has no corner and
  * no loop between uneven ones, and a point moves only the two stretches on either side.
  * Width and contrast follow a uniform Catmull-Rom, never below 0.
+ * `tools/galaxy-dust/fitArms/sampleCurve.py` is the same arithmetic.
  */
 export function curveSegment(
   nodes: readonly GalaxyCurveNode[],

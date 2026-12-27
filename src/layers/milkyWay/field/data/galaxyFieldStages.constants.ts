@@ -44,7 +44,10 @@ export const GALAXY_FIELD_STAGES: readonly FieldStage[] = [
       ctx.input.geometry,
       ctx.input.fieldTuning.ismMap,
       ctx.input.fieldTuning.ismMapFluid,
+      ctx.input.fieldTuning.arms,
       ctx.input.seed,
+      // Only whether there is one, for the same reason: the model that brings it must run this.
+      ctx.model.armForcing.length > 0,
     ],
     run: ({ ism, input, model, ismMap }, encoder, key) => {
       const { geometry, fieldTuning } = input;
@@ -53,10 +56,11 @@ export const GALAXY_FIELD_STAGES: readonly FieldStage[] = [
         !geometry || fieldTuning.ismMap.generator === 'none' || fieldTuning.ismMapFluid.steps <= 0;
       if (!ismMap.lastRequest() || !sameFieldKey(ismMap.lastRequest()!.key, key)) {
         if (off) {
-          // No generator (or no galaxy yet): leave nothing stale for the ismMap view to show.
+          // No generator, galaxy or forcing: leave nothing stale for the ismMap view to show.
           writeIsmMapGrid(ism, grid);
           clearIsmMapOutput(ism);
         }
+        // A null setup still supersedes a fluid run, which would otherwise land over this write.
         const setup = off
           ? null
           : {
@@ -135,7 +139,7 @@ export const GALAXY_FIELD_STAGES: readonly FieldStage[] = [
           // DIG's own CDF weights the map's `activity` channel alone.
           channelWeights: { gas: 0, stars: 0, activity: 1, dust: 0 },
           armBias,
-          armCount: geo.arms.length,
+          armCount: geo.structureSource.pattern.arms.length,
           envelope: buildDigArmEnvelopeTable(geo, input.fieldTuning, {
             rings: ISM_MAP_RINGS,
             rMin: grid.rMin,

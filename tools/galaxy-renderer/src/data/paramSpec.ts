@@ -23,7 +23,7 @@ import type { ParamSpecEntry } from '../../@types/data/ParamSpecEntry';
 export type GalaxyParamKey = keyof GalaxySharedParams | keyof GalaxyLegacyParams;
 
 export const PARAM_SPEC: Readonly<Partial<Record<GalaxyParamKey, ParamSpecEntry>>> = {
-  radius: { min: 0.4, max: 1.8, step: 0.05 },
+  radius: { min: 0.1, max: 2.6, step: 0.05 },
   // The floor is `totalStarBudget`'s own `Math.max(20000, ...)`, which this
   // tool shares with the runtime — below it the slider would show a count the
   // generator does not honour. The spike's 100k floor sat well clear of that,
@@ -32,14 +32,14 @@ export const PARAM_SPEC: Readonly<Partial<Record<GalaxyParamKey, ParamSpecEntry>
   // floor: a range steps FROM its minimum, so the spike's 50k step would have
   // put the second stop at 70k and made the whole low end unreachable.
   starCount: { min: 20000, max: 1000000, step: 5000 },
-  bulgeSize: { min: 0.2, max: 2, step: 0.05 },
+  bulgeSize: { min: 0.05, max: 3, step: 0.01 },
   bulgeFalloff: { min: 0, max: 1, step: 0.02 },
-  // Floor is below the Milky Way's calibrated 0.33: a slider whose minimum
-  // excludes a shipped preset renders pinned and jumps on first drag.
-  diskThickness: { min: 0.3, max: 1.8, step: 0.05 },
+  // Shape ranges cover the 0.5 to 99.5 percentiles of `shapeDistributions` where they can; a
+  // value outside a range (a preset, a big elliptical's clusters) is kept until it is dragged.
+  diskThickness: { min: 0.1, max: 3, step: 0.01 },
   irregularity: { min: 0, max: 1, step: 0.02 },
   armCount: { min: 1, max: 8, step: 1 },
-  armWinding: { min: 0, max: 1, step: 0.02 },
+  armWinding: { min: -0.1, max: 1.8, step: 0.02 },
   armWidth: { min: 0.4, max: 2, step: 0.05 },
   armStrength: { min: 0, max: 1.5, step: 0.05 },
   subArms: { min: 0, max: 1, step: 0.02 },
@@ -47,15 +47,16 @@ export const PARAM_SPEC: Readonly<Partial<Record<GalaxyParamKey, ParamSpecEntry>
   armEdgeVar: { min: 0, max: 1, step: 0.02 },
   armClump: { min: 0, max: 1, step: 0.02 },
   armWave: { min: 0, max: 1, step: 0.02 },
-  barStrength: { min: 0.4, max: 1.6, step: 0.05 },
+  barStrength: { min: 0.1, max: 1.6, step: 0.05 },
   spriteDust: { min: 0, max: 0.7, step: 0.05 },
   dustNoise: { min: 0, max: 1, step: 0.02 },
   dustNoiseScale: { min: 0.3, max: 3, step: 0.05 },
   youngStars: { min: 0, max: 1, step: 0.02 },
   metallicity: { min: 0, max: 1, step: 0.02 },
-  warpStrength: { min: 0, max: 0.3, step: 0.01 },
-  warpTwist: { min: 0, max: 6.28, step: 0.05 },
-  globularCount: { min: 0, max: 100, step: 5 },
+  // Real discs: under 13° at the edge (0.6), and a node line that turns under a radian.
+  warpStrength: { min: 0, max: 0.6, step: 0.005 },
+  warpTwist: { min: -1.5, max: 1.5, step: 0.05 },
+  globularCount: { min: 0, max: 1000, step: 5 },
   globularSize: { min: 0.3, max: 2, step: 0.02 },
   globularBright: { min: 0.1, max: 1.5, step: 0.02 },
 

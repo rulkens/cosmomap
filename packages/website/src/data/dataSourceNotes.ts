@@ -58,11 +58,15 @@ export const DATA_SOURCE_NOTES: Readonly<Record<string, DataSourceNote>> = {
   },
   'galaxy-dust': {
     description:
-      'Images of nearby galaxies that structure can be traced on. They stay with the maintainer.',
+      'Infrared and visible images of nearby galaxies, used to test how closely generated dust matches real dust.',
   },
   'seed-galaxy-structures': {
     description:
       'Spiral arms, bars and bulges marked by hand on galaxy images, used to test how well the project traces them.',
+  },
+  'galaxy-truth': {
+    description:
+      'Volunteer spiral-arm outlines and expert galaxy types, used to test how well galaxy structure is traced.',
   },
   'seed-famous-stars': {
     title: 'Named stars, typed by hand',
@@ -836,5 +840,9 @@ export const DATA_SOURCE_NOTES: Readonly<Record<string, DataSourceNote>> = {
   'cosmomap-pictures': {
     description:
       'Every published picture and film of the app, and the terms that follow each from the sources in its frame.',
+  },
+  'galaxy-shapes': {
+    description:
+      'Measured sizes, bars and arm angles of nearby galaxies, from which the galaxy workbench takes its typical shapes.',
   },
 };

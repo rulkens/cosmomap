@@ -58,6 +58,8 @@ export type FieldHeaderInput = {
   readonly cutFloor?: number;
   /** `render.starGrainWarpAmp` (world units); packs to `perf.y`. Only the HII headers pass it. */
   readonly starGrainWarpAmp?: number;
+  /** Packs to `colourStrength`; absent packs 1, the identity. */
+  readonly colourStrength?: number;
   /**
    * The arm-cloud and spur-cloud reservations' `[start, end)` slot ranges in
    * THIS pass's `comps`: `fieldSplat/renorm.wesl` applies each renorm scale

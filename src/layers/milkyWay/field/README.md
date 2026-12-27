@@ -22,11 +22,11 @@ constants/budget-derivation halves the GPU dispatch hosts
 `armClouds/` (counts, radial tilt, footprint integral, ceilings); `arms/` keeps
 the ridge vocabulary and spur records.
 
-| entry point                                                                    | output                                   | drawn by                                     |
-| ------------------------------------------------------------------------------ | ---------------------------------------- | -------------------------------------------- |
-| `buildGalaxyFieldMixture` (emission)                                           | disc, bulge, bar, arm ridges             | `milkyWay/field/fieldSplat/`                 |
-| `buildHiiRegions`                                                              | Strömgren shells + OB cores              | `milkyWay/field/hiiSplat/`, own targets      |
-| `buildGalaxyIsmMapArmForcing` + `sfEventCatalog` / `buildDustBubblePlacements` | ISM-map forcing grid, SF events, bubbles | `ismMapFluidStep.wesl`, `bubblePresent.wesl` |
+| entry point                                                    | output                                    | drawn by                                |
+| -------------------------------------------------------------- | ----------------------------------------- | --------------------------------------- |
+| `buildGalaxyFieldMixture` (emission)                           | disc, bulge, bar, arm ridges              | `milkyWay/field/fieldSplat/`            |
+| `buildHiiRegions`                                              | Strömgren shells + OB cores               | `milkyWay/field/hiiSplat/`, own targets |
+| `buildGalaxyIsmMapArmForcing` + `buildGalaxyIsmMapFluidEvents` | ISM-map forcing grid, star-forming events | `ismMapFluidStep.wesl`                  |
 
 All three take the same `GalaxyDescription` that `shared/describeGalaxy` produced
 and `v1/generationUniformValues` wrote into v1's generation UBO — which is what
@@ -50,7 +50,7 @@ The field is five renderers (ADR 0018), each a value with free functions over it
 | `ismMap/`              | the fluid, blur, tensor and ring-mean kernels; the ISM textures | `render/dispatch/`, `render/jobs/` readbacks                     |
 | `placement/`           | the CDF scans and the four placement kernels                    | `render/dispatch/`, `render/jobs/` readbacks                     |
 | `volumes/`             | the noise volumes and the mipped star grain                     | `render/jobs/bakeFieldNoiseVolumes`, `render/jobs/bakeStarGrain` |
-| `overlay/` (tool only) | the ISM, orientation and bubble debug views                     | `render/draw/drawFieldOverlay`                                   |
+| `overlay/` (tool only) | the ISM and orientation debug views                             | `render/draw/drawFieldOverlay`                                   |
 
 The ISM textures, the scan buffers and the noise volumes are `keyed` resources, allocated on
 the field's on edge and released on its off edge (`releaseKeyed`); what is resident is a GPU
@@ -60,10 +60,16 @@ fact, never a flag. `create.ts` allocates nothing large and compiles nothing.
 frame from the planner: it asks each renderer for `ready()` (so pipelines compile in
 parallel), and runs the rows through `runFieldStages` only once the ISM and placement
 renderers are compiled. No row records a key before that, so a row skipped while unready runs
-exactly once when ready. `FieldState` (on the Milky Way runtime) holds the ledger, the bake's
+exactly once when ready. `FieldState` holds the ledger, the bake's
 progress and the CPU copy of the ISM map (an asset slot, read by `youngStars.invMeanNorm`).
-`utils/encodeField.ts` is the one encode the app's compute row and the tool share; the tool
-also builds the overlay and `probe/utils/createFieldProbe.ts`. Bind groups come from
+
+A `GalaxyFieldHost` is one rig, state and model slot. The app and the tool draw it through
+`data/fieldModels.constants.ts` alone: the tuning's model picks the row (`map`, else `field`),
+only that row runs in a frame, and `host/utils/releaseGalaxyFieldHost.ts` is the off edge.
+The rows differ in their sync alone. `field` runs `stages/utils/syncField.ts`; `map` runs
+`mapModel/utils/syncMap.ts`, which keeps its own dust builds and commits a model only once its
+column has landed (`nextMapWork`), so one frame never mixes two galaxies.
+The tool also builds the overlay. Bind groups come from
 `bindGroup` at each call site. `plan` takes the eye: near the disc the app shows its
 own stars, so `host/utils/youngDiscFade.ts` fades the young tier out there and the plan drops
 its pass. The app draws it by default; the `renderer` debug setting switches to v1.

@@ -29,8 +29,8 @@ export const dispatchPlaceArmCloud: DispatchFn<
   PlacementDef,
   [input: PlaceArmCloudDispatchInput]
 > = (pass, placement, input) => {
-  if (input.count <= 0 || input.geometry.arms.length === 0) return;
-  const { arms } = input.geometry;
+  if (input.count <= 0 || input.geometry.structureSource.pattern.arms.length === 0) return;
+  const { arms } = input.geometry.structureSource.pattern;
   // The pick weight is computed here, not in the shader, which only reads the resulting table.
   const weight = Float32Array.from(arms, armAgeWeight);
   const weightSum = weight.reduce((s, w) => s + w, 0);
@@ -65,7 +65,7 @@ export const dispatchPlaceArmCloud: DispatchFn<
   writeUniformBuffer(device, resources.armParams, PLACE_ARM_CLOUD_UNIFORMS, {
     seed: input.seed,
     count: input.count,
-    armCount: geometry.arms.length,
+    armCount: geometry.structureSource.pattern.arms.length,
     reservationOffset: input.offset,
     childrenPerComplex: Math.max(1, Math.round(1 + 15 * cloud.clumpiness)),
     armWeightSum: weightSum,
@@ -90,10 +90,10 @@ export const dispatchPlaceArmCloud: DispatchFn<
     warpTwist: geometry.warpTwist,
     warpStartRadius: geometry.warpStartRadius,
     outerRadius: geometry.outerRadius,
-    armStartRadius: geometry.armStartRadius,
-    armInnerRampW: geometry.armInnerRampW,
-    armFullRadius: geometry.armFullRadius,
-    waveAmount: geometry.waveAmount,
+    armStartRadius: geometry.structureSource.pattern.armStartRadius,
+    armInnerRampW: geometry.structureSource.pattern.armInnerRampW,
+    armFullRadius: geometry.structureSource.pattern.armFullRadius,
+    waveAmount: geometry.structureSource.pattern.waveAmount,
     diskScaleLen: geometry.diskScaleLen,
     cloudFlux: input.flux,
   });

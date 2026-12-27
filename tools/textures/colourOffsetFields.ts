@@ -9,7 +9,7 @@
  * strength off the edge of coverage and inside the other class's ground.
  */
 
-import { gaussianBlurFloat32 } from '../utils/image/gaussianBlurFloat32';
+import { gaussianBlurFloat32 } from '../../src/utils/image/gaussianBlurFloat32';
 
 /** Below this blurred sample weight the ratio is numerically meaningless —
  *  one part in a thousand of a unit-weight pixel, ~3.5 sigma from any sample. */

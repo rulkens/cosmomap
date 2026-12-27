@@ -5,10 +5,7 @@ import type { GalaxyFieldComponent } from '../mixture/@types/GalaxyFieldComponen
 import type { GalaxyFieldExtra } from '../mixture/@types/GalaxyFieldExtra';
 import type { GalaxyFieldMixtureInput } from '../mixture/@types/GalaxyFieldMixtureInput';
 import type { GalaxyFieldMixtureResult } from '../mixture/@types/GalaxyFieldMixtureResult';
-import type { IsmMapArmForcing } from '../ismMap/@types/IsmMapArmForcing';
-import type { IsmMapFluidEvents } from '../ismMap/@types/IsmMapFluidEvents';
-import { buildGalaxyIsmMapArmForcing } from '../ismMap/utils/buildGalaxyIsmMapArmForcing';
-import { buildGalaxyIsmMapFluidEvents } from '../ismMap/utils/buildGalaxyIsmMapFluidEvents';
+import { createIsmMapFluidInputs } from '../ismMap/utils/createIsmMapFluidInputs';
 import type { GalaxyFieldModel } from '../@types/GalaxyFieldModel';
 import type { HiiSegment } from '../starFormation/@types/HiiSegment';
 import { transformGalaxyFieldComponent } from '../mixture/utils/transformGalaxyFieldComponent';
@@ -26,14 +23,11 @@ import type { PlaceDustBudget } from '../placement/@types/PlaceDustBudget';
 import { EMPTY_SHELLS_AND_YOUNG } from '../starFormation/data/emptyShellsAndYoung';
 import { buildHiiRegions } from '../starFormation/utils/buildHiiRegions';
 
-const NO_FORCING: IsmMapArmForcing = new Float32Array(0);
-const NO_EVENTS: IsmMapFluidEvents = [];
-
 /**
- * The derived half of the analytic field: one memoized node per value the stage rows, the planner
- * and the probe read, folded into a plain `GalaxyFieldModel` per call. Per INSTANCE, never
- * module-level — every node holds its own last key/value. Each call passes the current mixture
- * input, so no node can key on a stale galaxy.
+ * The derived half of the analytic field: one memoized node per value the stage rows and the
+ * planner read, folded into a plain `GalaxyFieldModel` per call. Per INSTANCE, never module-level
+ * — every node holds its own last key/value. Each call passes the current mixture input, so no
+ * node can key on a stale galaxy.
  */
 export function createGalaxyFieldModel(): (input: GalaxyFieldMixtureInput) => GalaxyFieldModel {
   /** Into world space — extras only; the central galaxy stays in its own frame. */
@@ -204,34 +198,22 @@ export function createGalaxyFieldModel(): (input: GalaxyFieldMixtureInput) => Ga
       ),
   });
 
-  /** The fluid generator's two CPU inputs exist only while it runs; off, both are empty. */
-  const fluidOn = (input: GalaxyFieldMixtureInput): boolean =>
-    input.geometry !== null &&
-    input.fieldTuning.ismMap.generator !== 'none' &&
-    input.fieldTuning.ismMapFluid.steps > 0;
-
-  /** Plain call: the builder memoises on exactly the arm fields it reads, and returns the same array while they hold. */
-  const armForcing = (input: GalaxyFieldMixtureInput): IsmMapArmForcing =>
-    input.geometry && fluidOn(input)
-      ? buildGalaxyIsmMapArmForcing(input.geometry, input.fieldTuning)
-      : NO_FORCING;
-
-  const fluidEvents = createDerived<IsmMapFluidEvents, GalaxyFieldMixtureInput>({
-    key: (input) => [armForcing(input), input.geometry, input.fieldTuning.ismMapFluid, input.seed],
-    compute: (input) =>
-      input.geometry && fluidOn(input)
-        ? buildGalaxyIsmMapFluidEvents(input.geometry, input.fieldTuning, input.seed)
-        : NO_EVENTS,
-  });
+  const fluidInputs = createIsmMapFluidInputs();
+  // One array for good: the worker re-sends an output whose identity moved.
+  const noBrightness: GalaxyFieldModel['brightness'] = [];
 
   return (input) => ({
     centralField: centralField.get(input),
+    // Map's outputs: `createGalaxyMapModel` fills them.
+    lightMap: null,
+    brightness: noBrightness,
+    mapDust: null,
+    mapDustNumbers: null,
     dustHeaderLanes: dustHeaderLanes.get(input),
     dustBudget: dustBudget.get(input),
     digBudget: digBudget.get(input),
     fieldPack: fieldPack.get(input),
     hiiPack: hiiPack.get(input),
-    armForcing: armForcing(input),
-    fluidEvents: fluidEvents.get(input),
+    ...fluidInputs(input),
   });
 }

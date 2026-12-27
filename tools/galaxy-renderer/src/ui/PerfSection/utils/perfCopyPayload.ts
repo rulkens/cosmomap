@@ -1,17 +1,16 @@
-import type { LodSettings } from '../../../../@types/engine/LodSettings';
-import type { RenderSettings } from '../../../../@types/engine/RenderSettings';
+import type { GalaxyLook } from '../../../../../../src/layers/milkyWay/document/@types/look/GalaxyLook';
+import type { DebugState } from '../../../../@types/state/DebugState';
 import { PERF_SLIDER_GROUPS } from '../../../data/perfSliderGroups';
+import { heldBy } from '../../RenderSliderGroups/utils/heldBy';
 
-/** The section's copy payload, `{ lod: {...}, render: {...} }`: every table knob's current value, by bag. */
+/** The section's copy payload: every table knob's current value, by bag. */
 export function perfCopyPayload(
-  lod: LodSettings,
-  render: RenderSettings,
-): { lod: Record<string, number>; render: Record<string, number> } {
-  const payload = { lod: {} as Record<string, number>, render: {} as Record<string, number> };
-  for (const { sliders } of PERF_SLIDER_GROUPS) {
-    for (const spec of sliders) {
-      payload[spec.bag][spec.key] = spec.bag === 'lod' ? lod[spec.key] : render[spec.key];
-    }
+  look: GalaxyLook,
+  debug: DebugState,
+): Record<string, Record<string, number>> {
+  const payload: Record<string, Record<string, number>> = {};
+  for (const { sliders } of PERF_SLIDER_GROUPS[look.model]) {
+    for (const spec of sliders) (payload[spec.bag] ??= {})[spec.key] = heldBy(spec, look, debug);
   }
   return payload;
 }

@@ -1,0 +1,41 @@
+.root {
+  composes: row from '../../../../../packages/shared/src/components/common/panelGrid.module.css';
+  margin-top: calc(var(--group-gap) - var(--row-gap));
+}
+
+.header {
+  composes: row from '../../../../../packages/shared/src/components/common/panelGrid.module.css';
+  min-block-size: var(--control-height);
+  color: var(--color-fg);
+  font-weight: 700;
+  font-size: var(--font-size-sm);
+  letter-spacing: var(--letter-spacing-widest);
+  text-transform: uppercase;
+}
+
+.icon {
+  grid-column: 1;
+  display: flex;
+  justify-content: center;
+}
+
+/* Where the group has something to say, its icon is what says it. */
+.header > .info {
+  grid-column: 1;
+}
+
+.button {
+  composes: infoIcon from '../../../../../packages/shared/src/components/common/ParamSlider/ParamSlider.module.css';
+  opacity: 1;
+  color: inherit;
+}
+
+.title {
+  padding-inline-start: calc(var(--space-5) + 1px);
+}
+
+/* The tip is a sentence, not a label. */
+.tip {
+  letter-spacing: normal;
+  text-transform: none;
+}

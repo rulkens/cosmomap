@@ -8,13 +8,14 @@
 import type { ReactNode } from 'react';
 import type { GalaxyArmTuning } from '../../../../../src/layers/milkyWay/field/arms/@types/GalaxyArmTuning';
 import { useAppDispatch, useAppSelector } from '../../state/hooks';
-import { fieldTuningPatched } from '../../state/slices/fieldTuningSlice';
+import { fieldTuningPatched } from '../../state/slices/documentSlice';
 import { sectionToggled } from '../../state/slices/uiSlice';
 import ArmCloudSection from '../ArmCloudSection/ArmCloudSection';
-import CollapsibleSection from '../../../../../src/components/common/CollapsibleSection/CollapsibleSection';
-import ParamSlider from '../../../../../packages/shared/src/components/common/ParamSlider/ParamSlider';
+import PanelSection from '../PanelSection/PanelSection';
+import PanelSlider from '../PanelSlider/PanelSlider';
 import SpursSection from '../SpursSection/SpursSection';
-import styles from './ArmFieldSection.module.css';
+import { useRestore } from '../../state/useRestore';
+import SpiralIcon from '../../../../../src/components/icons/SpiralIcon/SpiralIcon';
 
 // `cloud`/`spurs` are the nested ARM CLOUD / SPURS sections' own bags and
 // copy from there — excluded from the slider key type as well as `ridge` below.
@@ -71,7 +72,7 @@ const ARM_FIELD_SLIDERS: readonly ArmFieldSliderSpec[] = [
 
 function ArmFieldSection(): ReactNode {
   const dispatch = useAppDispatch();
-  const arms = useAppSelector((state) => state.fieldTuning.arms);
+  const arms = useAppSelector((state) => state.document.look.field.tuning.arms);
   const open = useAppSelector((state) => state.ui.openSections.armField);
 
   const patchArms = (patch: Partial<GalaxyArmTuning>): void => {
@@ -84,7 +85,7 @@ function ArmFieldSection(): ReactNode {
   const { cloud: _cloud, spurs: _spurs, ...ridge } = arms;
 
   const renderArmFieldSlider = (spec: ArmFieldSliderSpec): ReactNode => (
-    <ParamSlider
+    <PanelSlider
       key={spec.key}
       label={spec.label}
       value={arms[spec.key]}
@@ -93,24 +94,31 @@ function ArmFieldSection(): ReactNode {
       step={spec.step}
       format={spec.format}
       onChange={(v) => patchArms({ [spec.key]: v })}
-      path={`fieldTuning.arms.${spec.key}`}
+      path={`document.look.field.tuning.arms.${spec.key}`}
       info={spec.info}
     />
   );
 
+  const onReset = useRestore([
+    'document.look.field.tuning.arms.enabled',
+    ...ARM_FIELD_SLIDERS.map((spec) => `document.look.field.tuning.arms.${spec.key}`),
+  ]);
+
   return (
-    <CollapsibleSection
+    <PanelSection
       title="ARM OVERDENSITIES"
+      icon={<SpiralIcon size={14} />}
+      onReset={onReset}
       open={open}
       onToggle={() => dispatch(sectionToggled('armField'))}
       headerToggle={arms.enabled}
       onHeaderToggleChange={(value) => patchArms({ enabled: value })}
       copyPayload={{ fieldTuning: { arms: ridge } }}
     >
-      <div className={styles.root}>{ARM_FIELD_SLIDERS.map(renderArmFieldSlider)}</div>
+      {ARM_FIELD_SLIDERS.map(renderArmFieldSlider)}
       <ArmCloudSection />
       <SpursSection />
-    </CollapsibleSection>
+    </PanelSection>
   );
 }
 

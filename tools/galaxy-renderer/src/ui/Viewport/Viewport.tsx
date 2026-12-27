@@ -112,6 +112,7 @@ function Viewport({
       <GpuBootStatus
         status={status}
         loadingLabel="Initializing WebGPU · generating stars…"
+        explanation="This renderer draws hundreds of thousands of stars on the GPU and needs a browser with WebGPU enabled."
         errorDetail={errorDetail}
       />
     </div>

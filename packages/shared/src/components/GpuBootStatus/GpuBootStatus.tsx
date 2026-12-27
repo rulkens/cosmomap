@@ -10,11 +10,18 @@ import styles from './GpuBootStatus.module.css';
 export type GpuBootStatusProps = {
   readonly status: GpuBootState;
   readonly loadingLabel: string;
+  /** What the tool draws and why it needs the GPU, shown on the card. */
+  readonly explanation: string;
   /** The thrown message, shown on the card when `status` is `error`. */
   readonly errorDetail: string;
 };
 
-function GpuBootStatus({ status, loadingLabel, errorDetail }: GpuBootStatusProps): ReactNode {
+function GpuBootStatus({
+  status,
+  loadingLabel,
+  explanation,
+  errorDetail,
+}: GpuBootStatusProps): ReactNode {
   if (status === 'live') return null;
   if (status === 'loading') {
     return (
@@ -29,10 +36,7 @@ function GpuBootStatus({ status, loadingLabel, errorDetail }: GpuBootStatusProps
       <div className={styles.fallbackCard}>
         <div className={styles.fallbackGlyph}>✦</div>
         <div className={styles.fallbackTitle}>WebGPU is required</div>
-        <div className={styles.fallbackBody}>
-          This renderer draws hundreds of thousands of stars on the GPU and needs a browser with
-          WebGPU enabled.
-        </div>
+        <div className={styles.fallbackBody}>{explanation}</div>
         <ul className={styles.fallbackHints}>
           <li>Use Chrome or Edge 113+ (desktop), or Safari 18+.</li>
           <li>

@@ -27,7 +27,7 @@ import { MISSIONS_BODY_ROWS } from './bodies/missionsBodyRows';
 import { meshPresentationsOf } from '../../utils/meshBodies/meshPresentationsOf';
 import { meshAssetRow } from '../../services/engine/wiring/meshAssetRow';
 import { MISSIONS_SOURCE_ROWS } from './sources/missionsSourceRows';
-import BodyDetailCardContainer from '../body/card/ui/BodyDetailCardContainer';
+import CraftDetailCard from './craft/ui/CraftDetailCard';
 import CompactBodyCard from '../../components/InfoCard/CompactBodyCard/CompactBodyCard';
 
 export const missionsLayer = defineLayer({
@@ -64,7 +64,7 @@ export const missionsLayer = defineLayer({
     { slot: 'labelsAndGuides', content: { toggle: 'missionTrails', label: 'Mission trails' } },
     {
       slot: 'detailCard',
-      content: { type: 'craft', Detail: BodyDetailCardContainer, Compact: CompactBodyCard },
+      content: { type: 'craft', Detail: CraftDetailCard, Compact: CompactBodyCard },
     },
   ],
 });

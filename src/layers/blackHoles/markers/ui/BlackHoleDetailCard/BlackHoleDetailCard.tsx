@@ -1,14 +1,14 @@
 /**
  * BlackHoleDetailCard — rich panel for a selected black hole: name, designation,
- * mass, horizon radius, distance, then the compiled-in `BODY_FACTS` wiki link
- * and description (keyed by the hole's id). The hole never moves, so the
+ * mass, horizon radius, distance, then the wiki link and description off the
+ * hole's `BLACK_HOLES` row. The hole never moves, so the
  * distance is read off the target's position rather than a live pub.
  */
 
 import type { ReactNode } from 'react';
 import cx from 'classnames';
 import type { BlackHoleInfo } from '../../../selection/@types/BlackHoleInfo';
-import { BODY_FACTS } from '../../../../../data/bodies/bodyFacts.generated';
+import { BLACK_HOLES } from '../../data/blackHoles';
 import { formatDistance } from '../../../../../utils/format/formatDistance';
 import { formatRadiusM } from '../../../../../utils/format/formatRadiusM';
 import CardHeader from '../../../../../components/InfoCard/CardHeader/CardHeader';
@@ -37,7 +37,7 @@ function BlackHoleDetailCard({
   onFocus,
   onClose,
 }: BlackHoleDetailCardProps): ReactNode {
-  const facts = BODY_FACTS[target.id];
+  const row = BLACK_HOLES.find((hole) => hole.id === target.id);
   const [x, y, z] = target.positionMpc;
   const shotUrl = focusShotUrl(encodeBlackHoleFocusId(target.id));
   const outerClass = cx(
@@ -69,15 +69,15 @@ function BlackHoleDetailCard({
         <CardRow label="Distance" value={formatDistance(Math.hypot(x, y, z))} />
       </div>
 
-      {facts && (
-        <div className={styles.cardSection}>
-          <WikipediaRow title={facts.wikiTitle} />
-        </div>
-      )}
-      {facts?.description && (
-        <div className={styles.cardSection}>
-          <DescriptionBlock text={facts.description} />
-        </div>
+      {row && (
+        <>
+          <div className={styles.cardSection}>
+            <WikipediaRow title={row.wikiTitle} />
+          </div>
+          <div className={styles.cardSection}>
+            <DescriptionBlock text={row.description} />
+          </div>
+        </>
       )}
     </div>
   );

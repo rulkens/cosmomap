@@ -2,8 +2,8 @@
 //
 // BodyDetailCard — rendering tests for the rich focused-body panel.
 //
-// The card resolves its physical rows from the compiled-in BODY_FACTS table and
-// the body's own seed, keyed on `target.id`. Asserting on rendered text keeps the
+// The card shows the fact sheet and mass it is handed, plus the radius off the
+// body's own seed, keyed on `target.id`. Asserting on rendered text keeps the
 // contract stable against CSS-modules class mangling. Stars are not bodies —
 // their rows live in StarDetailCard.test.tsx.
 
@@ -12,6 +12,9 @@ import { render, screen } from '@testing-library/react';
 import { createElement } from 'react';
 import BodyDetailCard from '../../../../../../src/layers/body/card/ui/BodyDetailCard/BodyDetailCard';
 import { SCALE_UNITS } from '../../../../../../src/data/scaleUnits';
+import { BODY_FACT_SHEETS } from '../../../../../../src/layers/body/card/data/bodyFactSheets.constants';
+import { JUPITER } from '../../../../../../src/layers/body/bodies/planets/jupiter';
+import { MARS } from '../../../../../../src/layers/body/bodies/planets/mars';
 import type { BodyInfo } from '../../../../../../src/@types/engine/BodyInfo';
 import { SCENE_BODIES } from '../../../../../../src/data/bodies/sceneBodies';
 import { findByIdOrThrow } from '../../../../../../src/utils/object/findByIdOrThrow';
@@ -31,14 +34,20 @@ const jupiterTarget: BodyInfo = {
 
 describe('BodyDetailCard', () => {
   it("shows a planet's fact sheet + Wikipedia link", () => {
-    const { container } = render(createElement(BodyDetailCard, { target: jupiterTarget }));
+    const { container } = render(
+      createElement(BodyDetailCard, {
+        target: jupiterTarget,
+        facts: BODY_FACT_SHEETS.jupiter,
+        massKg: JUPITER.massKg,
+      }),
+    );
 
     expect(screen.getByText('Jupiter')).toBeInTheDocument();
     // Radius stays first (resolved off the seed, not the fact sheet).
     expect(
       screen.getByText(`${(JUPITER_RADIUS_M * SCALE_UNITS.M_TO_KM).toLocaleString()} km`),
     ).toBeInTheDocument();
-    // A few fact-sheet rows from BODY_FACTS.jupiter.
+    // A few fact-sheet rows, and the mass.
     expect(screen.getByText('318 M⊕')).toBeInTheDocument();
     expect(screen.getByText('2.53 g')).toBeInTheDocument();
     expect(screen.getByText('9.9 hours')).toBeInTheDocument();
@@ -63,7 +72,14 @@ describe('BodyDetailCard', () => {
       positionMpc: [0, 0, 0],
     };
 
-    render(createElement(BodyDetailCard, { target: marsTarget, distanceMpc: 1 }));
+    render(
+      createElement(BodyDetailCard, {
+        target: marsTarget,
+        facts: BODY_FACT_SHEETS.mars,
+        massKg: MARS.massKg,
+        distanceMpc: 1,
+      }),
+    );
 
     const img = screen.getByRole('img', { name: 'Mars thumbnail' });
     expect(img).toHaveAttribute('src', '/images/featured/body-mars.webp');

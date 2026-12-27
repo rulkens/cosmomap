@@ -28,7 +28,6 @@ const ALLOWED: readonly string[] = [
   'src/data/bands/surveyDeepZoom.ts',
   'src/data/bodies/anchoredMeshBodyIds.ts',
   'src/data/bodies/bodyAmbientLight.ts',
-  'src/data/bodies/bodyFacts.generated.ts',
   'src/data/bodies/bodyGlintMaxPx.ts',
   'src/data/bodies/bodyPickRows.ts',
   'src/data/bodies/bodyRegions.ts',

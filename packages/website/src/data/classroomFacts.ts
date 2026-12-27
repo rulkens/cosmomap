@@ -107,7 +107,7 @@ export const CLASSROOM_FACTS: readonly Fact[] = [
     id: 'body-card',
     about: 'app',
     text: 'A planet’s card lists its radius, mass, surface gravity, day and year length, distance from the Sun, mean temperature, number of moons, axial tilt and atmosphere. All but the radius come from a fact sheet typed into the app by hand; the card links to Wikipedia.',
-    source: `${REPO_BLOB}/data/seeds/planet_facts.seed.json`,
+    source: `${REPO_BLOB}/src/layers/body/card/data/bodyFactSheets.constants.ts`,
     sourceLabel: `the planets’ fact sheet, ${IN_REPO}`,
     checked: CHECKED,
     short:

@@ -25,7 +25,7 @@ const viewSlider = (kind: DebugViewKind): RenderSliderSpec => {
 };
 
 /**
- * The DEBUG VIEWS section's sliders, grouped by what each knob drives; the four
+ * The DEBUG VIEWS section's sliders, grouped by what each knob drives; the three
  * view weights blend independently (`RenderSettings` carries the contract).
  * Orientation stays last.
  */
@@ -62,7 +62,6 @@ export const DEBUG_VIEW_SLIDER_GROUPS: readonly RenderSliderGroup[] = [
       ),
     ],
   },
-  { title: 'Bubble', sliders: [viewSlider('bubble')] },
   {
     title: 'Orientation',
     sliders: [

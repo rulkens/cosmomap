@@ -6,7 +6,6 @@ say which is which:
 | folder          | tier                                                                          |
 | --------------- | ----------------------------------------------------------------------------- |
 | `sprites/`      | **v1** — the sprite-star tier (`galaxyGenerator/v1/`), scheduled for deletion |
-| `field/`        | **v2** — the analytic Gaussian-mixture field (`milkyWay/field/`)              |
 | `ismMap/`       | **v2** — the fluid ISM-map generator and its orientation chain                |
 | everything else | tier-independent: both tiers use it, or neither does                          |
 
@@ -19,21 +18,16 @@ createRafLoop.ts        the rAF driver
 
 sprites/   encodeStarPass, encodeTransmittanceDust, packCloudUniforms,
            toMilkyWayCloudTuning, generateGalaxy
-field/     createArmRidgeDebugSample — the one field-tier module still local
-           to the tool; the pipelines, packers and encode passes it debugs
-           moved to src/layers/milkyWay/field/render/
-ismMap/     createIsmMapDustCdfScanDebugSample, orientationCoherenceStats —
-           diagnostic paths the matcher/probe drive; the generator and its
-           placement/orientation chain moved to
-           src/layers/milkyWay/field/ismMap/, its readbacks and decoders to
-           src/layers/milkyWay/field/host/
+ismMap/    orientationCoherenceStats; the generator and its placement/orientation
+           chain are in src/layers/milkyWay/field/ismMap/, its readbacks and
+           decoders in src/layers/milkyWay/field/host/
 
-model/     createGalaxyModel — what a galaxy IS: the v1 sprites, bubbles and
+model/     createGalaxyModel — what a galaxy IS: the v1 sprites and
            readback diagnostics, plus what the field host is tuned from
 frame/     deriveFrameView, fieldHostRender + the pure per-frame arithmetic
 post/      toBloomPassInputs (feeds the app's encodeBloom), packGradeUniforms, gradeIsActive
-gpu/       createGalaxyRenderTargets, readTextureChannelSum — the field/ISM
-           render targets stay HERE, tool-owned
+gpu/       createGalaxyRenderTargets — the field/ISM render targets stay HERE,
+           tool-owned
 camera/    orbit input
 timing/    the frame median + the per-pass GPU spans (`timingSlots.ts`)
 probe/     the headless readback paths the matcher drives
@@ -44,8 +38,7 @@ The v2 field/ISM orchestration — the field host the app shares
 packers, encode passes, and `createKeyedRebuild` — lives in
 [`src/layers/milkyWay/field/`](../../../../src/layers/milkyWay/field/)
 and [`src/services/gpu/lib/`](../../../../src/services/gpu/lib/); this
-tree keeps only what stayed tool-local (v1 sprites, debug samples and the
-render targets).
+tree keeps only what stayed tool-local (v1 sprites and the render targets).
 
 ## Deleting v1
 

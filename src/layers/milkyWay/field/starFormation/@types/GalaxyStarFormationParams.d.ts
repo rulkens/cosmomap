@@ -9,6 +9,6 @@
  * `buildSfEventCatalog`/`buildHiiRegions`'s signatures to deliver one number.
  */
 export type GalaxyStarFormationParams = {
-  /** Poisson rate scale for arm SF events — 0 disables the catalog, and with it HII regions and the bubble overlay. */
+  /** Poisson rate scale for arm SF events — 0 disables the catalog, and with it HII regions. */
   readonly sfActivity: number;
 };

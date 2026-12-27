@@ -12,7 +12,7 @@ export type FieldHeaderValues = {
   readonly dustSlices: readonly [number, number, number, number];
   readonly debugView: readonly [number, number, number, number];
   readonly ismMapChannels: readonly [number, number, number, number];
-  readonly bubbleView: readonly [number, number, number, number];
+  readonly seedingView: readonly [number, number, number, number];
   readonly dustDetail: readonly [number, number, number, number];
   readonly dustCarve: readonly [number, number, number, number];
   readonly youngStars: readonly [number, number, number, number];

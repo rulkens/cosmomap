@@ -37,7 +37,7 @@ export function createGalaxyRenderTargets(
   let aggregateTex: GPUTexture;
   /**
    * Every field target, keyed by `FieldTargetId` plus the debug `dustView`:
-   * the texture (the probe readbacks copy from it) and the ONE view the field
+   * the texture and the ONE view the field
    * module binds. A reallocation replaces both, which is what tells the
    * module's bind-group cache to rebuild.
    */
@@ -48,7 +48,6 @@ export function createGalaxyRenderTargets(
   let dustTransmit: DustTransmitTarget;
   let bloomMips: GPUTexture[] = [];
   const RA_TB = GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.TEXTURE_BINDING;
-  const COPY_SRC = GPUTextureUsage.COPY_SRC;
 
   /**
    * This is also the number the star pass writes into `viewportPx`, which is
@@ -95,12 +94,10 @@ export function createGalaxyRenderTargets(
    * star aggregate: sprites carry point-like detail that a coarse divisor
    * destroys, while the field is a sum of wide Gaussians that survives 5x
    * downsampling. Sharing one target made the FILL-bound field pay the
-   * sprites' pixel rate. COPY_SRC beyond production need: the probe's
-   * `requestArmCloudRenderedFluxSum`/`requestArmSpurCloudRenderedFluxSum` draw
-   * an isolated instance range here and read it back.
+   * sprites' pixel rate.
    */
   function allocateField(w: number, h: number): void {
-    allocateFieldRow('field', 'galaxy:fieldTex', w, h, formats.hdr, RA_TB | COPY_SRC);
+    allocateFieldRow('field', 'galaxy:fieldTex', w, h, formats.hdr, RA_TB);
   }
 
   /**
@@ -110,11 +107,10 @@ export function createGalaxyRenderTargets(
    * on one divisor, finer than the field's, since thin lanes decimate into
    * beads at the field's resolution. The field's componentEmission samples
    * the transmit array through a linear sampler instead (see field/io.wesl's
-   * DUST TRANSMIT doc for that trade). COPY_SRC beyond production
-   * need: the probe's `requestDustMapChannelSum` reads the whole map back.
+   * DUST TRANSMIT doc for that trade).
    */
   function allocateDust(w: number, h: number): void {
-    allocateFieldRow('dustMap', 'galaxy:dustMapTex', w, h, formats.dustMap, RA_TB | COPY_SRC);
+    allocateFieldRow('dustMap', 'galaxy:dustMapTex', w, h, formats.dustMap, RA_TB);
     allocateFieldRow('dustView', 'galaxy:dustViewTex', w, h, formats.hdr, RA_TB);
     dustTransmitTex?.destroy();
     const texture = device.createTexture({
@@ -240,12 +236,6 @@ export function createGalaxyRenderTargets(
         ...mapHiiTiers((kind) => row(kind).target),
         dustView: row('dustView').target,
       };
-    },
-    get fieldTex(): GPUTexture {
-      return row('field').texture;
-    },
-    get dustMapTex(): GPUTexture {
-      return row('dustMap').texture;
     },
     get bloomMips(): readonly GPUTexture[] {
       return bloomMips;

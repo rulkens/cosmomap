@@ -168,7 +168,6 @@ WGSL fixes fail more often than TS fixes and nothing type-checks the maths, so g
 - **List the failure modes before editing**: NaN paths, hard cutoffs, integration boundaries, additive magnification. Phrase a fix as "should help, because…" until the user has looked; offer a look between iterations instead of batching "obvious" fixes. If a change makes it worse, revert first, then think.
 - **Tint probe when the mechanism is uncertain**: a temporary uncommitted tint (labelled `TEMP DIAGNOSTIC -- DO NOT COMMIT`) colour-coding the competing hypotheses; one look over HMR (~2 s) shows the edit reaches the GPU, which path fires, and where. Revert it before tuning. Tune by binary-searching a hardcoded const with the user watching, then plumb the converged value to a setting; try existing live sliders first.
 - **Every new varying costs**: one extra flat `vec3` `@location` on the points `VSOut` once cost +1.5 ms (~21%) to save a `sqrt` + FMA. Fit the value into an existing 4-component slot first (regroup by consumer and rename, e.g. `ellipse: vec3`), or recompute in the fragment; if a slot must be added, measure with the `perf` skill and report it.
-- **`npm run galaxy-renderer:probe`** (plain and `?gpuTimings`) runs 1–2 min: start it in the background and edit nothing its vite server watches (`.wesl` and `src/` TS) until it finishes. HMR unmounts the Viewport mid-readback, and the resulting `orientationReadbackBuf used in submit while destroyed` errors (all steps ✓, `?t=<epoch>` module URLs) mean re-run on a quiet tree, not a bug.
 
 ## For orchestrators
 

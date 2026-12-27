@@ -38,15 +38,13 @@ export type CollapsibleSectionProps = {
    * Renders this section as a SUB-section of whatever CollapsibleSection it
    * sits inside — nesting itself is plain composition (put one in
    * `children`); this prop only carries the diminished header/indented-body
-   * look and a `data-nested` marker. `probeGpuErrors.ts`'s root-level sweep
-   * excludes that marker, so a nested section whose parent already defaults
-   * open doesn't get queued twice.
+   * look.
    *
    * Give a nested section its OWN `openSections` key, never the parent's —
    * reusing one makes two fold buttons drive the same boolean.
    *
    * `'nested'` vs `'group'`: `'nested'` marks a section that IS contained
-   * (styles itself as the sub-tier, tags itself for the probe). `'group'`
+   * (styles itself as the sub-tier). `'group'`
    * marks a section whose CHILDREN are themselves sections (insets the body
    * only, leaving its own header at full weight). Absent, a section is
    * neither.
@@ -80,13 +78,7 @@ function CollapsibleSection({
             aria-label={`Toggle ${title}`}
           />
         )}
-        <button
-          type="button"
-          className={styles.foldButton}
-          onClick={onToggle}
-          aria-expanded={open}
-          data-nested={nested || undefined}
-        >
+        <button type="button" className={styles.foldButton} onClick={onToggle} aria-expanded={open}>
           <span className={styles.headerTitle}>{title}</span>
           <span className={styles.chevron} aria-hidden>
             {open ? '▾' : '▸'}

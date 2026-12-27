@@ -91,13 +91,8 @@ export function fieldHeaderValues(input: FieldHeaderInput): FieldHeaderValues {
       ismMapChannels.activityWeight,
       ismMapChannels.dustWeight,
     ],
-    // .yzw are ismMapPresent.wesl's seeding view.
-    bubbleView: [
-      debugViews.bubble,
-      ismMapSeeding.weight,
-      ismMapSeeding.cap,
-      ismMapSeeding.globalMean,
-    ],
+    // ismMapPresent.wesl's seeding view; .x is unused.
+    seedingView: [0, ismMapSeeding.weight, ismMapSeeding.cap, ismMapSeeding.globalMean],
     // .yzw are the HII tier's lanes.
     dustDetail: [
       dust.detail,

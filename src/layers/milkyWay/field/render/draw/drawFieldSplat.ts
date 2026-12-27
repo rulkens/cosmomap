@@ -8,11 +8,11 @@ import type { IsmMapDef } from '../../ismMap/@types/IsmMapDef';
 import type { FieldFrameTextures } from '../@types/FieldFrameTextures';
 import { FIELD_SPLAT_LAYOUT } from '../layouts/fieldSplatLayout';
 
-/** One instanced quad per emission component of the primary field, from record `first` (the probe isolates a reservation's range). */
+/** One instanced quad per emission component of the primary field. */
 export const drawFieldSplat: DrawFn<
   GalaxyFieldDef,
-  [ism: Resourced<IsmMapDef>, textures: FieldFrameTextures, count: number, first?: number]
-> = (pass, field, ism, textures, count, first = 0) => {
+  [ism: Resourced<IsmMapDef>, textures: FieldFrameTextures, count: number]
+> = (pass, field, ism, textures, count) => {
   const { device, resources } = field;
   pass.setPipeline(field.pipelines.fieldSplat);
   pass.setBindGroup(
@@ -28,5 +28,5 @@ export const drawFieldSplat: DrawFn<
       spurCloudRenorm: ism.resources.spurCloudRenorm,
     }),
   );
-  pass.draw(6, count, 0, first);
+  pass.draw(6, count);
 };

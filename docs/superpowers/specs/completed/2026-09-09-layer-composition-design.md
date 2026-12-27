@@ -1,13 +1,20 @@
 # Layer composition design
 
-> **Status.** (a)–(e) of §10 have shipped; per-seam registry status lives in `src/compositions/README.md`, and [ADR 0013](../../adrs/0013-registries-built-from-layer-contributions.md) rules the two registry families §4.6 did not cover. Reopens and supersedes decision #17's deferral
-> of the umbrella type (§2). Written against the grill rulings of 2026-09-09 (ten items) and
-> 2026-09-10 (four more, §13); all are premises. Nothing in it is open.
-> **Sources.** [Layer-composition review](../../research/engine/layer-composition-review-2026-09-09.md)
+> **Status.** Closed 2026-12-27. Steps (a) to (f) of §10 shipped. (f), the dust proof, shipped as
+> the `interstellarDust` Layer (#1209), not as `edenhoferDust`, and it did not pass the "one
+> `FRAME_ORDER` line" test: outside its folder it also added core extinction shaders, a core
+> settings slice and source types, moved shared volume and dust-colour helpers out of two Layers
+> into `utils/`, and added rows to four `src/compositions/` registries. §7 (reference engine) and
+> (g) with §8 (scene workbench on core) were not built and are in the backlog. Per-seam registry
+> status lives in `src/compositions/README.md`;
+> [ADR 0013](../../../adrs/0013-registries-built-from-layer-contributions.md) rules the two registry
+> families §4.6 did not cover. Reopens and supersedes decision #17's deferral of the umbrella type
+> (§2). The premises are the grill rulings of 2026-09-09 and 2026-09-10 (§13).
+> **Sources.** [Layer-composition review](../../../research/engine/layer-composition-review-2026-09-09.md)
 > (facts, `file:line` evidence, the 18 registry-like tables) ·
-> [grill transcript](../../grill-sessions/layer-composition-2026-09-09.md) (the rulings) ·
-> [engine decisions record](../../research/engine/decisions.md) ·
-> [ADR 0011](../../adrs/0011-engine-composition-bundle-rows.md).
+> [grill transcript](../../../grill-sessions/layer-composition-2026-09-09.md) (the rulings) ·
+> [engine decisions record](../../../research/engine/decisions.md) ·
+> [ADR 0011](../../../adrs/0011-engine-composition-bundle-rows.md).
 > Where the review and the files disagree, the files win; §14 footnotes each divergence.
 
 ## 1. The ask
@@ -636,6 +643,8 @@ beyond that PR.
 
 ## 7. Reference engine
 
+**Not built.** Deferred to the backlog: [details](../../../backlog/2026-12-27-galaxies-only-engine.md).
+
 **This section now describes (e), not (d)** — plan 04e deferred it from `galaxyCatalog`'s own PR
 to the first sibling Layer's, where dropping a Layer actually drops passes and targets; see §14's
 row on the deferral.
@@ -666,6 +675,8 @@ to look bad. Its job is to fail `tsc` the day someone re-couples core to a Layer
 against it is the signal that it has stopped being one.
 
 ## 8. Scene workbench adoption
+
+**Not built.** Deferred to the backlog: [details](../../../backlog/2026-12-27-scene-workbench-on-core.md).
 
 `tools/scene-workbench` is 42 TS files, most of them a second engine.
 
@@ -1370,7 +1381,7 @@ Not changed by this spec; a PR that changes them has drifted.
 ## 13. Decision log
 
 The spec's four open questions, ruled 2026-09-10. Transcript:
-[grill session Q11-Q14](../../grill-sessions/layer-composition-2026-09-09.md).
+[grill session Q11-Q14](../../../grill-sessions/layer-composition-2026-09-09.md).
 
 | #   | Question                                     | Ruling                                                                                                                                                               | Folded into        |
 | --- | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |

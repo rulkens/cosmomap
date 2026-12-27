@@ -93,4 +93,22 @@ describe('createLayers — Layer sagas', () => {
 
     expect(markerCount).toBe(1);
   });
+
+  it('keys the search rows in composition order, however long a Layer takes to create', async () => {
+    const { store, runSaga } = createAppStore();
+    const layer = (name: string, createMs: number): Layer<string, unknown> => ({
+      name,
+      create: () => new Promise((resolve) => setTimeout(() => resolve({}), createMs)),
+      destroy: () => {},
+      passes: () => [],
+      search: async function* () {
+        yield [];
+      },
+    });
+
+    const layers = [layer('slow', 5), layer('fast', 0)];
+    await createLayers(makeState(), makeDeps(layers, { store, runSaga }));
+
+    expect(Object.keys(store.getState().engine.layerSearch)).toEqual(['slow', 'fast']);
+  });
 });

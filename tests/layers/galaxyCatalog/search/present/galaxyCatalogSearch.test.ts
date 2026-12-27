@@ -89,7 +89,7 @@ function setUp() {
 }
 
 describe('galaxyCatalogSearch', () => {
-  it('starts with an empty snapshot and builds no alias row before the alias sidecar lands', async () => {
+  it('builds no alias row before the alias sidecar lands', async () => {
     const t = setUp();
     await t.points.load();
     await t.settle();

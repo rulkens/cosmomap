@@ -36,15 +36,13 @@ export function galaxyCatalogSearch(
     };
 
     // Each slot's writer subscribed in `create`, ahead of this feed, so the runtime is current
-    // when `report` reads it. Any state change may follow a commit or a release.
+    // when `report` reads it. Any state change may follow a commit or a release. No report on
+    // subscribe: loads start only after the feeds do.
     const unsubscribes = [
       runtime.famousGalaxiesMeta.subscribe(report),
       runtime.pgcAlias.subscribe(report),
       ...[...runtime.points.values()].map((slot) => slot.subscribe(report)),
     ];
-    // The first, empty snapshot goes out at once: it takes the Layer's place in the row order
-    // ahead of the slower feeds, which is the order equal scores keep.
-    report();
     return () => {
       for (const unsubscribe of unsubscribes) unsubscribe();
     };

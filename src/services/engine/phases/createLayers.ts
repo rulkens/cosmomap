@@ -134,10 +134,7 @@ export async function createLayers(state: EngineState, deps: BootstrapDeps): Pro
         : common;
       const instance = await instantiateLayer(layer, coreDeps as LayerCoreDeps<unknown>);
       // Feeds are tasks on the same array as `sagas`, so teardown cancels (and closes) them alike.
-      const { search, sourceCounts } = instance;
-      if (search) {
-        layerSagaTasks.push(deps.cb.runSaga(() => runLayerSearchSaga(layer.name, search)));
-      }
+      const { sourceCounts } = instance;
       if (sourceCounts) {
         layerSagaTasks.push(
           deps.cb.runSaga(() => runLayerFeedSaga(sourceCounts, consumeSourceCountSaga)),
@@ -146,6 +143,12 @@ export async function createLayers(state: EngineState, deps: BootstrapDeps): Pro
       return instance;
     }),
   );
+
+  // Started here, not as each Layer is created: start order is row order (`runLayerSearchSaga`),
+  // and it must be composition order however long a `create` takes.
+  for (const { name, search } of instances) {
+    if (search) layerSagaTasks.push(deps.cb.runSaga(() => runLayerSearchSaga(name, search)));
+  }
 
   state.layers = instances;
   state.layerSagaTasks = layerSagaTasks;

@@ -7,12 +7,12 @@ import type { TaskFn } from './@types/TaskFn';
 import type { TaskReply } from './@types/TaskReply';
 import type { TaskRequest } from './@types/TaskRequest';
 import { encodeTaskError } from './encodeTaskError';
-import { TASKS } from './taskRegistry';
+import { APP_TASK_REGISTRY } from '../../compositions/appTasks';
 import { transferablesOf } from './transferablesOf';
 
 self.onmessage = async ({ data: { name, args } }: MessageEvent<TaskRequest>) => {
   try {
-    const mod: Record<string, TaskFn> = await TASKS[name].load();
+    const mod: Record<string, TaskFn> = await APP_TASK_REGISTRY[name].load();
     const value = (await (mod[name] as (...a: Plain[]) => Plain | Promise<Plain>)(
       ...args,
     )) as Plain;

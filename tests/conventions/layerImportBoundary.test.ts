@@ -8,7 +8,7 @@
  * is the import walk this copies; `serviceFilePurity.test.ts` the exact-count ALLOWED idiom.
  */
 import { describe, it, expect } from 'vitest';
-import { Project } from 'ts-morph';
+import { Node, Project, SyntaxKind, type SourceFile } from 'ts-morph';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, dirname, relative, resolve } from 'node:path';
 
@@ -27,19 +27,41 @@ function keyOf(file: string): string {
 
 const project = new Project({ useInMemoryFileSystem: false });
 
+/** The specifiers of `import('…')`, both the call and the type-position form. */
+function inlineImportSpecifiers(sourceFile: SourceFile): string[] {
+  // Wrapping every node of every file times the sweep out; most files have no `import(`.
+  if (!sourceFile.getFullText().includes('import(')) return [];
+  return sourceFile.getDescendants().flatMap((node) => {
+    let argument: Node | undefined;
+    if (Node.isImportTypeNode(node)) {
+      const type = node.getArgument();
+      if (Node.isLiteralTypeNode(type)) argument = type.getLiteral();
+    } else if (
+      Node.isCallExpression(node) &&
+      node.getExpression().getKind() === SyntaxKind.ImportKeyword
+    ) {
+      argument = node.getArguments()[0];
+    }
+    return Node.isStringLiteral(argument) ? [argument.getLiteralValue()] : [];
+  });
+}
+
 /**
- * Every specifier this file imports OR re-exports (type-only included — the
- * boundary is about knowledge, not bundles) whose resolved path (relative to
- * the repo root) satisfies `matches`. A re-export (`export { x } from '…'`)
- * carries the same knowledge as an import — a barrel forwarding a Layer's
- * action creators would otherwise dodge this sweep entirely. Non-relative
+ * Every specifier this file imports OR re-exports, static or `import('…')` (type-only included:
+ * the boundary is about knowledge, not bundles) whose resolved path (relative to the repo root)
+ * satisfies `matches`. A re-export (`export { x } from '…'`) carries the same knowledge as an
+ * import, so a barrel forwarding a Layer's action creators cannot dodge the sweep. Non-relative
  * specifiers (package imports) never resolve under `src/`, so they never match.
  */
 function specifiersMatching(file: string, matches: (resolved: string) => boolean): string[] {
   const sourceFile = project.addSourceFileAtPath(file);
   const fromDir = dirname(file);
-  return [...sourceFile.getImportDeclarations(), ...sourceFile.getExportDeclarations()]
-    .map((decl) => decl.getModuleSpecifierValue())
+  return [
+    ...[...sourceFile.getImportDeclarations(), ...sourceFile.getExportDeclarations()].map((decl) =>
+      decl.getModuleSpecifierValue(),
+    ),
+    ...inlineImportSpecifiers(sourceFile),
+  ]
     .filter((specifier): specifier is string => specifier?.startsWith('.') ?? false)
     .filter((specifier) =>
       matches(relative(process.cwd(), resolve(fromDir, specifier)).replace(/\\/g, '/')),

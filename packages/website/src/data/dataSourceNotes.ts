@@ -674,6 +674,10 @@ export const DATA_SOURCE_NOTES: Readonly<Record<string, DataSourceNote>> = {
   edenhofer: {
     description: 'A map of the dust within 1.25 kiloparsecs of the Sun, in three dimensions.',
   },
+  'webb-pillars': {
+    description:
+      'The James Webb Space Telescope’s 2022 near-infrared image of the Pillars of Creation, which we modelled in 3D.',
+  },
   'local-bubble': {
     description:
       'The shape of the Local Bubble, the cavity in the gas around the Sun, from O’Neill and colleagues, 2024.',

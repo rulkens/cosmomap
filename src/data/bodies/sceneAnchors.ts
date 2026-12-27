@@ -6,7 +6,7 @@
 
 import { APP_BODY_REGISTRY } from '../../compositions/appBodies';
 import { GALACTIC_CENTRE_ANCHOR } from '../places/galacticCentre';
-import { PILLARS_OF_CREATION_ANCHOR } from '../places/pillarsOfCreation';
+import { PILLARS_OF_CREATION_ANCHOR } from '../places/pillarsOfCreation.constants';
 import type { AnchorBody } from '../../@types/scene/AnchorBody';
 
 export const SCENE_ANCHORS: readonly AnchorBody[] = [

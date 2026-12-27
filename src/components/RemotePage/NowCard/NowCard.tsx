@@ -7,8 +7,8 @@
 import type { ReactNode } from 'react';
 import cx from 'classnames';
 import NextIcon from '../../icons/NextIcon/NextIcon';
-import PauseIcon from '../../icons/PauseIcon/PauseIcon';
-import PlayIcon from '../../icons/PlayIcon/PlayIcon';
+import PauseIcon from '../../../../packages/shared/src/components/icons/PauseIcon/PauseIcon';
+import PlayIcon from '../../../../packages/shared/src/components/icons/PlayIcon/PlayIcon';
 import PrevIcon from '../../icons/PrevIcon/PrevIcon';
 import StopIcon from '../../icons/StopIcon/StopIcon';
 import { REMOTE_SHOW_KINDS } from '../../../data/remote/remoteShowKinds';

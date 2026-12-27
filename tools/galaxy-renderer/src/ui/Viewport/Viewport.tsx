@@ -11,7 +11,7 @@ import type { GalaxyEngineHandle } from '../../../@types/engine/GalaxyEngineHand
 import type { EngineStats } from '../../../@types/engine/EngineStats';
 import type { MilkyWayFadeReadout } from '../../../@types/engine/MilkyWayFadeReadout';
 import type { OrientationDiagnostics } from '../../../@types/engine/OrientationDiagnostics';
-import type { PerfReport } from '../../../@types/engine/PerfReport';
+import type { PerfReport } from '../../../../../packages/shared/src/@types/engine/PerfReport';
 import { createGalaxyEngine } from '../../engine/createGalaxyEngine';
 import { DEFAULT_GALAXY_PARAMS } from '../../data/defaultGalaxyParams';
 import { DEFAULT_RENDER_SETTINGS } from '../../data/defaultRenderSettings';

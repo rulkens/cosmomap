@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { useAppDispatch, useAppSelector } from '../../state/hooks';
 import { sectionToggled } from '../../state/slices/uiSlice';
 import { PERF_SLIDER_GROUPS } from '../../data/perfSliderGroups';
-import CollapsibleSection from '../../../../../src/components/common/CollapsibleSection/CollapsibleSection';
+import CollapsibleSection from '../../../../../packages/shared/src/components/common/CollapsibleSection/CollapsibleSection';
 import RenderSliderGroups from '../RenderSliderGroups/RenderSliderGroups';
 import { perfCopyPayload } from './utils/perfCopyPayload';
 

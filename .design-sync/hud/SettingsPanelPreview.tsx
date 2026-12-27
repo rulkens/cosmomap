@@ -27,7 +27,7 @@ import EarthSection from '../../src/components/SettingsPanel/EarthSection';
 
 import { Source } from '../../src/data/source';
 import { BiasMode } from '../../src/data/galaxyCatalog/biasMode';
-import { ToneMapCurve } from '../../src/data/toneMapCurve';
+import { ToneMapCurve } from '../../packages/shared/src/data/toneMapCurve';
 import { STAR_CATALOG_IDS } from '../../src/data/starCatalog/starCatalogIds';
 import { STRUCTURE_IDS } from '../../src/data/structure/structureIds';
 import { LABEL_CATEGORIES } from '../../src/data/structure/labelCategories';
@@ -35,7 +35,7 @@ import { LABEL_CATEGORIES } from '../../src/data/structure/labelCategories';
 import type { Tier } from '../../packages/shared/src/@types/data/Tier';
 import type { SourceType } from '../../src/@types/data/SourceType';
 import type { BiasMode as BiasModeT } from '../../src/@types/data/galaxyCatalog/BiasMode';
-import type { ToneMapCurve as ToneMapCurveT } from '../../src/@types/data/ToneMapCurve';
+import type { ToneMapCurve as ToneMapCurveT } from '../../packages/shared/src/@types/data/ToneMapCurve';
 import type { StarCatalogId } from '../../src/@types/data/starCatalog/StarCatalogId';
 import type { StarCatalogItemSettings } from '../../src/@types/settings/StarCatalogItemSettings';
 import type { StructureId } from '../../src/@types/data/structure/StructureId';

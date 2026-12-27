@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 
-import PlayIcon from '../../icons/PlayIcon/PlayIcon';
+import PlayIcon from '../../../../packages/shared/src/components/icons/PlayIcon/PlayIcon';
 import type { ExhibitSourcesSection } from '../../../@types/exhibits/ExhibitSourcesSection';
 import styles from '../ExhibitOverlay.module.css';
 

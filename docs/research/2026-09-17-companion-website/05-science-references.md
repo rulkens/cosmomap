@@ -29,7 +29,7 @@ Two curated spines already exist: `ATTRIBUTIONS.md` (per-dataset citation, licen
 - Mucciarelli+2021 (BP−RP → T_eff) → `src/utils/astro/starTeffK.ts`.
 - Andrae+2018 (BC_G) → `src/utils/astro/bolometricCorrectionG.ts`.
 - Pecaut & Mamajek 2013 → `src/data/bodies/sStarAppearance.ts`.
-- Pogson → `shaders/lib/astro.wesl`; Lupton asinh → `src/data/toneMapCurve.ts`.
+- Pogson → `shaders/lib/astro.wesl`; Lupton asinh → `packages/shared/src/data/toneMapCurve.ts`.
 
 **Galactic centre / lensing**
 

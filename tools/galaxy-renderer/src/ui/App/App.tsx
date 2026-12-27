@@ -18,14 +18,14 @@ import type { GalaxyEngineHandle } from '../../../@types/engine/GalaxyEngineHand
 import type { EngineStats } from '../../../@types/engine/EngineStats';
 import type { MilkyWayFadeReadout } from '../../../@types/engine/MilkyWayFadeReadout';
 import type { OrientationDiagnostics } from '../../../@types/engine/OrientationDiagnostics';
-import type { PerfReport } from '../../../@types/engine/PerfReport';
+import type { PerfReport } from '../../../../../packages/shared/src/@types/engine/PerfReport';
 import { useAppDispatch, useAppSelector, useAppStore } from '../../state/hooks';
 import { connectEngineBridge } from '../../state/engineBridge';
 import { comparePanelToggled } from '../../state/slices/compareSlice';
 import { autoRotateSet } from '../../state/slices/uiSlice';
-import AutoRotateToggle from '../../../../../src/components/AutoRotateToggle/AutoRotateToggle';
+import AutoRotateToggle from '../../../../../packages/shared/src/components/AutoRotateToggle/AutoRotateToggle';
 import Viewport from '../Viewport/Viewport';
-import Hud from '../Hud/Hud';
+import Hud from '../../../../../packages/shared/src/components/Hud/Hud';
 import ComparePanel from '../ComparePanel/ComparePanel';
 import ControlsPanel from '../ControlsPanel/ControlsPanel';
 import styles from './App.module.css';

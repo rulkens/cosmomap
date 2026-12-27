@@ -18,8 +18,8 @@ import { useAppDispatch, useAppSelector } from '../../state/hooks';
 import { fieldTuningPatched } from '../../state/slices/fieldTuningSlice';
 import { renderPatched } from '../../state/slices/renderSlice';
 import { sectionToggled } from '../../state/slices/uiSlice';
-import SliderGroup from '../../../../../src/components/common/SliderGroup/SliderGroup';
-import CollapsibleSection from '../../../../../src/components/common/CollapsibleSection/CollapsibleSection';
+import SliderGroup from '../../../../../packages/shared/src/components/common/SliderGroup/SliderGroup';
+import CollapsibleSection from '../../../../../packages/shared/src/components/common/CollapsibleSection/CollapsibleSection';
 import ParamSlider from '../../../../../packages/shared/src/components/common/ParamSlider/ParamSlider';
 import styles from './HiiSection.module.css';
 

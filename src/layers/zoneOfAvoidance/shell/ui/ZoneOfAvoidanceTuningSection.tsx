@@ -11,7 +11,7 @@ import {
   ZONE_OF_AVOIDANCE_SLIDER_FIELDS,
   zoneOfAvoidanceSliderPatch,
 } from '../data/zoneOfAvoidanceSliderFields';
-import CopyButton from '../../../../components/common/CopyButton/CopyButton';
+import CopyButton from '../../../../../packages/shared/src/components/common/CopyButton/CopyButton';
 import DebugColorRow from '../../../../components/DebugPanel/DebugColorRow';
 import DebugTuningSection from '../../../../components/DebugPanel/DebugTuningSection';
 

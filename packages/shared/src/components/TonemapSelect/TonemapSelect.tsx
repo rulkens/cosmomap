@@ -13,8 +13,8 @@
  * exactly one table of them.
  */
 import type { ReactNode } from 'react';
-import type { ToneMapCurve } from '../../../../../src/@types/data/ToneMapCurve';
-import { ALL_TONE_MAP_CURVES, toneMapCurveLabel } from '../../../../../src/data/toneMapCurve';
+import type { ToneMapCurve } from '../../@types/data/ToneMapCurve';
+import { ALL_TONE_MAP_CURVES, toneMapCurveLabel } from '../../data/toneMapCurve';
 import styles from './TonemapSelect.module.css';
 
 export type TonemapSelectProps = {

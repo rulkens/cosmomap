@@ -25,8 +25,8 @@ import cx from 'classnames';
 import NavButton from './NavButton';
 import PrevIcon from '../icons/PrevIcon/PrevIcon';
 import NextIcon from '../icons/NextIcon/NextIcon';
-import PauseIcon from '../icons/PauseIcon/PauseIcon';
-import PlayIcon from '../icons/PlayIcon/PlayIcon';
+import PauseIcon from '../../../packages/shared/src/components/icons/PauseIcon/PauseIcon';
+import PlayIcon from '../../../packages/shared/src/components/icons/PlayIcon/PlayIcon';
 import StopIcon from '../icons/StopIcon/StopIcon';
 import styles from './TourOverlay.module.css';
 

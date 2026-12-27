@@ -19,7 +19,7 @@ import { MILKY_WAY_FIELD_SLIDER_FIELDS } from '../data/milkyWayFieldSliderFields
 import { selectMilkyWayParts } from '../../state/milkyWay/selectors';
 import { MILKY_WAY_CLOUD_TUNING_DEFAULTS } from '../../../../services/engine/galaxyGenerator/v1/milkyWayCalibration';
 import { formatMilkyWayCloudTuningDefaults } from '../utils/formatMilkyWayCloudTuningDefaults';
-import CopyButton from '../../../../components/common/CopyButton/CopyButton';
+import CopyButton from '../../../../../packages/shared/src/components/common/CopyButton/CopyButton';
 import DebugSection from '../../../../components/DebugPanel/DebugSection';
 import DebugSegmentedRow from '../../../../components/DebugPanel/DebugSegmentedRow';
 import DebugTuningSection from '../../../../components/DebugPanel/DebugTuningSection';

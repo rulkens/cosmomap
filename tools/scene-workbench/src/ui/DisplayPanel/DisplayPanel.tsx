@@ -4,7 +4,7 @@
  */
 import { useState, type ReactNode } from 'react';
 
-import CollapsibleSection from '../../../../../src/components/common/CollapsibleSection/CollapsibleSection';
+import CollapsibleSection from '../../../../../packages/shared/src/components/common/CollapsibleSection/CollapsibleSection';
 import Slider from '../../../../../packages/shared/src/components/common/Slider/Slider';
 import type { Vec3 } from '../../../../../packages/shared/src/@types/math/Vec3';
 import type { BoundsM } from '../../../@types/BoundsM';

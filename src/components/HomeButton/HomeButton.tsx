@@ -8,7 +8,7 @@
  */
 
 import { memo, type ReactNode } from 'react';
-import PillButton from '../common/PillButton/PillButton';
+import PillButton from '../../../packages/shared/src/components/common/PillButton/PillButton';
 import HomeIcon from '../icons/HomeIcon/HomeIcon';
 
 export type HomeButtonProps = {

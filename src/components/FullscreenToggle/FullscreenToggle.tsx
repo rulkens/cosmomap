@@ -6,7 +6,7 @@
  */
 
 import { memo, type ReactNode } from 'react';
-import PillButton from '../common/PillButton/PillButton';
+import PillButton from '../../../packages/shared/src/components/common/PillButton/PillButton';
 import FullscreenIcon from '../icons/FullscreenIcon/FullscreenIcon';
 
 export type FullscreenToggleProps = {

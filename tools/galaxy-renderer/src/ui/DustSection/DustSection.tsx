@@ -14,7 +14,7 @@ import type { GalaxyDustParams } from '../../../../../src/layers/milkyWay/field/
 import { useAppDispatch, useAppSelector } from '../../state/hooks';
 import { fieldTuningPatched } from '../../state/slices/fieldTuningSlice';
 import { sectionToggled } from '../../state/slices/uiSlice';
-import CollapsibleSection from '../../../../../src/components/common/CollapsibleSection/CollapsibleSection';
+import CollapsibleSection from '../../../../../packages/shared/src/components/common/CollapsibleSection/CollapsibleSection';
 import ParamSlider from '../../../../../packages/shared/src/components/common/ParamSlider/ParamSlider';
 import styles from './DustSection.module.css';
 

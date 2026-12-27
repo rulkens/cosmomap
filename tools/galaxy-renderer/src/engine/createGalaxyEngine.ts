@@ -2,7 +2,7 @@ import type { GalaxyEngineHandle } from '../../@types/engine/GalaxyEngineHandle'
 import type { GalaxyEngineOptions } from '../../@types/engine/GalaxyEngineOptions';
 import type { InstanceDraw } from '../../@types/engine/InstanceDraw';
 import type { MilkyWayFadeReadout } from '../../@types/engine/MilkyWayFadeReadout';
-import type { PassTiming } from '../../@types/engine/PassTiming';
+import type { PassTiming } from '../../../../packages/shared/src/@types/engine/PassTiming';
 import type { RenderSettings } from '../../@types/engine/RenderSettings';
 import type { LodSettings } from '../../@types/engine/LodSettings';
 import type { GalaxyIsmMap } from '../../../../src/@types/galaxy/GalaxyIsmMap';

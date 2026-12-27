@@ -9,7 +9,7 @@ import { SATELLITE_PROFILES } from '../../points/data/satelliteProfiles';
 import { SATELLITE_TUNING_SLIDER_FIELDS } from '../data/satelliteTuningSliderFields';
 import { formatSatelliteColorDefaults } from '../utils/formatSatelliteColorDefaults';
 import Button from '../../../../../packages/shared/src/components/common/Button/Button';
-import CopyButton from '../../../../components/common/CopyButton/CopyButton';
+import CopyButton from '../../../../../packages/shared/src/components/common/CopyButton/CopyButton';
 import DebugColorRow from '../../../../components/DebugPanel/DebugColorRow';
 import DebugTuningSection from '../../../../components/DebugPanel/DebugTuningSection';
 import debugStyles from '../../../../components/DebugPanel/debugSection.module.css';

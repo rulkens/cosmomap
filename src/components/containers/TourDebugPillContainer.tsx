@@ -10,7 +10,7 @@
  */
 
 import { memo, useCallback } from 'react';
-import PillButton from '../common/PillButton/PillButton';
+import PillButton from '../../../packages/shared/src/components/common/PillButton/PillButton';
 import PlayCircleIcon from '../icons/PlayCircleIcon/PlayCircleIcon';
 import { useAppDispatch } from '../../store/hooks';
 import { startTour } from '../../state/tour/tourActions';

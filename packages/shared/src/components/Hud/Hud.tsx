@@ -12,7 +12,7 @@
  */
 import type { ReactNode } from 'react';
 import cx from 'classnames';
-import type { PerfReport } from '../../../@types/engine/PerfReport';
+import type { PerfReport } from '../../@types/engine/PerfReport';
 import PassTimings from '../PassTimings/PassTimings';
 import styles from './Hud.module.css';
 

@@ -15,9 +15,9 @@ import type { OrientationDiagnostics } from '../../../@types/engine/OrientationD
 import { useAppDispatch, useAppSelector } from '../../state/hooks';
 import { fieldTuningPatched } from '../../state/slices/fieldTuningSlice';
 import { sectionToggled } from '../../state/slices/uiSlice';
-import CollapsibleSection from '../../../../../src/components/common/CollapsibleSection/CollapsibleSection';
+import CollapsibleSection from '../../../../../packages/shared/src/components/common/CollapsibleSection/CollapsibleSection';
 import ParamSlider from '../../../../../packages/shared/src/components/common/ParamSlider/ParamSlider';
-import SliderGroup from '../../../../../src/components/common/SliderGroup/SliderGroup';
+import SliderGroup from '../../../../../packages/shared/src/components/common/SliderGroup/SliderGroup';
 import styles from './IsmMapSection.module.css';
 
 type FluidSliderKey = keyof GalaxyIsmMapFluidParams;

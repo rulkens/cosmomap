@@ -6,7 +6,7 @@ tokens. [ADR 0017](../../docs/adrs/0017-shared-leaf-package.md) records why it e
 
 ## What belongs here
 
-A file both the app's `src/` and a tool app need, moved together with everything it imports. The
+A file both the app's `src/` and a tool app need, or two tool apps need, moved together with everything it imports. The
 package is a leaf: it imports only its own files and npm packages (`react`, `classnames`).
 
 Not here: anything that imports a Layer, a composition, the store or the engine, and code only one

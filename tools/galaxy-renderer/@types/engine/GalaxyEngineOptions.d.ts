@@ -6,7 +6,7 @@
 import type { EngineStats } from './EngineStats';
 import type { MilkyWayFadeReadout } from './MilkyWayFadeReadout';
 import type { OrientationDiagnostics } from './OrientationDiagnostics';
-import type { PerfReport } from './PerfReport';
+import type { PerfReport } from '../../../../packages/shared/src/@types/engine/PerfReport';
 
 export type GalaxyEngineOptions = {
   readonly autoRotate?: boolean; // default true, as in the spike

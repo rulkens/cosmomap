@@ -23,7 +23,7 @@ import { scaleToLuminance } from '../../../../utils/color/scaleToLuminance';
 import { scaleToUnitMax } from '../../../../utils/color/scaleToUnitMax';
 import AsteroidClassTuningSection from './AsteroidClassTuningSection';
 import Button from '../../../../../packages/shared/src/components/common/Button/Button';
-import CopyButton from '../../../../components/common/CopyButton/CopyButton';
+import CopyButton from '../../../../../packages/shared/src/components/common/CopyButton/CopyButton';
 import DebugColorRow from '../../../../components/DebugPanel/DebugColorRow';
 import DebugSection from '../../../../components/DebugPanel/DebugSection';
 import DebugSelectRow from '../../../../components/DebugPanel/DebugSelectRow';

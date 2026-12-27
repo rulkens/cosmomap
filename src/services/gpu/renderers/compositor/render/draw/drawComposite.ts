@@ -3,7 +3,10 @@ import type { CompositorDef } from '../../../../../../@types/rendering/Composito
 import type { DrawFn } from '../../../../../../@types/rendering/DrawFn';
 import type { ToneMap } from '../../../../../../@types/rendering/ToneMap';
 import COMPOSITOR from '../../../../shaders/compositor/fragment.wesl?static';
-import { ASINH_SOFTNESS, REINHARD_WHITEPOINT } from '../../../../../../data/toneMapCurve';
+import {
+  ASINH_SOFTNESS,
+  REINHARD_WHITEPOINT,
+} from '../../../../../../../packages/shared/src/data/toneMapCurve';
 import { clampExposure } from '../../../../../../utils/tonemap/clampExposure';
 import { writeUniformBuffer } from '../../../../../../utils/gpu/writeUniformBuffer';
 import { bindGroup } from '../../../../../../../packages/shared/src/services/gpu/pipelines/bindGroup';

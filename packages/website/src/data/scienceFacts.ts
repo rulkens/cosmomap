@@ -237,7 +237,7 @@ export const SCIENCE_FACTS: readonly Fact[] = [
   {
     id: 'sci-tone',
     text: 'Glow around bright objects (bloom) and the curve that maps light to screen brightness are image processing applied to the whole frame.',
-    source: `${REPO_BLOB}/src/data/toneMapCurve.ts`,
+    source: `${REPO_BLOB}/packages/shared/src/data/toneMapCurve.ts`,
     sourceLabel: `the tone curves, ${IN_REPO}`,
     checked: CHECKED,
   },

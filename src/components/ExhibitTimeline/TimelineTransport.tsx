@@ -9,8 +9,8 @@ import cx from 'classnames';
 
 import MinusIcon from '../icons/MinusIcon/MinusIcon';
 import NextIcon from '../icons/NextIcon/NextIcon';
-import PauseIcon from '../icons/PauseIcon/PauseIcon';
-import PlayIcon from '../icons/PlayIcon/PlayIcon';
+import PauseIcon from '../../../packages/shared/src/components/icons/PauseIcon/PauseIcon';
+import PlayIcon from '../../../packages/shared/src/components/icons/PlayIcon/PlayIcon';
 import PlusIcon from '../../../packages/shared/src/components/icons/PlusIcon/PlusIcon';
 import PrevIcon from '../icons/PrevIcon/PrevIcon';
 

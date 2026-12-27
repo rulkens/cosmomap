@@ -4,8 +4,8 @@
  * `src/layers/<name>/state/defaults.ts`; only what core itself reads is here.
  */
 
-import { ToneMapCurve, toneMapCurveSaturation } from './toneMapCurve';
-import type { ToneMapCurve as ToneMapCurveT } from '../@types/data/ToneMapCurve';
+import { ToneMapCurve, toneMapCurveSaturation } from '../../packages/shared/src/data/toneMapCurve';
+import type { ToneMapCurve as ToneMapCurveT } from '../../packages/shared/src/@types/data/ToneMapCurve';
 import type { OrientationFrameId } from '../@types/camera/orientation/OrientationFrameId';
 
 // ── Camera drift ────────────────────────────────────────────────────────────

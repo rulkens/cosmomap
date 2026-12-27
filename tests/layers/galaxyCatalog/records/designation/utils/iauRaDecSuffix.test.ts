@@ -9,7 +9,7 @@
  * Milliquas branch now reconstructs from the bin.
  */
 import { describe, it, expect } from 'vitest';
-import { iauRaDecSuffix } from '../../../src/utils/math/iauRaDecSuffix';
+import { iauRaDecSuffix } from '../../../../../../src/layers/galaxyCatalog/records/designation/utils/iauRaDecSuffix';
 
 describe('iauRaDecSuffix', () => {
   it('matches the historical SDSS designation suffix for a canonical RA/Dec', () => {

@@ -3,7 +3,7 @@
  *
  * IAU designations encode (RA, Dec) with truncated (NOT rounded) precision so
  * the name is stable across catalog re-measurements.  We verify:
- *   - prefix comes from the source registry, not a hardcoded "SDSS"
+ *   - prefix comes from the galaxy catalog source record, not a hardcoded "SDSS"
  *   - RA wraps modulo 360 (negative + > 360°)
  *   - Dec sign is always present, +DD or -DD
  *   - truncation (not rounding) of seconds is honoured
@@ -11,7 +11,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { iauName } from '../../../src/utils/math/iauName';
+import { iauName } from '../../../../../../src/layers/galaxyCatalog/records/designation/utils/iauName';
 
 describe('iauName', () => {
   it('produces the canonical SDSS designation for a known (RA, Dec) pair', () => {

@@ -11,7 +11,7 @@
  *
  *   - `iauName(source, ra, dec)` — galaxy-catalog-aware designation
  *     (`"SDSS J…"`, `"2MASX J…"`, etc.).
- *   - `galaxyInfoBuilder` — Milliquas display-name reconstruction
+ *   - `buildGalaxyInfo` — Milliquas display-name reconstruction
  *     from the bin's `parentSurveyByte` (`"SDSS J…"`, `"2MASX J…"`,
  *     `"GAIA J…"`, …) without going through the galaxy catalog enum, since
  *     Milliquas rows can carry any of those parent prefixes.
@@ -26,7 +26,7 @@
  * https://www.sdss.org/dr18/help/glossary/#name
  */
 
-import { pad } from './_sexagesimal';
+import { pad } from '../../../../../utils/math/_sexagesimal';
 
 /**
  * Compute `J<RA><Dec>` for the given sky coordinates in degrees.

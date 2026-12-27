@@ -10,80 +10,71 @@ import { rankPaletteMatches } from '../../../src/utils/palette/rankPaletteMatche
 import { paletteRowLabel } from '../../../src/utils/palette/paletteRowLabel';
 import { actionForRow } from '../../../src/utils/palette/actionForRow';
 import type { FamousGalaxyMetaEntry } from '../../../src/@types/loading/FamousGalaxyMetaEntry';
-import type { AliasIndexEntry } from '../../../src/@types/engine/AliasIndexEntry';
-import type { StructureSearchEntry } from '../../../src/@types/engine/StructureSearchEntry';
 import type { LayerSearchEntry } from '../../../src/@types/engine/layer/LayerSearchEntry';
+import { toFamousSearchEntry } from '../../../src/layers/galaxyCatalog/search/present/toFamousSearchEntry';
+import { toStructureSearchEntry } from '../../../src/layers/structure/search/present/toStructureSearchEntry';
 import { asSceneBodyId } from '../../../src/utils/scene/asSceneBodyId';
 import type { PaletteSkyContext } from '../../../src/@types/palette/PaletteSkyContext';
 
 const NO_SKY: PaletteSkyContext = { hereOpen: false, host: asSceneBodyId('earth') };
 
-const M31: FamousGalaxyMetaEntry = {
+function famous(entry: Partial<FamousGalaxyMetaEntry> & { id: string }): LayerSearchEntry {
+  return toFamousSearchEntry({ names: [], description: '', type: '', ...entry });
+}
+
+const M31 = famous({
   id: 'm31',
   names: ['M31', 'Andromeda Galaxy'],
   description: 'The nearest large spiral.',
-  type: 'Sb',
-};
+});
 
-const COMA: StructureSearchEntry = {
+const COMA = toStructureSearchEntry({
+  type: 'structure',
   id: 'cluster-coma',
   name: 'Coma Cluster',
   category: 'galaxy-cluster',
   abell: 'A1656',
+  worldPos: [0, 0, 0],
+  physicalRadiusMpc: 2,
   description: 'X-ray cluster · z = 0.023',
   featured: true,
-};
+});
 
-function alias(names: readonly string[], pgc: number): AliasIndexEntry {
-  return { pgc, names, sourceLabel: 'GLADE', focusId: `pgc-${pgc}` };
+function alias(names: readonly string[], pgc: number): LayerSearchEntry {
+  return { id: `pgc-${pgc}`, names, class: 'catalog', chip: 'GLADE' };
 }
+
+const ids = (rows: ReturnType<typeof rankPaletteMatches>) =>
+  rows.map((r) => (r.kind === 'layer' ? r.entry.id : r.kind));
 
 describe('rankPaletteMatches', () => {
   it('empty query yields no rows — the featured grid owns browsing', () => {
-    const rows = rankPaletteMatches([M31], [alias(['NGC 4565'], 1)], [COMA], [], '', NO_SKY);
-    expect(rows).toEqual([]);
+    expect(rankPaletteMatches([M31, COMA, alias(['NGC 4565'], 1)], '', NO_SKY)).toEqual([]);
   });
 
-  it('ranks an equally-matching famous row above an alias row (famous tiebreak)', () => {
-    // Both the famous name and the alias name are exactly "Foo", so without
-    // the tiebreak they would tie on raw score.
-    const famous: FamousGalaxyMetaEntry = { id: 'foo', names: ['Foo'], description: '', type: '' };
-    const rows = rankPaletteMatches([famous], [alias(['Foo'], 7)], [], [], 'foo', NO_SKY);
-    const famousIdx = rows.findIndex((r) => r.kind === 'famous');
-    const aliasIdx = rows.findIndex((r) => r.kind === 'alias');
-    expect(famousIdx).toBeGreaterThanOrEqual(0);
-    expect(aliasIdx).toBeGreaterThanOrEqual(0);
-    expect(famousIdx).toBeLessThan(aliasIdx);
+  it('ranks an equally-matching famous row above an alias row', () => {
+    // Both names are exactly "Foo", so without the tiebreak they would tie on raw score.
+    const foo = famous({ id: 'foo', names: ['Foo'] });
+    const rows = rankPaletteMatches([alias(['Foo'], 7), foo], 'foo', NO_SKY);
+    expect(ids(rows)).toEqual(['foo', 'pgc-7']);
   });
 
-  it('caps alias rows at 50', () => {
+  it('caps catalog rows at 50', () => {
     const many = Array.from({ length: 60 }, (_, i) => alias(['MCGtest'], i));
-    const rows = rankPaletteMatches([], many, [], [], 'mcgtest', NO_SKY);
-    expect(rows.filter((r) => r.kind === 'alias')).toHaveLength(50);
+    expect(rankPaletteMatches(many, 'mcgtest', NO_SKY)).toHaveLength(50);
   });
 
   it('surfaces a structure by primary name', () => {
-    const rows = rankPaletteMatches([M31], [], [COMA], [], 'coma', NO_SKY);
-    const hit = rows.find((r) => r.kind === 'structure');
-    expect(hit?.kind === 'structure' && hit.entry.id).toBe('cluster-coma');
+    expect(ids(rankPaletteMatches([M31, COMA], 'coma', NO_SKY))).toContain('cluster-coma');
   });
 
   it('surfaces a structure by its Abell number', () => {
-    const rows = rankPaletteMatches([], [], [COMA], [], 'a1656', NO_SKY);
-    expect(rows.some((r) => r.kind === 'structure' && r.entry.id === 'cluster-coma')).toBe(true);
-  });
-
-  it('tolerates an undefined structure index', () => {
-    const rows = rankPaletteMatches([M31], [], undefined, [], 'm31', NO_SKY);
-    expect(rows.some((r) => r.kind === 'famous')).toBe(true);
+    expect(ids(rankPaletteMatches([COMA], 'a1656', NO_SKY))).toContain('cluster-coma');
   });
 
   it('surfaces a Milky Way row for the query "milky way", sorted among the primaries', async () => {
     const rows = rankPaletteMatches(
-      [M31],
-      [],
-      [],
-      await collect(milkyWaySearch()),
+      [M31, ...(await collect(milkyWaySearch()))],
       'milky way',
       NO_SKY,
     );
@@ -92,10 +83,7 @@ describe('rankPaletteMatches', () => {
 
   it('yields no Milky Way row for a query that matches nothing', async () => {
     const rows = rankPaletteMatches(
-      [M31],
-      [],
-      [],
-      await collect(milkyWaySearch()),
+      [M31, ...(await collect(milkyWaySearch()))],
       'zzznotathing',
       NO_SKY,
     );
@@ -122,40 +110,34 @@ async function allBodyIdRows() {
 
 describe('rankPaletteMatches — scene-body rows', () => {
   it("surfaces Earth for the query 'earth'", async () => {
-    const rows = rankPaletteMatches([M31], [], [], await bodyRows(), 'earth', NO_SKY);
+    const rows = rankPaletteMatches([M31, ...(await bodyRows())], 'earth', NO_SKY);
     const hit = rows.find((r) => r.kind === 'layer');
     expect(hit?.kind === 'layer' && hit.entry.id).toBe('body-earth');
   });
 
   it('typing part of the shared "body-" id prefix lists no body row', async () => {
-    const rows = rankPaletteMatches([], [], [], await allBodyIdRows(), 'bod', NO_SKY);
+    const rows = rankPaletteMatches(await allBodyIdRows(), 'bod', NO_SKY);
     expect(rows.filter((r) => r.kind === 'layer')).toEqual([]);
   });
 
   it.each(['Mars', 'Titan'])('%s ranks exactly one palette row, chip "Solar System"', async (q) => {
-    const rows = rankPaletteMatches([], [], [], await allBodyIdRows(), q, NO_SKY);
+    const rows = rankPaletteMatches(await allBodyIdRows(), q, NO_SKY);
     const hits = rows.filter((r) => r.kind === 'layer' && r.entry.id === `body-${q.toLowerCase()}`);
     expect(hits).toHaveLength(1);
     expect(hits[0]!.kind === 'layer' && hits[0]!.entry.chip).toBe('Solar System');
   });
 
   it('ranks an exact body match above a famous row that only matched in its description', async () => {
-    // A famous entry whose *description* contains 'earth' scores low (~15);
-    // Earth the scene body is an exact *name* match (~1000). The body must
-    // outrank the famous row, even though famous rows are otherwise listed
-    // first — the regression the sectioned concatenation used to cause.
-    const earthlyFamous: FamousGalaxyMetaEntry = {
+    // A description match scores ~15; Earth the scene body is an exact name match (~1000).
+    const earthly = famous({
       id: 'ngc-earthish',
       names: ['NGC 9999'],
       description: 'A galaxy visible from Earth on a clear night.',
-      type: 'Sc',
-    };
-    const rows = rankPaletteMatches([earthlyFamous], [], [], await bodyRows(), 'earth', NO_SKY);
-    const bodyIdx = rows.findIndex((r) => r.kind === 'layer' && r.entry.id === 'body-earth');
-    const famousIdx = rows.findIndex((r) => r.kind === 'famous');
-    expect(bodyIdx).toBeGreaterThanOrEqual(0);
-    expect(famousIdx).toBeGreaterThanOrEqual(0);
-    expect(bodyIdx).toBeLessThan(famousIdx);
+    });
+    const rows = ids(rankPaletteMatches([earthly, ...(await bodyRows())], 'earth', NO_SKY));
+    expect(rows).toContain('ngc-earthish');
+    expect(rows.indexOf('body-earth')).toBeGreaterThanOrEqual(0);
+    expect(rows.indexOf('body-earth')).toBeLessThan(rows.indexOf('ngc-earthish'));
   });
 
   it('a star is findable by its Bayer alias, on a star row', async () => {
@@ -163,10 +145,7 @@ describe('rankPaletteMatches — scene-body rows', () => {
     // Sirius STAR row — pins the alias scoring over the star's full names[] and
     // that a star ranks as a star, not as a body (spec §7).
     const rows = rankPaletteMatches(
-      [M31],
-      [],
-      [],
-      await collect(starSearch()),
+      [M31, ...(await collect(starSearch()))],
       'Alpha Canis Majoris',
       NO_SKY,
     );
@@ -178,7 +157,7 @@ describe('rankPaletteMatches — scene-body rows', () => {
     // The Sun is its own seeded catalog with no famous-star seed row, so its
     // aliases live in the authored half of BODY_SEARCH_NAMES; scoring stars off
     // that same map is what keeps 'Sol' finding it.
-    const rows = rankPaletteMatches([M31], [], [], await collect(starSearch()), 'Sol', NO_SKY);
+    const rows = rankPaletteMatches([M31, ...(await collect(starSearch()))], 'Sol', NO_SKY);
     const hit = rows.find((r) => r.kind === 'layer');
     expect(hit?.kind === 'layer' && hit.entry.id).toBe('star-sun');
   });
@@ -188,7 +167,7 @@ describe('rankPaletteMatches — scene-body rows', () => {
     // contain 'sagittarius', so only the Layer row's names can score this query.
     const layerRows = [];
     for await (const rows of blackHoleSearch()) layerRows.push(...rows);
-    const rows = rankPaletteMatches([M31], [], [], layerRows, 'sagittarius', NO_SKY);
+    const rows = rankPaletteMatches([M31, ...layerRows], 'sagittarius', NO_SKY);
     expect(rows.some((r) => r.kind === 'layer' && r.entry.id === 'blackhole-sgr-a-star')).toBe(
       true,
     );
@@ -198,8 +177,8 @@ describe('rankPaletteMatches — scene-body rows', () => {
     // `demoTour` is a harness for the tour machinery and carries `dev: true`.
     // Nothing else hides it: it is a full `APP_TOUR_REGISTRY` row, so its label
     // scores like any other and only the flag keeps it out of a user's results.
-    expect(rankPaletteMatches([M31], [], [], [], 'demo tour', NO_SKY)).toEqual([]);
-    const rows = rankPaletteMatches([M31], [], [], [], 'named cosmic web', NO_SKY);
+    expect(rankPaletteMatches([M31], 'demo tour', NO_SKY)).toEqual([]);
+    const rows = rankPaletteMatches([M31], 'named cosmic web', NO_SKY);
     expect(rows.some((r) => r.kind === 'tour' && r.tour.id === 'webShowcase')).toBe(true);
   });
 });
@@ -212,14 +191,12 @@ describe('rankPaletteMatches — Layer-published rows', () => {
   it('a primary layer row outranks a capped catalog row', () => {
     // Same name on every row, so only `class` can order them: the primary row
     // joins the uncapped primary list, the 60 catalog rows compete for the
-    // 50-row alias budget.
+    // 50-row catalog budget.
     const published = [
       ...Array.from({ length: 60 }, (_, i) => layerRow(`catalog-${i}`, 'catalog')),
       layerRow('primary', 'primary'),
     ];
-    const rows = rankPaletteMatches([], [], [], published, 'zztest', NO_SKY).filter(
-      (r) => r.kind === 'layer',
-    );
+    const rows = rankPaletteMatches(published, 'zztest', NO_SKY).filter((r) => r.kind === 'layer');
     expect(rows[0]).toMatchObject({ entry: { id: 'primary' } });
     expect(rows).toHaveLength(51);
   });
@@ -237,7 +214,7 @@ describe('rankPaletteMatches — craft rows', () => {
     ['Oppy', 'body-opportunity'],
     ['oh no not again', 'body-petunias'],
   ])('a craft alias ranks exactly one palette row: %s', async (query, id) => {
-    const rows = rankPaletteMatches([], [], [], await craftRows(), query, NO_SKY);
+    const rows = rankPaletteMatches(await craftRows(), query, NO_SKY);
     const hits = rows.filter((r) => r.kind === 'layer' && r.entry.id === id);
     expect(hits).toHaveLength(1);
     expect(hits[0]!.kind).toBe('layer');
@@ -246,7 +223,7 @@ describe('rankPaletteMatches — craft rows', () => {
 
 describe('rankPaletteMatches — Earth scene rows', () => {
   it('Søndermarken ranks exactly one palette row, chip "Earth"', async () => {
-    const rows = rankPaletteMatches([], [], [], await allBodyIdRows(), 'Søndermarken', NO_SKY);
+    const rows = rankPaletteMatches(await allBodyIdRows(), 'Søndermarken', NO_SKY);
     const hits = rows.filter((r) => r.kind === 'layer' && r.entry.id === 'body-soendermarken');
     expect(hits).toHaveLength(1);
     expect(hits[0]!.kind === 'layer' && hits[0]!.entry.chip).toBe('Earth');
@@ -255,12 +232,12 @@ describe('rankPaletteMatches — Earth scene rows', () => {
 
 describe('rankPaletteMatches — Earth place rows', () => {
   it("surfaces Paris for the query 'paris'", () => {
-    const rows = rankPaletteMatches([], [], [], [], 'paris', NO_SKY);
+    const rows = rankPaletteMatches([], 'paris', NO_SKY);
     expect(rows.some((r) => r.kind === 'place' && r.entry.id === 'paris')).toBe(true);
   });
 
   it("surfaces Søndermarken for the query 'sondermarken' (no diacritic)", () => {
-    const rows = rankPaletteMatches([], [], [], [], 'sondermarken', NO_SKY);
+    const rows = rankPaletteMatches([], 'sondermarken', NO_SKY);
     expect(rows.some((r) => r.kind === 'place' && r.entry.id === 'sondermarken')).toBe(true);
   });
 });
@@ -270,7 +247,7 @@ describe('rankPaletteMatches sky rows', () => {
   const DEG = Math.PI / 180;
 
   it('a typed lat, lon yields a sky row on the current terrain host', () => {
-    const [first] = rankPaletteMatches([M31], [], [], [], '52.37, 4.89', { ...NO_SKY, host: MARS });
+    const [first] = rankPaletteMatches([M31], '52.37, 4.89', { ...NO_SKY, host: MARS });
     if (first?.kind !== 'sky' || first.spot === 'here') throw new Error('no coordinates row');
     expect(first.spot.body).toBe(MARS);
     expect(first.spot.latRad / DEG).toBeCloseTo(52.37, 9);
@@ -279,7 +256,7 @@ describe('rankPaletteMatches sky rows', () => {
   });
 
   it('a place match yields its sky row beside the fly-to', () => {
-    const rows = rankPaletteMatches([], [], [], [], 'paris', NO_SKY);
+    const rows = rankPaletteMatches([], 'paris', NO_SKY);
     const at = rows.findIndex((r) => r.kind === 'place' && r.entry.id === 'paris');
     const sky = rows[at + 1];
     expect(sky).toMatchObject({ kind: 'sky', place: { id: 'paris' } });
@@ -289,7 +266,7 @@ describe('rankPaletteMatches sky rows', () => {
 
   it('Sky from here is listed only when entry is available', () => {
     const here = (hereOpen: boolean) =>
-      rankPaletteMatches([], [], [], [], 'sky', { ...NO_SKY, hereOpen }).filter(
+      rankPaletteMatches([], 'sky', { ...NO_SKY, hereOpen }).filter(
         (r) => r.kind === 'sky' && r.spot === 'here',
       );
     expect(here(false)).toEqual([]);

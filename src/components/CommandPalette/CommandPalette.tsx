@@ -1,20 +1,12 @@
 /**
- * CommandPalette — Cmd+K (or Ctrl+K, or `/`) overlay for searching
- * across three parallel indexes:
- *
- *   1. The curated famous-galaxies atlas (`entries`, ~75 hand-picked).
- *   2. The PGC-keyed alias index (`aliasIndex`, ~48k GLADE+2MRS rows
- *      with NGC/IC/UGC/M/etc. cross-references from HyperLEDA).
- *   3. The large-scale structure index (`structures`, ~370 clusters /
- *      superclusters / voids / groups, by name + Abell number).
+ * CommandPalette — Cmd+K (or Ctrl+K, or `/`) overlay searching every Layer's
+ * published rows, plus the exhibits, tours and places on Earth.
  *
  * UX:
  *   - Triggered by Cmd+K / Ctrl+K / `/`, routed through `watchKeyboardEventsSaga`
  *     via the `KEYBOARD_SHORTCUTS` map.
- *   - Famous matches always rank above alias matches at equal score.
- *   - Alias matches are capped at 50 per query so a query that hits
- *     "MCG" (which matches thousands of rows) doesn't drown the famous
- *     hits or balloon the DOM.
+ *   - Named objects rank above bulk catalog rows, which are capped at 50 per
+ *     query so "MCG" (thousands of rows) doesn't balloon the DOM.
  *   - Arrow keys move the highlight (the grid in every direction on an empty
  *     query, the results list up/down on a typed one); Enter selects; ⌥←/⌥→
  *     switch tabs on an empty query.
@@ -41,6 +33,7 @@
  * value-add from cmdk/kbar, and the project bans component-level
  * barrel exports many of those libraries assume.
  */
+import { useMemo } from 'react';
 import type { ReactNode } from 'react';
 import { usePaletteSearch } from './usePaletteSearch';
 import FeaturedGrid from './FeaturedGrid';
@@ -49,9 +42,6 @@ import ResultsList from './ResultsList';
 import { wrapIndex } from './utils/wrapIndex';
 import { cardAliases } from './utils/cardAliases';
 import type { PaletteCard } from '../../@types/palette/PaletteCard';
-import type { FamousGalaxyMetaEntry } from '../../@types/loading/FamousGalaxyMetaEntry';
-import type { AliasIndexEntry } from '../../@types/engine/AliasIndexEntry';
-import type { StructureSearchEntry } from '../../@types/engine/StructureSearchEntry';
 import type { LayerSearchEntry } from '../../@types/engine/layer/LayerSearchEntry';
 import type { PaletteAction } from '../../@types/palette/PaletteAction';
 import type { PaletteSkyContext } from '../../@types/palette/PaletteSkyContext';
@@ -60,23 +50,6 @@ import type { PaletteTabId } from '../../@types/palette/PaletteTabId';
 import styles from './CommandPalette.module.css';
 
 export type CommandPaletteProps = {
-  /** All famous entries to search across.  Loaded from `famous_galaxies_meta.json`. */
-  readonly entries: readonly FamousGalaxyMetaEntry[];
-  /**
-   * The PGC alias index built by joining `pgc_aliases.json` against
-   * the runtime GLADE+2MRS clouds.  Optional — the palette degrades
-   * gracefully to famous-only when the array is undefined or empty
-   * (e.g. on developer clones without the sidecar).
-   */
-  readonly aliasIndex?: readonly AliasIndexEntry[];
-  /**
-   * The large-scale structure index (clusters / superclusters / voids / groups)
-   * snapshotted from the engine's loaded structures on palette open.  Optional —
-   * the palette degrades to galaxy-only search when undefined or empty (e.g.
-   * before the structure catalog has loaded, or with every structure category
-   * hidden).
-   */
-  readonly structures?: readonly StructureSearchEntry[];
   /**
    * Every Layer's published search rows, flattened (`selectLayerSearchRows`).
    * Required, not optional: the empty list is the honest "no Layer publishes
@@ -104,9 +77,6 @@ export type CommandPaletteProps = {
 };
 
 function CommandPalette({
-  entries,
-  aliasIndex,
-  structures,
   layerRows,
   sky,
   tabs,
@@ -141,9 +111,6 @@ function CommandPalette({
     dispatchSelection,
     dispatchAction,
   } = usePaletteSearch({
-    entries,
-    aliasIndex,
-    structures,
     layerRows,
     sky,
     cards: activeTab?.cards ?? [],
@@ -153,9 +120,11 @@ function CommandPalette({
     onSelect,
   });
 
+  const primaryRows = useMemo(() => layerRows.filter((r) => r.class === 'primary'), [layerRows]);
+
   if (!open) return null;
 
-  const aliasesFor = (card: PaletteCard): readonly string[] => cardAliases(card, entries);
+  const aliasesFor = (card: PaletteCard): readonly string[] => cardAliases(card, primaryRows);
 
   return (
     <div className={styles.root} onClick={onClose} onKeyDown={onKeyDown} role="presentation">

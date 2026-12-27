@@ -1,19 +1,18 @@
 import type { PaletteCard } from '../../../@types/palette/PaletteCard';
-import type { FamousGalaxyMetaEntry } from '../../../@types/loading/FamousGalaxyMetaEntry';
+import type { LayerSearchEntry } from '../../../@types/engine/layer/LayerSearchEntry';
 
 /**
- * A focus card whose focus id matches a famous entry gets that entry's other
- * names as tooltip aliases (the entry's `names` minus the card's own label);
- * every other card — non-focus, or a focus id outside the famous atlas — has
- * none.
+ * A focus card whose focus id matches a row gets that row's other names as tooltip aliases (the
+ * row's `names` minus the card's own label); every other card has none. Pass only the `primary`
+ * rows: every card asks on every render, and the catalog rows run to tens of thousands.
  */
 export function cardAliases(
   card: PaletteCard,
-  famous: readonly FamousGalaxyMetaEntry[],
+  rows: readonly LayerSearchEntry[],
 ): readonly string[] {
   const { action } = card;
   if (action.kind !== 'focus') return [];
-  const entry = famous.find((f) => f.id === action.focusId);
-  if (!entry) return [];
-  return entry.names.filter((name) => name !== card.label);
+  const row = rows.find((r) => r.id === action.focusId);
+  if (!row) return [];
+  return row.names.filter((name) => name !== card.label);
 }

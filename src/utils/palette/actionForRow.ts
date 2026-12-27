@@ -1,9 +1,9 @@
 /**
  * actionForRow — map a selected `ScoredRow` to the `PaletteAction` the container dispatches.
  * Focus kinds name the thing by URL deep-link id through the ONE `requestFocus` command
- * (`watchRequestFocusSaga` resolves the ref), so the palette never builds a ref. Alias rows carry
- * their id, built by `buildAliasIndex`, so the 'pgc-' grammar keeps one home. Fallback arms exist
- * only so TS narrows.
+ * (`watchRequestFocusSaga` resolves the ref), so the palette never builds a ref. A Layer row
+ * carries its focus id, so each id grammar keeps one home. Fallback arms exist only so TS
+ * narrows.
  */
 
 import type { ScoredRow } from '../../@types/palette/ScoredRow';
@@ -17,9 +17,6 @@ function unreachableRow(): never {
 }
 
 const ACTION_FOR_ROW: Record<ScoredRow['kind'], (row: ScoredRow) => PaletteAction> = {
-  famous: (row) => ({ kind: 'focus', focusId: row.kind === 'famous' ? row.entry.id : '' }),
-  alias: (row) => ({ kind: 'focus', focusId: row.kind === 'alias' ? row.entry.focusId : '' }),
-  structure: (row) => ({ kind: 'focus', focusId: row.kind === 'structure' ? row.entry.id : '' }),
   exhibit: (row) =>
     row.kind === 'exhibit' ? { kind: 'exhibit', exhibitId: row.exhibit.id } : unreachableRow(),
   tour: (row) => (row.kind === 'tour' ? { kind: 'tour', tourId: row.tour.id } : unreachableRow()),

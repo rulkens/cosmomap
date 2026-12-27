@@ -5,7 +5,6 @@
  * a Layer row reads its own chip where it has one.
  */
 
-import { CATEGORY_DISPLAY_INFO } from '../../data/structure/categoryDisplayInfo';
 import { spotLatLonLabel } from '../places/spotLatLonLabel';
 import type { PaletteRowLabel } from '../../@types/palette/PaletteRowLabel';
 import type { ScoredRow } from '../../@types/palette/ScoredRow';
@@ -14,12 +13,6 @@ const UNNAMED = '(unnamed)';
 
 export function paletteRowLabel(row: ScoredRow): PaletteRowLabel {
   switch (row.kind) {
-    case 'famous':
-      return { name: row.entry.names[0] ?? UNNAMED, kind: 'Galaxy' };
-    case 'alias':
-      return { name: row.entry.names[0] ?? UNNAMED, kind: 'Galaxy' };
-    case 'structure':
-      return { name: row.entry.name, kind: CATEGORY_DISPLAY_INFO[row.entry.category].shortLabel };
     case 'exhibit':
       return { name: row.exhibit.label, kind: 'Exhibit' };
     case 'tour':

@@ -7,13 +7,11 @@
  * one component that renders these rows.
  */
 import type { ReactNode } from 'react';
-import { CATEGORY_DISPLAY_INFO } from '../../data/structure/categoryDisplayInfo';
-import { structureShotUrl } from '../../utils/structure/structureShotUrl';
 import { cardShotUrl } from '../../utils/palette/cardShotUrl';
 import { SHOT_CARD_IDS } from '../../data/palette/shotCardIds';
-import { actionForRow } from '../../utils/palette/actionForRow';
 import { paletteRowLabel } from '../../utils/palette/paletteRowLabel';
 import type { ScoredRow } from '../../@types/palette/ScoredRow';
+import type { LayerSearchEntry } from '../../@types/engine/layer/LayerSearchEntry';
 import styles from './ResultsList.module.css';
 
 /** A row's leading visual: its captured shot when it has one, else a letter glyph. */
@@ -29,14 +27,11 @@ function thumbOrGlyph(shotUrl: string | undefined, label: string): ReactNode {
 }
 
 /**
- * A layer row's leading visual: the captured card shot of the
- * featured card that names the same focus id `actionForRow` resolves to (the
- * id grammar the URL deep-link layer uses), else the letter glyph.
+ * A layer row's picture: its own, else the captured card shot of the featured card that names
+ * the same focus id (the id grammar the URL deep-link layer uses).
  */
-function shotOrGlyph(row: ScoredRow, label: string): ReactNode {
-  const action = actionForRow(row);
-  const hasShot = action.kind === 'focus' && SHOT_CARD_IDS.has(action.focusId);
-  return thumbOrGlyph(hasShot ? cardShotUrl(action.focusId) : undefined, label);
+function layerThumbnailUrl(entry: LayerSearchEntry): string | undefined {
+  return entry.thumbnailUrl ?? (SHOT_CARD_IDS.has(entry.id) ? cardShotUrl(entry.id) : undefined);
 }
 
 /** What InfoCard's row renderer needs, computed per row kind. */
@@ -52,24 +47,19 @@ const EMPTY_ROW_VIEW: RowView = { key: '', leading: null, primary: null, seconda
 
 const EARTH_CHIP = <span className={styles.source}>Earth</span>;
 
-/** Shared render for the `place` and `layer` arms; only a layer row shows a captured card shot, a place is a glyph. */
-function glyphRowView(
+/** Shared render for the `place` and `layer` arms; a place is always a glyph. */
+function namedRowView(
   m: Extract<ScoredRow, { kind: 'place' | 'layer' }>,
   chip?: ReactNode,
 ): RowView {
   const primary = paletteRowLabel(m).name;
   const aliases = m.entry.names.slice(1);
+  // Two catalogs can hold one galaxy under one focus id; the chip tells their rows apart.
+  const key = m.kind === 'layer' ? `${m.entry.chip ?? ''}:${m.entry.id}` : m.entry.id;
   return {
-    key: `${m.kind}:${m.entry.id}`,
+    key: `${m.kind}:${key}`,
     testid: `${m.kind}-row-${m.entry.id}`,
-    leading:
-      m.kind === 'layer' ? (
-        shotOrGlyph(m, primary)
-      ) : (
-        <span className={styles.glyph} aria-hidden="true">
-          {primary[0] ?? '·'}
-        </span>
-      ),
+    leading: thumbOrGlyph(m.kind === 'layer' ? layerThumbnailUrl(m.entry) : undefined, primary),
     primary,
     secondary: (
       <>
@@ -86,70 +76,6 @@ function glyphRowView(
  * unreachable (the table is indexed by the row's own tag).
  */
 export const ROW_VIEW: Record<ScoredRow['kind'], (m: ScoredRow) => RowView> = {
-  famous: (m) =>
-    m.kind === 'famous'
-      ? {
-          key: `famous:${m.entry.id}`,
-          leading: (
-            <img
-              className={styles.thumb}
-              src={`/images/famous/${m.entry.id}.webp`}
-              alt=""
-              loading="lazy"
-            />
-          ),
-          primary: paletteRowLabel(m).name,
-          secondary:
-            m.entry.names.length > 1 ? (
-              <span className={styles.secondary}>{m.entry.names.slice(1).join(' · ')}</span>
-            ) : null,
-        }
-      : EMPTY_ROW_VIEW,
-  // Alias row — no thumbnail (we don't pre-render NGC galaxies); letter-glyph
-  // placeholder + source-label chip so GLADE vs 2MRS reads at a glance.
-  alias: (m) => {
-    if (m.kind !== 'alias') return EMPTY_ROW_VIEW;
-    const primary = paletteRowLabel(m).name;
-    const remaining = m.entry.names.slice(1);
-    return {
-      key: `alias:${m.entry.sourceLabel}:${m.entry.pgc}`,
-      testid: `alias-row-${m.entry.sourceLabel}-${m.entry.pgc}`,
-      leading: (
-        <span className={styles.glyph} aria-hidden="true">
-          {primary[0] ?? '·'}
-        </span>
-      ),
-      primary,
-      secondary: (
-        <>
-          {remaining.length > 0 && (
-            <span className={styles.secondary}>{remaining.join(' · ')}</span>
-          )}
-          <span className={styles.source}>{m.entry.sourceLabel}</span>
-        </>
-      ),
-    };
-  },
-  // Structure row — the captured shot of a featured anchor (bulk rows have none),
-  // else a glyph placeholder, + a category chip (Cluster / Supercluster /
-  // Void / Group) from the per-category display copy, plus the Abell
-  // designation as a secondary name when present.
-  structure: (m) => {
-    if (m.kind !== 'structure') return EMPTY_ROW_VIEW;
-    const { id, name, category, abell } = m.entry;
-    return {
-      key: `structure:${id}`,
-      testid: `structure-row-${id}`,
-      leading: thumbOrGlyph(m.entry.featured ? structureShotUrl(id) : undefined, name),
-      primary: paletteRowLabel(m).name,
-      secondary: (
-        <>
-          {abell !== null && abell !== name && <span className={styles.secondary}>{abell}</span>}
-          <span className={styles.source}>{CATEGORY_DISPLAY_INFO[category].shortLabel}</span>
-        </>
-      ),
-    };
-  },
   // Exhibit row — letter glyph (no atlas thumb: an exhibit
   // is a scene takeover, not a picturable object).
   exhibit: (m) => {
@@ -186,8 +112,8 @@ export const ROW_VIEW: Record<ScoredRow['kind'], (m: ScoredRow) => RowView> = {
   layer: (m) =>
     m.kind !== 'layer'
       ? EMPTY_ROW_VIEW
-      : glyphRowView(m, m.entry.chip && <span className={styles.source}>{m.entry.chip}</span>),
-  place: (m) => (m.kind !== 'place' ? EMPTY_ROW_VIEW : glyphRowView(m, EARTH_CHIP)),
+      : namedRowView(m, m.entry.chip && <span className={styles.source}>{m.entry.chip}</span>),
+  place: (m) => (m.kind !== 'place' ? EMPTY_ROW_VIEW : namedRowView(m, EARTH_CHIP)),
   sky: (m) => {
     if (m.kind !== 'sky') return EMPTY_ROW_VIEW;
     const { name, kind } = paletteRowLabel(m);

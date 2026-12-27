@@ -11,7 +11,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createOrbitCameraInput } from '../../../../../../tools/galaxy-renderer/src/engine/camera/createOrbitCameraInput';
-import { orbitEye } from '../../../../../../tools/galaxy-renderer/src/engine/camera/orbitEye';
+import { orbitEye } from '../../../../../../tools/utils/camera/orbitEye';
 import type { Vec3 } from '../../../../../../packages/shared/src/@types/math/Vec3';
 
 type Listener = (e: unknown) => void;

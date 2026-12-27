@@ -1,4 +1,4 @@
-import type { Vec3 } from '../../../../../packages/shared/src/@types/math/Vec3';
+import type { Vec3 } from '../../../packages/shared/src/@types/math/Vec3';
 
 /**
  * orbitEye — the orbit camera's eye position: a point on a sphere of radius
@@ -6,7 +6,7 @@ import type { Vec3 } from '../../../../../packages/shared/src/@types/math/Vec3';
  * elevation tilting up out of the XZ plane. Authored as target +
  * azimuth/elevation/distance rather than an eye position directly, because
  * orbiting the eye around a fixed target keeps the subject centred under
- * drag — orbiting the target around a fixed eye would make the galaxy swim
+ * drag — orbiting the target around a fixed eye would make the subject swim
  * across the screen on every pan.
  *
  * @param az     Azimuth in radians, measured around the world Y axis.

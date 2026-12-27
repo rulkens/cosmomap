@@ -9,13 +9,13 @@
  * call `performance.now()` — a real event has a real time to report.
  */
 import type { Vec3 } from '../../../../../packages/shared/src/@types/math/Vec3';
-import type { ViewPose } from '../../../@types/engine/ViewPose';
+import type { ViewPose } from '../../../../@types/camera/ViewPose';
 
 import { exponentialZoomDistance } from '../../../../utils/camera/exponentialZoomDistance';
 import { orbitDragDelta } from '../../../../utils/camera/orbitDragDelta';
-import { lensShift } from './lensShift';
-import { orbitEye } from './orbitEye';
-import { panAxes } from './panAxes';
+import { lensShift } from '../../../../utils/camera/lensShift';
+import { orbitEye } from '../../../../utils/camera/orbitEye';
+import { panAxes } from '../../../../utils/camera/panAxes';
 
 /**
  * One frame's resolved view. `dist` is the DAMPED distance, which is what the

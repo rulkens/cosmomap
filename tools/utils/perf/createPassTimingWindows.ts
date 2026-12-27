@@ -11,8 +11,8 @@
  *    has to disappear rather than freeze at a stale-but-plausible number.
  */
 
-import type { GpuTimingFrame } from '../../../../../src/@types/gpu/timing/GpuTimingFrame';
-import type { PassTiming } from '../../../../../packages/shared/src/@types/engine/PassTiming';
+import type { GpuTimingFrame } from '../../../src/@types/gpu/timing/GpuTimingFrame';
+import type { PassTiming } from '../../../packages/shared/src/@types/engine/PassTiming';
 
 type PassWindow = { samples: number[]; lastSeenFrame: number };
 

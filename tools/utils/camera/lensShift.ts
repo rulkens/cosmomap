@@ -1,7 +1,7 @@
 /**
  * lensShift — the projection-matrix horizontal lens shift. The UI overlays
  * fixed-width panels on the canvas edges without resizing the canvas, so the
- * galaxy's true centre sits behind whichever panel is wider. Scissoring to
+ * subject's true centre sits behind whichever panel is wider. Scissoring to
  * the visible strip would restretch the aspect ratio; a lens shift instead
  * skews the projection so the scene renders off-centre in NDC space while
  * the canvas keeps its original aspect ratio.

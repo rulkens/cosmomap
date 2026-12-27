@@ -15,7 +15,7 @@
 
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
-import type { ViewPose } from '../../../@types/engine/ViewPose';
+import type { ViewPose } from '../../../../@types/camera/ViewPose';
 import type { MatchReport } from '../../../@types/matcher/MatchReport';
 import { DEFAULT_COMPARE_STATE } from '../../data/defaultCompareState';
 

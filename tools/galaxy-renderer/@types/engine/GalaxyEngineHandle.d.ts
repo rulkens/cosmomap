@@ -3,7 +3,7 @@ import type { GalaxyFieldTuning } from '../../../../src/layers/milkyWay/field/mi
 import type { GalaxyIsmMap } from '../../../../src/@types/galaxy/GalaxyIsmMap';
 import type { RenderSettings } from './RenderSettings';
 import type { LodSettings } from './LodSettings';
-import type { ViewPose } from './ViewPose';
+import type { ViewPose } from '../../../@types/camera/ViewPose';
 import type { ExtraGalaxySpec } from '../../../../src/@types/galaxy/ExtraGalaxySpec';
 import type { GalaxyProbeApi } from './GalaxyProbeApi';
 

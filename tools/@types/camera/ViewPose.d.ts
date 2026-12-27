@@ -1,4 +1,4 @@
-import type { Vec3 } from '../../../../packages/shared/src/@types/math/Vec3';
+import type { Vec3 } from '../../../packages/shared/src/@types/math/Vec3';
 
 /**
  * ViewPose — spherical camera coordinates: azimuth, elevation, and distance

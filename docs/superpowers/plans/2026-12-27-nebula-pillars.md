@@ -1,6 +1,6 @@
 # Pillars of Creation: implementation plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: superpowers:subagent-driven-development, under `docs/superpowers/conventions/sdd-execution.md`. Steps use checkbox (`- [ ]`) syntax.
+> **For agentic workers:** REQUIRED SUB-SKILL: superpowers:subagent-driven-development, under `docs/superpowers/conventions/sdd-execution.md`. Steps use checkbox (`- [x]`) syntax.
 
 **Goal:** the Pillars of Creation as a 3D volume in the main app, baked from Webb's NIRCam image and a recipe file.
 
@@ -61,14 +61,14 @@ type NebulaLook = { readonly exposure: number; readonly emissionScale: number; r
 - `sizePx` is the working image, `[808, 1400]`: all recipe coordinates are in it, and level 0 has one voxel per pixel in x and y.
 - The values come from the approved prototype, `.claude/desk/nebula-bake/{recipe_pillars,starless,bake}.py` in the worktree `pillars-of-creation-volume`: the layers, the P1a polygon as `outline`, the star list with its spikes, the three haze boxes as polygons, `peakPerPc` 26, `maxHalfThicknessPc` 0.30, light `[2.43, 2.72, 0]`, `zRangePc` `[-1.45, 2.95]`. `rollDeg` 2.6.
 - Layers `P1a`, `P2`, `Shared Base` and `P3` are `measured` (Karim et al. 2023; signs McLeod et al. 2015); `Ridge` and `P4` are `modelled`. The prototype's `main` layer holds P2, base and ridge points; split it only if the bake gives the same image, else keep one layer with `basis: 'measured'` and a `source` that says which points are not.
-- Look: `{ exposure: 1, emissionScale: 1, extinctionScale: 1 }`; Task 7 tunes it.
+- Look: `{ exposure: 1, emissionScale: 1, extinctionScale: 1 }`; Task 7 tuned the exposure to 2.
 - Seed row `pillars-of-creation`, category `nebula`, RA 18h18m55.18s, Dec −13°51′06.3″, 1690 pc, radius about 2.2 pc, beside `eagle` and in its shape. The description says: the front is Webb's image; the distances between the pillars are measured; the backs, the ridge and the fourth pillar's depth are modelled; the colours are infrared. Plain words, two or three sentences, via the `copy` skill.
 - `PlaceId` gains `'pillars-of-creation'`; the place reads its position from the seed row by id. Check that adding it to `SCENE_ANCHORS` changes no region's extent (the note on `GALACTIC_CENTRE_ANCHOR` there says why it could).
 - Registry rows: `nebula.dir` (`data/raw/nebulae`, gitignored) with `<id>/image.jpg` from `https://cdn.esawebb.org/archives/images/large/weic2216b.jpg` (8423×14589, 31.8 MB), and `nebula.cache-dir` (`data/raw/nebulae/cache`).
 - Credit: "NASA, ESA, CSA, STScI; J. DePasquale, A. Koekemoer, A. Pagan (STScI)", CC BY 4.0.
 
-- [ ] Test `the place sits where the seed row says`: 1690 pc from the Sun, and `raDecDistToCartesian` of the row within 1e-12 Mpc.
-- [ ] Implement; `npm run build-structures` in this worktree, whose `public/data` is its own copy. Commit `feat(nebula): the Pillars' recipe, place and source image`.
+- [x] Test `the place sits where the seed row says`: 1690 pc from the Sun, and `raDecDistToCartesian` of the row within 1e-12 Mpc.
+- [x] Implement; `npm run build-structures` in this worktree, whose `public/data` is its own copy. Commit `feat(nebula): the Pillars' recipe, place and source image`.
 
 ### Task 2: The bake
 
@@ -113,9 +113,9 @@ Axes: x image right, y image **up**, z towards the Sun. The image is centred in 
 
 **Rules:** check free disk before `--finest 0` (needs 40 GB) and refuse with the number; write `.npy` files as memmaps; run on `mps`, `cpu` when absent; seeds from the recipe only; Python started with `-I` semantics for paths (no import from the raw folder).
 
-- [ ] Port and split the prototype; run `--finest 2`; `fitError` at level 2 ≤ 0.16. Look at `front.png` against the prototype's `front_vs_webb.png` and at `views.png` (0°, ±35°, 80°, 180°): solid pillars, no streaks along the line of sight.
-- [ ] Run `--finest 0`; `fitError` at levels 2 and 3 from its means ≤ 0.16.
-- [ ] No unit tests: the fit error and the two images are the check. Commit `feat(nebula): bake a nebula volume from an image and a recipe`.
+- [x] Port and split the prototype; run `--finest 2`; `fitError` at level 2 ≤ 0.16. Look at `front.png` against the prototype's `front_vs_webb.png` and at `views.png` (0°, ±35°, 80°, 180°): solid pillars, no streaks along the line of sight.
+- [x] Run `--finest 0`; `fitError` at levels 2 and 3 from its means ≤ 0.16.
+- [x] No unit tests: the fit error and the two images are the check. Commit `feat(nebula): bake a nebula volume from an image and a recipe`.
 
 ### Task 3: Four channels through the builders
 
@@ -222,22 +222,22 @@ t_i = (tMin + b) · ((tMax + b) / (tMin + b))^(i / steps) − b      b = stepBia
 
 **Accumulation key:** tier, pipelines ready, fade rounded to 1/1024, the slot's `loadedAtMs`, the region draw, the look. A new helper beside the planner, not `volumeAccumulationKey`.
 
-- [ ] Load the `renderer` and `wesl-shaders` skills; read `docs/RENDERER.md` first.
-- [ ] No new unit test beyond what the registries and the shader link tests demand; the picture is checked in Task 7.
-- [ ] Commit `feat(nebulae): the march, its running mean and the composite`.
+- [x] Load the `renderer` and `wesl-shaders` skills; read `docs/RENDERER.md` first.
+- [x] No new unit test beyond what the registries and the shader link tests demand; the picture is checked in Task 7.
+- [x] Commit `feat(nebulae): the march, its running mean and the composite`.
 
 ### Task 6: Switch, card, docs, perf poses
 
 **Files:** `src/layers/nebulae/controls/ui/*` or the settings slot the one-switch Layers use, `tools/perf/perfScenarios.ts`, `docs/{DATA,RENDERER}.md`, `tools/nebulae/README.md`, `ATTRIBUTIONS.md`
 
-- [ ] One switch, "Nebulae", in the settings panel, on by default, found by the settings search like its neighbours. Read `ui-ux.md` and load `create-component` first.
-- [ ] Perf poses `nebula-pillars-5pc`, `nebula-pillars-between`, `nebula-pillars-inside`, captured in the running app.
-- [ ] Commit `feat(nebulae): the switch, the perf poses and the docs`.
+- [x] One switch, "Nebulae", in the settings panel, on by default, found by the settings search like its neighbours. Read `ui-ux.md` and load `create-component` first.
+- [x] Perf poses `nebula-pillars-5pc`, `nebula-pillars-between`, `nebula-pillars-inside`, captured in the running app.
+- [x] Commit `feat(nebulae): the switch, the perf poses and the docs`.
 
 ### Task 7: Full bake, look, checks (controller)
 
 - [ ] `--finest 0` bake, `build-nebula-bricks`, manifest; delete the level 0 `.npy` files after the bricks are checked.
-- [ ] Tune `look.json` so the view from the Sun matches Webb's image through the app's tone curve.
+- [x] Tune `look.json` so the view from the Sun matches Webb's image through the app's tone curve.
 - [ ] Shots and links for the spec's visual checks 1 to 4, as dash checks.
 - [ ] `npm run perf` at the three new poses and at `dust-sun-ophiuchus` and `full-survey`. Budget 2.5 ms for march plus upsample at 1080p, medium. Over it: fewer steps, then scale 3.
 - [ ] Owner, before the merge: `npm run sync-r2-secure` for the volume and the structure catalog.

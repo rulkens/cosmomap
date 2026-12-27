@@ -23,6 +23,7 @@ import { useAppDispatch, useAppSelector, useAppStore } from '../../state/hooks';
 import { connectEngineBridge } from '../../state/engineBridge';
 import { comparePanelToggled } from '../../state/slices/compareSlice';
 import { autoRotateSet } from '../../state/slices/uiSlice';
+import { formatCount } from '../../utils/formatCount';
 import AutoRotateToggle from '../../../../../packages/shared/src/components/AutoRotateToggle/AutoRotateToggle';
 import Viewport from '../Viewport/Viewport';
 import Hud from '../../../../../packages/shared/src/components/Hud/Hud';
@@ -68,7 +69,11 @@ function App(): ReactNode {
         onFade={setFade}
         onOrientationDiagnostics={setOrientationDiagnostics}
       />
-      <Hud perf={perf} stars={stats.stars} dust={stats.dust} />
+      <Hud
+        title="Galaxy Explorer"
+        perf={perf}
+        badges={[`${formatCount(stats.stars)} stars`, `${formatCount(stats.dust)} dust`]}
+      />
       <div className={styles.autoRotatePill}>
         <AutoRotateToggle
           playing={autoRotate}

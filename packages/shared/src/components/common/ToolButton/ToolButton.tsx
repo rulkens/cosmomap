@@ -14,8 +14,8 @@ export type ToolButtonProps = {
   readonly tip?: string;
   /** The key that does the same, printed on the button. */
   readonly keys?: string;
-  /** A button of a vertical strip: its tooltip to the right, its key in the corner. */
-  readonly strip?: boolean;
+  /** A button of a vertical strip, its key in the corner; names the side its tooltip opens to. */
+  readonly strip?: 'left' | 'right';
   /** The one action of its group that leads. */
   readonly primary?: boolean;
   /** The tooltip's edge that stays put, for a button at a panel's side. */
@@ -34,7 +34,7 @@ function ToolButton({
   text,
   tip = text ? undefined : label,
   keys,
-  strip = false,
+  strip,
   primary = false,
   align = 'center',
   pressed,
@@ -74,7 +74,7 @@ function ToolButton({
         <CompactInfoTip
           label={strip && keys ? `${tip} (${keys})` : tip}
           align={align}
-          placement={strip ? 'right' : 'bottom'}
+          placement={strip ?? 'bottom'}
         >
           {button}
         </CompactInfoTip>

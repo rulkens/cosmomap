@@ -74,12 +74,20 @@
 }
 
 /* For a vertical strip: beside the trigger, level with it. */
+.tipLeft,
 .tipRight {
-  left: calc(100% + var(--space-4));
   bottom: auto;
   top: 50%;
   transform: translateY(-50%);
-  white-space: nowrap;
+}
+
+.tipLeft {
+  left: auto;
+  right: calc(100% + var(--space-4));
+}
+
+.tipRight {
+  left: calc(100% + var(--space-4));
 }
 
 @media (prefers-reduced-motion: reduce) {

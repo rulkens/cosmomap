@@ -1,11 +1,12 @@
 /**
  * SCENE_ANCHORS — roots of the focus graph: positions stated outright, not derived from
- * `OrbitalElements`. The composed Layers' `anchor` rows (the seeded stars), then the Galactic
- * Centre, a core place: an anchor need not be drawn, only positioned.
+ * `OrbitalElements`. The composed Layers' `anchor` rows (the seeded stars), then the core places:
+ * an anchor need not be drawn, only positioned.
  */
 
 import { APP_BODY_REGISTRY } from '../../compositions/appBodies';
 import { GALACTIC_CENTRE_ANCHOR } from '../places/galacticCentre';
+import { PILLARS_OF_CREATION_ANCHOR } from '../places/pillarsOfCreation';
 import type { AnchorBody } from '../../@types/scene/AnchorBody';
 
 export const SCENE_ANCHORS: readonly AnchorBody[] = [
@@ -15,4 +16,6 @@ export const SCENE_ANCHORS: readonly AnchorBody[] = [
   // Last, so the star rows keep their order. It anchors the `galactic-centre` region rather than
   // falling into the neighbourhood's residual set, so its 8 kpc never reaches an extent.
   GALACTIC_CENTRE_ANCHOR,
+  // Falls in the neighbourhood's residual set; a farther famous star sets that extent.
+  PILLARS_OF_CREATION_ANCHOR,
 ];

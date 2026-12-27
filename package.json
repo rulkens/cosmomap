@@ -72,6 +72,8 @@
     "build-pgc-aliases": "tsx tools/fetch/buildPgcAliases.ts",
     "build-filaments": "tsx tools/filaments/buildFilaments.ts && npm run build-data-manifest",
     "fetch-local-bubble": "tsx tools/fetch/fetchLocalBubble.ts",
+    "fetch-nebula-images": "tsx tools/fetch/fetchNebulaImages.ts",
+    "bake-nebula": "tsx tools/nebulae/bakeNebula.ts",
     "fetch-vasiliev2021": "tsx tools/fetch/fetchVasiliev2021.ts",
     "fetch-galstreams": "tsx tools/fetch/fetchGalstreams.ts",
     "build-local-bubble": "tsx tools/localBubble/buildLocalBubbleShell.ts && npm run build-data-manifest",

@@ -107,6 +107,8 @@ pnpm-debug.log*
 !/data/**/
 !/data/seeds/*.json
 !/data/seeds/galaxy_structures/*.json
+# Hand-written nebula recipes and looks (tools/nebulae); their images live in data/raw/nebulae.
+!/data/nebulae/*/*.json
 !/data/pgc_aliases.json
 !/data/raw/**/README.md
 !/data/raw/**/*.sha256

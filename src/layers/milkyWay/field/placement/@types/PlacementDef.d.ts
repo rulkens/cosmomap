@@ -2,14 +2,13 @@ import type { ComputePipelineSpec } from '../../../../../../packages/shared/src/
 import type { RendererDef } from '../../../../../@types/rendering/RendererDef';
 import type { ResizableBufferSpec } from '../../../../../@types/rendering/resources/ResizableBufferSpec';
 import type { KeyedSpec } from '../../../../../@types/rendering/resources/KeyedSpec';
-import type { ReadbackBufferSpec } from '../../../../../@types/rendering/resources/ReadbackBufferSpec';
 import type { StorageBufferSpec } from '../../../../../@types/rendering/resources/StorageBufferSpec';
 import type { UniformBufferSpec } from '../../../../../@types/rendering/resources/UniformBufferSpec';
 
 /**
  * The GPU placement of the field's dust, arm-cloud, spur-cloud and DIG tiers, and the CDF scans
- * the dust and DIG tiers sample. The scan tables (3 MB each) and the probe's staging are keyed,
- * so a field that is off holds neither.
+ * the dust and DIG tiers sample. The scan tables (3 MB each) are keyed, so a field
+ * that is off holds none.
  */
 export type PlacementDef = RendererDef<
   Record<
@@ -45,7 +44,5 @@ export type PlacementDef = RendererDef<
       armEnvelope: StorageBufferSpec;
       dummyArmEnvelope: StorageBufferSpec;
     }>;
-    /** Probe-only CPU copies of each tier's output: allocated by the first readback job, freed on field-off. */
-    staging: KeyedSpec<{ buffer: ReadbackBufferSpec }>;
   }
 >;

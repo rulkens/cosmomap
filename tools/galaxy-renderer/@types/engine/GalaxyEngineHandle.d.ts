@@ -1,11 +1,9 @@
 import type { GalaxyParams } from '../../../../src/@types/galaxy/GalaxyParams';
 import type { GalaxyFieldTuning } from '../../../../src/layers/milkyWay/field/mixture/@types/GalaxyFieldTuning';
-import type { GalaxyIsmMap } from '../../../../src/@types/galaxy/GalaxyIsmMap';
 import type { RenderSettings } from './RenderSettings';
 import type { LodSettings } from './LodSettings';
 import type { ViewPose } from './ViewPose';
 import type { ExtraGalaxySpec } from '../../../../src/@types/galaxy/ExtraGalaxySpec';
-import type { GalaxyProbeApi } from './GalaxyProbeApi';
 
 /**
  * public API for the galaxy renderer engine. Owns the
@@ -31,14 +29,5 @@ export type GalaxyEngineHandle = {
   // The ISM-map generator's packed output (gas / stars / activity / dust,
   // log-polar) — see the field renderer's `ismMap` stage row.
   getIsmMapTexture(): GPUTexture;
-  // The same output read back to the CPU, once per generation — null until
-  // the first readback lands (`readbackIsmMap`).
-  // Not on the placement path (`placeDust.wesl` reads the GPU texture
-  // directly): this feeds the seeding debug view and `youngStars.invMeanNorm`.
-  getIsmMapData(): GalaxyIsmMap | null;
-  // Debug-only: probeGpuErrors.ts's sole entry point into every numeric-
-  // validation exception this engine exposes — see GalaxyProbeApi.d.ts. No
-  // production caller.
-  readonly probe: GalaxyProbeApi;
   dispose(): void;
 };

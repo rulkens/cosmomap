@@ -1133,12 +1133,6 @@ declare module '*/structureMarker/ringPick.wesl?static' {
   export default shader;
 }
 
-declare module '*/tools/galaxyRenderer/armRidgeDebugSample.wesl?static' {
-  type L<V> = import('../../packages/shared/src/@types/rendering/pipelines/StructLayout').StructLayout<V>;
-  const shader: import('../../packages/shared/src/@types/rendering/pipelines/ShaderSource').ShaderSource & { readonly structs: {  }; readonly bindings: { readonly 0: { readonly outBuf: { readonly binding: 0; readonly entries: "csSample"; readonly kind: "storage"; readonly type: "f32"; readonly access: "read_write" } } }; readonly vertexInputs: {  } };
-  export default shader;
-}
-
 declare module '*/tools/galaxyRenderer/grade/fragment.wesl?static' {
   type L<V> = import('../../packages/shared/src/@types/rendering/pipelines/StructLayout').StructLayout<V>;
   const shader: import('../../packages/shared/src/@types/rendering/pipelines/ShaderSource').ShaderSource & { readonly structs: {  }; readonly bindings: { readonly 0: { readonly gradeSource: { readonly binding: 1; readonly entries: "fs"; readonly kind: "texture"; readonly viewDimension: "2d"; readonly sampleType: "float"; readonly multisampled: false }; readonly gradeSampler: { readonly binding: 0; readonly entries: "fs"; readonly kind: "sampler"; readonly type: "filtering" }; readonly gradeParams: { readonly binding: 2; readonly entries: "fs"; readonly kind: "uniform"; readonly type: "vec4<f32>" } } }; readonly vertexInputs: {  } };

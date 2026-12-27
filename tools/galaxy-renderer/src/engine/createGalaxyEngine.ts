@@ -5,7 +5,6 @@ import type { MilkyWayFadeReadout } from '../../@types/engine/MilkyWayFadeReadou
 import type { PassTiming } from '../../@types/engine/PassTiming';
 import type { RenderSettings } from '../../@types/engine/RenderSettings';
 import type { LodSettings } from '../../@types/engine/LodSettings';
-import type { GalaxyIsmMap } from '../../../../src/@types/galaxy/GalaxyIsmMap';
 import type { Vec2 } from '../../../../packages/shared/src/@types/math/Vec2';
 
 import { createGpuTimingService } from '../../../../src/services/gpu/timing/gpuTimingService';
@@ -17,7 +16,6 @@ import { TIMING_SLOTS } from './timing/timingSlots';
 import { createRafLoop } from './createRafLoop';
 import { createFieldRig } from '../../../../src/layers/milkyWay/field/stages/utils/createFieldRig';
 import { createFieldState } from '../../../../src/layers/milkyWay/field/stages/utils/createFieldState';
-import { createFieldProbe } from '../../../../src/layers/milkyWay/field/probe/utils/createFieldProbe';
 import { destroyField } from '../../../../src/layers/milkyWay/field/stages/utils/destroyField';
 import { encodeField } from '../../../../src/layers/milkyWay/field/utils/encodeField';
 import { fieldDrawable } from '../../../../src/layers/milkyWay/field/stages/utils/fieldDrawable';
@@ -32,7 +30,6 @@ import { ismTexture } from '../../../../src/layers/milkyWay/field/ismMap/residen
 import type { FieldHostTuning } from '../../../../src/layers/milkyWay/field/host/@types/FieldHostTuning';
 import { createGalaxyRenderTargets } from './gpu/createGalaxyRenderTargets';
 import type { TargetDivisors } from '../../@types/engine/TargetDivisors';
-import { readTextureChannelSum } from './gpu/readTextureChannelSum';
 import { createOrbitCameraInput } from './camera/createOrbitCameraInput';
 import { createPassTimingWindows } from './timing/createPassTimingWindows';
 import { beginClearPass } from '../../../../src/services/gpu/lib/beginClearPass';
@@ -44,8 +41,6 @@ import { createCloudPipelines } from './sprites/createCloudPipelines';
 import { encodeFieldComposites } from '../../../../src/layers/milkyWay/field/host/render/encodeFieldComposites';
 import { encodeStarPass } from './sprites/encodeStarPass';
 import { encodeTransmittanceDust } from './sprites/encodeTransmittanceDust';
-import { createArmRidgeDebugSample } from './field/createArmRidgeDebugSample';
-import { createIsmMapDustCdfScanDebugSample } from './ismMap/createIsmMapDustCdfScanDebugSample';
 import { createGalaxyModel } from './model/createGalaxyModel';
 import { gradeIsActive } from './post/gradeIsActive';
 import { toMilkyWayCloudTuning } from './sprites/toMilkyWayCloudTuning';
@@ -177,7 +172,6 @@ export async function createGalaxyEngine(
   // The tool's field model, built by the worker pool from the same slot the app uses. The tool
   // draws every frame, so a landing needs no render request.
   const fieldModelSlot = createFieldModelSlot(() => {});
-  const fieldProbe = createFieldProbe(rig, fieldState);
   // The tool has no frame executor to gate on declarations: land every field pipeline at setup.
   await Promise.all([rig.field, rig.ism, rig.placement, rig.overlay!].map(compileAllSpecs));
 
@@ -199,14 +193,6 @@ export async function createGalaxyEngine(
   const starUbo = own(cloudPipelines.starUbo);
   const dustUbo = own(cloudPipelines.dustUbo);
   const { starPipe, dustPipe, starBG, dustBG } = cloudPipelines;
-
-  // Numeric-validation exception (armRidge.wesl vs. arms/utils/armRidge*.ts) —
-  // see createArmRidgeDebugSample.ts's own header.
-  const armRidgeDebugSample = await createArmRidgeDebugSample(device);
-  // Numeric-validation exception (ismMapDustCdfScan.wesl vs.
-  // buildIsmMapDustCdf.ts) — see createIsmMapDustCdfScanDebugSample.ts's own
-  // header.
-  const ismMapDustCdfScanDebugSample = await createIsmMapDustCdfScanDebugSample(device);
 
   // ---- the aggregate composite: the RUNTIME's additive upsample ----
   // Fully generic — a covering-triangle 4-tap low-pass of whatever view it is
@@ -672,65 +658,6 @@ export async function createGalaxyEngine(
     // persistent GPU texture, always non-null, whose CONTENT is only
     // meaningful once the `ismMap` stage row has run at least once (setParams).
     getIsmMapTexture: (): GPUTexture => ismTexture(rig.ism, 'map'),
-    // The CPU-side readback of the same output (`createIsmMapReadbacks`):
-    // null until the first one lands. `placeDust.wesl` reads the GPU texture
-    // directly, never this readback; it feeds the seeding debug view and
-    // `youngStars.invMeanNorm`'s contrast normalisation instead.
-    getIsmMapData: (): GalaxyIsmMap | null => fieldState.ismCopy.current(),
-    // Debug-only: composes the field renderer's own probe share with the
-    // readbacks that need `device`/`targets` and so can't live inside it —
-    // see `GalaxyProbeApi.d.ts` for the full member docs. No production
-    // caller touches this.
-    probe: {
-      peekRecords: fieldProbe.peekRecords,
-      requestDustPlacementReadback: fieldProbe.requestDustPlacementReadback,
-      requestArmSpurCloudPlacementReadback: fieldProbe.requestArmSpurCloudPlacementReadback,
-      requestArmCloudPlacementReadback: fieldProbe.requestArmCloudPlacementReadback,
-      requestDigVeilPlacementReadback: fieldProbe.requestDigVeilPlacementReadback,
-      get fieldCounts() {
-        return fieldProbe.fieldCounts;
-      },
-      get hiiSegments() {
-        return fieldProbe.hiiSegments;
-      },
-      get armCloudReservation() {
-        return fieldProbe.armCloudReservation;
-      },
-      get spurCloudReservation() {
-        return fieldProbe.spurCloudReservation;
-      },
-      requestRingMeansReadback: fieldProbe.requestRingMeansReadback,
-      requestArmRidgeSampleReadback: (): Promise<Float32Array> =>
-        armRidgeDebugSample.dispatchAndReadback(),
-      requestIsmMapDustCdfScanReadback: () => ismMapDustCdfScanDebugSample.dispatchAndReadback(),
-      // Observes dustMap/fragment.wesl's ACTUAL rendered output (not the
-      // dustRenormBuffer both the compute kernel and a buffer readback would
-      // read directly), so this catches a dropped/misrouted consuming
-      // multiply a buffer-only check cannot. `targets.dustMapTex` is read
-      // live, not captured, since a resize or divisor drag replaces it.
-      requestDustMapChannelSum: () => readTextureChannelSum(device, targets.dustMapTex),
-      // Draws ONLY the arm-cloud reservation's instance range into
-      // `targets.fieldTex`, through the SAME `fieldSplatPipe`/`fieldSplatBG`
-      // the production draw uses, so the REAL fragment shader's
-      // `armCloudRenorm[0]` read is exercised, not just the reduction. The
-      // sum is directly comparable to `armCloudReservation.flux`.
-      // `targets.fieldTex` is safely clobbered: the next frame redraws it.
-      async requestArmCloudRenderedFluxSum(): Promise<number | null> {
-        const reservation = fieldProbe.armCloudReservation;
-        if (!reservation) return null;
-        if (!fieldProbe.drawFieldRange(targets.fieldTargets, reservation.offset, reservation.count))
-          return null;
-        return readTextureChannelSum(device, targets.fieldTex);
-      },
-      // The spur-cloud twin of `requestArmCloudRenderedFluxSum` above.
-      async requestArmSpurCloudRenderedFluxSum(): Promise<number | null> {
-        const reservation = fieldProbe.spurCloudReservation;
-        if (!reservation) return null;
-        if (!fieldProbe.drawFieldRange(targets.fieldTargets, reservation.offset, reservation.count))
-          return null;
-        return readTextureChannelSum(device, targets.fieldTex);
-      },
-    },
     grab: offscreenProbe.grab,
     dispose(): void {
       rafLoop.stop();
@@ -741,8 +668,6 @@ export async function createGalaxyEngine(
       destroyRenderer(aggregateUpsampleRenderer);
       fieldModelSlot.cancel();
       destroyField(rig, fieldState);
-      armRidgeDebugSample.dispose();
-      ismMapDustCdfScanDebugSample.dispose();
       // The size-dependent targets outlive every other resource here — the
       // only ones reallocated on resize, so an engine torn down and rebuilt
       // (an HMR remount hands the new engine the same canvas) must destroy

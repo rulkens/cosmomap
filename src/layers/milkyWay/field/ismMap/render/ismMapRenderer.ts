@@ -61,7 +61,7 @@ export function createIsmMapRenderer(device: GPUDevice): IsmMapRenderer {
       resources: {
         // rMin/rMax: the present, the cartesian bake and the orientation tensor all read it.
         mapGrid: uniformBuffer(16),
-        ringMeans: storageBuffer(ISM_MAP_RINGS * 4, { copySource: true }),
+        ringMeans: storageBuffer(ISM_MAP_RINGS * 4),
         fluidConstants: uniformBuffer(ISM_MAP_FLUID_CONSTANTS.size),
         fluidEvents: storageBuffer(ISM_MAP_FLUID_MAX_EVENTS * ISM_MAP_FLUID_EVENT_STRIDE * 4),
         fluidStepIndex: uniformBuffer({ resizable: true, initialBytes: 256 }),
@@ -70,9 +70,9 @@ export function createIsmMapRenderer(device: GPUDevice): IsmMapRenderer {
         survivorParams: uniformBuffer(16),
         armCloudFluxParams: uniformBuffer(16),
         armSpurFluxParams: uniformBuffer(16),
-        dustRenorm: storageBuffer(4, { copySource: true }),
-        armCloudRenorm: storageBuffer(4, { copySource: true }),
-        spurCloudRenorm: storageBuffer(4, { copySource: true }),
+        dustRenorm: storageBuffer(4),
+        armCloudRenorm: storageBuffer(4),
+        spurCloudRenorm: storageBuffer(4),
         mapSampler: ISM_MAP_SAMPLER,
         textures: keyed((name) => ({
           texture: textureSpec({

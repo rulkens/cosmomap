@@ -752,7 +752,6 @@ export const DOC_ABOVE_DECLARATION_DEBT: ReadonlySet<string> = new Set([
   'src/layers/milkyWay/field/@types/FieldView.d.ts',
   'src/layers/milkyWay/field/armClouds/utils/deriveArmCloudCount.ts',
   'src/layers/milkyWay/field/armClouds/utils/deriveArmSpurCloudCount.ts',
-  'src/layers/milkyWay/field/armClouds/utils/radialTilt.ts',
   'src/layers/milkyWay/field/arms/@types/GalaxyArmRidgeNode.d.ts',
   'src/layers/milkyWay/field/arms/@types/GalaxyArmTuning.d.ts',
   'src/layers/milkyWay/field/arms/utils/armRidgeAngle.ts',

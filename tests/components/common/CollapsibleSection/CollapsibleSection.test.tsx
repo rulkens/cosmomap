@@ -5,9 +5,8 @@
 // inside another's `children`, each wired to its own open/onToggle pair.
 // What's worth pinning here is `variant="nested"`'s contract: a section
 // rendered without a variant must stay byte-identical to every section
-// already in the panel (no stray class, no stray data attribute), a section
-// rendered WITH it must carry the probe's `data-nested` discovery hook and
-// the diminished header/indented-body classes, and a nested section's open
+// already in the panel (no stray class), a section rendered WITH it must
+// carry the diminished header/indented-body classes, and a nested section's open
 // state must be independent of its parent's.
 
 import { describe, expect, it } from 'vitest';
@@ -17,14 +16,13 @@ import CollapsibleSection from '../../../../src/components/common/CollapsibleSec
 import styles from '../../../../src/components/common/CollapsibleSection/CollapsibleSection.module.css';
 
 describe('CollapsibleSection nesting', () => {
-  it('marks a nested section for the probe and applies the diminished style', () => {
+  it('applies the diminished style to a nested section', () => {
     const { container } = render(
       <CollapsibleSection title="DIG" open onToggle={() => {}} variant="nested">
         <div />
       </CollapsibleSection>,
     );
     const button = container.querySelector('button[aria-expanded]')!;
-    expect(button.getAttribute('data-nested')).toBe('true');
     expect(button.parentElement?.className).toContain(styles.nestedHeader);
   });
 

@@ -8,29 +8,18 @@ import { ismMapGridRadiusOrDefault } from '../../ismMap/utils/ismMapGridRadiusOr
 import { ismTexture } from '../../ismMap/resident/utils/ismTexture';
 import { ISM_MAP_AZ } from '../../ismMap/data/ismMapAz';
 
-/** Shared by the `place:dust` stage and the debug readback — one input shape, one place that assembles it. */
+/** The `place:dust` stage's dispatch input. */
 export function buildDustDispatchInput(
   ctx: FieldStageContext,
   geo: GalaxyDescription,
   budget: PlaceDustBudget,
-  /**
-   * Debug-only, and absent it follows the live
-   * `fieldTuning.ismMap.generator` — the production `place:dust` dispatch
-   * passes nothing. `probeGpuErrors.ts` passes `false` to reach
-   * placeDust.wesl's mode-1 (smoothDisc) branch, which nothing else in the
-   * repo executes. Flipping the tuning to a non-fluid generator instead
-   * would rerun the generator, both CDF scans and the placement, leaving two
-   * readbacks either side of it over different maps and budgets — and hits
-   * `docs/backlog/2026-08-12-ism-generator-none-copy-dst-crash.md`.
-   */
-  forceGeneratorIsFluid?: boolean,
 ): PlaceDustDispatchInput {
   const grid = ismMapGridRadiusOrDefault(geo);
   return {
     seed: ctx.input.seed,
     budget,
     dustOffset: ctx.model.fieldPack.counts.emission,
-    generatorIsFluid: forceGeneratorIsFluid ?? ctx.input.fieldTuning.ismMap.generator === 'fluid',
+    generatorIsFluid: ctx.input.fieldTuning.ismMap.generator === 'fluid',
     grid: { rings: ISM_MAP_RINGS, az: ISM_MAP_AZ, rMin: grid.rMin, rMax: grid.rMax },
     warp: {
       warpStrength: geo.warpStrength,

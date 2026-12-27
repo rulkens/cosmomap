@@ -4,9 +4,9 @@
 # of any part of the app's chain drifts the day after it is written. So `root`
 # is the runtime's own shader tree (as in the flow-workbench): every draw and
 # post shader is the app's, addressed as package::<family>::... exactly as it
-# is there. The two shaders only this tool uses (grade/, the optional
-# display-space trailer, and armRidgeDebugSample.wesl) live under the root in
-# shaders/tools/galaxyRenderer/ so their package:: imports resolve.
+# is there. The shaders only this tool uses (grade/, the optional
+# display-space trailer) live under the root in shaders/tools/galaxyRenderer/ so
+# their package:: imports resolve.
 #
 # weslStaticPlugin locates this file from the explicit 'weslToml' option in
 # vite.config.ts, NOT from the Vite 'root': by default it reads

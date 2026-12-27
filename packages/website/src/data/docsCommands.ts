@@ -440,7 +440,6 @@ export const DOCS_COMMANDS_UNLISTED: readonly { why: string; scripts: readonly s
   {
     why: 'they are probes and surveys written for one question',
     scripts: [
-      'galaxy-renderer:probe',
       'mcpm-workbench:probe',
       'scene-workbench:probe',
       'spike-virtual-time',

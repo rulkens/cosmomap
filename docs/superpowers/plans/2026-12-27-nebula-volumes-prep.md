@@ -133,9 +133,9 @@ type DustVolume = PlacedVolume & { readonly codeTop: number };
 
 **Contract:** `VolumeSample.value: vec4<f32>`. The three reads in `sampleVolume` drop `.r`; both marches read `fieldSample.value.r`. The number of texture reads per step stays one, two in a fading shell. The file header and the "scalar-field read" comment say a read returns the texel, one channel or four.
 
-- [ ] Load the `wesl-shaders` skill's rules before editing.
-- [ ] Implement. No new test: `dustExtinction.parity.test.ts` and the shader link tests cover it.
-- [ ] `npm run typecheck:fast`; run `tests/services/gpu/shaders`. Commit `refactor(volume): a volume read returns the whole texel`.
+- [x] Load the `wesl-shaders` skill's rules before editing.
+- [x] Implement. No new test: `dustExtinction.parity.test.ts` and the shader link tests cover it.
+- [x] `npm run typecheck:fast`; run `tests/services/gpu/shaders`. Commit `refactor(volume): a volume read returns the whole texel`.
 
 ### Task 4: Shipped sidecars and the before/after check (controller and owner)
 

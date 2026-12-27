@@ -18,6 +18,7 @@ import { asSceneBodyId } from '../../../../../src/utils/scene/asSceneBodyId';
 import { bodyRowAt } from '../../../../../src/utils/scene/bodyRowAt';
 import { SCALE_UNITS } from '../../../../../src/data/scaleUnits';
 import { MILKY_WAY_ROW } from '../../../../fixtures/milkyWayRow';
+import { SELECTION_STROKE_CSS_PX } from '../../../../../src/data/selection/selectionStrokeCssPx.constants';
 import { installAppSelectionKinds } from '../../../../support/installAppSelectionKinds';
 import type { SelectionRowBase } from '../../../../../src/@types/engine/selection/SelectionRowBase';
 import type { StarCatalogSelectionRow } from '../../../../../src/layers/starCatalog/selection/@types/StarCatalogSelectionRow';
@@ -71,6 +72,7 @@ function makeCtx(): FrameView {
     canvasSize: { width: 1280, height: 720 },
     drawCamPos: [0, 0, 0] as Readonly<[number, number, number]>,
     drawPxPerRad: 720,
+    dpr: 2,
   });
 }
 
@@ -260,6 +262,8 @@ describe('selectionRingPass.draw', () => {
     // Drawn radius 0.12 Mpc (60 kpc, padded 4x) at 100 Mpc is under a pixel: the floor
     // pointSizePx (4) * 6 = 24 wins.
     expect(arg.ringRadiusPx).toBeCloseTo(24, 5);
+    // A CSS-px stroke, so it follows the device pixel ratio.
+    expect(arg.strokePx).toBe(SELECTION_STROKE_CSS_PX * 2);
   });
 
   it('rings a resolved galaxy at its apparent drawn radius', () => {

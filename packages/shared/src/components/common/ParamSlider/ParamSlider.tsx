@@ -12,6 +12,8 @@
 import type { ReactNode } from 'react';
 import type { SliderDisplayed } from '../../../@types/components/SliderDisplayed';
 import Slider from '../Slider/Slider';
+import DiceIcon from '../../icons/DiceIcon/DiceIcon';
+import InfoIcon from '../../icons/InfoIcon/InfoIcon';
 import CompactInfoTip from '../CompactInfoTip/CompactInfoTip';
 import styles from './ParamSlider.module.css';
 
@@ -62,7 +64,7 @@ function ParamSlider({
         align="start"
       >
         <button type="button" className={styles.infoIcon} aria-label={`About ${label}`}>
-          ⓘ
+          <InfoIcon size={14} />
         </button>
       </CompactInfoTip>
       <div className={styles.main}>
@@ -86,7 +88,7 @@ function ParamSlider({
             title="reroll this noise"
             aria-label={`Reroll ${label} noise`}
           >
-            🎲
+            <DiceIcon size={14} />
           </button>
         )}
       </div>

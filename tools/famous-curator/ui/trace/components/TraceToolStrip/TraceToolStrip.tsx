@@ -33,7 +33,7 @@ function TraceToolStrip(props: TraceToolStripProps): ReactNode {
   return (
     <div className={styles.root} role="toolbar" aria-label="Tools">
       <ToolButton
-        strip
+        strip="right"
         icon={<SelectIcon size={TOOL_ICON_SIZE} />}
         label="Select"
         keys="esc"
@@ -42,7 +42,7 @@ function TraceToolStrip(props: TraceToolStripProps): ReactNode {
         onClick={() => onTool('select')}
       />
       <ToolButton
-        strip
+        strip="right"
         icon={<ArmDrawIcon size={TOOL_ICON_SIZE} />}
         label="Draw arm"
         keys="a"
@@ -51,7 +51,7 @@ function TraceToolStrip(props: TraceToolStripProps): ReactNode {
         onClick={() => onTool('draw')}
       />
       <ToolButton
-        strip
+        strip="right"
         icon={<ArmSplitIcon size={TOOL_ICON_SIZE} />}
         label="Split at point"
         keys="s"
@@ -59,7 +59,7 @@ function TraceToolStrip(props: TraceToolStripProps): ReactNode {
         onClick={() => onKey('s')}
       />
       <ToolButton
-        strip
+        strip="right"
         icon={<ArmJoinIcon size={TOOL_ICON_SIZE} />}
         label="Join arms"
         keys="o"
@@ -68,7 +68,7 @@ function TraceToolStrip(props: TraceToolStripProps): ReactNode {
         onClick={() => onTool('join')}
       />
       <ToolButton
-        strip
+        strip="right"
         icon={<BulgeIcon size={TOOL_ICON_SIZE} />}
         label="Bulge or bar"
         keys="r"
@@ -76,7 +76,7 @@ function TraceToolStrip(props: TraceToolStripProps): ReactNode {
         onClick={() => onKey('r')}
       />
       <ToolButton
-        strip
+        strip="right"
         icon={<TrashIcon size={TOOL_ICON_SIZE} />}
         label="Delete"
         keys="del"
@@ -85,7 +85,7 @@ function TraceToolStrip(props: TraceToolStripProps): ReactNode {
       />
       <hr />
       <ToolButton
-        strip
+        strip="right"
         icon={<UndoIcon size={TOOL_ICON_SIZE} />}
         label="Undo"
         keys="⌘z"
@@ -93,7 +93,7 @@ function TraceToolStrip(props: TraceToolStripProps): ReactNode {
         onClick={props.onUndo}
       />
       <ToolButton
-        strip
+        strip="right"
         icon={<UndoIcon size={TOOL_ICON_SIZE} redo />}
         label="Redo"
         keys="⇧⌘z"

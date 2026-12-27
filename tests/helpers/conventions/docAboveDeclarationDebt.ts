@@ -349,7 +349,6 @@ export const DOC_ABOVE_DECLARATION_DEBT: ReadonlySet<string> = new Set([
   'src/components/icons/HorizonIcon/HorizonIcon.tsx',
   'src/components/icons/HourglassIcon/HourglassIcon.tsx',
   'src/components/icons/ImportIcon/ImportIcon.tsx',
-  'src/components/icons/InfoIcon/InfoIcon.tsx',
   'src/components/icons/LabelsIcon/LabelsIcon.tsx',
   'src/components/icons/LayersIcon/LayersIcon.tsx',
   'src/components/icons/LiveIcon/LiveIcon.tsx',

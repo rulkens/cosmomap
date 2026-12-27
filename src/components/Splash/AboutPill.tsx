@@ -8,7 +8,7 @@
 
 import { memo, type ReactNode } from 'react';
 import PillButton from '../common/PillButton/PillButton';
-import InfoIcon from '../icons/InfoIcon/InfoIcon';
+import InfoIcon from '../../../packages/shared/src/components/icons/InfoIcon/InfoIcon';
 
 export type AboutPillProps = {
   readonly onClick: () => void;

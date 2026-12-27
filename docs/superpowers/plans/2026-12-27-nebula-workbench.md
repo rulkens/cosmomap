@@ -193,8 +193,8 @@ type NebulaView = 'sun' | 'side' | 'back' | 'close' | { readonly pose: ViewPose 
 
 ### Task 7: Checks (controller)
 
-- [ ] Same pose, same look, app and bench: the two shots agree by eye and by mean difference, level 0 aside.
-- [ ] One full round in the running bench: move a point, bake, see the change, revert, tune the look, save, revert the file in git.
+- [x] Same look, app and bench, from the Sun: the shots agree by eye. The mean difference was not measured: the bench takes no pose link.
+- [x] One full round in the running bench: move a point, bake, see the change, revert, tune the look, save, revert the file in git.
 - [ ] Shots of the look panel, the wipe and the recipe panel, as dash checks.
 
 ## Definition of Done

@@ -75,9 +75,6 @@ export const DEFAULT_RENDER_SETTINGS: RenderSettings = {
   // 0, unlike the raw-channel weights above: a composite overlay's identity
   // is dark (`RenderSettings.ismMapSeedingViewWeight`).
   ismMapSeedingViewWeight: 0,
-  // Also the pass gate: the placement rebuild only runs while this is above 0
-  // (createGalaxyModel.ts's rebuildBubblePlacements).
-  bubbleViewIntensity: 0,
   legacyDustEnabled: false,
   dustCloudEnabled: true,
   // ON at boot, which costs nothing: at the boot camera both bands read 1. A

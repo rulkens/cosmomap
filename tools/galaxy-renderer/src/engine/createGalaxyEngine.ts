@@ -464,12 +464,9 @@ export async function createGalaxyEngine(
     );
     device.queue.writeBuffer(dustUbo, 0, cloudData);
 
-    // Before the encoder exists, not after: a rebuild can destroy and replace
-    // `bubbleComps`'s buffer, which a recorded draw would already be holding,
-    // and the orientation chain submits an encoder of its own that must
-    // precede this frame's. The host's order is the app planner's: tune,
-    // step, then one plan the encode and the composites both read.
-    const { bubblesLive } = model.ensureFresh();
+    // Before the encoder exists, not after: the orientation chain submits an encoder of its own
+    // that must precede this frame's. The host's order is the app planner's: tune, step, then one
+    // plan the encode and the composites both read.
     const hostTuning = fieldHostTuning(frameView);
     if (hostTuning) {
       // Every knob edit reaches the worker as a new input; the slot keeps the old model drawing
@@ -566,21 +563,13 @@ export async function createGalaxyEngine(
           drawUpsample(pass, aggregateUpsample, view),
         );
         if (debugViews.dust > 0) drawUpsample(pass, aggregateUpsample, fieldTargets.dustView.view);
-        // The three diagnostics present straight into `sceneTex` at full
+        // The diagnostics present straight into `sceneTex` at full
         // canvas resolution — a divisor-matched offscreen and the upsample's
         // 4-tap reconstruction are both wrong for them; see the field pass.
-        // All three blend additively into whatever the composites added.
-        // `bubbles` takes both conjuncts, neither the other's duplicate:
-        // `bubblesLive` is "a consumer wants this", `bubbleComps.count` is
-        // "we have geometry to draw". Nothing rebuilds on the falling edge,
-        // so the count outlives the overlay being switched off.
+        // All blend additively into whatever the composites added.
         drawFieldOverlay(pass, overlayReady, rig.field, rig.ism, {
           ismMap: debugViews.ismMap > 0,
           orientation: debugViews.orientation > 0,
-          bubbles:
-            bubblesLive && model.bubbleComps.count > 0
-              ? { buf: model.bubbleComps.getBuffer(), count: model.bubbleComps.count }
-              : null,
         });
       }
       // Primary AND extras, under no `spriteField` gate: the legacy DUST half

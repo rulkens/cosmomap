@@ -764,7 +764,6 @@ export const DOC_ABOVE_DECLARATION_DEBT: ReadonlySet<string> = new Set([
   'src/layers/milkyWay/field/dust/@types/DustHeaderLanes.d.ts',
   'src/layers/milkyWay/field/dust/@types/FieldDust.d.ts',
   'src/layers/milkyWay/field/dust/@types/GalaxyDustParams.d.ts',
-  'src/layers/milkyWay/field/dust/utils/buildDustBubblePlacements.ts',
   'src/layers/milkyWay/field/dust/utils/deriveDustHeaderLanes.ts',
   'src/layers/milkyWay/field/dust/utils/dustDiscShape.ts',
   'src/layers/milkyWay/field/dust/utils/dustSliceEdges.ts',

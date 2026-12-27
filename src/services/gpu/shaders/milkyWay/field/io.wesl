@@ -56,7 +56,7 @@
 // multiply, so zeroing three isolates the fourth. .w (dust) is deliberately
 // unclamped: rims legitimately overshoot to 8.
 //
-// bubbleView: .x is bubblePresent's crossfade weight. .yzw are
+// seedingView: .x is unused. .yzw are
 // ismMapPresent.wesl's "seeding" view, the composite density
 // ismMapDustCdfScan.wesl's evalWeight consumes: .y is the view's weight
 // (CPU-forced to 0 when there is no map or the mean is 0), .z the within-RING
@@ -154,7 +154,7 @@ struct FieldUniforms {
   dustSlices: vec4<f32>,
   debugView: vec4<f32>,
   ismMapChannels: vec4<f32>,
-  bubbleView: vec4<f32>,
+  seedingView: vec4<f32>,
   dustDetail: vec4<f32>,
   dustCarve: vec4<f32>,
   youngStars: vec4<f32>,

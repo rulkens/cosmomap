@@ -1,8 +1,8 @@
 /**
- * DEBUG_VIEWS — the one place the four debug overlays are enumerated:
+ * DEBUG_VIEWS — the one place the three debug overlays are enumerated:
  * `debugGalaxyWeight`'s `Math.max`, `deriveFrameView`'s weight object,
  * `setRender`'s edge triggers and `drawFrame`'s pass gates all read off it,
- * so a fifth view is one new row here. A `Record` keyed by `DebugViewKind`,
+ * so a fourth view is one new row here. A `Record` keyed by `DebugViewKind`,
  * not an array: the compiler then demands a row per kind. The `label`/`info`
  * strings live here, once: `debugViewSliderGroups.ts` reads them to build the
  * panel's view sliders, which sit among non-view rows in their groups.
@@ -26,11 +26,6 @@ export const DEBUG_VIEWS: Readonly<Record<DebugViewKind, DebugViewSpec>> = {
     intensityKey: 'orientationViewIntensity',
     label: 'Orientation view',
     info: "Crossfades in the direction the ISM map's activity runs at each point: hue is the direction, brightness is how strongly it runs that way. Long ribbons of one hue tracing an arm or a spur mean the direction is real; fine rainbow speckle, or black, means there is none to measure there — black is also what a saturated activity channel looks like. Dust sprites are stretched along this direction whenever a generator is running, so what looks wrong here shows up as misaligned dust.",
-  },
-  bubble: {
-    intensityKey: 'bubbleViewIntensity',
-    label: 'Bubble view',
-    info: "Crossfades in the SF-event catalog's own bubble/cavity placements — a second, independent star-formation model nobody has ever seen, resolved from the same events the ISM-map generator never reads. Dashed violet shells are old relic bubbles, solid cyan shells are actively-swept HII cavities. The only way to compare this model against the ISM map view above.",
   },
 };
 

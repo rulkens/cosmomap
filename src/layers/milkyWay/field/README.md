@@ -22,11 +22,11 @@ constants/budget-derivation halves the GPU dispatch hosts
 `armClouds/` (counts, radial tilt, footprint integral, ceilings); `arms/` keeps
 the ridge vocabulary and spur records.
 
-| entry point                                                                    | output                                   | drawn by                                     |
-| ------------------------------------------------------------------------------ | ---------------------------------------- | -------------------------------------------- |
-| `buildGalaxyFieldMixture` (emission)                                           | disc, bulge, bar, arm ridges             | `milkyWay/field/fieldSplat/`                 |
-| `buildHiiRegions`                                                              | Strömgren shells + OB cores              | `milkyWay/field/hiiSplat/`, own targets      |
-| `buildGalaxyIsmMapArmForcing` + `sfEventCatalog` / `buildDustBubblePlacements` | ISM-map forcing grid, SF events, bubbles | `ismMapFluidStep.wesl`, `bubblePresent.wesl` |
+| entry point                          | output                       | drawn by                                |
+| ------------------------------------ | ---------------------------- | --------------------------------------- |
+| `buildGalaxyFieldMixture` (emission) | disc, bulge, bar, arm ridges | `milkyWay/field/fieldSplat/`            |
+| `buildHiiRegions`                    | Strömgren shells + OB cores  | `milkyWay/field/hiiSplat/`, own targets |
+| `buildGalaxyIsmMapArmForcing`        | ISM-map forcing grid         | `ismMapFluidStep.wesl`                  |
 
 All three take the same `GalaxyDescription` that `shared/describeGalaxy` produced
 and `v1/generationUniformValues` wrote into v1's generation UBO — which is what
@@ -50,7 +50,7 @@ The field is five renderers (ADR 0018), each a value with free functions over it
 | `ismMap/`              | the fluid, blur, tensor and ring-mean kernels; the ISM textures | `render/dispatch/`, `render/jobs/` readbacks                     |
 | `placement/`           | the CDF scans and the four placement kernels                    | `render/dispatch/`, `render/jobs/` readbacks                     |
 | `volumes/`             | the noise volumes and the mipped star grain                     | `render/jobs/bakeFieldNoiseVolumes`, `render/jobs/bakeStarGrain` |
-| `overlay/` (tool only) | the ISM, orientation and bubble debug views                     | `render/draw/drawFieldOverlay`                                   |
+| `overlay/` (tool only) | the ISM and orientation debug views                             | `render/draw/drawFieldOverlay`                                   |
 
 The ISM textures, the scan buffers and the noise volumes are `keyed` resources, allocated on
 the field's on edge and released on its off edge (`releaseKeyed`); what is resident is a GPU

@@ -22,7 +22,7 @@ ismMap/    orientationCoherenceStats; the generator and its placement/orientatio
            chain are in src/layers/milkyWay/field/ismMap/, its readbacks and
            decoders in src/layers/milkyWay/field/host/
 
-model/     createGalaxyModel — what a galaxy IS: the v1 sprites, bubbles and
+model/     createGalaxyModel — what a galaxy IS: the v1 sprites and
            readback diagnostics, plus what the field host is tuned from
 frame/     deriveFrameView, fieldHostRender + the pure per-frame arithmetic
 post/      toBloomPassInputs (feeds the app's encodeBloom), packGradeUniforms, gradeIsActive

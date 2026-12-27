@@ -12,10 +12,12 @@ import type { Plugin } from 'vite';
 
 import { parseNebulaLook } from '../../../tools/nebulae/parseNebulaLook';
 import { parseNebulaRecipe } from '../../../tools/nebulae/parseNebulaRecipe';
+import { formatNebulaJson } from '../../../tools/nebulae/utils/formatNebulaJson';
 import { readJsonBody } from '../../../tools/utils/http/readJsonBody';
 import { sendJson } from '../../../tools/utils/http/sendJson';
 import { rawDataPath } from '../../../tools/utils/io/rawDataRegistry';
 import { writeJsonAtomic } from '../../../tools/utils/io/writeJsonAtomic';
+import { writeTextAtomic } from '../../../tools/utils/io/writeTextAtomic';
 import type { NebulaBakeMessage } from '../@types/plugin/NebulaBakeMessage';
 import type { NebulaListing } from '../@types/plugin/NebulaListing';
 import type { NebulaPluginOptions } from '../@types/plugin/NebulaPluginOptions';
@@ -146,7 +148,8 @@ export function nebulaPlugin(options: NebulaPluginOptions = {}): Plugin {
         sendJson(res, 400, { error: (error as Error).message });
         return;
       }
-      sendJson(res, 200, await writeJsonAtomic(file, () => body));
+      await writeTextAtomic(file, await formatNebulaJson(body));
+      sendJson(res, 200, body);
     }
   }
 

@@ -101,6 +101,15 @@ describe('nebulaPlugin', () => {
     expect(JSON.parse((await call('GET', '/api/nebula/eagle/look')).text)).toEqual(look);
   });
 
+  it('saving an unchanged recipe leaves the bytes as they are', async () => {
+    await serve();
+    const file = join(root, 'data', 'eagle', 'recipe.json');
+    writeFileSync(file, RECIPE);
+    const unchanged = (await call('GET', '/api/nebula/eagle/recipe')).text;
+    expect((await call('PUT', '/api/nebula/eagle/recipe', unchanged)).status).toBe(200);
+    expect(readFileSync(file, 'utf8')).toBe(RECIPE);
+  });
+
   it('runs one bake at a time, and stops it when its request closes', async () => {
     let started!: (signal: AbortSignal) => void;
     const running = new Promise<AbortSignal>((done) => (started = done));

@@ -1,4 +1,4 @@
-// Only a precomposed (non-ASCII) letter has a mark to strip, and this runs per name per keystroke.
+// Only a precomposed (non-ASCII) letter has a mark to strip; this runs on many names per keystroke.
 const NON_ASCII = /[\u0080-\uffff]/;
 
 /** `text` without its accents, so 'boötes' reads 'bootes'; letters with no decomposition ('ø') stay. */

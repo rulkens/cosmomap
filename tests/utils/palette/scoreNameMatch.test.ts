@@ -26,7 +26,9 @@ describe('scoreNameMatch', () => {
   it('matches a name typed with or without its accents', () => {
     const voidRow = { names: ['Boötes Void'] };
     expect(scoreNameMatch(voidRow, 'bootes')).toBe(506);
+    expect(scoreNameMatch(voidRow, 'boötes')).toBe(506);
     expect(scoreNameMatch(voidRow, 'boötes void')).toBe(1011);
+    expect(scoreNameMatch({ names: ['Élodie'] }, 'elodie')).toBe(1006);
   });
 
   it('does not match a substring across a word gap', () => {

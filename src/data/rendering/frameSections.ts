@@ -27,6 +27,7 @@ export const PRELUDE: FrameSection = {
     // Once for every view: a dome's faces share one detail region, keyed by the anchor eye.
     { kind: 'plan', name: 'cosmic-web-density-region' },
     { kind: 'plan', name: 'interstellar-dust-region' },
+    { kind: 'plan', name: 'nebulae-region' },
     // Every view's body slabs, so the once `sky-view` bake covers exactly what any view draws.
     { kind: 'plan', name: 'atmosphere-roster' },
     // `sky-view` re-bakes its LUT whenever camera altitude or sun direction moves, unlike
@@ -111,6 +112,7 @@ export const SCENE: FrameSection = {
     { kind: 'plan', name: 'structure-markers' },
     { kind: 'plan', name: 'cosmic-web-density-accumulation' },
     { kind: 'plan', name: 'interstellar-dust-glow-accumulation' },
+    { kind: 'plan', name: 'nebula-accumulation' },
     // Bakes the froxel volume its apply row (below) reads, once PER VIEW: each view is
     // its own submit, so the bake lands after the previous view's apply and before this
     // view's; no once-scope PRELUDE line could give that ordering.
@@ -177,6 +179,15 @@ export const SCENE: FrameSection = {
       passes: ['interstellar-dust-glow'],
       restartPlanner: 'interstellar-dust-glow-accumulation',
     },
+    // A nebula's march at half res, composited by `nebula-upsample` on the hdr NEAR0 line below.
+    // Retained, restarted by its accumulation planner.
+    {
+      kind: 'render',
+      target: 'nebula',
+      slab: NEAR0,
+      passes: ['nebula'],
+      restartPlanner: 'nebula-accumulation',
+    },
     // The streams' wide haze at half res, same reasoning; composited by
     // `stellar-streams-haze-upsample` on the hdr NEAR0 line below.
     {
@@ -208,9 +219,10 @@ export const SCENE: FrameSection = {
     // modelled dust darkens the glow).
     //
     // Other additive rows are listing choices (`star-upsample` sits by `star-catalog`
-    // for timing legibility). `structure-markers-near` is not: it blends
-    // premultiplied-over, so what precedes it is what it covers. `constellations` is
-    // the last row the lens line below samples.
+    // for timing legibility). `nebula-upsample` and `structure-markers-near` are not: both blend
+    // premultiplied-over, so what precedes each is what it covers. The nebula's dust dims every
+    // star before it (the nearer ones too, an accepted flaw); rings and labels stay on top.
+    // `constellations` is the last row the lens line below samples.
     {
       kind: 'render',
       target: 'hdr',
@@ -227,6 +239,7 @@ export const SCENE: FrameSection = {
         'star-points',
         'star-catalog',
         'star-upsample',
+        'nebula-upsample',
         'structure-markers-near',
         'constellations',
       ],

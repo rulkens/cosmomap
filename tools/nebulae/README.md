@@ -30,6 +30,8 @@ quick only on a GPU (`mps`). The builders need `basisu` (docs/DATA.md, "Cosmic-w
 a bake for the app, run both builders, in this order: the bricks are decoded with the sidecar's tops,
 so `build-nebula` deletes the old ones. Delete `*_d1.npy` once the bricks are built; `--finest 0` makes them again.
 
+The app draws the result in its `nebulae` Layer (switch "3D nebulae" in Labels & Guides).
+
 ## How the bake works
 
 1. **Starless image.** Hand-listed and detected stars are filled in; the haze polygons are marked as

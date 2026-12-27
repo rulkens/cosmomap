@@ -717,6 +717,15 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
         firstValue: false,
       },
       {
+        name: '3D nebulae',
+        control: 'switch',
+        does: 'Shows a nebula as a cloud in three dimensions, made from a telescope picture. So far this is the Pillars of Creation, which fades in as the camera comes within about 800 light-years. Its files are fetched only when the camera comes near.',
+        values: SWITCH,
+        first: ON,
+        state: 'nebulae.enabled',
+        firstValue: true,
+      },
+      {
         name: 'Stellar streams',
         control: 'switch',
         does: 'Shows the stellar streams round the Milky Way: long trails of stars torn from dwarf galaxies and globular clusters. They come into view as the camera pulls back past about 13,000 light-years from the Sun. Their file is fetched the first time the switch goes on.',

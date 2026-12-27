@@ -13,7 +13,8 @@ import { NEBULA_TARGET_SCALE } from './march/data/nebulaTargetScale.constants';
 import { HDR_TARGET_FORMAT } from '../../data/renderTargetFormats';
 
 /** The nebulae Layer: nebulae as volumes baked from telescope images. It loads the pyramid near
- *  the nebula, streams its detail region, and marches it into the retained half-res `nebula` row. */
+ *  the nebula, streams its detail region, and marches it into the retained half-res `nebula` row.
+ *  One toggle row in "Labels & Guides". */
 export const nebulaeLayer = defineLayer({
   name: 'nebulae',
   settings: nebulaeLayerSettings,
@@ -39,4 +40,6 @@ export const nebulaeLayer = defineLayer({
     nebulaUpsamplePass(runtime),
   ],
   assets: nebulaeAssetRows,
+  // Not "Nebulae": that section already has a row of that name, for the nebulae's labels.
+  ui: [{ slot: 'labelsAndGuides', content: { toggle: 'nebulae', label: '3D nebulae' } }],
 });

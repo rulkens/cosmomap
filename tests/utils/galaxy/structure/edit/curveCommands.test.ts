@@ -161,4 +161,28 @@ describe('curve commands', () => {
     editor.run({ type: 'generateSpurs' });
     expect(editor.drawing).toBe(drawing);
   });
+
+  it('a width limit holds the whole curve back, so its profile stays', () => {
+    const nodes = one.nodes.map((n, i) => ({ ...n, width: 0.05 * (i + 1) }));
+    for (const command of [
+      { type: 'scaleWidth', factor: 3 },
+      { type: 'setMeanWidth', width: 1 },
+      { type: 'scaleWidth', factor: 0.001 },
+    ] as const) {
+      const editor = editorOn([{ ...one, nodes }], {}, { pick: picked('arm-1') });
+      editor.run(command);
+      const widths = editor.curve('arm-1').nodes.map((n) => n.width);
+      expect(widths.map((w) => w / widths[0]!)).toEqual([1, 2, 3, 4].map((r) => expect.closeTo(r)));
+      expect(widths).not.toEqual(nodes.map((n) => n.width));
+    }
+  });
+
+  it('joining a spur of a spur to the arm it descends from makes no loop', () => {
+    const child = spur('spur-1', one);
+    const grandchild = spur('spur-2', child, 0);
+    const editor = editorOn([one, child, grandchild], {}, { pick: picked('spur-2') });
+    editor.run({ type: 'tool', tool: 'join' }, { type: 'press', pick: picked('arm-1') });
+    expect(editor.curve('spur-2').parent).toBeNull();
+    expect(editor.curve('spur-1').parent).toBe('spur-2');
+  });
 });

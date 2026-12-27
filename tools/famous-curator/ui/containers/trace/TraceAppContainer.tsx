@@ -12,6 +12,7 @@ import { useTraceKeys } from '../../trace/hooks/useTraceKeys';
 import { runStructureAction } from '../../trace/utils/runStructureAction';
 import type { StructureAction } from '../../../../../src/@types/galaxy/edit/StructureAction';
 import { skyProjectionOf } from '../../trace/utils/skyProjectionOf';
+import { skyScreenScale } from '../../trace/utils/skyScreenScale';
 import TraceArmListContainer from './TraceArmListContainer';
 import TraceDiscEditorContainer from './TraceDiscEditorContainer';
 import TraceDiscSectionContainer from './TraceDiscSectionContainer';
@@ -56,7 +57,7 @@ function TraceAppContainer({ resources }: TraceAppContainerProps): ReactNode {
       cursor: drag.cursorNow,
       release: drag.release,
       cancel: drag.cancel,
-      projection: () => skyProjectionOf(store.getState(), resources.images),
+      projection: () => skyProjectionOf(store.getState(), resources.images, skyScreenScale()),
     }),
     [store, dispatch, drag, resources],
   );

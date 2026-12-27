@@ -59,4 +59,48 @@ describe('createStructureDrag', () => {
     expect(nodes).toHaveLength(curve.nodes.length);
     expect(nodes[0]!.angle - curve.nodes[0]!.angle).toBeCloseTo(0.2);
   });
+
+  const centre = [{ angle: 0, a: 0.3, b: 0.2 }];
+
+  it('takes a press on an outline handle as a draft point while drawing', () => {
+    const draft = [{ angle: 1, radius: 0.5 }];
+    const editor = editorOn([], {}, { tool: 'draw', draft }, centre);
+    const commands: StructureCommand[] = [];
+    const drag = createStructureDrag({
+      read: () => editor,
+      apply: (command) => void commands.push(command),
+      end: () => {},
+      cancelled: () => {},
+    });
+    drag.grab({ type: 'outline', part: 'bulge', handle: 'a' });
+    drag.point({ angle: 0.1, radius: 0.6 });
+    drag.release();
+    expect(commands).toEqual([{ type: 'draftPoint', at: { angle: 0, radius: 0.3 }, on: null }]);
+  });
+
+  it('a cancelled squeeze leaves the outline picked under the name it had', async () => {
+    const bar = [{ angle: 0, a: 0.4, b: 0.1 }];
+    const start: StructureSnapshot = editorOn([], {}, {}, bar);
+    let now = start;
+    const drag = createStructureDrag({
+      read: () => now,
+      apply: (command, from) => {
+        const { drawing, editing } = applyStructureCommand(
+          from.drawing,
+          from.editing,
+          command,
+          RULES,
+        );
+        now = { drawing, editing };
+      },
+      end: () => {},
+      cancelled: (editing) => (now = { drawing: start.drawing, editing }),
+    });
+    drag.grab({ type: 'outline', part: 'bar', handle: 'b' });
+    drag.point({ angle: 1.5, radius: 0.38 });
+    await new Promise((frame) => requestAnimationFrame(frame));
+    expect(now.editing.pick).toEqual({ type: 'outline', part: 'bulge' });
+    drag.cancel();
+    expect(now.editing.pick).toEqual({ type: 'outline', part: 'bar' });
+  });
 });

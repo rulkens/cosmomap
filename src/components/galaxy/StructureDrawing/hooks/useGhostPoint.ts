@@ -3,6 +3,7 @@ import type { DiscProjection } from '../../../../@types/galaxy/edit/DiscProjecti
 import type { GalaxyCurveNode } from '../../../../@types/galaxy/GalaxyCurveNode';
 import { ghostOnCurve } from '../../../../utils/galaxy/structure/curves/ghostOnCurve';
 import { curveSegment } from '../../../../utils/galaxy/structure/curves/nodes/curveSegment';
+import { TURN_OFFSETS } from '../../TurnCopies/data/turnOffsets.constants';
 
 /**
  * The point a press would add to the picked line, drawn by writing the circle's attributes:
@@ -25,8 +26,7 @@ export function useGhostPoint(
     hide();
     if (!nodes || (target as Element).closest('[data-handle]')) return null;
     const { wrap } = projection;
-    // A picture that runs angle across repeats the line a turn to either side.
-    const shifts = wrap ? [-2, -1, 0, 1, 2].map((turn) => turn * wrap) : [0];
+    const shifts = wrap ? TURN_OFFSETS.map((turn) => turn * wrap) : [0];
     const place = (n: { angle: number; radius: number }): readonly [number, number] =>
       projection.toScreen(n.angle, n.radius) ?? [Infinity, Infinity];
     const best = ghostOnCurve(nodes, [x, y], place, px, shifts);

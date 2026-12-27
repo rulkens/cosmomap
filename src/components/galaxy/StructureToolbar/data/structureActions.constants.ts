@@ -19,6 +19,7 @@ import type { StructureAction } from '../../../../@types/galaxy/edit/StructureAc
 import type { StructureEnv } from '../../../../@types/galaxy/edit/StructureEnv';
 import { nearestOnCurve } from '../../../../utils/galaxy/structure/curves/nearestOnCurve';
 import { pickedCurve } from '../../../../utils/galaxy/structure/edit/pickedCurve';
+import { pickedSpur } from '../../../../utils/galaxy/structure/edit/pickedSpur';
 import { hasMissingSpurs } from '../utils/hasMissingSpurs';
 import { nudgeCommand } from '../utils/nudgeCommand';
 
@@ -105,7 +106,7 @@ export const STRUCTURE_ACTIONS: readonly StructureAction[] = [
     label: 'Add spur',
     icon: SpurAddIcon,
     tip: 'Add a spur to the picked arm',
-    enabled: (e) => shownCurve(e)?.curve.kind === 'arm',
+    enabled: (e) => !e.hidden && pickedSpur(e.drawing, e.editing, e.rules) !== null,
     run: () => ({ type: 'addSpur' }),
   },
   {
@@ -234,7 +235,7 @@ export const STRUCTURE_ACTIONS: readonly StructureAction[] = [
   {
     id: 'stepBack',
     keys: ['escape'],
-    label: 'Step back, then leave',
+    label: 'Step back',
     enabled: (e) => !e.hidden,
     run: ({ editing }) =>
       editing.tool === 'select' && !editing.pick ? { type: 'leave' } : { type: 'stepBack' },

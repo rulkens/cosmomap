@@ -131,3 +131,12 @@ describe('undo from the keys', () => {
     expect(store.getState().document.history.now.arms![0]!.nodes[1]!.radius).toBe(0.5);
   });
 });
+
+describe('stepping to another galaxy', () => {
+  it('ends the drag in hand first', () => {
+    const store = traceStoreWith([]);
+    let released = false;
+    pressKey({ ...sessionOf(store), release: () => (released = true) }, 'n');
+    expect(released).toBe(true);
+  });
+});

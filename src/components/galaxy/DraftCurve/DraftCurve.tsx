@@ -1,4 +1,3 @@
-/** The curve being drawn: the points clicked so far and the line they make. */
 import type { DiscMark } from '../../../@types/galaxy/edit/DiscMark';
 import type { DiscProjection } from '../../../@types/galaxy/edit/DiscProjection';
 import { curveFromPoints } from '../../../utils/galaxy/structure/curves/curveFromPoints';
@@ -11,6 +10,7 @@ export type DraftCurveProps = {
   readonly px: number;
 };
 
+/** The curve being drawn: the points clicked so far and the line they make. */
 function DraftCurve({ draft, projection, px }: DraftCurveProps) {
   if (draft.length === 0) return null;
   const place = (n: DiscMark) => projection.toScreen(n.angle, n.radius);

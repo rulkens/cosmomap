@@ -38,7 +38,7 @@ export type TracePanelsProps = {
   readonly drag: ReturnType<typeof createTraceDrag>;
   readonly editing: StructureEditing;
   readonly hidden: boolean;
-  readonly onWidthScroll: (node: number, factor: number) => void;
+  readonly onWidthScroll: (curve: string, node: number, factor: number) => void;
   readonly resetKey: string;
   readonly onTogglePolar: () => void;
   readonly onHover: (id: string | null) => void;

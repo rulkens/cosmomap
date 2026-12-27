@@ -3,6 +3,7 @@ import type { StructureDrawing } from '../../../../@types/galaxy/edit/StructureD
 import type { StructureEditing } from '../../../../@types/galaxy/edit/StructureEditing';
 import type { StructureResult } from '../../../../@types/galaxy/edit/StructureResult';
 import type { StructureRules } from '../../../../@types/galaxy/edit/StructureRules';
+import { CURVE_WIDTH_LIMITS } from '../../../../data/galaxy/curveLimits.constants';
 import { meanWidth } from '../curves/meanWidth';
 import { nearestOnCurve } from '../curves/nearestOnCurve';
 import { newCurveId } from '../curves/newCurveId';
@@ -80,10 +81,15 @@ export function curveCommand(
         command.type === 'scaleWidth' ? command.factor : command.width / meanWidth(curve);
       // Only a factor takes the held point alone; a mean is the whole curve's.
       const only = command.type === 'scaleWidth' ? node : null;
-      const next = nodes.reduce<typeof nodes>(
-        (all, n, i) => (only === null || only === i ? setNodeWidth(all, i, n.width * factor) : all),
-        nodes,
+      const scaled = (i: number) => only === null || only === i;
+      const widths = nodes.filter((_, i) => scaled(i)).map((n) => n.width);
+      const [least, most] = CURVE_WIDTH_LIMITS;
+      // One factor for all, so a limit stops the whole change and the width's profile stays.
+      const limited = Math.min(
+        Math.max(1, most / Math.max(...widths)),
+        Math.max(Math.min(1, least / Math.min(...widths)), factor),
       );
+      const next = nodes.map((n, i) => (scaled(i) ? { ...n, width: n.width * limited } : n));
       const same = next.every((n, i) => n.width === nodes[i]!.width);
       return structureResult(drawing, editing, { arms: same ? arms : reshaped(next) });
     }

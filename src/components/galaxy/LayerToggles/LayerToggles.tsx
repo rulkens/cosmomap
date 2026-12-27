@@ -1,4 +1,3 @@
-/** What is drawn over the picture: one row each, with no box, the switch at the row's end. */
 import { memo, type ComponentType } from 'react';
 import type { IconProps } from '../../../../packages/shared/src/components/Icon/Icon';
 import styles from './LayerToggles.module.css';
@@ -15,6 +14,7 @@ export type LayerTogglesProps = {
   readonly onToggle: (id: string) => void;
 };
 
+/** What is drawn over the picture: one row each, with no box, the switch at the row's end. */
 function LayerToggles({ rows, onToggle }: LayerTogglesProps) {
   return (
     <div className={styles.root}>

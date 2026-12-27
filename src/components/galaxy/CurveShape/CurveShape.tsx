@@ -1,4 +1,3 @@
-/** One curve of the structure: its band, its line, its ends and its number. */
 import { memo, useMemo, type PointerEvent } from 'react';
 import type { DiscProjection } from '../../../@types/galaxy/edit/DiscProjection';
 import type { GalaxyArmCurve } from '../../../@types/galaxy/GalaxyArmCurve';
@@ -19,6 +18,7 @@ export type CurveShapeProps = {
   readonly onPick: (id: string, e: PointerEvent<SVGElement>) => void;
 };
 
+/** One curve of the structure: its band, its line, its ends and its number. */
 function CurveShape(props: CurveShapeProps) {
   const { curve, parent, projection, state } = props;
   const { line, sure, doubt, band } = useMemo(

@@ -20,7 +20,7 @@ export function statusOfEditing(env: StructureEnv): string {
   const held = pickedCurve(drawing, editing);
   if (held) {
     const { kind, nodes } = held.curve;
-    const name = `${kind[0]!.toUpperCase()}${kind.slice(1)}`;
+    const name = kind === 'barLane' ? 'Bar lane' : `${kind[0]!.toUpperCase()}${kind.slice(1)}`;
     return held.node === null
       ? `${name}: drag a point, or click the line to add one`
       : `${name}, point ${held.node + 1} of ${nodes.length}`;

@@ -105,4 +105,10 @@ describe('structure actions', () => {
     );
     expect(rows(inventing)).toContain('g');
   });
+
+  it('offers no spur where there is no room for one', () => {
+    const rules = { ...RULES, spurs: { ...RULES.spurs, one: () => [] } };
+    expect(press(env({ pick: picked('arm-1') }), 'shift+s')).toEqual({ type: 'addSpur' });
+    expect(press(env({ pick: picked('arm-1') }, { rules }), 'shift+s')).toBeNull();
+  });
 });

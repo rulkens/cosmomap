@@ -1,7 +1,5 @@
 import type { ReactNode } from 'react';
-
-// A panel that runs angle across shows each shape again up to two turns to either side.
-const OFFSETS = [-2, -1, 0, 1, 2];
+import { TURN_OFFSETS } from './data/turnOffsets.constants';
 
 export type TurnCopiesProps = {
   readonly wrap: number | null;
@@ -14,7 +12,7 @@ export type TurnCopiesProps = {
  */
 function TurnCopies({ wrap, children }: TurnCopiesProps): ReactNode {
   if (!wrap) return children;
-  return OFFSETS.map((turn) => (
+  return TURN_OFFSETS.map((turn) => (
     <g key={turn} transform={`translate(${turn * wrap} 0)`}>
       {children}
     </g>

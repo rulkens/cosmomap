@@ -29,8 +29,7 @@ export function addArm(
   const taken = [...arms, ...mapCurveIds.map((used) => ({ id: used }))];
   const id = mapCurveIds.includes(copy.id) ? newCurveId(taken, 'arm') : copy.id;
   // Only a curve in `mapCurveIds` has light and dust to borrow.
-  const borrowed = source.look ?? source.id;
-  const look = mapCurveIds.includes(borrowed) ? borrowed : null;
+  const look = mapCurveIds.includes(copy.look!) ? copy.look : null;
   return structureResult(drawing, editing, {
     arms: [...arms, { ...copy, id, look }],
     patch: {

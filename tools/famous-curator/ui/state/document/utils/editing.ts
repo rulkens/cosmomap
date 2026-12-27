@@ -20,6 +20,8 @@ export function editing<P>(
     const name = typeof stroke === 'function' ? stroke(action.payload) : stroke;
     return {
       base,
+      // A stroke keeps what it started from, for a cancel: its first edit drops the redo.
+      before: name !== undefined && name === state.stroke ? state.before : history,
       // An edit outside a stroke is its own undo step: no other shares its name.
       history: pushHistory(history, doc, name ?? `#${revision}`),
       stroke: name ?? null,

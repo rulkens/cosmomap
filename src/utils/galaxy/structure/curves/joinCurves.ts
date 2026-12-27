@@ -1,6 +1,7 @@
 import type { GalaxyArmCurve } from '../../../../@types/galaxy/GalaxyArmCurve';
 import type { GalaxyCurveNode } from '../../../../@types/galaxy/GalaxyCurveNode';
 import { nearestAngle } from '../../../math/nearestAngle';
+import { descendsFrom } from '../edit/descendsFrom';
 import { removeCurve } from './removeCurve';
 
 const gap = (a: GalaxyCurveNode, b: GalaxyCurveNode): number =>
@@ -31,7 +32,10 @@ export function joinCurves(
   if (nodes[0]!.radius > nodes.at(-1)!.radius) nodes = nodes.reverse();
   return removeCurve(
     arms.map((c) => {
-      if (c.id === keep) return { ...c, parent: c.parent === other ? null : c.parent, nodes };
+      // `other`'s spurs move onto `keep`: leaving one of them, it would close a loop.
+      if (c.id === keep) {
+        return { ...c, parent: descendsFrom(arms, keep, other) ? null : c.parent, nodes };
+      }
       return c.parent === other ? { ...c, parent: keep } : c;
     }),
     other,

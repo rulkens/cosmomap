@@ -32,9 +32,8 @@ export function outlineCommand(
     drawing: next === centre ? drawing : { ...drawing, centre: next },
     editing: patchEditing(editing, {
       pick: { type: 'outline', part: centrePartName(next, outline) },
-      tool: 'select',
-      draft: [],
-      draftParent: null,
+      // A bulge asked for while drawing keeps the draft.
+      ...(editing.tool === 'draw' ? {} : { tool: 'select', draft: [], draftParent: null }),
     }),
     recut: null,
   });

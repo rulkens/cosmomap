@@ -1,4 +1,3 @@
-/** The width of the picked curve. */
 import { memo } from 'react';
 import Slider from '../../../../packages/shared/src/components/common/Slider/Slider';
 import styles from './PickedCurve.module.css';
@@ -10,6 +9,7 @@ export type PickedCurveProps = {
   readonly onWidthEnd: () => void;
 };
 
+/** The width of the picked curve. */
 function PickedCurve({ width, onWidth, onWidthEnd }: PickedCurveProps) {
   const off = width === null;
   return (

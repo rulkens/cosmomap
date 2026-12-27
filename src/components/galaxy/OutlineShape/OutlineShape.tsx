@@ -1,7 +1,3 @@
-/**
- * A bulge or bar outline in the disc plane, with a handle at the end of each axis. The picture it
- * lies on supplies `toScreen`.
- */
 import type { PointerEvent } from 'react';
 import type { GalaxyOutline } from '../../../@types/galaxy/GalaxyOutline';
 import { ellipsePoint } from '../../../utils/galaxy/structure/ellipsePoint';
@@ -17,12 +13,13 @@ export type OutlineShapeProps = {
   selected: boolean;
   /** The handles' `data-handle`, with `-a` or `-b` after it. */
   name: string;
-  /** Screen px of each handle's pressable radius, where more than its dot. */
-  reach?: number;
   onGrab: (part: 'a' | 'b', e: PointerEvent<SVGElement>) => void;
-  onPick?: (e: PointerEvent<SVGElement>) => void;
 };
 
+/**
+ * A bulge or bar outline in the disc plane, with a handle at the end of each axis. The picture it
+ * lies on supplies `toScreen`.
+ */
 function OutlineShape({ outline, toScreen, px, ...props }: OutlineShapeProps) {
   let near = 0;
   const points = Array.from({ length: 97 }, (_, i) => {
@@ -44,40 +41,24 @@ function OutlineShape({ outline, toScreen, px, ...props }: OutlineShapeProps) {
         strokeWidth={props.selected ? 3 : 1.8}
         vectorEffect="non-scaling-stroke"
       />
-      {props.onPick && (
-        <path
-          d={path.join('')}
-          fill="none"
-          stroke="transparent"
-          strokeWidth={12}
-          pointerEvents="stroke"
-          vectorEffect="non-scaling-stroke"
-          onPointerDown={props.onPick}
-        />
-      )}
       {handles.map(({ part, at }) => {
         const centre = toScreen(at.angle, at.radius);
         if (!centre) return null;
         const [x, y] = centre;
-        const grab = {
-          'data-handle': `${props.name}-${part}`,
-          cx: x,
-          cy: y,
-          // A host layer may take no pointer events; the handles must say they do.
-          pointerEvents: 'all' as const,
-          onPointerDown: (e: PointerEvent<SVGElement>) => props.onGrab(part, e),
-        };
         return (
-          <g key={part}>
-            <circle
-              {...grab}
-              r={6 * px}
-              fill={props.colour}
-              stroke={props.shade}
-              vectorEffect="non-scaling-stroke"
-            />
-            {props.reach && <circle {...grab} r={props.reach * px} fill="transparent" />}
-          </g>
+          <circle
+            key={part}
+            data-handle={`${props.name}-${part}`}
+            cx={x}
+            cy={y}
+            r={6 * px}
+            fill={props.colour}
+            stroke={props.shade}
+            vectorEffect="non-scaling-stroke"
+            // A host layer may take no pointer events; the handles must say they do.
+            pointerEvents="all"
+            onPointerDown={(e) => props.onGrab(part, e)}
+          />
         );
       })}
     </g>

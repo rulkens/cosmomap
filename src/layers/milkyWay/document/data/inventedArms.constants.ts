@@ -69,10 +69,9 @@ export const INVENTED_ARMS = {
    */
   weaker: { pair: [0.6, 0.95], second: [0.35, 0.95], later: [0.25, 0.7] },
   /**
-   * A grand design's strongest arm over the painter's usual one, drawn per galaxy, set so that the
+   * A grand design's strongest arm over the usual arm's contrast, drawn per galaxy, set so that the
    * rendered disc at .45 to .65 R has four real grand designs' contrast (90th over 10th percentile
-   * round a ring, 0.8 kpc blur: 2.4 mag both). The old light map's is then 1.6 mag to their 2.1
-   * (1.7 to 2.2); at 1 it had 1.2.
+   * round a ring, 0.8 kpc blur: 2.4 mag both; at 1 it had 1.2).
    */
   grandContrast: { least: 1.6, most: 2.4 },
   /**
@@ -82,7 +81,7 @@ export const INVENTED_ARMS = {
   boldTo: { from: 0.55, to: 0.75 },
   /**
    * The other curves' contrast as a multiple of the usual arm, by eye. Traced branches are a
-   * quarter of a main arm's; drawn that faint they vanish under the painter's blur.
+   * quarter of a main arm's; drawn that faint they vanish when the picture is blurred.
    */
   contrast: { multi: 0.95, flocculent: 0.6, branch: 0.5, segment: 0.45, feather: 0.35 },
   /**

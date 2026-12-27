@@ -1,7 +1,3 @@
-/**
- * Arms by their own shapes, the spurs folded below them; pointing at one lights it in the picture,
- * and the other way round. The count is the drawing's.
- */
 import { memo, useEffect, useState } from 'react';
 import type { GalaxyArmCurve } from '../../../@types/galaxy/GalaxyArmCurve';
 import ArmTile from '../ArmTile/ArmTile';
@@ -15,6 +11,10 @@ export type StructureArmListProps = {
   readonly onHover: (id: string | null) => void;
 };
 
+/**
+ * Arms by their own shapes, the spurs folded below them; pointing at one lights it in the picture,
+ * and the other way round. The count is the drawing's.
+ */
 function StructureArmList(props: StructureArmListProps) {
   const { curves, selected } = props;
   const [spursOpen, setSpursOpen] = useState(false);

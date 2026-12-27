@@ -1,4 +1,3 @@
-/** One arm by its own shape; memoised, so a hover renders two tiles and not the list. */
 import { memo, useMemo } from 'react';
 import type { GalaxyArmCurve } from '../../../@types/galaxy/GalaxyArmCurve';
 import { armThumbPath } from '../../../utils/galaxy/structure/draw/armThumbPath';
@@ -15,6 +14,7 @@ export type ArmTileProps = {
   readonly onHover: (id: string | null) => void;
 };
 
+/** One arm by its own shape; memoised, so a hover renders two tiles and not the list. */
 function ArmTile(props: ArmTileProps) {
   const { curve, index } = props;
   const path = useMemo(() => armThumbPath(curve.nodes, 48, 36), [curve]);

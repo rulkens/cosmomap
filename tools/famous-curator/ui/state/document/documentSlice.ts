@@ -12,7 +12,7 @@ import type { TraceState } from '../../../@types/trace/TraceState';
 import { placeDisc } from '../../trace/utils/placeDisc';
 import { galaxyLoaded, subjectCleared } from '../subject/subjectSlice';
 import { docAfter } from './docAfter';
-import { centreOf } from './utils/centreOf';
+import { drawingOfDoc } from './drawingOfDoc';
 import { editing } from './utils/editing';
 import { stepHistory } from './utils/stepHistory';
 import { withDrawnDisc } from './utils/withDrawnDisc';
@@ -20,6 +20,7 @@ import { withDrawnDisc } from './utils/withDrawnDisc';
 export const EMPTY_TRACE_STATE: TraceState = {
   history: startHistory<TraceDoc>({ alignment: { rotationDeg: 0, scale: 1 }, drawnDisc: null }),
   stroke: null,
+  before: null,
   revision: 0,
   base: { traceCurves: [], tracedCentre: [], recipeDisc: null },
 };
@@ -36,19 +37,18 @@ export const documentSlice = createSlice({
     /** The stroke in hand is put back, and was never a step. */
     strokeCancelled: (draft) => {
       const state = original(draft)!;
-      const { history, stroke, revision } = state;
-      const was = history.past.at(-1);
-      if (stroke === null || !was) return;
+      const { stroke, before, revision } = state;
+      if (stroke === null || !before) return;
       return {
         ...state,
-        history: { ...history, past: history.past.slice(0, -1), now: was, step: null },
+        history: { ...before, step: null },
         stroke: null,
         revision: revision + 1,
       };
     },
     /** The finder proposes a bar: it takes the bar's place and leaves the bulge. */
     barReplaced: editing<GalaxyOutline>((doc, bar, base) => {
-      const { bulge } = centreParts(centreOf(doc, base));
+      const { bulge } = centreParts(drawingOfDoc(doc, base).centre);
       return { ...doc, centre: bulge ? [bulge, bar] : [bar] };
     }),
     doneToggled: editing<void>((doc) => ({ ...doc, done: doc.done ? undefined : true })),

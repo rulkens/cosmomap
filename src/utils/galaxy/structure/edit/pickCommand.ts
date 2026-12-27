@@ -33,6 +33,8 @@ export function pickCommand(
     case 'press': {
       const { pick } = command;
       const { tool } = editing;
+      // A tile pressed while drawing lights its curve and keeps the draft.
+      if (tool === 'draw') return keep({ pick });
       const hit = pick?.type === 'curve' ? arms.find((c) => c.id === pick.id) : undefined;
       if ((tool === 'join' || tool === 'parent') && held && hit && hit.id !== held.curve.id) {
         const { id } = held.curve;

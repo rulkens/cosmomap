@@ -1,7 +1,3 @@
-/**
- * The structure over one picture: disc ring, outlines, curves, the picked curve's handles and the
- * draft. The picture brings its own mapping, and its own layers as `under` and `children`.
- */
 import { memo, useMemo, type PointerEvent, type ReactNode } from 'react';
 import type { DiscProjection } from '../../../@types/galaxy/edit/DiscProjection';
 import type { StructureDrawing as Drawing } from '../../../@types/galaxy/edit/StructureDrawing';
@@ -40,6 +36,10 @@ export type StructureDrawingProps = {
 
 const ignore = (): void => {};
 
+/**
+ * The structure over one picture: disc ring, outlines, curves, the picked curve's handles and the
+ * draft. The picture brings its own mapping, and its own layers as `under` and `children`.
+ */
 function StructureDrawing(props: StructureDrawingProps) {
   const { drawing, editing, projection, px, layers } = props;
   const { arms, centre } = drawing;
@@ -113,7 +113,8 @@ function StructureDrawing(props: StructureDrawingProps) {
             onPick={props.onPick}
           />
         ))}
-      {held && (
+      {/* While drawing, a press is a point of the new curve, never a hold on a point. */}
+      {held && editing.tool !== 'draw' && (
         <PointHandles
           curve={held}
           node={picked!.node}

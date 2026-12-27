@@ -3,12 +3,12 @@ import type { StructureEnv } from '../../../../@types/galaxy/edit/StructureEnv';
 import { printedKey } from './printedKey';
 
 const POINTER_ROWS = [
-  ['drag', 'a point; its square sets the width'],
-  ['scroll on point', 'width'],
-  ['click line', 'add a point to the picked curve'],
-  ['⇧ drag line', 'move the whole arm'],
-  ['drag move handle', 'move the whole arm'],
-  ['draw, starting on an arm', 'its spur'],
+  ['drag', 'A point; its square sets the width'],
+  ['scroll on point', 'Width'],
+  ['click line', 'Add a point to the picked curve'],
+  ['⇧ drag line', 'Move the whole arm'],
+  ['drag move handle', 'Move the whole arm'],
+  ['draw, starting on an arm', 'Its spur'],
 ] as const;
 
 /** Every key and pointer gesture with what it does; actions sharing a label share a row. */

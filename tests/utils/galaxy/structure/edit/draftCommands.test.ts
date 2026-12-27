@@ -67,4 +67,12 @@ describe('draft commands', () => {
     editor.run(esc);
     expect(editor.editing).toBe(idle);
   });
+
+  it('keeps the draft when a curve is pressed in the list, or a bulge is asked for', () => {
+    const draft = [{ angle: 0, radius: 0.3 }];
+    const editor = editorOn([arm('arm-1')], {}, { tool: 'draw', draft, draftParent: 'arm-1' });
+    editor.run({ type: 'press', pick: picked('arm-1') }, { type: 'addOrStepOutline' });
+    expect(editor.editing).toMatchObject({ tool: 'draw', draft, draftParent: 'arm-1' });
+    expect(editor.drawing.centre).toHaveLength(1);
+  });
 });

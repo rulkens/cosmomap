@@ -1,6 +1,10 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
 import { createTraceDrag } from '../../../../tools/famous-curator/ui/trace/utils/createTraceDrag';
+import { redone, undone } from '../../../../tools/famous-curator/ui/state/document/documentSlice';
+import { galaxyLoaded } from '../../../../tools/famous-curator/ui/state/subject/subjectSlice';
+import { runStructureCommand } from '../../../../tools/famous-curator/ui/trace/utils/runStructureCommand';
+import type { TraceSubject } from '../../../../tools/famous-curator/@types/trace/TraceSubject';
 import { traceStoreWith } from './traceStoreWith';
 
 const nodes = [0, 0.5, 1].map((angle) => ({
@@ -33,12 +37,20 @@ describe('createTraceDrag', () => {
   it('widens a point by many wheel steps as one undo step', () => {
     const store = traceStoreWith([curve]);
     const drag = createTraceDrag(store);
-    drag.scrollWidth(1, 2);
-    drag.scrollWidth(1, 2);
+    drag.scrollWidth('arm-1', 1, 2);
+    drag.scrollWidth('arm-1', 1, 2);
     drag.endScroll();
     const { history } = store.getState().document;
     expect(history.now.arms![0]!.nodes[1]!.width).toBeCloseTo(0.2);
     expect(history.past).toHaveLength(1);
+  });
+
+  it('widens nothing once another curve is picked', () => {
+    const store = traceStoreWith([curve, { ...curve, id: 'arm-2' }]);
+    const drag = createTraceDrag(store);
+    runStructureCommand(store, { type: 'press', pick: { type: 'curve', id: 'arm-2', node: null } });
+    drag.scrollWidth('arm-1', 1, 2);
+    expect(store.getState().document.history.past).toHaveLength(0);
   });
 
   it('takes hold with the main button only', () => {
@@ -73,5 +85,59 @@ describe('createTraceDrag', () => {
     const { history } = store.getState().document;
     expect(history.now.arms![0]).toBe(curve);
     expect(history.past).toHaveLength(0);
+  });
+
+  const armOf = (store: ReturnType<typeof traceStoreWith>) =>
+    store.getState().document.history.now.arms![0]!;
+
+  it('writes nothing of a held galaxy into the one opened under it', () => {
+    const store = traceStoreWith([curve]);
+    const other = traceStoreWith([{ ...curve, nodes: nodes.slice(0, 2) }]).getState().document;
+    const drag = createTraceDrag(store);
+    drag.grab({ type: 'node', node: 1 });
+    drag.point({ angle: 0.3, radius: 0.5 });
+    store.dispatch(
+      galaxyLoaded({
+        subject: { id: 'm2', photo: { disc: null } } as TraceSubject,
+        width: 100,
+        height: 100,
+        doc: other.history.now,
+        base: other.base,
+      }),
+    );
+    drag.release();
+    expect(store.getState().document.history.now).toBe(other.history.now);
+  });
+
+  it('keeps an edit made while a point is held', () => {
+    const store = traceStoreWith([curve]);
+    const drag = createTraceDrag(store);
+    drag.grab({ type: 'node', node: 1 });
+    runStructureCommand(store, { type: 'scaleWidth', factor: 2 });
+    drag.point({ angle: 0.3, radius: 0.9 });
+    drag.release();
+    expect(armOf(store).nodes[1]!.width).toBeCloseTo(0.1);
+    expect(armOf(store).nodes[1]!.radius).toBe(nodes[1]!.radius);
+  });
+
+  it('a cancelled press on the line puts the pick back too', () => {
+    const store = traceStoreWith([curve]);
+    const drag = createTraceDrag(store);
+    drag.grab({ type: 'node', node: 2 });
+    drag.release();
+    drag.pressLine(0.5, { angle: 0.25, radius: 0.35 }, false);
+    drag.cancel();
+    expect(store.getState().selection.pick).toEqual({ type: 'curve', id: 'arm-1', node: 2 });
+  });
+
+  it('keeps the redo history through a cancelled drag', () => {
+    const store = traceStoreWith([curve]);
+    runStructureCommand(store, { type: 'scaleWidth', factor: 2 });
+    store.dispatch(undone());
+    const drag = createTraceDrag(store);
+    drag.pressLine(0.5, { angle: 0.25, radius: 0.35 }, false);
+    drag.cancel();
+    store.dispatch(redone());
+    expect(armOf(store).nodes[0]!.width).toBeCloseTo(0.1);
   });
 });

@@ -1,4 +1,3 @@
-/** The picked curve's handles: its points, the width at the held one, and the move handle. */
 import { useState, type PointerEvent } from 'react';
 import type { DiscProjection } from '../../../@types/galaxy/edit/DiscProjection';
 import type { StructureGrab } from '../../../@types/galaxy/edit/StructureGrab';
@@ -8,6 +7,11 @@ import { pointerOnSvg } from '../../../utils/galaxy/structure/draw/pointerOnSvg'
 import { widthEnds } from '../../../utils/galaxy/structure/draw/widthEnds';
 import ArmMoveIcon from '../../../../packages/shared/src/components/icons/ArmMoveIcon/ArmMoveIcon';
 import TurnCopies from '../TurnCopies/TurnCopies';
+import {
+  MOVE_HANDLE_GAP_PX,
+  MOVE_HANDLE_RADIUS_PX,
+  WIDTH_SQUARE_CLEARANCE_PX,
+} from './data/pointHandleSizes.constants';
 
 export type PointHandlesProps = {
   readonly curve: GalaxyArmCurve;
@@ -18,18 +22,13 @@ export type PointHandlesProps = {
   readonly onGrab: (grab: StructureGrab, e: PointerEvent<SVGElement>) => void;
 };
 
-// Screen px from a point's centre to a square's: their radii and a gap.
-const CLEARANCE = 13;
-// Screen px from the line to the move handle's centre, and its radius.
-const MOVE_GAP = 26;
-const MOVE_RADIUS = 10;
-
+/** The picked curve's handles: its points, the width at the held one, and the move handle. */
 function PointHandles({ curve, node, projection, px, onGrab }: PointHandlesProps) {
   const held = node !== null && curve.nodes[node] ? node : null;
   // The point under the pointer is what the wheel will widen; its squares only preview that.
   const [over, setOver] = useState<number | null>(null);
   const preview = over !== held && over !== null && curve.nodes[over] ? over : null;
-  const move = moveHandleAt(curve.nodes, projection, MOVE_GAP * px);
+  const move = moveHandleAt(curve.nodes, projection, MOVE_HANDLE_GAP_PX * px);
   const middle = curve.nodes[Math.floor(curve.nodes.length / 2)]!;
   return (
     <TurnCopies wrap={projection.wrap}>
@@ -47,9 +46,9 @@ function PointHandles({ curve, node, projection, px, onGrab }: PointHandlesProps
             let slack = 0;
             // Out from under the point on a band narrower than the handles.
             const reach = Math.hypot(x - cx, y - cy);
-            if (reach < CLEARANCE * px && reach > 0) {
-              x = cx + ((x - cx) * CLEARANCE * px) / reach;
-              y = cy + ((y - cy) * CLEARANCE * px) / reach;
+            if (reach < WIDTH_SQUARE_CLEARANCE_PX * px && reach > 0) {
+              x = cx + ((x - cx) * WIDTH_SQUARE_CLEARANCE_PX * px) / reach;
+              y = cy + ((y - cy) * WIDTH_SQUARE_CLEARANCE_PX * px) / reach;
               const mark = projection.fromScreen(x, y, n);
               if (mark) {
                 slack =
@@ -90,7 +89,11 @@ function PointHandles({ curve, node, projection, px, onGrab }: PointHandlesProps
           }}
         >
           <title>Move the whole arm</title>
-          <circle r={MOVE_RADIUS} fill="var(--structure-point)" stroke="var(--structure-line)" />
+          <circle
+            r={MOVE_HANDLE_RADIUS_PX}
+            fill="var(--structure-point)"
+            stroke="var(--structure-line)"
+          />
           <g transform="translate(-7 -7)">
             <ArmMoveIcon size={14} />
           </g>

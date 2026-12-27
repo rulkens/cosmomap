@@ -1,4 +1,3 @@
-/** The key list behind "?". A native popover, so a click elsewhere closes it. */
 import { useEffect, useId, useRef } from 'react';
 import CompactInfoTip from '../../../../packages/shared/src/components/common/CompactInfoTip/CompactInfoTip';
 import styles from './StructureKeyHelp.module.css';
@@ -8,6 +7,7 @@ export type StructureKeyHelpProps = {
   readonly rows: readonly (readonly [string, string])[];
 };
 
+/** The key list behind "?". A native popover, so a click elsewhere closes it. */
 function StructureKeyHelp({ rows }: StructureKeyHelpProps) {
   const list = useRef<HTMLDivElement>(null);
   const id = useId();

@@ -7,6 +7,15 @@
   gap: var(--space-1);
 }
 
+/* The icon stands clear of the printed key, which `⇧⌘z` and `del` make as wide as the button. */
+.root button:has(kbd) {
+  padding-block-end: var(--space-5);
+}
+
+.root kbd {
+  line-height: 1;
+}
+
 .root hr {
   inline-size: 100%;
   margin: var(--space-2) 0;

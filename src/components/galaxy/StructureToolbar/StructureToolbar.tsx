@@ -1,4 +1,3 @@
-/** The strip of editing tools: every action of the table that has an icon. */
 import { Fragment, memo, type ReactNode } from 'react';
 import ToolButton from '../../../../packages/shared/src/components/common/ToolButton/ToolButton';
 import type { StructureAction } from '../../../@types/galaxy/edit/StructureAction';
@@ -21,6 +20,7 @@ export type StructureToolbarProps = {
   readonly extra?: ReactNode;
 };
 
+/** The strip of editing tools: every action of the table that has an icon. */
 function StructureToolbar({
   env,
   ready,

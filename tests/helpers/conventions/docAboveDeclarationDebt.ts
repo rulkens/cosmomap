@@ -1556,7 +1556,6 @@ export const DOC_ABOVE_DECLARATION_DEBT: ReadonlySet<string> = new Set([
   'src/utils/math/rotZMat3.ts',
   'src/utils/math/rotateByTranspose.ts',
   'src/utils/math/rotateVec3ByTightMat3.ts',
-  'src/utils/math/sdssName.ts',
   'src/utils/math/sphereNdcBounds.ts',
   'src/utils/math/trapezoidEase.ts',
   'src/utils/math/uvSphereMesh.ts',

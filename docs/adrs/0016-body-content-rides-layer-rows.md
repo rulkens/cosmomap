@@ -37,7 +37,7 @@ Layer's body row. Core may not name a body at load.**
   (zero or one Earth row), a required field, or the composition's home (`APP_HOME`).
 - **The contract grew, each step with the owner's yes:** `BodyPosition` gained an `anchor` arm and
   `correction?` / `pair?` on orbits (the ephemeris and star data ride the rows); `LayerBody` gained
-  `shapeModel?`; `LayerCoreDeps` gained `meshBodies`, so the four mesh Layers return their own mesh
+  `shapeModel?` and later `massKg?`; `LayerCoreDeps` gained `meshBodies`, so the four mesh Layers return their own mesh
   asset rows. `ReconcileEffects` and `SagaContext` did not change. On the owner's ruling the clip
   table also moved to the composition first (`src/compositions/appClips.ts`, `ClipId` derived by
   ADR 0013's rule), so `rootSaga` loads with no bodies.

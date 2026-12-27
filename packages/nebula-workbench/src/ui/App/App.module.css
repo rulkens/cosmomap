@@ -13,39 +13,3 @@
   transform: translateX(-50%);
   z-index: 25;
 }
-
-/* The galaxy bench's place for its own compare toggle, left of the panel. */
-.compareToggle {
-  position: absolute;
-  top: 20px;
-  right: calc(var(--panel-width) + 20px);
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 13px;
-  border-radius: 9px;
-  cursor: pointer;
-  font-family: var(--font-family-mono);
-  font-size: var(--font-size-lg);
-  font-weight: 600;
-  background: var(--surface-panel);
-  border: 1px solid var(--border-control);
-  color: var(--color-accent-bright);
-  backdrop-filter: blur(var(--blur-panel));
-  z-index: 25;
-}
-
-.compareToggle:hover {
-  border-color: var(--border-hover);
-}
-
-.compareToggle:focus-visible {
-  outline: 2px solid var(--color-accent-bright);
-  outline-offset: 2px;
-}
-
-.compareToggle[aria-pressed='true'] {
-  background: var(--surface-control-active);
-  border-color: var(--border-hover);
-  color: var(--color-fg);
-}

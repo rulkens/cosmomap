@@ -19,29 +19,3 @@
   transform: translateX(-50%);
   z-index: 25;
 }
-
-.compareToggle {
-  position: absolute;
-  top: 20px;
-  right: 360px;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 13px;
-  border-radius: 9px;
-  cursor: pointer;
-  font-family: var(--font-family-mono);
-  font-size: var(--font-size-lg);
-  font-weight: 600;
-  background: var(--surface-panel);
-  border: 1px solid var(--border-control);
-  color: var(--color-accent-bright);
-  backdrop-filter: blur(var(--blur-panel));
-  z-index: 25;
-}
-
-.compareToggleActive {
-  background: var(--surface-control-active);
-  border-color: var(--border-hover);
-  color: var(--color-fg);
-}

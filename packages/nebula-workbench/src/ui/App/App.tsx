@@ -1,5 +1,7 @@
 import { useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import AutoRotateToggle from '@cosmomap/shared/src/components/AutoRotateToggle/AutoRotateToggle';
+import CompareToggle from '@cosmomap/shared/src/components/CompareToggle/CompareToggle';
+import ControlsRail from '@cosmomap/shared/src/components/ControlsRail/ControlsRail';
 import Hud from '@cosmomap/shared/src/components/Hud/Hud';
 import type { PerfReport } from '@cosmomap/shared/src/@types/engine/PerfReport';
 import { connectEngineBridge } from '../../state/engineBridge';
@@ -10,7 +12,6 @@ import ImageWipeContainer from '../containers/ImageWipeContainer';
 import LookSectionContainer from '../containers/LookSectionContainer';
 import RecipePanelContainer from '../containers/RecipePanelContainer';
 import ViewSectionContainer from '../containers/ViewSectionContainer';
-import ControlsPanel from '../ControlsPanel/ControlsPanel';
 import Viewport from '../Viewport/Viewport';
 import { PANEL_WIDTH_PX } from './data/panelWidthPx.constants';
 import type { NebulaEngineHandle } from '../../../@types/engine/NebulaEngineHandle';
@@ -64,21 +65,20 @@ function App(): ReactNode {
           onToggle={() => dispatch(autoRotateSet(!autoRotate))}
         />
       </div>
-      <button
-        type="button"
-        className={styles.compareToggle}
-        aria-pressed={comparing}
-        onClick={() => dispatch(compareSet(!comparing))}
+      <CompareToggle
+        pressed={comparing}
+        panelWidthPx={PANEL_WIDTH_PX}
+        onToggle={() => dispatch(compareSet(!comparing))}
       >
-        <span aria-hidden>◧</span> {comparing ? 'Hide image' : 'Compare with image'}
-      </button>
+        {comparing ? 'Hide image' : 'Compare with image'}
+      </CompareToggle>
       {comparing && <ImageWipeContainer rect={imageRect} />}
       <RecipePanelContainer />
-      <ControlsPanel widthPx={PANEL_WIDTH_PX}>
+      <ControlsRail widthPx={PANEL_WIDTH_PX}>
         <LookSectionContainer />
         <ViewSectionContainer />
         <CompareSectionContainer />
-      </ControlsPanel>
+      </ControlsRail>
     </div>
   );
 }

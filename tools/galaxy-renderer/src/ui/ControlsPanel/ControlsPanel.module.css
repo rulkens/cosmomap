@@ -1,27 +1,3 @@
-/* Glass chrome matches `src/components/common/Panel` (background, blur
-   strength, edge colour) — see ComparePanel.module.css's `.root` for why
-   this reproduces the look rather than adopting `Panel` itself. */
-.root {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 340px;
-  max-width: 90vw;
-  background: var(--surface-panel);
-  backdrop-filter: blur(var(--blur-panel));
-  border-left: 1px solid var(--border-default);
-  display: flex;
-  flex-direction: column;
-  z-index: 15;
-}
-
-.scroll {
-  flex: 1;
-  overflow-y: auto;
-  padding: 22px 22px 40px;
-}
-
 .randomizeButton {
   composes: blockButton from '../../../../../packages/shared/src/components/common/shared.module.css';
   margin-bottom: 16px;

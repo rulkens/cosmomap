@@ -9,12 +9,12 @@ export function faceOnFrame(size: number, extent: number): PanelFrame {
     width: size,
     height: size,
     wrap: null,
-    toPanel: (angle, radius) => [
+    toScreen: (angle, radius) => [
       half + unit * radius * Math.cos(angle),
       half + unit * radius * Math.sin(angle),
     ],
-    fromPanel: (px, py, near) => ({
-      angle: nearestAngle(Math.atan2(py - half, px - half), near),
+    fromScreen: (px, py, near) => ({
+      angle: nearestAngle(Math.atan2(py - half, px - half), near.angle),
       radius: Math.hypot(px - half, py - half) / unit,
     }),
   };

@@ -15,6 +15,7 @@
 - Shared UI first: a component the galaxy bench or the app already has is moved to `packages/shared` and used, never copied (R10).
 - Moves are their own commits, with no behaviour change.
 - The package imports itself and `packages/shared` freely; anything else only from the boundary test's list.
+- The package passes every convention test, and is a root in each one that lists roots, from its first commit and with no exemption (owner's ruling; list in Task 4).
 - Local only: no `:build` script, no deploy subpath.
 - Read `docs/superpowers/conventions/ui-ux.md` and load `create-component` before any component work.
 
@@ -145,6 +146,12 @@ type NebulaView = 'sun' | 'side' | 'back' | 'close' | { readonly pose: ViewPose 
 - Sliders: `ParamSlider` for exposure, emission scale, extinction scale (0 to 4, step 0.01, double-click resets to the saved value); tone curve and bloom in a "View" section that is not saved.
 - "Save look" is enabled when the look differs from the file, and says `Saved` after. It writes `look.json`; the app picks it up on reload.
 
+**Convention tests** (first commit of the package, before the engine and the UI, so each later file is checked as it lands):
+
+- Add the package as a root or row, with an empty `allowed`, to `componentFilePurity`, `componentFolder`, `componentPropsName`, `concernFolderShape`, `constantFileName`, `constantsFileSuffix`, `filenameMatchesExport`, `noInlineTypes` (`src`, `plugin`, `tests`), `noJsImportSpecifiers`, `oneSymbolPerFile`, `relativeImportsResolve`, `rendererFactoryIsOneCall`, `rendererFileHoldsOnlyFactory`, `rendererNoModuleState`, `renderFolderFunctionKinds`, `storeBoundary` (containers in `src/ui/containers`, root `src/ui/App/App.tsx`) and `typeFilesAreDeclarations`. `docAboveDeclaration` picks packages up by itself.
+- A test whose roots are fixed to `src` gains a root; its rule does not change. If a rule cannot apply to a package, name the test in the reply rather than adding an exemption.
+- Name files by the rules in `.claude/rules/` from the start. The galaxy bench predates some of them: copy its structure, not its exceptions.
+
 - [ ] Boundary test on the pattern of `mcpmWorkbenchBoundary.test.ts`, with an exact list.
 - [ ] `npm run nebula-workbench:probe` opens the page headless and fails on any WebGPU error, as `galaxy-renderer:probe` does.
 - [ ] Commits: `feat(nebula-workbench): the package and its engine`, `feat(nebula-workbench): the look`.
@@ -187,6 +194,7 @@ type NebulaView = 'sun' | 'side' | 'back' | 'close' | { readonly pose: ViewPose 
 - **Deliverables:** `packages/nebula-workbench`, `npm run nebula-workbench`, its dev endpoint, `bake-nebula --draft`, the shared components, a README.
 - **Observable:** `npm run nebula-workbench` opens the Pillars; the look sliders change it live; the wipe shows it against Webb's image; a moved depth point and a bake change the volume.
 - **Observable:** saving changes `look.json` or `recipe.json` and nothing else in the repo.
+- **Observable:** `npx vitest run tests/conventions` passes with the package in every root list above and no exemption for it.
 - **Observable:** the galaxy bench looks as it did.
 - **Deferred:** level 0 streaming in the bench, outline and star-list editing, a second nebula.
 - On completion the nebula spec moves to `specs/completed/` with this plan.

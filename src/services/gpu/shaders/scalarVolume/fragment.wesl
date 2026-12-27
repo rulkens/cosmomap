@@ -10,9 +10,8 @@ import package::lib::fadeUniforms::FadeUniforms;
 import package::lib::volumeRaymarch::localRayFromWorld;
 import package::lib::volumeRaymarch::intersectAabb;
 import package::lib::volumeRaymarch::sphericalEnvelope;
-import package::lib::volumeSample::RegionSpans;
 import package::lib::volumeSample::RegionUniforms;
-import package::lib::volumeSample::regionSpan;
+import package::lib::volumeSample::regionSpans;
 import package::lib::volumeSample::sampleVolume;
 import package::lib::volumeSample::volumeLodOffset;
 import package::scalarVolume::io::VolumeUniforms;
@@ -69,15 +68,8 @@ fn fs_main(in: VsOut) -> @location(0) vec4<f32> {
   let jitter = maskValue * stepLength;
   let mpcPerT = length((uniforms.modelMatrix * vec4<f32>(rayDirLocal, 0.0)).xyz);
   let lodOffset = volumeLodOffset(mpcPerT, uniforms.cam.pxPerRad, uniforms.baseVoxelMpc);
-  var spans = RegionSpans(vec2<f32>(0.0), vec2<f32>(0.0), vec2<f32>(0.0));
-  if (REGION != 0u) {
-    let tGate = uniforms.cam.pxPerRad * region.voxelMpc / mpcPerT;
-    spans.settledSpan = regionSpan(rayOriginLocal, rayDirLocal, region.settledLo, region.settledHi, tGate);
-    if (REGION == 2u) {
-      spans.intoSpan = regionSpan(rayOriginLocal, rayDirLocal, region.intoLo, region.intoHi, tGate);
-      spans.outSpan = regionSpan(rayOriginLocal, rayDirLocal, region.outLo, region.outHi, tGate);
-    }
-  }
+  let tGate = uniforms.cam.pxPerRad * region.voxelMpc / mpcPerT;
+  let spans = regionSpans(region, REGION, rayOriginLocal, rayDirLocal, tGate);
   // Opacity and the envelope stay in native-grid units, so a cropped box looks like the whole grid.
   let nativeStepLength = stepLength * length(uniforms.nativeBoxScale * rayDirLocal);
   let maxLod = f32(textureNumLevels(volume) - 1u);

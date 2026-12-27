@@ -33,6 +33,7 @@ export function nebulaAccumulationPlanner(
               runtime.volume.committed()?.loadedAtMs ?? null,
               live.region,
               live.look,
+              view.drawCamPos,
             );
       return planVolumeAccumulation(
         prev,

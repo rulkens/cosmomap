@@ -1,5 +1,5 @@
-// additiveUpsample/lowPass.wesl — the 4-tap rotated-grid low-pass both upsample fragments read a
-// reduced-resolution offscreen through. Why filter, and why this kernel: fragment.wesl's header.
+// The 4-tap low-pass both upsample fragments read a reduced-resolution offscreen through: the
+// linear sampler makes each tap 2×2 texels, so 4 reads average about 9. Why filter: fragment.wesl.
 
 fn upsampleLowPass(offscreenTex: texture_2d<f32>, offscreenSampler: sampler, uv: vec2<f32>) -> vec4<f32> {
   // 1 / textureDimensions == size of one texel in [0,1] uv space.

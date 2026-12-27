@@ -169,19 +169,27 @@ def _assemble(grid: Grid, out: Path, store: Path, name: str, top: float) -> floa
     for f, mean in coarse.items():
         output.save_level(out, name, f, mean)
     part.replace(output.level_path(out, name, 1))
-    for p in slabs:
-        p.unlink()
     return peak
 
 
-def refine(grid, recipe, solved, linear, warm, out: Path, key: str, device, say) -> dict:
+def drop_other_runs(out: Path, key: str) -> None:
+    """Makes `slabs/` this run's: what another recipe, image or version of the bake left is deleted,
+    its level 0 too, so the space check counts only files this run goes on from."""
     store = out / "slabs"
     state_path = store / "state.json"
-    state = json.loads(state_path.read_text()) if state_path.exists() else {}
-    if state.get("key") != key:
-        shutil.rmtree(store, ignore_errors=True)
-        state = {"key": key, "peaks": {}}
-    store.mkdir(parents=True, exist_ok=True)
+    if state_path.exists() and json.loads(state_path.read_text())["key"] == key:
+        return
+    shutil.rmtree(store, ignore_errors=True)
+    for name in output.CHANNELS:
+        output.level_path(out, name, 1).unlink(missing_ok=True)
+    store.mkdir(parents=True)
+    _atomic_save(state_path, lambda f: f.write_text(json.dumps({"key": key, "peaks": {}})))
+
+
+def refine(grid, recipe, solved, linear, warm, out: Path, device, say) -> dict:
+    store = out / "slabs"
+    state_path = store / "state.json"
+    state = json.loads(state_path.read_text())
     save_state = lambda: _atomic_save(state_path, lambda f: f.write_text(json.dumps(state)))
 
     if "top" not in state:
@@ -197,8 +205,11 @@ def refine(grid, recipe, solved, linear, warm, out: Path, key: str, device, say)
         if name not in state["peaks"]:
             top = state["extTop"] if name == "ext" else state["top"]
             state["peaks"][name] = _assemble(grid, out, store, name, top)
-            save_state()
+            save_state()  # before the slabs go: a rerun would assemble the gap they leave
+            for p in store.glob(f"{name}_*.npy"):
+                p.unlink()
             say(f"assembled {name}")
+    shutil.rmtree(store)  # it only resumes an interrupted run; left behind, it would skip the next
     peaks = [state["peaks"][name] for name in output.CHANNELS]
     return {
         "peaks": peaks,

@@ -7,7 +7,7 @@ import {
   viewOpened,
 } from '../../../../tools/famous-curator/ui/state/list/listSlice';
 import { selectionChanged } from '../../../../tools/famous-curator/ui/state/selection/selectionSlice';
-import { runStructureCommand } from '../../../../tools/famous-curator/ui/trace/utils/runStructureCommand';
+import { structureCommanded } from '../../../../tools/famous-curator/ui/state/structure/structureCommanded';
 import { createTraceStore } from '../../../../tools/famous-curator/ui/store/createTraceStore';
 import { pressKey } from './pressKey';
 import { sessionOf } from './sessionOf';
@@ -103,7 +103,7 @@ describe('trace view sagas', () => {
     ] as const) {
       const store = traceStoreWith([curve('arm-1', 0), curve('arm-2', 0.4)]);
       store.dispatch(selectionChanged({ pick: pickArm(held), tool: 'join' }));
-      runStructureCommand(store, { type: 'press', pick: pickArm(hit) });
+      store.dispatch(structureCommanded({ command: { type: 'press', pick: pickArm(hit) } }));
       expect(store.getState().document.history.now.arms!.map((c) => c.id)).toEqual([held]);
       expect(store.getState().selection).toMatchObject({ pick: pickArm(held), tool: 'select' });
     }
@@ -112,7 +112,7 @@ describe('trace view sagas', () => {
   it('makes the second curve picked the parent of the held one', () => {
     const store = traceStoreWith([curve('arm-1', 0), curve('arm-2', 0.4)]);
     store.dispatch(selectionChanged({ pick: pickArm('arm-2'), tool: 'parent' }));
-    runStructureCommand(store, { type: 'press', pick: pickArm('arm-1') });
+    store.dispatch(structureCommanded({ command: { type: 'press', pick: pickArm('arm-1') } }));
     expect(store.getState().document.history.now.arms![1]!.parent).toBe('arm-1');
     expect(store.getState().selection).toMatchObject({ pick: pickArm('arm-2'), tool: 'select' });
   });
@@ -120,19 +120,21 @@ describe('trace view sagas', () => {
   it('survives undoing the arm a join is waiting on, and still saves', async () => {
     const store = await opened();
     for (const at of [0, 1]) {
-      runStructureCommand(store, { type: 'tool', tool: 'draw' });
+      store.dispatch(structureCommanded({ command: { type: 'tool', tool: 'draw' } }));
       for (const angle of [at, at + 0.4]) {
         const point = { angle, radius: 0.5 };
-        runStructureCommand(store, { type: 'draftPoint', at: point, on: null });
+        store.dispatch(
+          structureCommanded({ command: { type: 'draftPoint', at: point, on: null } }),
+        );
       }
-      runStructureCommand(store, { type: 'finishDraft' });
+      store.dispatch(structureCommanded({ command: { type: 'finishDraft' } }));
     }
     store.dispatch(selectionChanged({ pick: pickArm('arm-2'), tool: 'join' }));
     pressKey(sessionOf(store), 'Undo');
     expect(store.getState().selection).toMatchObject({ pick: null, tool: 'select' });
     // What a stale selection would have asked for.
     store.dispatch(selectionChanged({ pick: pickArm('arm-2'), tool: 'join' }));
-    runStructureCommand(store, { type: 'press', pick: pickArm('arm-1') });
+    store.dispatch(structureCommanded({ command: { type: 'press', pick: pickArm('arm-1') } }));
     store.dispatch(viewClosed());
     expect(writes()).toEqual(['PUT /api/trace/annotation/m1']);
   });

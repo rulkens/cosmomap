@@ -2,7 +2,7 @@ import type { StructureCommand } from '../../../../galaxy-editor/@types/Structur
 import type { StructureRequest } from '../../../../galaxy-editor/@types/StructureRequest';
 import type { StructureAction } from '../../../../galaxy-editor/@types/StructureAction';
 import type { TraceSession } from '../../../@types/trace/TraceSession';
-import { runStructureCommand } from './runStructureCommand';
+import { structureCommanded } from '../../state/structure/structureCommanded';
 import { runStructureRequest } from './runStructureRequest';
 import { structureEnvOf } from './structureEnvOf';
 
@@ -34,6 +34,6 @@ export function runStructureAction(
   const out = action.run(env);
   if (!out) return true;
   if (isRequest(out)) runStructureRequest(session, out);
-  else runStructureCommand(session, out, step);
+  else session.dispatch(structureCommanded({ command: out, step }));
   return true;
 }

@@ -1,4 +1,4 @@
-import { createStructureDrag } from '../../../../../src/utils/galaxy/structure/edit/createStructureDrag';
+import { createStructureDrag } from '../../../../galaxy-editor/edit/createStructureDrag';
 import type { TraceSession } from '../../../@types/trace/TraceSession';
 import { strokeCancelled, strokeEnded } from '../../state/document/documentSlice';
 import { scrollEnded, selectionChanged } from '../../state/selection/selectionSlice';

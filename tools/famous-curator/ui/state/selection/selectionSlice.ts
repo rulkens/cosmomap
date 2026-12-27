@@ -1,5 +1,5 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import type { StructureEditing } from '../../../../../src/@types/galaxy/edit/StructureEditing';
+import type { StructureEditing } from '../../../../galaxy-editor/@types/StructureEditing';
 import { drawingOfDoc } from '../document/drawingOfDoc';
 import { structureApplied } from '../document/documentSlice';
 import { galaxyLoaded, subjectCleared } from '../subject/subjectSlice';

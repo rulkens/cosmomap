@@ -42,6 +42,15 @@ const SCOPES: readonly Scope[] = [
     ],
     allowed: [],
   },
+  // Each host brings its own store: the editor's components take props alone.
+  {
+    name: 'galaxy-editor',
+    roots: ['tools/galaxy-editor'],
+    containers: [],
+    storeModules: ['react-redux'],
+    compositionRoots: [],
+    allowed: [],
+  },
 ];
 
 /** The store modules `file` imports or re-exports; a relative specifier is resolved first. */

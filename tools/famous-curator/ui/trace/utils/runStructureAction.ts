@@ -1,6 +1,6 @@
-import type { StructureCommand } from '../../../../../src/@types/galaxy/edit/StructureCommand';
-import type { StructureRequest } from '../../../../../src/@types/galaxy/edit/StructureRequest';
-import type { StructureAction } from '../../../../../src/@types/galaxy/edit/StructureAction';
+import type { StructureCommand } from '../../../../galaxy-editor/@types/StructureCommand';
+import type { StructureRequest } from '../../../../galaxy-editor/@types/StructureRequest';
+import type { StructureAction } from '../../../../galaxy-editor/@types/StructureAction';
 import type { TraceSession } from '../../../@types/trace/TraceSession';
 import { runStructureCommand } from './runStructureCommand';
 import { runStructureRequest } from './runStructureRequest';

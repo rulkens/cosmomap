@@ -34,9 +34,10 @@ A hand editor for the structure of a galaxy: arms, spurs, filaments, bulge and b
 and, where one exists, its dust map. Start the curator with `npm run curate-famous` and open
 `http://localhost:5200/#trace` ("Trace" above the galaxy list).
 
-The tools sit beside the image with their keys, and `?` lists them all (the editor's action table,
-`src/components/galaxy/StructureToolbar/data/structureActions.constants.ts`, and the view's own keys
-in `ui/trace/data/traceKeyHelp.constant.ts`). The main ones:
+The editor is [`tools/galaxy-editor`](../galaxy-editor/README.md), shared with the galaxy renderer.
+Its tools sit beside the image with their keys, and `?` lists them all (the action table,
+`tools/galaxy-editor/components/StructureToolbar/data/structureActions.constant.ts`, and the view's
+own keys in `ui/trace/data/traceKeyHelp.constant.ts`). The main ones:
 
 - `a` draws an arm, or an arm's spur if begun on its line (`↵` finishes it). `⇧A` adds an arm, `⇧S` a
   spur. Click a line or press `l` to add a point, `del` removes, `s` splits, `o` joins.

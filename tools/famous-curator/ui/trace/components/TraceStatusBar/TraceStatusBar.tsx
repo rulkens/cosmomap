@@ -1,6 +1,6 @@
 import { memo, type ReactNode } from 'react';
 import CheckIcon from '../../../../../../src/components/icons/CheckIcon/CheckIcon';
-import StructureKeyHelp from '../../../../../../src/components/galaxy/StructureKeyHelp/StructureKeyHelp';
+import StructureKeyHelp from '../../../../../galaxy-editor/components/StructureKeyHelp/StructureKeyHelp';
 import ToolButton from '../../../../../../packages/shared/src/components/common/ToolButton/ToolButton';
 import styles from './TraceStatusBar.module.css';
 import Button from '../../../../../../packages/shared/src/components/common/Button/Button';

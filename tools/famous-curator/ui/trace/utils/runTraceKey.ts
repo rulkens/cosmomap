@@ -1,5 +1,5 @@
-import { STRUCTURE_ACTIONS } from '../../../../../src/components/galaxy/StructureToolbar/data/structureActions.constants';
-import { actionForKey } from '../../../../../src/components/galaxy/StructureToolbar/utils/actionForKey';
+import { STRUCTURE_ACTIONS } from '../../../../galaxy-editor/components/StructureToolbar/data/structureActions.constant';
+import { actionForKey } from '../../../../galaxy-editor/components/StructureToolbar/utils/actionForKey';
 import type { TraceSession } from '../../../@types/trace/TraceSession';
 import type { TraceViewSettings } from '../../../@types/trace/TraceViewSettings';
 import { selectDisc } from '../../state/document/selectDisc';

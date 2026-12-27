@@ -1,5 +1,5 @@
 import { useCallback, useMemo, type ReactNode, memo } from 'react';
-import type { DiscMark } from '../../../../../src/@types/galaxy/edit/DiscMark';
+import type { DiscMark } from '../../../../galaxy-editor/@types/DiscMark';
 import type { ProposedShape } from '../../../@types/discFinder/ProposedShape';
 import type { TraceImages } from '../../../@types/trace/TraceImages';
 import { selectCentre } from '../../state/document/selectCentre';

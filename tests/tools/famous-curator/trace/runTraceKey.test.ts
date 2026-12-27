@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
-import { centrePartName } from '../../../../src/utils/galaxy/structure/centrePartName';
-import type { StructureEditing } from '../../../../src/@types/galaxy/edit/StructureEditing';
+import { centrePartName } from '../../../../tools/galaxy-editor/curves/centrePartName';
+import type { StructureEditing } from '../../../../tools/galaxy-editor/@types/StructureEditing';
 import { centreParts } from '../../../../src/utils/galaxy/structure/centreParts';
 import type { GalaxyArmCurve } from '../../../../src/@types/galaxy/GalaxyArmCurve';
 import { selectionChanged } from '../../../../tools/famous-curator/ui/state/selection/selectionSlice';

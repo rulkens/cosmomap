@@ -3,7 +3,7 @@ import { cleanup, fireEvent, renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { selectionChanged } from '../../../../tools/famous-curator/ui/state/selection/selectionSlice';
 import { useTraceKeys } from '../../../../tools/famous-curator/ui/trace/hooks/useTraceKeys';
-import { arm } from '../../../utils/galaxy/structure/edit/editorOn';
+import { arm } from '../../galaxy-editor/edit/editorOn';
 import { sessionOf } from './sessionOf';
 import { traceStoreWith } from './traceStoreWith';
 

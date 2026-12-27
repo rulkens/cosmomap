@@ -1,11 +1,11 @@
 import { useMemo, type ReactNode } from 'react';
 import ChevronLeftIcon from '../../../../../../packages/shared/src/components/icons/ChevronLeftIcon/ChevronLeftIcon';
 import CloseIcon from '../../../../../../src/components/icons/CloseIcon/CloseIcon';
-import StructureDrawing from '../../../../../../src/components/galaxy/StructureDrawing/StructureDrawing';
-import type { StructureDrawing as Drawing } from '../../../../../../src/@types/galaxy/edit/StructureDrawing';
-import type { StructureEditing } from '../../../../../../src/@types/galaxy/edit/StructureEditing';
+import StructureDrawing from '../../../../../galaxy-editor/components/StructureDrawing/StructureDrawing';
+import type { StructureDrawing as Drawing } from '../../../../../galaxy-editor/@types/StructureDrawing';
+import type { StructureEditing } from '../../../../../galaxy-editor/@types/StructureEditing';
 import type { GalaxyArmCurve } from '../../../../../../src/@types/galaxy/GalaxyArmCurve';
-import type { DiscMark } from '../../../../../../src/@types/galaxy/edit/DiscMark';
+import type { DiscMark } from '../../../../../galaxy-editor/@types/DiscMark';
 import type { ProposedShape } from '../../../../@types/discFinder/ProposedShape';
 import type { DiscGeometry } from '../../../../@types/trace/DiscGeometry';
 import type { PanelFrame } from '../../../../@types/trace/PanelFrame';

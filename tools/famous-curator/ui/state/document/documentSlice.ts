@@ -1,5 +1,5 @@
 import { createSlice, original, type Draft, type PayloadAction } from '@reduxjs/toolkit';
-import type { StructureResult } from '../../../../../src/@types/galaxy/edit/StructureResult';
+import type { StructureResult } from '../../../../galaxy-editor/@types/StructureResult';
 import type { GalaxyOutline } from '../../../../../src/@types/galaxy/GalaxyOutline';
 import { centreParts } from '../../../../../src/utils/galaxy/structure/centreParts';
 import { redoHistory } from '../../../../../src/utils/history/redoHistory';

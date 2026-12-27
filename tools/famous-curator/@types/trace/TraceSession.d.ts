@@ -1,5 +1,5 @@
-import type { DiscMark } from '../../../../src/@types/galaxy/edit/DiscMark';
-import type { DiscProjection } from '../../../../src/@types/galaxy/edit/DiscProjection';
+import type { DiscMark } from '../../../galaxy-editor/@types/DiscMark';
+import type { DiscProjection } from '../../../galaxy-editor/@types/DiscProjection';
 import type { TraceDispatch } from './TraceDispatch';
 import type { TraceRootState } from './TraceRootState';
 

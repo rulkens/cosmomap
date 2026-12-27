@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { shallowEqual } from 'react-redux';
-import type { StructureEnv } from '../../../../../src/@types/galaxy/edit/StructureEnv';
+import type { StructureEnv } from '../../../../galaxy-editor/@types/StructureEnv';
 import { selectSettledDoc } from '../../state/document/selectSettledDoc';
 import { drawingOfDoc } from '../../state/document/drawingOfDoc';
 import { useTraceSelector } from '../../store/hooks';

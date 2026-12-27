@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import type { GalaxyDiscFinding } from '../../../../@types/discFinder/GalaxyDiscFinding';
 import { UNTURNED } from '../../../../discFinder/discFinder.constants';
 import { discToPhoto } from '../../../trace/utils/discToPhoto';
-import { ellipsePoint } from '../../../../../../src/utils/galaxy/structure/ellipsePoint';
+import { ellipsePoint } from '../../../../../galaxy-editor/curves/ellipsePoint';
 import { proposedShapes } from '../../utils/proposedShapes';
 import styles from './DiscProposalOverlay.module.css';
 

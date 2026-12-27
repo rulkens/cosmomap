@@ -1,6 +1,6 @@
-import type { StructureCommand } from '../../../../../src/@types/galaxy/edit/StructureCommand';
-import type { StructureSnapshot } from '../../../../../src/@types/galaxy/edit/StructureSnapshot';
-import { applyStructureCommand } from '../../../../../src/utils/galaxy/structure/edit/applyStructureCommand';
+import type { StructureCommand } from '../../../../galaxy-editor/@types/StructureCommand';
+import type { StructureSnapshot } from '../../../../galaxy-editor/@types/StructureSnapshot';
+import { applyStructureCommand } from '../../../../galaxy-editor/edit/applyStructureCommand';
 import type { TraceSession } from '../../../@types/trace/TraceSession';
 import { structureApplied } from '../../state/document/documentSlice';
 import { settingsChanged } from '../../state/view/viewSlice';

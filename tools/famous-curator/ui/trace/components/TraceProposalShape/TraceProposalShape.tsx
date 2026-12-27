@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { ProposedShape } from '../../../../@types/discFinder/ProposedShape';
 import type { PanelFrame } from '../../../../@types/trace/PanelFrame';
-import { ellipsePoint } from '../../../../../../src/utils/galaxy/structure/ellipsePoint';
+import { ellipsePoint } from '../../../../../galaxy-editor/curves/ellipsePoint';
 import styles from './TraceProposalShape.module.css';
 
 export type TraceProposalShapeProps = ProposedShape & {

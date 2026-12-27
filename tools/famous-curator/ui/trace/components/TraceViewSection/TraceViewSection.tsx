@@ -1,6 +1,6 @@
 import { memo, useCallback, type ReactNode } from 'react';
 import Slider from '../../../../../../packages/shared/src/components/common/Slider/Slider';
-import LayerToggles from '../../../../../../src/components/galaxy/LayerToggles/LayerToggles';
+import LayerToggles from '../../../../../galaxy-editor/components/LayerToggles/LayerToggles';
 import type { TraceViewSettings } from '../../../../@types/trace/TraceViewSettings';
 import { DUST_SLIDER_FIELDS } from '../../data/dustSliderFields.constant';
 import styles from './TraceViewSection.module.css';

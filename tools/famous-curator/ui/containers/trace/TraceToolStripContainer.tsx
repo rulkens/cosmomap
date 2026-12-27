@@ -1,6 +1,6 @@
 import { type ReactNode, memo } from 'react';
-import StructureToolbar from '../../../../../src/components/galaxy/StructureToolbar/StructureToolbar';
-import type { StructureAction } from '../../../../../src/@types/galaxy/edit/StructureAction';
+import StructureToolbar from '../../../../galaxy-editor/components/StructureToolbar/StructureToolbar';
+import type { StructureAction } from '../../../../galaxy-editor/@types/StructureAction';
 import { selectDrawing } from '../../state/view/selectDrawing';
 import { useTraceSelector } from '../../store/hooks';
 import { useSettledStructureEnv } from './useSettledStructureEnv';

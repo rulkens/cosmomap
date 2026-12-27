@@ -10,7 +10,7 @@ import { selectDrawing } from '../../state/view/selectDrawing';
 import { useTraceDispatch, useTraceSelector, useTraceStore } from '../../store/hooks';
 import { useTraceKeys } from '../../trace/hooks/useTraceKeys';
 import { runStructureAction } from '../../trace/utils/runStructureAction';
-import type { StructureAction } from '../../../../../src/@types/galaxy/edit/StructureAction';
+import type { StructureAction } from '../../../../galaxy-editor/@types/StructureAction';
 import { skyProjectionOf } from '../../trace/utils/skyProjectionOf';
 import { skyScreenScale } from '../../trace/utils/skyScreenScale';
 import TraceArmListContainer from './TraceArmListContainer';

@@ -1,4 +1,4 @@
-import type { DiscProjection } from '../../../../../src/@types/galaxy/edit/DiscProjection';
+import type { DiscProjection } from '../../../../galaxy-editor/@types/DiscProjection';
 import type { TraceImages } from '../../../@types/trace/TraceImages';
 import type { TraceRootState } from '../../../@types/trace/TraceRootState';
 import { selectDisc } from '../../state/document/selectDisc';

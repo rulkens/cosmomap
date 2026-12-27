@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { useStructureKeys } from '../../../../../src/components/galaxy/StructureToolbar/hooks/useStructureKeys';
+import { useStructureKeys } from '../../../../galaxy-editor/components/StructureToolbar/hooks/useStructureKeys';
 import type { TraceSession } from '../../../@types/trace/TraceSession';
 import { strokeEnded } from '../../state/document/documentSlice';
 import { selectDrawing } from '../../state/view/selectDrawing';

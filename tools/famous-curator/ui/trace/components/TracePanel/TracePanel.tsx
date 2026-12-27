@@ -1,6 +1,6 @@
 import { useMemo, type CSSProperties, type ReactNode } from 'react';
 import type { GalaxyCurveNode } from '../../../../../../src/@types/galaxy/GalaxyCurveNode';
-import type { DiscMark } from '../../../../../../src/@types/galaxy/edit/DiscMark';
+import type { DiscMark } from '../../../../../galaxy-editor/@types/DiscMark';
 import type { PanelFrame } from '../../../../@types/trace/PanelFrame';
 import { usePanelPointer } from '../../hooks/usePanelPointer';
 import { usePanelView } from '../../hooks/usePanelView';

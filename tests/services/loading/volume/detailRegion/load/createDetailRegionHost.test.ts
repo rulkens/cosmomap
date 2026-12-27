@@ -21,6 +21,7 @@ describe('createDetailRegionHost', () => {
   it('a tier switch that changes K rebuilds the region; small ↔ medium keeps it', () => {
     const host = createDetailRegionHost({
       device: {} as GPUDevice,
+      channels: 'r',
       requestRender: () => {},
       rows: [{ id: 'mcpm', binBaseName: 'mcpm' }],
       attachOf: () => () => {},
@@ -43,6 +44,7 @@ describe('createDetailRegionHost', () => {
     const sinks = { mcpm: vi.fn(), 'mcpm-2mrs': vi.fn() };
     const host = createDetailRegionHost({
       device: {} as GPUDevice,
+      channels: 'r',
       requestRender: () => {},
       rows: [
         { id: 'mcpm', binBaseName: 'mcpm' },

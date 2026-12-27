@@ -12,7 +12,7 @@
 
 - One PR from branch `worktree-pillars-of-creation-volume`, serial dispatches in this worktree.
 - Commit with explicit `git add <paths>`. New files follow `.claude/rules/` (one symbol per file, types in `@types/`).
-- `public/data` in this worktree is a symlink into the main checkout. No task writes there.
+- No task writes to `public/data`; the shipped sidecars are Task 4's.
 - Out of scope: the RGBA encoder in `basisuEncodeLevel`, the builders' RGBA path, `baseLevel: 3`, anything named nebula.
 
 ## Review focus
@@ -61,11 +61,11 @@ The `r` rows keep their values and get `bricks: true`. The `rgba` rows, in this 
 
 The BC7 block is mode 6 with everything at zero; basisu decodes it to RGBA 0. An all-zero BC7 block names a reserved mode, and basisu decodes it to noise, so the comment on the row says why the `40` is there. `TEXTURE_BYTES_PER_TEXEL['bc7-rgba-unorm']` is `16 / 16`.
 
-- [ ] Rewrite the `pickVolumePyramidFormat` tests' helper to take channels; the four existing cases run on `'r'`.
-- [ ] Add `RGBA takes BC7 where a single channel takes BC4` (BC pair present: `'rgba'` → `bc7`, `'r'` → `bc4`) and `RGBA without features picks rgba8`.
-- [ ] Add to `createDetailRegion.test.ts`: `a format without bricks builds no region and fetches no index`: a device without features, `channels: 'rgba'`; assert one fetch at most (the sidecar), `frame()` returns `{ draw: null, busy: false }` once settled, no `console.warn`.
-- [ ] Implement. `loadVolumePyramid` passes `'r'` for now; Task 2 makes it an input. Both Layers' hosts pass `channels: 'r'`. `initGpu` asks for the features of both lists. The two builders loop over `VOLUME_PYRAMID_FORMATS.r`.
-- [ ] `npm run typecheck:fast`; run the four test files. Commit `refactor(volume): pyramid formats are listed per channel kind`.
+- [x] Rewrite the `pickVolumePyramidFormat` tests' helper to take channels; the four existing cases run on `'r'`.
+- [x] Add `RGBA takes BC7 where a single channel takes BC4` (BC pair present: `'rgba'` → `bc7`, `'r'` → `bc4`) and `RGBA without features picks rgba8`.
+- [x] Add to `createDetailRegion.test.ts`: `a format without bricks builds no region and fetches no index`: a device without features, `channels: 'rgba'`; assert one fetch at most (the sidecar), `frame()` returns `{ draw: null, busy: false }` once settled, no `console.warn`.
+- [x] Implement. `loadVolumePyramid` passes `'r'` for now; Task 2 makes it an input. Both Layers' hosts pass `channels: 'r'`. `initGpu` asks for the features of both lists. The two builders loop over `VOLUME_PYRAMID_FORMATS.r`.
+- [x] `npm run typecheck:fast`; run the four test files. Commit `refactor(volume): pyramid formats are listed per channel kind`.
 
 ### Task 2: The box apart from the value coding, with a rotation
 
@@ -116,14 +116,14 @@ type DustVolume = PlacedVolume & { readonly codeTop: number };
 - `fetchVolumePyramidSidecar` throws when `rotation` is absent; the message holds the URL and the word `rotation`.
 - The three field rows get `rotation: [0, 0, 0, 1]`. `buildVolumePyramid` writes the row's geometry fields and the coding fields, nothing else, into the JSON.
 
-- [ ] Tests first:
+- [x] Tests first:
   - `volumePyramidGain.test.ts`: move the gain case out of `volumePyramidPlacement.test.ts` with its four values unchanged (1.044, 1.1131, 1.0706, 1.1807).
   - `volumePyramidPlacement.test.ts`, `a rotated box turns about the frame's origin, not its corner`: a unit-Mpc cube of 8³ native voxels of 1 Mpc with `origin: [-4, -4, -104]` (centre 100 along −z) and `rotation: [0, Math.SQRT1_2, 0, Math.SQRT1_2]`, frame `equatorial-cartesian`; `buildCubeModelMatrix(placement)` takes `[0.5, 0.5, 0.5]` to `[-100, 0, 0]` within 1e-4.
   - `fetchVolumePyramidSidecar.test.ts`, `refuses a sidecar without a rotation, naming the file`.
   - `createDustVolumeSlot.test.ts`: delete `commits the pyramid at gain 1`; the other two cases stay.
-- [ ] Implement; add `rotation` to every sidecar literal in the tests listed above.
-- [ ] `loadVolumePyramid.test.ts`: the fetch order case expects the three level files only.
-- [ ] `npm run typecheck:fast`; run the listed tests plus `tests/tools/volumes` and `tests/layers/{interstellarDust,cosmicWebDensity}`. Commit `refactor(volume): a sidecar's box is apart from its values, and carries a rotation`.
+- [x] Implement; add `rotation` to every sidecar literal in the tests listed above.
+- [x] `loadVolumePyramid.test.ts`: the fetch order case expects the three level files only.
+- [x] `npm run typecheck:fast`; run the listed tests plus `tests/tools/volumes` and `tests/layers/{interstellarDust,cosmicWebDensity}`. Commit `refactor(volume): a sidecar's box is apart from its values, and carries a rotation`.
 
 ### Task 3: `sampleVolume` returns the whole texel
 
@@ -133,15 +133,15 @@ type DustVolume = PlacedVolume & { readonly codeTop: number };
 
 **Contract:** `VolumeSample.value: vec4<f32>`. The three reads in `sampleVolume` drop `.r`; both marches read `fieldSample.value.r`. The number of texture reads per step stays one, two in a fading shell. The file header and the "scalar-field read" comment say a read returns the texel, one channel or four.
 
-- [ ] Load the `wesl-shaders` skill's rules before editing.
-- [ ] Implement. No new test: `dustExtinction.parity.test.ts` and the shader link tests cover it.
-- [ ] `npm run typecheck:fast`; run `tests/services/gpu/shaders`. Commit `refactor(volume): a volume read returns the whole texel`.
+- [x] Load the `wesl-shaders` skill's rules before editing.
+- [x] Implement. No new test: `dustExtinction.parity.test.ts` and the shader link tests cover it.
+- [x] `npm run typecheck:fast`; run `tests/services/gpu/shaders`. Commit `refactor(volume): a volume read returns the whole texel`.
 
 ### Task 4: Shipped sidecars and the before/after check (controller and owner)
 
 **Files:** none in the repo.
 
-- [ ] Before Task 1: from this worktree's own dev server, shots at `dust-sun-ophiuchus`, the same pose in the glow view, and one cosmic-web pose with the density on, plus `npm run perf -- --url <server>` at `dust-sun-ophiuchus`, `dust-radcliffe-500pc` and `full-survey`.
+- [x] Before Task 1: from this worktree's own dev server, shots at `dust-sun-ophiuchus`, the same pose in the glow view, and one cosmic-web pose with the density on, plus `npm run perf -- --url <server>` at `dust-sun-ophiuchus`, `dust-radcliffe-500pc` and `full-survey`.
 - [ ] Owner, in the main checkout (the manifest builder refuses linked trees), after Task 2:
 
 ```bash
@@ -149,7 +149,7 @@ node -e 'const fs=require("fs"),d="public/data/volume-pyramid/v2/";for(const f o
 ```
 
   Three sidecars get a new hash; every other file keeps its name. Older branches ignore the extra field.
-- [ ] Repeat the shots and the perf run. Images must match apart from per-frame noise; GPU ms within run-to-run noise. A slower march halts the landing.
+- [x] Repeat the shots and the perf run. Images must match apart from per-frame noise; GPU ms within run-to-run noise. A slower march halts the landing.
 - [ ] Owner syncs R2 (`npm run sync-r2-secure`) **before** the merge, since `main` deploys on merge. The running site ignores the extra field.
 
 ## Definition of Done

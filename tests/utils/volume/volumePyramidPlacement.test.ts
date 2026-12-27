@@ -1,4 +1,6 @@
 import { describe, it, expect } from 'vitest';
+import { vec3 } from 'wgpu-matrix';
+import { buildCubeModelMatrix } from '../../../src/utils/math/buildCubeModelMatrix';
 import type { VolumePyramidSidecar } from '../../../src/@types/data/volume/VolumePyramidSidecar';
 import type { Vec3 } from '../../../packages/shared/src/@types/math/Vec3';
 import { volumePyramidPlacement } from '../../../src/utils/volume/volumePyramidPlacement';
@@ -9,26 +11,14 @@ const MCPM: VolumePyramidSidecar = {
   voxelSize: 0.78131,
   origin: [-517.61536, -485.3478, -83.12184],
   frame: 'equatorial-cartesian',
+  rotation: [0, 0, 0, 1],
   dataBox: { originVox: [40, 40, 40], dims: [672, 1152, 648] },
   levelMax: [134143.296875, 81543.546875, 40429.76953125, 12616.5263671875],
   codeCurve: 'log1p',
   codeTop: 134143.296875,
 };
 
-const MRS: VolumePyramidSidecar = {
-  ...MCPM,
-  levelMax: [11272, 6090, 2702.28, 1187.88],
-  codeTop: 11272,
-};
-
 describe('volumePyramidPlacement', () => {
-  it("gain restores today's per-tier stretch", () => {
-    expect(volumePyramidPlacement(MCPM, 1).gain).toBeCloseTo(1.044, 4);
-    expect(volumePyramidPlacement(MCPM, 2).gain).toBeCloseTo(1.1131, 4);
-    expect(volumePyramidPlacement(MRS, 1).gain).toBeCloseTo(1.0706, 4);
-    expect(volumePyramidPlacement(MRS, 2).gain).toBeCloseTo(1.1807, 4);
-  });
-
   it('placement moves to the box and doubles the voxel per level', () => {
     const base1 = volumePyramidPlacement(MCPM, 1).placement;
     expect(base1.origin[0]).toBeCloseTo(-486.36296, 4);
@@ -65,5 +55,22 @@ describe('volumePyramidPlacement', () => {
     expect(scale[0]).toBeCloseTo(672 / 712, 6);
     expect(scale[1]).toBeCloseTo(1152 / 1200, 6);
     expect(scale[2]).toBeCloseTo(648 / 728, 6);
+  });
+
+  it("a rotated box turns about the frame's origin, not its corner", () => {
+    const { placement } = volumePyramidPlacement(
+      {
+        gridDims: [8, 8, 8],
+        unit: 'Mpc',
+        voxelSize: 1,
+        origin: [-4, -4, -104],
+        frame: 'equatorial-cartesian',
+        rotation: [0, Math.SQRT1_2, 0, Math.SQRT1_2],
+        dataBox: { originVox: [0, 0, 0], dims: [8, 8, 8] },
+      },
+      1,
+    );
+    const centre = vec3.transformMat4([0.5, 0.5, 0.5], buildCubeModelMatrix(placement));
+    [-100, 0, 0].forEach((want, a) => expect(centre[a]).toBeCloseTo(want, 4));
   });
 });

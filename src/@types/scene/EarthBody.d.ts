@@ -22,6 +22,8 @@ export type EarthBody = {
   readonly id: SceneBodyId;
   readonly label: string;
   readonly surface: BodySurface;
+  /** The card's mass row and, for a Sun orbiter, its trail-centre reach. */
+  readonly massKg: number;
   /** Apparent diameter (px) at or above which the body draws resolved; below it, a point or glint. */
   readonly resolvePx: number;
   /** The hue of Earth's dot when too small to see; not `albedo`, which would read as a flat-lit body. */

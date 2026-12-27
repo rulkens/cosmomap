@@ -1,17 +1,13 @@
 /**
- * BodyFacts — the curated fact sheet of a Solar-System body or a mesh body (whale, petunias),
- * shown in BodyDetailCard and compiled into the bundle: a tiny fixed set needs no fetch.
+ * BodyFactSheet — the authored card facts of one body, shown by `BodyDetailCard`.
  *
- * Every field but `massKg` is a pre-formatted display string, so each body states the unit that
- * reads best ("243 Earth days (retrograde)"). Mass is a number because the app calculates with it.
- * An absent field drops its card row. `parent` present ⇒ the body is a moon, and the distance and
- * period rows speak of its planet. `wikiTitle` is explicit because the article mapping is irregular
- * (`Mercury_(planet)` but `Venus`).
+ * Every field is a pre-formatted display string, so each body states the unit that reads best
+ * ("243 Earth days (retrograde)"). An absent field drops its card row. `parent` present ⇒ the
+ * body is a moon, and the distance and period rows speak of its planet. `wikiTitle` is explicit
+ * because the article mapping is irregular (`Mercury_(planet)` but `Venus`).
  */
 
-export type BodyFacts = {
-  /** Mass in kg, a number because it is calculated with (Hill radius); `formatBodyMass` picks the card's unit. */
-  readonly massKg?: number;
+export type BodyFactSheet = {
   /** Surface gravity relative to Earth (g). */
   readonly gravity?: string;
   /** Sidereal rotation, friendly units; 'Tidally locked' for synchronous moons. */

@@ -15,6 +15,8 @@ import { render, screen, act } from '@testing-library/react';
 import { createElement, type ReactNode } from 'react';
 import { Provider } from 'react-redux';
 import BodyDetailCardContainer from '../../../../../src/layers/body/card/ui/BodyDetailCardContainer';
+import SceneBodyDetailCard from '../../../../../src/layers/body/card/ui/SceneBodyDetailCard';
+import CraftDetailCard from '../../../../../src/layers/missions/craft/ui/CraftDetailCard';
 import { createAppStore } from '../../../../../src/store/createAppStore';
 import { engineBodyDistanceReported } from '../../../../../src/state/engine/engineSlice';
 import { SCALE_UNITS } from '../../../../../src/data/scaleUnits';
@@ -116,5 +118,32 @@ describe('BodyDetailCardContainer', () => {
     // 'Distance from Sun' is a different row and must NOT satisfy this guard). With a
     // null pub the live row is dropped, so an exact-match query finds nothing.
     expect(screen.queryByText('Distance')).toBeNull();
+  });
+});
+
+// Each Layer's wrapper looks up its own sheet; the card's optional props would hide a miss.
+describe('the Layers hand the card their own facts', () => {
+  it('gives a planet its sheet', () => {
+    const { store } = createAppStore();
+    render(createElement(SceneBodyDetailCard, { target: jupiter, isPinned: true }), {
+      wrapper: makeWrapper(store),
+    });
+
+    expect(screen.getByText('9.9 hours')).toBeInTheDocument();
+  });
+
+  it('gives a craft its sheet', () => {
+    const { store } = createAppStore();
+    const target = {
+      type: 'craft' as const,
+      id: asSceneBodyId('voyager1'),
+      label: 'Voyager 1',
+      positionMpc: jupiter.positionMpc,
+    };
+    render(createElement(CraftDetailCard, { target, isPinned: true }), {
+      wrapper: makeWrapper(store),
+    });
+
+    expect(screen.getByText('171.7 AU (Sep 2026)')).toBeInTheDocument();
   });
 });

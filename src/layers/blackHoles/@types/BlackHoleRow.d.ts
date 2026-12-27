@@ -22,4 +22,6 @@ export type BlackHoleRow = {
   // albedo to derive one from. Linear RGB.
   readonly glintTint: Readonly<Vec3>;
   readonly glintBaseIntensity: number; // marker brightness outside the lens band
+  readonly wikiTitle: string; // Wikipedia article title, for the card
+  readonly description: string; // the card's blurb
 };

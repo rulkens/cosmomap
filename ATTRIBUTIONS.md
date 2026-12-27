@@ -3075,10 +3075,10 @@ and where they come from".
 
 ### Fact sheets of the solar-system bodies
 
-<!-- attribution: id=seed-planet-facts; keys=planet-facts.seed -->
+<!-- attribution: id=seed-planet-facts -->
 
 - **What:** Mass, gravity, day, year, distance, temperature, moons, tilt and
-  atmosphere of 43 bodies, as display strings, with a paragraph each.
+  atmosphere of 46 bodies, as display strings, with a paragraph each.
 - **By:** Typed by hand by the project; no source is recorded per value.
 - **Licence:** Ours (MIT), for the wording; the numbers are facts.
 - **Use:** Ours (MIT)
@@ -3087,12 +3087,14 @@ and where they come from".
   `docs/DATA.md`.
 - **Upstream:** <https://nssdc.gsfc.nasa.gov/planetary/factsheet/> (the
   comparison, not a recorded source).
-- **Enters CosmoMap:** `data/seeds/planet_facts.seed.json` →
-  `npm run build-planet-facts` → `src/data/bodies/bodyFacts.generated.ts`.
+- **Enters CosmoMap:** `src/layers/body/card/data/bodyFactSheets.constants.ts`,
+  `src/layers/missions/craft/data/craftFactSheets.constants.ts`, the Sgr A\* row of
+  `src/layers/blackHoles/markers/data/blackHoles.ts`, and `massKg` on the body
+  Layer's body records.
 - **Modified:** Not applicable.
 - **Checked:** 2026-10-07: <https://nssdc.gsfc.nasa.gov/planetary/factsheet/>,
   <https://nssdc.gsfc.nasa.gov/planetary/factsheet/planet_table_ratio.html>
-- **Not verified:** the 34 rows of moons, spacecraft and other bodies.
+- **Not verified:** the 37 rows of moons, spacecraft and other bodies.
 
 ### Featured clusters, superclusters, voids and groups
 

@@ -8,6 +8,7 @@ export const UMBRIEL: LayerBody = {
     id: 'umbriel',
     label: 'Umbriel',
     datumRadiusM: 584700,
+    massKg: 1.28e21,
     albedo: [0.21, 0.21, 0.21],
   }),
   position: {

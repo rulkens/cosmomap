@@ -8,6 +8,7 @@ export const EUROPA: LayerBody = {
     id: 'europa',
     label: 'Europa',
     datumRadiusM: 1561000,
+    massKg: 4.8e22,
     albedo: [0.75, 0.75, 0.72],
   }),
   position: {

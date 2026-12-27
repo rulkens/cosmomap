@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatBodyMass } from '../../../src/utils/format/formatBodyMass';
+import { formatBodyMass } from '../../../../../src/layers/body/card/utils/formatBodyMass';
 
 describe('formatBodyMass', () => {
   it('gives a planet in Earth masses to three significant figures', () => {

@@ -10,6 +10,7 @@ export const MERCURY: LayerBody = {
     id: 'mercury',
     label: 'Mercury',
     datumRadiusM: 2440000,
+    massKg: 3.301e23,
     albedo: [0.3, 0.29, 0.27],
     // NASA NSSDC fact sheet.
     geometricAlbedo: 0.142,

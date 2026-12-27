@@ -8,6 +8,7 @@ export const GANYMEDE: LayerBody = {
     id: 'ganymede',
     label: 'Ganymede',
     datumRadiusM: 2634000,
+    massKg: 1.48e23,
     albedo: [0.55, 0.52, 0.48],
   }),
   position: {

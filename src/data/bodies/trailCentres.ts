@@ -1,11 +1,10 @@
 /**
- * trailCentres — the bodies a sampled trail can be drawn around: every heliocentric
- * `ORBITAL_ELEMENTS` row with a mass in `BODY_FACTS`, reaching `TRAIL_REACH_HILL_RADII` Hill radii.
- * Derived, so a new body joins by having a fact-sheet mass.
+ * trailCentres — the bodies a sampled trail can be drawn around: every heliocentric orbit row
+ * whose body has a `massKg`, reaching `TRAIL_REACH_HILL_RADII` Hill radii.
+ * Derived, so a new body joins by having a mass.
  */
 
-import { ORBITAL_ELEMENTS } from './orbitalElements';
-import { BODY_FACTS } from './bodyFacts.generated';
+import { APP_BODY_REGISTRY } from '../../compositions/appBodies';
 import { SCALE_UNITS } from '../scaleUnits';
 import { hillRadiusKm } from '../../utils/orbit/hillRadiusKm';
 import type { TrailCentre } from '../../@types/rendering/sampledTrailRenderer/TrailCentre';
@@ -17,9 +16,13 @@ import type { TrailCentre } from '../../@types/rendering/sampledTrailRenderer/Tr
  */
 const TRAIL_REACH_HILL_RADII = 1.5;
 
-export const TRAIL_CENTRES: readonly TrailCentre[] = ORBITAL_ELEMENTS.flatMap((row) => {
-  const massKg = BODY_FACTS[row.id]?.massKg;
-  if (row.focusId !== 'sun' || massKg === undefined) return [];
-  const semiMajorKm = row.semiMajorMpc / SCALE_UNITS.KM_TO_MPC;
-  return [{ id: row.id, reachKm: TRAIL_REACH_HILL_RADII * hillRadiusKm(semiMajorKm, massKg) }];
-});
+export const TRAIL_CENTRES: readonly TrailCentre[] = APP_BODY_REGISTRY.flatMap(
+  ({ body, position }) => {
+    const massKg = 'massKg' in body ? body.massKg : undefined;
+    if (position.kind !== 'orbit' || massKg === undefined) return [];
+    const { id, focusId, semiMajorMpc } = position.elements;
+    if (focusId !== 'sun') return [];
+    const semiMajorKm = semiMajorMpc / SCALE_UNITS.KM_TO_MPC;
+    return [{ id, reachKm: TRAIL_REACH_HILL_RADII * hillRadiusKm(semiMajorKm, massKg) }];
+  },
+);

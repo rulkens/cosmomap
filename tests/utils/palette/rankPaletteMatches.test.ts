@@ -59,6 +59,14 @@ describe('rankPaletteMatches', () => {
     expect(ids(rows)).toEqual(['foo', 'pgc-7']);
   });
 
+  it('ranks a catalog name match above a primary that matched only in its description', () => {
+    const described = famous({ id: 'ngc-x', names: ['NGC 9999'], description: 'Near Foo.' });
+    expect(ids(rankPaletteMatches([described, alias(['Foo'], 7)], 'foo', NO_SKY))).toEqual([
+      'pgc-7',
+      'ngc-x',
+    ]);
+  });
+
   it('caps catalog rows at 50', () => {
     const many = Array.from({ length: 60 }, (_, i) => alias(['MCGtest'], i));
     expect(rankPaletteMatches(many, 'mcgtest', NO_SKY)).toHaveLength(50);

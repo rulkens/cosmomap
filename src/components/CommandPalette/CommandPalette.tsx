@@ -5,8 +5,8 @@
  * UX:
  *   - Triggered by Cmd+K / Ctrl+K / `/`, routed through `watchKeyboardEventsSaga`
  *     via the `KEYBOARD_SHORTCUTS` map.
- *   - Named objects rank above bulk catalog rows, which are capped at 50 per
- *     query so "MCG" (thousands of rows) doesn't balloon the DOM.
+ *   - Rows rank by match; a named object wins a tie with a bulk catalog row,
+ *     and those are capped at 50 per query so "MCG" doesn't balloon the DOM.
  *   - Arrow keys move the highlight (the grid in every direction on an empty
  *     query, the results list up/down on a typed one); Enter selects; ⌥←/⌥→
  *     switch tabs on an empty query.

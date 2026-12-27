@@ -2,7 +2,7 @@
  * One command-palette row a Layer publishes through `Layer.search`.
  * `id` is the row's FOCUS id — `actionForRow` focuses it verbatim, so it must
  * be what the Layer's own `focusId` row claims and decodes.
- * `primary` rows take `PRIMARY_TIEBREAK` and are uncapped; `catalog` rows share one cap after them.
+ * `primary` rows take `PRIMARY_TIEBREAK` and are uncapped; `catalog` rows share one cap.
  */
 export type LayerSearchEntry = {
   readonly id: string;

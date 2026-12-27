@@ -1,9 +1,9 @@
 /**
  * rankPaletteMatches — the command palette's pure ranking pipeline over a non-empty query.
- * Primary named objects share one score-sorted list, so an exact "earth" outranks a row that only
- * matched it in its description; `catalog` rows are capped and appended. Sky rows: typed
- * coordinates lead, each place match is followed by its own "Sky from" row, and "Sky from here"
- * competes by name only while entry is on offer (spec §4.2).
+ * One score-sorted list, so a name hit outranks a description hit whatever its row's class;
+ * `catalog` rows are capped before they join. Sky rows: typed coordinates lead, each place match
+ * is followed by its own "Sky from" row, and "Sky from here" competes by name only while entry is
+ * on offer (spec §4.2).
  */
 import { scoreNameMatch } from './scoreNameMatch';
 import { APP_EXHIBIT_REGISTRY } from '../../compositions/appExhibits';
@@ -19,7 +19,7 @@ import type { PaletteSkyContext } from '../../@types/palette/PaletteSkyContext';
 /** Generic substrings like `MCG` match thousands of rows; uncapped, the palette would render a stuttering 5,000-row `<ul>`. */
 const MAX_CATALOG_RESULTS = 50;
 
-/** Added to every primary row; catalog rows are listed after them whatever they score. */
+/** Added to every primary row, so it wins an equal match against a `catalog` row. */
 const PRIMARY_TIEBREAK = 5;
 
 /** Typed coordinates are as exact as a query gets: an exact name match's score. */
@@ -95,16 +95,17 @@ export function rankPaletteMatches(
       ? [{ kind: 'sky', spot: 'here', place: null, score: hereRaw + PRIMARY_TIEBREAK }]
       : [];
 
-  // The sort is stable, so earlier arrays stay ahead on a score tie.
-  const primaryScored = [
+  catalogScored.sort((a, b) => b.score - a.score);
+
+  // The sort is stable, so earlier arrays stay ahead on a score tie, and a place keeps its sky
+  // row beside it.
+  return [
     ...coordinatesScored,
     ...primaryLayerScored,
     ...placeScored,
     ...hereScored,
     ...exhibitScored,
     ...tourScored,
+    ...catalogScored.slice(0, MAX_CATALOG_RESULTS),
   ].sort((a, b) => b.score - a.score);
-  catalogScored.sort((a, b) => b.score - a.score);
-
-  return [...primaryScored, ...catalogScored.slice(0, MAX_CATALOG_RESULTS)];
 }

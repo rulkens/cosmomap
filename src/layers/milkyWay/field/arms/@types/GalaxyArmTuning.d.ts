@@ -30,7 +30,7 @@ export type GalaxyArmTuning = {
   readonly contrast: number;
   /**
    * The arm excess's exponential scale length in units of the disc's own —
-   * the single radial law both arm tiers read. At 1
+   * the single radial law both arm tiers read (`armExcessSurfaceShape`). At 1
    * the excess tracks the disc exactly (holds `contrast` constant with
    * radius); above 1 it falls off more slowly and K grows outward. Growth is
    * the observed direction (arm light is gas and young stars, whose discs run

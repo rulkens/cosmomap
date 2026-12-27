@@ -12,7 +12,7 @@
 import { describe, expect, it } from 'vitest';
 import { MILKY_WAY_GALAXY_PARAMS } from '../../../../../../src/data/milkyWay/milkyWayGalaxyParams';
 import { describeGalaxy } from '../../../../../../src/services/engine/galaxyGenerator/shared/describeGalaxy';
-import { DEFAULT_GALAXY_STAR_FORMATION_PARAMS } from '../../../../../../src/layers/milkyWay/field/starFormation/data/defaultGalaxyStarFormationParams.constants';
+import { DEFAULT_GALAXY_STAR_FORMATION_PARAMS } from '../../../../../../src/layers/milkyWay/field/starFormation/data/defaultGalaxyStarFormationParams';
 import { DEFAULT_GALAXY_FIELD_TUNING } from '../../../../../../src/layers/milkyWay/field/mixture/utils/galaxyFieldMixture';
 import { buildGalaxyIsmMapFluidEvents } from '../../../../../../src/layers/milkyWay/field/ismMap/utils/buildGalaxyIsmMapFluidEvents';
 import { ISM_MAP_RINGS } from '../../../../../../src/layers/milkyWay/field/ismMap/data/ismMapRings';

@@ -139,29 +139,9 @@ const GALAXY = {
   },
 };
 
-const SPIRAL_RECIPE = {
-  armCount: 0,
-  armWinding: 0,
-  armFalloff: 0,
-  armEdgeVar: 0,
-  armClump: 0,
-  armWave: 0,
-  armStart: 0,
-  armAges: [0],
-  asymSeed: 0,
-  clumpSeed: 0,
-  waveSeed: 0,
-};
-
-const armsRecipe: ValueCheck = (value, path) => {
-  check(value, { kind: oneOf('curves', 'spiral') }, path);
-  if ((value as { kind: string }).kind === 'spiral') check(value, SPIRAL_RECIPE, path);
-};
-
 const LOOK = {
   ...DEFAULT_GALAXY_LOOK,
   model: oneOf('map', 'field', 'sprites'),
-  recipe: { ...DEFAULT_GALAXY_LOOK.recipe, arms: armsRecipe },
 };
 
 const VIEW = {

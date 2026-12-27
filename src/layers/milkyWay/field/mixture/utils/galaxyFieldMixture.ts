@@ -17,7 +17,7 @@ import { deriveArmSpurCloudCount } from '../../armClouds/utils/deriveArmSpurClou
 import { DEFAULT_GALAXY_DUST_PARAMS } from '../../dust/data/defaultGalaxyDustParams';
 import { DEFAULT_GALAXY_ISM_MAP_FLUID_PARAMS } from '../../ismMap/data/defaultGalaxyIsmMapFluidParams';
 import { DEFAULT_GALAXY_ISM_MAP_PARAMS } from '../../ismMap/data/defaultGalaxyIsmMapParams';
-import { DEFAULT_GALAXY_STAR_FORMATION_PARAMS } from '../../starFormation/data/defaultGalaxyStarFormationParams.constants';
+import { DEFAULT_GALAXY_STAR_FORMATION_PARAMS } from '../../starFormation/data/defaultGalaxyStarFormationParams';
 import { DISC_SIGMA_RATIOS, DISC_SURFACE_WEIGHTS } from '../data/discSurfaceFit';
 import { sampleArmRidgeNodes } from '../../arms/utils/sampleArmRidgeNodes';
 import { cross3 } from '../../../../../../packages/shared/src/utils/math/cross3';
@@ -537,7 +537,7 @@ function deriveArmBlobCount(
   for (let i = 0; i < n; i++) {
     const logR = logStart + duSample * i;
     points.push(armRidgeCurvePoint(logR, geometry, arm));
-    radii.push(geometry.structureSource.pattern.armStartRadius * Math.exp(logR));
+    radii.push(geometry.armStartRadius * Math.exp(logR));
   }
 
   let duMax = Infinity;
@@ -633,10 +633,8 @@ function pushArmRidges(
   cloudShare: number,
   spurShare: number,
 ): number {
-  if (!tuning.arms.enabled || geometry.structureSource.pattern.numArms <= 0 || discFlux <= 0)
-    return 0;
-  const { diskHeight, outerRadius } = geometry;
-  const { armStartRadius } = geometry.structureSource.pattern;
+  if (!tuning.arms.enabled || geometry.numArms <= 0 || discFlux <= 0) return 0;
+  const { armStartRadius, diskHeight, outerRadius } = geometry;
   const sharpness = Math.max(1, tuning.arms.blobSharpness);
   const hLight = discLightScaleLength(geometry);
   const K = tuning.arms.contrast;
@@ -652,13 +650,12 @@ function pushArmRidges(
   // across them — makes cap overflow structurally impossible rather than a
   // silent packFieldUniforms clamp.
   const perArmBudget = Math.floor(
-    (GALAXY_FIELD_MAX_COMPONENTS - out.length - reservedComponents) /
-      geometry.structureSource.pattern.numArms,
+    (GALAXY_FIELD_MAX_COMPONENTS - out.length - reservedComponents) / geometry.numArms,
   );
 
   let armExcessFlux = 0;
 
-  for (const arm of geometry.structureSource.pattern.arms) {
+  for (const arm of geometry.arms) {
     const logStart = arm.spanStartLogR;
     const rStart = armStartRadius * Math.exp(logStart);
     const rEnd = arm.fadeRadius;
@@ -697,7 +694,7 @@ function pushArmRidges(
       // lambda_i(R) is then the Gaussian tube's cross-section integral of that
       // excess — sqrt(2*pi)*sigmaAcross is a 1D Gaussian's own integral.
       const sigmaDisc =
-        discSurfaceBrightness(geometry.structureSource.pattern.armFullRadius, discFlux, hLight) *
+        discSurfaceBrightness(geometry.armFullRadius, discFlux, hLight) *
         armExcessSurfaceShape(radius, geometry, hLight, tuning.arms.excessScaleRatio);
       const lambda = (Ki - 1) * sigmaDisc * TAU_ROOT * sigmaAcross;
       const blobFlux = lambda * spacing * (mod / modMean);
@@ -892,7 +889,7 @@ export function buildGalaxyFieldMixture(
   const cloudShare = armCloudCount > 0 ? clampedArmCloudShare(tuning) : 0;
 
   // Spur ROOTS are geometry, not flux — derived once here regardless of the
-  // spur pill, the same way `geometry.structureSource.pattern.arms` itself is built whether or not
+  // spur pill, the same way `geometry.arms` itself is built whether or not
   // any tier ends up rendering them. `spurCloudCount` gates on the pill; the
   // roots array staying non-empty when the pill is off costs nothing (no
   // component reserved, no flux spent).

@@ -14,11 +14,11 @@ describe('applyGalaxyParams', () => {
     expect(written.look).toBe(look);
   });
 
-  it('writes an arm knob into a spiral recipe and leaves the galaxy alone', () => {
+  it('writes an arm knob into the recipe and leaves the galaxy alone', () => {
     const patch = { shared: { ...held.shared, armWinding: 0.2 } };
     const written = applyGalaxyParams(galaxy, look, patch);
     expect(written.galaxy).toBe(galaxy);
-    expect(written.look.recipe.arms).toMatchObject({ kind: 'spiral', armWinding: 0.2 });
+    expect(written.look.recipe.arms).toMatchObject({ armWinding: 0.2 });
   });
 
   it('reads back the sizes it was given', () => {

@@ -23,25 +23,17 @@ export function spurFootprintIntegral(
   tuning: GalaxyFieldTuning,
 ): number {
   const logStart = spur.spanStartLogR;
-  const logEnd = Math.log(spur.fadeRadius / geometry.structureSource.pattern.armStartRadius);
+  const logEnd = Math.log(spur.fadeRadius / geometry.armStartRadius);
   if (logEnd <= logStart) return 0;
   const duSample = (logEnd - logStart) / (SPUR_COVERAGE_SAMPLES - 1);
   let prevPoint = armRidgeCurvePoint(logStart, geometry, spur);
   let prevIntegrand =
-    armFadeEnvelope(
-      geometry.structureSource.pattern.armStartRadius * Math.exp(logStart),
-      geometry,
-      spur,
-    ) /
-    armCrossSigma(
-      geometry.structureSource.pattern.armStartRadius * Math.exp(logStart),
-      geometry,
-      tuning,
-    );
+    armFadeEnvelope(geometry.armStartRadius * Math.exp(logStart), geometry, spur) /
+    armCrossSigma(geometry.armStartRadius * Math.exp(logStart), geometry, tuning);
   let integral = 0;
   for (let i = 1; i < SPUR_COVERAGE_SAMPLES; i++) {
     const logR = logStart + duSample * i;
-    const radius = geometry.structureSource.pattern.armStartRadius * Math.exp(logR);
+    const radius = geometry.armStartRadius * Math.exp(logR);
     const point = armRidgeCurvePoint(logR, geometry, spur);
     const integrand =
       armFadeEnvelope(radius, geometry, spur) / armCrossSigma(radius, geometry, tuning);

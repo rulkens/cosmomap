@@ -4,5 +4,4 @@ export type LinkRule =
   | 'number'
   | 'boolean'
   | 'numbers'
-  | 'list'
   | { readonly oneOf: readonly unknown[] };

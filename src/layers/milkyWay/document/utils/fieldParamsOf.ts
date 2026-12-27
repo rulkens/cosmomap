@@ -1,4 +1,3 @@
-import { indexedCurves } from '../../../../utils/galaxy/structure/curves/indexedCurves';
 import type { GalaxyLegacyParams } from '../../../../@types/galaxy/GalaxyLegacyParams';
 import type { GalaxyParams } from '../../../../@types/galaxy/GalaxyParams';
 import { radToDeg } from '../../../../utils/math/radToDeg';
@@ -18,17 +17,10 @@ export function fieldParamsOf(
   legacy: Required<GalaxyLegacyParams>,
 ): GalaxyParams {
   const { radiusKpc, disc, bulge, bar } = galaxy;
-  let arms;
-  if (recipe.arms.kind === 'curves') {
-    arms = { tracedCurves: indexedCurves(galaxy.arms) };
-  } else {
-    const { kind: _, ...knobs } = recipe.arms;
-    arms = knobs;
-  }
   return {
     type: galaxy.hubbleType,
     shared: {
-      ...arms,
+      ...recipe.arms,
       seed: galaxy.seed,
       radius: shapeParamOf('radiusKpc', radiusKpc, radiusKpc),
       diskThickness: shapeParamOf('disc.height', disc.height * radiusKpc, radiusKpc),

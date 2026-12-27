@@ -15,7 +15,7 @@ export function armRidgeCurvePoint(
   geometry: GalaxyDescription,
   arm: GalaxyFieldArmRecord,
 ): Vec3 {
-  const radius = geometry.structureSource.pattern.armStartRadius * Math.exp(logR);
+  const radius = geometry.armStartRadius * Math.exp(logR);
   const angle = armRidgeAngle(logR, geometry, arm);
   return [radius * Math.cos(angle), warpHeight(radius, angle, geometry), radius * Math.sin(angle)];
 }

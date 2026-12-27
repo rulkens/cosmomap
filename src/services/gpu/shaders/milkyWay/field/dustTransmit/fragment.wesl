@@ -9,7 +9,19 @@ import package::lib::fullscreenTri::FullscreenOut;
 import package::milkyWay::field::dustTransmit::io::DustTransmitLayers;
 import package::milkyWay::field::io::uniforms;
 import package::milkyWay::field::io::dustMapTex;
-import package::milkyWay::field::layerTransmit::evenTransmit;
+
+// sliceTransmitRatio — (1 - exp(-opticalDepth)) / opticalDepth per channel,
+// the exact closed form for emission spread uniformly through a homogeneous
+// slab, relative to the slab's near face. opticalDepth -> 0 is a removable
+// singularity (limit 1), but the literal expression is 0/0, so this is guarded per
+// channel with select() — red/green/blue can straddle the threshold
+// independently. 'safe' only feeds the branch select() discards.
+fn sliceTransmitRatio(opticalDepth: vec3<f32>) -> vec3<f32> {
+  let thin = vec3<f32>(1e-4);
+  let safe = max(opticalDepth, thin);
+  let ratio = (vec3<f32>(1.0) - exp(-safe)) / safe;
+  return select(ratio, vec3<f32>(1.0), opticalDepth < thin);
+}
 
 @fragment
 fn fs(input: FullscreenOut) -> DustTransmitLayers {
@@ -25,10 +37,10 @@ fn fs(input: FullscreenOut) -> DustTransmitLayers {
 
   // exp(-frontDepth_k), the transmittance of everything in front of the
   // slice, times the in-slice term.
-  let sliceAtten0 = evenTransmit(tau.x * extinctionRgb);
-  let sliceAtten1 = exp(-frontDepth1) * evenTransmit(tau.y * extinctionRgb);
-  let sliceAtten2 = exp(-frontDepth2) * evenTransmit(tau.z * extinctionRgb);
-  let sliceAtten3 = exp(-frontDepth3) * evenTransmit(tau.w * extinctionRgb);
+  let sliceAtten0 = sliceTransmitRatio(tau.x * extinctionRgb);
+  let sliceAtten1 = exp(-frontDepth1) * sliceTransmitRatio(tau.y * extinctionRgb);
+  let sliceAtten2 = exp(-frontDepth2) * sliceTransmitRatio(tau.z * extinctionRgb);
+  let sliceAtten3 = exp(-frontDepth3) * sliceTransmitRatio(tau.w * extinctionRgb);
 
   var out: DustTransmitLayers;
   out.layer0 = vec4<f32>(sliceAtten0, sliceAtten1.r);

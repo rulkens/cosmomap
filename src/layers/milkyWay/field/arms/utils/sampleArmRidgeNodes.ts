@@ -1,3 +1,12 @@
+/**
+ * sampleArmRidgeNodes — the arm-ridge walk shared by `pushArmRidges`
+ * (galaxyFieldMixture.ts) and the young-star chain producer (see
+ * docs/superpowers/specs/2026-08-09-young-stars-field-design.md §3):
+ * uniform log-radius steps along `armRidgeCurvePoint`, each node's arc
+ * spacing to its neighbour (forward difference, backward at the open
+ * end — an arm isn't periodic like a ring) and its fade*clump*survival
+ * modulation, left un-normalized so each consumer picks its own law.
+ */
 import { armRidgeFrameAt } from './armRidgeFrameAt';
 import { distance3 } from '../../../../../utils/math/distance3';
 import type { GalaxyArmRidgeNode } from '../@types/GalaxyArmRidgeNode';
@@ -9,34 +18,25 @@ import { armRidgeCurvePoint } from './armRidgeCurvePoint';
 
 /** armStarSample's along-arm low-frequency modulation; 1 (no modulation) when clumpAmount is 0. */
 function armClumpMod(logR: number, geometry: GalaxyDescription, arm: GalaxyFieldArmRecord): number {
-  if (geometry.structureSource.pattern.clumpAmount <= 0) return 1;
+  if (geometry.clumpAmount <= 0) return 1;
   const noise =
     Math.sin(logR * arm.clumpF1 + arm.clumpP1) * 0.6 +
     Math.sin(logR * arm.clumpF2 + arm.clumpP2) * 0.4;
-  return 1 - geometry.structureSource.pattern.clumpAmount * (0.5 - 0.5 * noise);
+  return 1 - geometry.clumpAmount * (0.5 - 0.5 * noise);
 }
 
 /** armStarSample's gap-survival fraction for non-HII stars — the smooth stand-in for the WGSL gate's coin flip. */
 function armSurvival(clumpMod: number, geometry: GalaxyDescription): number {
-  return geometry.structureSource.pattern.clumpAmount > 0 ? Math.min(1, 0.4 + 0.6 * clumpMod) : 1;
+  return geometry.clumpAmount > 0 ? Math.min(1, 0.4 + 0.6 * clumpMod) : 1;
 }
 
-/**
- * sampleArmRidgeNodes — the arm-ridge walk shared by `pushArmRidges`
- * (galaxyFieldMixture.ts) and the young-star chain producer (see
- * docs/superpowers/specs/2026-08-09-young-stars-field-design.md §3):
- * uniform log-radius steps along `armRidgeCurvePoint`, each node's arc
- * spacing to its neighbour (forward difference, backward at the open
- * end — an arm isn't periodic like a ring) and its fade*clump*survival
- * modulation, left un-normalized so each consumer picks its own law.
- */
 export function sampleArmRidgeNodes(
   count: number,
   geometry: GalaxyDescription,
   arm: GalaxyFieldArmRecord,
 ): readonly GalaxyArmRidgeNode[] {
   const logStart = arm.spanStartLogR;
-  const logEnd = Math.log(arm.fadeRadius / geometry.structureSource.pattern.armStartRadius);
+  const logEnd = Math.log(arm.fadeRadius / geometry.armStartRadius);
   if (count < 2 || logEnd <= logStart) return [];
 
   // Centres first, uniform steps in log-radius — spacing/frame/mod below
@@ -47,7 +47,7 @@ export function sampleArmRidgeNodes(
   for (let k = 0; k < count; k++) {
     const logR = logStart + ((logEnd - logStart) * k) / (count - 1);
     logRs.push(logR);
-    radii.push(geometry.structureSource.pattern.armStartRadius * Math.exp(logR));
+    radii.push(geometry.armStartRadius * Math.exp(logR));
     centers.push(armRidgeCurvePoint(logR, geometry, arm));
   }
 

@@ -1384,7 +1384,7 @@ paying a fee."
 - **Attribution:** "Unless otherwise stated, images should be credited to the
   Sloan Digital Sky Survey."
 - **Upstream:** `https://skyserver.sdss.org/dr18/SkyServerWS/ImgCutout/getjpeg`
-- **Enters CosmoMap:** `src/utils/math/sdssThumbnailUrl.ts` →
+- **Enters CosmoMap:** `src/layers/galaxyCatalog/records/externalLinks/utils/sdssThumbnailUrl.ts` →
   `src/utils/network/fetchGalaxyBitmap.ts`, in the visitor's browser; nothing
   is stored by CosmoMap.
 - **Modified:** Drawn on a disc with a faded edge.
@@ -1422,7 +1422,7 @@ paying a fee."
   > The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. All data are subject to the copyright given in the copyright summary. Copyright information specific to individual plates is provided in the downloaded FITS headers. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory.
 
 - **Upstream:** `https://alasky.cds.unistra.fr/hips-image-services/hips2fits`
-- **Enters CosmoMap:** `src/utils/math/dssThumbnailUrl.ts` →
+- **Enters CosmoMap:** `src/layers/galaxyCatalog/records/externalLinks/utils/dssThumbnailUrl.ts` →
   `src/utils/network/fetchGalaxyBitmap.ts`, in the visitor's browser; and
   `tools/capture/captureStructureCutouts.ts`, which writes those shots to
   `public/images/structures/` that ship with the app.
@@ -3344,7 +3344,7 @@ and where they come from".
 - **Use:** Reference only
 - **Attribution:** None for a link.
 - **Upstream:** <https://ned.ipac.caltech.edu/>
-- **Enters CosmoMap:** `src/utils/math/nedByNameUrl.ts`, `nedNearPositionUrl.ts`.
+- **Enters CosmoMap:** `src/layers/galaxyCatalog/records/externalLinks/utils/nedByNameUrl.ts`, `nedNearPositionUrl.ts`.
 - **Modified:** Not applicable.
 - **Checked:** 2026-10-07: no page opened.
 - **Not verified:** NED's terms and the acknowledgement it asks for.

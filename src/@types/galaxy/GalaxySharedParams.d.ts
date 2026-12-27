@@ -1,5 +1,3 @@
-import type { GalaxyCurve } from './GalaxyCurve';
-
 /**
  * GalaxySharedParams — the knobs `describeGalaxy` reads to build a
  * `GalaxyDescription`, so both v1 (sprites) and v2 (analytic field) see the
@@ -8,11 +6,6 @@ import type { GalaxyCurve } from './GalaxyCurve';
  */
 
 export type GalaxySharedParams = {
-  /**
-   * Curves traced from an image. Set, they ARE the galaxy's structure: the
-   * spiral knobs below draw no arms, and v1's sprites spend no stars on arms.
-   */
-  readonly tracedCurves?: readonly GalaxyCurve[];
   readonly radius?: number;
   readonly bulgeSize?: number;
   readonly bulgeFalloff?: number;
@@ -31,7 +24,7 @@ export type GalaxySharedParams = {
   readonly armClump?: number;
   readonly armWave?: number;
   /**
-   * Multiplier on `GalaxySpiralPattern.armStartRadius`
+   * Multiplier on `GalaxyDescription.armStartRadius`
    * (`describeGalaxy.ts`'s `Math.max(category === 'barred' ? bar.barLength *
    * 0.9 : bulgeRadius * 0.55, bulgeRadius * 0.4)`, itself off
    * `bulgeRadius = outerRadius * 0.34 * bulgeSize`) — the only knob that

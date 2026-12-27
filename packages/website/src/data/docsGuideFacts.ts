@@ -793,7 +793,7 @@ export const DOCS_GUIDE_FACTS: readonly Fact[] = [
     id: 'card-galaxy-era',
     about: 'app',
     text: 'The line about Earth turns the light-travel time into one of twelve phrases, from “essentially now (modern era)” to “near the dawn of the universe”. The steps are wide: any time from 66 to 250 million years reads “before the dinosaurs went extinct”.',
-    source: `${REPO_BLOB}/src/utils/math/earthEraForLookback.ts`,
+    source: `${REPO_BLOB}/src/layers/galaxyCatalog/records/utils/earthEraForLookback.ts`,
     sourceLabel: `the Earth-era phrases, ${IN_REPO}`,
     checked: CHECKED,
   },

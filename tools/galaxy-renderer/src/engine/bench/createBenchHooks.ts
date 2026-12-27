@@ -123,10 +123,9 @@ export function createBenchHooks(deps: {
       },
       armPoint(radius) {
         const geometry = deps.geometry();
-        const pattern = geometry?.structureSource.pattern;
-        const arm = pattern?.arms[0];
-        if (!geometry || !pattern || !arm) return [radius, 0, 0];
-        return armRidgeCurvePoint(Math.log(radius / pattern.armStartRadius), geometry, arm);
+        const arm = geometry?.arms[0];
+        if (!geometry || !arm) return [radius, 0, 0];
+        return armRidgeCurvePoint(Math.log(radius / geometry.armStartRadius), geometry, arm);
       },
     },
   };

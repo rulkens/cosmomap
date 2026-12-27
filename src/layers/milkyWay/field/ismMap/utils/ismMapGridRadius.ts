@@ -11,16 +11,15 @@ const ISM_MAP_MIN_SPAN_RATIO = 2;
  * The radius bounds one generated galaxy's log-radial grid spans. The outer
  * edge covers the outermost arm's `fadeRadius`, not `outerRadius`: dust is
  * ISM-map-seeded only where this grid has data, so stopping at
- * `outerRadius` leaves a hard edge mid-arm. Rings are log-spaced over a fixed
- * `ISM_MAP_RINGS`, so widening rMax spends radial resolution on the
+ * `outerRadius` leaves a hard edge mid-arm. Rings are log-spaced over a
+ * fixed `ISM_MAP_RINGS`, so widening rMax spends radial resolution on the
  * newly-covered outer arm — raise `ISM_MAP_RINGS` if inner detail suffers.
  */
 export function ismMapGridRadius(geometry: GalaxyDescription): GalaxyIsmMapGridRadius {
-  const { pattern } = geometry.structureSource;
-  const rMin = Math.max(pattern.armStartRadius * ISM_MAP_INNER_MARGIN_FRAC, 1e-3);
+  const rMin = Math.max(geometry.armStartRadius * ISM_MAP_INNER_MARGIN_FRAC, 1e-3);
   const outerArmRadius =
-    pattern.numArms > 0 && pattern.arms.length > 0
-      ? Math.max(0, ...pattern.arms.map((arm) => arm.fadeRadius))
+    geometry.numArms > 0 && geometry.arms.length > 0
+      ? Math.max(...geometry.arms.map((arm) => arm.fadeRadius))
       : geometry.outerRadius;
   const rMax = Math.max(outerArmRadius, rMin * ISM_MAP_MIN_SPAN_RATIO);
   return { rMin, rMax };

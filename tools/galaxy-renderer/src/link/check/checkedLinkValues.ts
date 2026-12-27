@@ -31,8 +31,8 @@ export function checkedLinkValues(
     } else if (rule === 'boolean') {
       if (typeof value === 'boolean') values[name] = value;
       else refused.push(path);
-    } else if (rule === 'list' || rule === 'numbers') {
-      if (Array.isArray(value) && (rule === 'list' || value.every(finite))) values[name] = value;
+    } else if (rule === 'numbers') {
+      if (Array.isArray(value) && value.every(finite)) values[name] = value;
       else refused.push(path);
     } else if (!finite(value)) refused.push(path);
     else if (rule === 'number') values[name] = value;

@@ -25,7 +25,6 @@ import {
   type AppStore,
 } from '../../../../../tools/galaxy-renderer/src/state/createStore';
 import { DEFAULT_UI_STATE } from '../../../../../tools/galaxy-renderer/src/data/defaultUiState';
-import { DEFAULT_SPIRAL_RECIPE } from '../../../../../tools/galaxy-renderer/src/data/defaultSpiralRecipe';
 import { DEFAULT_EXTRAS_STATE } from '../../../../../tools/galaxy-renderer/src/data/defaultExtrasState';
 import type { GalaxyModelName } from '../../../../../src/layers/milkyWay/@types/GalaxyModelName';
 import { barredGalaxy } from '../../../../layers/milkyWay/document/barredGalaxy';
@@ -60,15 +59,7 @@ function resolve(state: unknown, path: string): unknown {
 }
 
 function mountPanel(type: string, model: GalaxyModelName) {
-  // A spiral recipe, so the arm knobs mount too.
-  const look = {
-    ...DEFAULT_GALAXY_LOOK,
-    model,
-    recipe: {
-      ...DEFAULT_GALAXY_LOOK.recipe,
-      arms: { kind: 'spiral', ...DEFAULT_SPIRAL_RECIPE } as const,
-    },
-  };
+  const look = { ...DEFAULT_GALAXY_LOOK, model };
   const galaxy = { ...barredGalaxy, hubbleType: type };
   const store = createGalaxyStore({
     document: { galaxy: startHistory(galaxy), look },

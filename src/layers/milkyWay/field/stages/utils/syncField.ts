@@ -3,6 +3,7 @@ import type { FieldRig } from '../@types/FieldRig';
 import type { FieldState } from '../@types/FieldState';
 import type { FieldSyncResult } from '../@types/FieldSyncResult';
 import type { FieldRebuilt } from '../@types/FieldRebuilt';
+import { GALAXY_FIELD_STAGES } from '../../data/galaxyFieldStages.constants';
 import type { FieldHostTuning } from '../../host/@types/FieldHostTuning';
 import { ensureIsmMapResources } from '../../ismMap/resident/utils/ensureIsmMapResources';
 import { ismMapGridRadiusOrDefault } from '../../ismMap/utils/ismMapGridRadiusOrDefault';
@@ -12,7 +13,6 @@ import { enterStageTable } from './enterStageTable';
 import { fieldStageContext } from './fieldStageContext';
 import { releaseField } from './releaseField';
 import { runFieldStages } from './runFieldStages';
-import { GALAXY_FIELD_STAGES } from '../../data/galaxyFieldStages.constants';
 import { startFieldVolumeBake } from './startFieldVolumeBake';
 import { startStarGrainBake } from './startStarGrainBake';
 
@@ -41,8 +41,8 @@ export function syncField(
   }
   // A model the worker built for Map's row is not Field's to draw.
   const current = modelSlot.current();
-  const next = current?.input.model === 'map' ? null : current;
-  if (state.committed?.input.model === 'map') state.committed = null;
+  const committed = current?.input.model === 'map' ? null : current;
+  state.committed = committed;
   const { device } = rig.field;
   if (!state.active) {
     // No model requested (the disk is far from view, or v1): no field resources.
@@ -58,18 +58,15 @@ export function syncField(
   // One contrast knob serves the whole HII tier (`hiiTextureLanes`); the grain bakes it into the volume.
   startStarGrainBake(rig, state, tuning.field.hii.shells.textureContrast ?? 1, requestRender);
   const pending = state.bake.running || state.grain.running || field === null;
-  if (next === null || volumes === null || ism === null || placement === null) {
-    state.committed = next;
-    return { pending: next !== null || pending, rebuilt: {} };
-  }
-
-  state.committed = next;
+  if (committed === null) return { pending, rebuilt: {} };
+  const { input } = committed;
   // Only a moved grid invalidates the CPU copy: content one rebuild stale over the same grid is kept.
-  const grid = ismMapGridRadiusOrDefault(state.committed.input.geometry);
+  const grid = ismMapGridRadiusOrDefault(input.geometry);
   const copy = state.ismCopy.current();
   if (copy && (copy.rMin !== grid.rMin || copy.rMax !== grid.rMax)) state.ismCopy.release();
 
-  const { input } = state.committed;
+  if (volumes === null || ism === null || placement === null) return { pending: true, rebuilt: {} };
+
   const ctx = fieldStageContext(rig, state)!;
   enterStageTable(state.ledger, GALAXY_FIELD_STAGES);
   const sync = runFieldStages(GALAXY_FIELD_STAGES, state.ledger, ctx, 'sync');
@@ -77,6 +74,5 @@ export function syncField(
   const rebuilt: FieldRebuilt = { ...sync, ...step };
   if (rebuilt.ismMapGrid) void state.ismCopy.load(rebuilt.ismMapGrid);
   // A fluid run under way (the slot loading) holds the loading vote, so capture waits for the map.
-  const mapping = LOADING.has(state.ismMap.state().kind);
-  return { pending: pending || mapping, rebuilt };
+  return { pending: pending || LOADING.has(state.ismMap.state().kind), rebuilt };
 }

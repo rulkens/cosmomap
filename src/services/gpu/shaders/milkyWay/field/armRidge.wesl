@@ -9,10 +9,6 @@
 // threaded as an explicit parameter rather than a bind-group global
 // (placeArmCloud.wesl's ArmCloudArmRecord is the buffer-backed form).
 
-// The warp functions below are Field's: discWarp.wesl's, which Map's passes use, runs straight
-// past the disc's edge, and only the frame struct is shared.
-import package::milkyWay::field::discWarp::WarpSurfaceFrame;
-
 struct ArmRec {
   phase: f32,
   pitch: f32,
@@ -40,6 +36,12 @@ struct ArmRidgeGeometry {
 
 struct ArmRidgeFrame {
   point: vec3<f32>,
+  along: vec3<f32>,
+  across: vec3<f32>,
+  pole: vec3<f32>,
+}
+
+struct WarpSurfaceFrame {
   along: vec3<f32>,
   across: vec3<f32>,
   pole: vec3<f32>,

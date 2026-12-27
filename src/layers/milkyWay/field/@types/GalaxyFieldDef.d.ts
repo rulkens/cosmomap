@@ -4,7 +4,7 @@ import type { ResizableBufferSpec } from '../../../../@types/rendering/resources
 import type { SamplerSpec } from '../../../../@types/rendering/resources/SamplerSpec';
 import type { UniformBufferSpec } from '../../../../@types/rendering/resources/UniformBufferSpec';
 
-/** The analytic field's draw: the splat and dust pipelines over the component buffers and the five per-pass headers. */
+/** The analytic field's draw: the seven splat and dust pipelines over the component buffers and the five per-pass headers. */
 export type GalaxyFieldDef = RendererDef<
   Record<
     | 'fieldSplat'

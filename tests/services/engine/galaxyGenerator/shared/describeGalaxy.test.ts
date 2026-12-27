@@ -35,7 +35,7 @@ function drawDigest(params: GalaxyParams): string {
     d.barTiltRad,
     ...d.irregularClumpCenters.flat(),
     ...d.lenticularCloudCenters.flat(),
-    ...d.structureSource.pattern.arms.flatMap((arm) => [
+    ...d.arms.flatMap((arm) => [
       arm.phase,
       arm.pitch,
       arm.weight,
@@ -81,10 +81,8 @@ describe('describeGalaxy', () => {
   it.each(['Sb', 'SBb'])('%s keeps its arms when no stars are budgeted for them', (type) => {
     const params: GalaxyParams = { type, shared: {}, legacy: { starCount: 100000 } };
     expect(
-      describeGalaxy({ ...params, legacy: { ...params.legacy, armStrength: 0 } }).structureSource,
-    ).toEqual(
-      describeGalaxy({ ...params, legacy: { ...params.legacy, armStrength: 1 } }).structureSource,
-    );
+      describeGalaxy({ ...params, legacy: { ...params.legacy, armStrength: 0 } }).arms,
+    ).toEqual(describeGalaxy({ ...params, legacy: { ...params.legacy, armStrength: 1 } }).arms);
   });
 
   // describeGalaxy.ts duplicates ARM_SPAN_START_FRAC rather than importing it
@@ -92,7 +90,7 @@ describe('describeGalaxy', () => {
   // — this is the guard that keeps the duplicate from drifting silently.
   it('an ordinary arm defaults spanStartLogR to log(v2 ARM_SPAN_START_FRAC)', () => {
     const geometry = describeGalaxy({ type: 'Sb', shared: {}, legacy: { starCount: 100000 } });
-    for (const arm of geometry.structureSource.pattern.arms) {
+    for (const arm of geometry.arms) {
       expect(arm.spanStartLogR).toBeCloseTo(Math.log(ARM_SPAN_START_FRAC), 15);
     }
   });
@@ -104,7 +102,7 @@ describe('describeGalaxy', () => {
       type,
       shared: { armCount: 4 },
       legacy: { starCount: 100000, armStrength: 1.5 },
-    }).structureSource.pattern.arms;
+    }).arms;
     expect(arms.map((arm) => arm.weight)).toEqual(arms.map(() => 0));
   });
 
@@ -124,31 +122,24 @@ describe('describeGalaxy', () => {
     const base = describeGalaxy(params);
     const m = 0.5;
     const halved = describeGalaxy({ ...params, shared: { ...params.shared, armStart: m } });
-    expect(halved.structureSource.pattern.armStartRadius).toBeCloseTo(
-      base.structureSource.pattern.armStartRadius * m,
-    );
+    expect(halved.armStartRadius).toBeCloseTo(base.armStartRadius * m);
 
     const logM = Math.log(m);
-    const compensatedArms = base.structureSource.pattern.arms.map((arm) => ({
+    const compensatedArms = base.arms.map((arm) => ({
       ...arm,
       phase: arm.phase + arm.pitch * logM,
       meanderPhase: arm.meanderPhase + 2 * arm.meanderFreq * logM,
       waveP1: arm.waveP1 + arm.waveF1 * logM,
       waveP2: arm.waveP2 + arm.waveF2 * logM,
     }));
-    halved.structureSource.pattern.arms.forEach((arm, i) => {
+    halved.arms.forEach((arm, i) => {
       const expected = compensatedArms[i]!;
       expect(arm.phase).toBeCloseTo(expected.phase, 12);
       expect(arm.meanderPhase).toBeCloseTo(expected.meanderPhase, 12);
       expect(arm.waveP1).toBeCloseTo(expected.waveP1, 12);
       expect(arm.waveP2).toBeCloseTo(expected.waveP2, 12);
     });
-    expect({ ...halved, structureSource: base.structureSource }).toEqual(base);
-    expect({
-      ...halved.structureSource.pattern,
-      armStartRadius: base.structureSource.pattern.armStartRadius,
-      arms: base.structureSource.pattern.arms,
-    }).toEqual(base.structureSource.pattern);
+    expect({ ...halved, armStartRadius: base.armStartRadius, arms: base.arms }).toEqual(base);
   });
 
   it('an absent armStart is identical to armStart 1', () => {
@@ -177,21 +168,13 @@ describe('describeGalaxy', () => {
     const base = describeGalaxy(params);
     const shifted = describeGalaxy({ ...params, shared: { ...params.shared, armStart: 1.4 } });
 
-    const radius =
-      Math.max(
-        base.structureSource.pattern.armStartRadius,
-        shifted.structureSource.pattern.armStartRadius,
-      ) * 3;
-    base.structureSource.pattern.arms.forEach((arm, i) => {
-      const pointBase = armRidgeCurvePoint(
-        Math.log(radius / base.structureSource.pattern.armStartRadius),
-        base,
-        arm,
-      );
+    const radius = Math.max(base.armStartRadius, shifted.armStartRadius) * 3;
+    base.arms.forEach((arm, i) => {
+      const pointBase = armRidgeCurvePoint(Math.log(radius / base.armStartRadius), base, arm);
       const pointShifted = armRidgeCurvePoint(
-        Math.log(radius / shifted.structureSource.pattern.armStartRadius),
+        Math.log(radius / shifted.armStartRadius),
         shifted,
-        shifted.structureSource.pattern.arms[i]!,
+        shifted.arms[i]!,
       );
       expect(Math.abs(pointShifted[0] - pointBase[0])).toBeLessThan(1e-9);
       expect(Math.abs(pointShifted[2] - pointBase[2])).toBeLessThan(1e-9);

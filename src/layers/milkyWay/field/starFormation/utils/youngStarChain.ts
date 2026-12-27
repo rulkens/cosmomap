@@ -68,7 +68,7 @@ const YOUNG_BOUND_SIGMA = 3.0;
 const YOUNG_BLUE = HII_CLUSTER_COLOR;
 
 function recordLogSpan(record: GalaxyFieldArmRecord, geometry: GalaxyDescription): number {
-  const logEnd = Math.log(record.fadeRadius / geometry.structureSource.pattern.armStartRadius);
+  const logEnd = Math.log(record.fadeRadius / geometry.armStartRadius);
   return Math.max(0, logEnd - record.spanStartLogR);
 }
 
@@ -100,10 +100,7 @@ export function buildYoungStarChain(
   const young = tuning.hii.youngStars;
   if (!young.enabled || !(young.brightness > 0)) return [];
 
-  const records = [
-    ...geometry.structureSource.pattern.arms,
-    ...buildArmSpurs(geometry, tuning.arms.spurs, seed),
-  ];
+  const records = [...geometry.arms, ...buildArmSpurs(geometry, tuning.arms.spurs, seed)];
   if (records.length === 0) return [];
 
   const nodeCounts = planNodeCounts(records, geometry);

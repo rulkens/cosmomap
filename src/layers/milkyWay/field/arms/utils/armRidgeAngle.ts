@@ -21,7 +21,7 @@ export function armRidgeAngle(
   // unlike the WGSL source's `if` (which skips four sin() calls per star).
   return (
     angle +
-    geometry.structureSource.pattern.waveAmount *
+    geometry.waveAmount *
       (Math.sin(arm.waveF1 * logR + arm.waveP1) * 0.16 +
         Math.sin(arm.waveF2 * logR + arm.waveP2) * 0.09)
   );

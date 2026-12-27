@@ -3,11 +3,11 @@
  * Sprites draw a different galaxy than the preset did.
  */
 import { describe, expect, it } from 'vitest';
-import { indexedCurves } from '../../../../../src/utils/galaxy/structure/curves/indexedCurves';
 import type { GalaxySharedParams } from '../../../../../src/@types/galaxy/GalaxySharedParams';
 import { MILKY_WAY_GALAXY_PARAMS } from '../../../../../src/data/milkyWay/milkyWayGalaxyParams';
 import type { Galaxy } from '../../../../../src/layers/milkyWay/@types/galaxy/Galaxy';
 import type { OldModelRecipe } from '../../../../../src/layers/milkyWay/document/@types/look/OldModelRecipe';
+import { DEFAULT_SPIRAL_RECIPE } from '../../../../../src/layers/milkyWay/document/data/defaultSpiralRecipe.constants';
 import { fieldParamsOf } from '../../../../../src/layers/milkyWay/document/utils/fieldParamsOf';
 import { shapeRealOf } from '../../../../../src/layers/milkyWay/document/utils/shape/shapeRealOf';
 import { barredGalaxy } from '../barredGalaxy';
@@ -56,7 +56,7 @@ function galaxyOf(type: string, knobs: Knobs): Galaxy {
 }
 
 const recipeOf = (scaleLength: number): OldModelRecipe => ({
-  arms: { kind: 'curves' },
+  arms: DEFAULT_SPIRAL_RECIPE,
   bulgeFalloff: 0.5,
   irregularity: 0.6,
   youngStars: 0.5,
@@ -98,14 +98,12 @@ describe('fieldParamsOf', () => {
     for (const [key, value] of Object.entries(knobs)) {
       expect(shared[key as keyof Knobs], key).toBeCloseTo(value, 6);
     }
-    expect(shared.tracedCurves).toBe(indexedCurves(galaxy.arms));
   });
 
   it("gives back the shipped Milky Way's knobs, value for value", () => {
     const mw = MILKY_WAY_GALAXY_PARAMS.shared;
     const recipe: OldModelRecipe = {
       arms: {
-        kind: 'spiral',
         armCount: mw.armCount!,
         armWinding: mw.armWinding!,
         armFalloff: mw.armFalloff!,
@@ -128,7 +126,6 @@ describe('fieldParamsOf', () => {
     const out = fieldParamsOf(galaxy, recipe, legacy);
     expect(out.type).toBe('SBb');
     expect(out.legacy).toEqual(MILKY_WAY_GALAXY_PARAMS.legacy);
-    expect(out.shared.tracedCurves).toBeUndefined();
     for (const [key, value] of Object.entries(mw)) {
       const back = out.shared[key as keyof GalaxySharedParams];
       if (typeof value === 'number') expect(back, key).toBeCloseTo(value, 9);

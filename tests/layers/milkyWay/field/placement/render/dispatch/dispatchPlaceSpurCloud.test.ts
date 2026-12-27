@@ -16,7 +16,7 @@ describe('dispatchPlaceSpurCloud', () => {
       offset: 321,
       count: 600,
       flux: 0.5,
-      spurArms: geometry.structureSource.pattern.arms,
+      spurArms: geometry.arms,
       geometry,
       tuning: DEFAULT_GALAXY_FIELD_TUNING,
       fieldCompsBuffer: {} as GPUBuffer,
@@ -31,7 +31,7 @@ describe('dispatchPlaceSpurCloud', () => {
     expect(read('seed')).toBe(4294967291);
     expect(read('count')).toBe(600);
     expect(read('reservationOffset')).toBe(321);
-    expect(read('spurCount')).toBe(geometry.structureSource.pattern.arms.length);
+    expect(read('spurCount')).toBe(geometry.arms.length);
     expect(read('spurFlux')).toBe(0.5);
     expect(read('diskHeight')).toBe(Math.fround(geometry.diskHeight));
     expect(read('outerRadius')).toBe(Math.fround(geometry.outerRadius));

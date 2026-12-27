@@ -137,8 +137,8 @@ it('inline (no Worker) a task cannot mutate the caller args', async () => {
   const runTask = await loadRunTask();
   const input = { n: 1 };
   const spy = vi.fn();
-  const { TASKS } = await import('../../../src/services/taskPool/taskRegistry');
-  const row = TASKS.ping;
+  const { APP_TASK_REGISTRY } = await import('../../../src/compositions/appTasks');
+  const row = APP_TASK_REGISTRY.ping;
   vi.spyOn(row, 'load').mockResolvedValue({
     ping: (arg: { n: number }) => {
       arg.n = 99;
@@ -176,9 +176,9 @@ it('a task throwing an error with an unclonable field still rejects its job thro
     postMessage: (reply: unknown) => void posted.push(reply),
   };
   vi.stubGlobal('self', fake);
-  const { TASKS } = await import('../../../src/services/taskPool/taskRegistry');
+  const { APP_TASK_REGISTRY } = await import('../../../src/compositions/appTasks');
   const failure = Object.assign(new Error('boom'), { handler: () => {}, code: 7 });
-  vi.spyOn(TASKS.ping, 'load').mockResolvedValue({
+  vi.spyOn(APP_TASK_REGISTRY.ping, 'load').mockResolvedValue({
     ping: () => {
       throw failure;
     },
@@ -202,8 +202,8 @@ it('a reply that cannot be posted falls back to a plain failure', async () => {
     },
   };
   vi.stubGlobal('self', fake);
-  const { TASKS } = await import('../../../src/services/taskPool/taskRegistry');
-  vi.spyOn(TASKS.ping, 'load').mockResolvedValue({
+  const { APP_TASK_REGISTRY } = await import('../../../src/compositions/appTasks');
+  vi.spyOn(APP_TASK_REGISTRY.ping, 'load').mockResolvedValue({
     ping: () => {
       throw new Error('boom');
     },

@@ -7,12 +7,14 @@ import FolderOpenIcon from '../../../../../src/components/icons/FolderOpenIcon/F
 import ImportIcon from '../../../../../src/components/icons/ImportIcon/ImportIcon';
 import CopyIcon from '../../../../../packages/shared/src/components/icons/CopyIcon/CopyIcon';
 import { serializeGalaxyDocument } from '../../../../../src/layers/milkyWay/document/utils/serializeGalaxyDocument';
+import { withCurves } from '../../../../../src/layers/milkyWay/document/utils/arms/withCurves';
+import { namedCurves } from '../../../../../src/utils/galaxy/structure/curves/namedCurves';
 import { parseGalaxyTrace } from '../../presets/parseGalaxyTrace';
 import { nextEditStep } from '../../state/document/nextEditStep';
 import { claimOpen } from '../../state/document/claimOpen';
 import { openGalaxyFile } from '../../state/document/openGalaxyFile';
 import { useAppDispatch, useAppSelector } from '../../state/hooks';
-import { galaxyParamsApplied } from '../../state/slices/documentSlice';
+import { galaxyEdited } from '../../state/slices/documentSlice';
 import { copyFeedbackSet, openProblemSet } from '../../state/slices/uiSlice';
 import styles from './GalaxyFileActions.module.css';
 
@@ -75,10 +77,10 @@ function GalaxyFileActions(): ReactNode {
       if (!current()) return;
       setRefused('');
       const text = String(reader.result);
-      const tracedCurves = parseGalaxyTrace(text);
-      if (tracedCurves) {
-        const patch = { shared: { tracedCurves } };
-        dispatch(galaxyParamsApplied({ patch, step: nextEditStep('trace') }));
+      const traced = parseGalaxyTrace(text);
+      if (traced && galaxy) {
+        const next = withCurves(galaxy, () => namedCurves(traced));
+        dispatch(galaxyEdited({ galaxy: next, step: nextEditStep('trace') }));
         say('traced ✓');
         return;
       }

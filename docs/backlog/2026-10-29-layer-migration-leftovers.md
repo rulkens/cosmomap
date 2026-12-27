@@ -1,96 +1,103 @@
 # What core still holds that Layers could own
 
-**Readiness:** J-items `needs-design` (each needs a consented contract member). Surveyed at
-`742f6e21b` (main + body PR 2).
+**Readiness:** J14 `ready` (a small move). Other J-items `needs-design` (each needs a consented
+contract member). Surveyed at `742f6e21b`; J-items and S1 re-checked 2026-12-27.
 
-**Answer.** The body PR finishes the body family, but core still holds about **10.4k LOC that could move with no
-contract change**, plus about **7.3k LOC behind missing joints**. About **27k LOC (including ~11k WESL) stays in
-core for a legitimate reason**: shared infrastructure, tool-shared formats, shaders by rule, or the unshipped v2
-Milky Way field.
+**Answer.** About **120 lines can move with no contract change** (J14), and about **1k lines sit
+behind missing joints**. About **13k lines (including ~6k WESL) stay in core for a legitimate
+reason**: shared infrastructure or shaders by rule.
 
-**Method.** An import graph over `src/`, `tools/` and `tests/` (6,603 files, relative imports resolved). Each core
-file got an _owner set_: the Layers and core roots that reach it through core-only import chains. One Layer and no
-core root means a pure-move candidate. Core-reached files were then swept by content keywords and per-kind
-`switch`/`Record` tables. LOC is raw lines, excluding `.wesl` unless a row says otherwise. About 60 files needed a
-"generic vs content" judgment.
+**Method.** An import graph over `src/`, `tools/` and `tests/`. Each core file got an _owner set_:
+the Layers and core roots that reach it through core-only import chains. One Layer and no core root
+means a pure-move candidate. Core-reached files were then swept by content keywords and per-kind
+`switch`/`Record` tables. LOC is raw lines, excluding `.wesl` unless a row says otherwise.
 
 ## Summary table
 
 | # | Item | Layer | Class | LOC | Blocker / joint |
 |---|------|-------|-------|-----|-----------------|
-| J2 | Selection presentation: `buildGalaxyInfo` + galaxy math (via barrel) | galaxyCatalog | NEEDS-JOINT | ~1,300 | tables gone: each kind's `selection.kinds` facts (`toFocusable`, `focus`, `mayHaveLabel`) replaced them; the movable files remain |
-| J5 | `bodyFacts.generated` (card facts incl. `sgr-a-star`) | body, missions, blackHoles | NEEDS-JOINT | 500 | shared `BodyDetailCard` reads one table; `LayerBody` has no `facts` |
-| J6 | Receding focus mode (`recedingFocusSubsystem`) | structure | NEEDS-JOINT | ~290 | core focus uniform read by other Layers' shaders; private fade controller vs "a Layer never drives a fade" |
-| J7 | Palette famous/alias/structure arms | galaxyCatalog, structure | NEEDS-JOINT | ~250 | `LayerSearchEntry` lacks thumbnail/description/scoring class |
-| J10 | Earth places palette (`earthPlaces`, flyTo action) | body | NEEDS-JOINT | ~60 | `LayerSearchEntry` is focus-only |
+| J14 | IAU designation math (`iauName`, `iauRaDecSuffix`) | galaxyCatalog | MOVE-NOW | 120 | `iauName` reads `APP_SOURCE_REGISTRY` |
+| J5 | `bodyFacts.generated` (card facts incl. `sgr-a-star`) | body, missions, blackHoles | NEEDS-JOINT | 529 | one table; `LayerBody` has no `facts`; core's `trailCentres` and `formatBodyMass` read it; `BodyDetailCard` is in the body Layer |
+| J7 | Palette famous/alias/structure arms | galaxyCatalog, structure | NEEDS-JOINT | ~250 | `LayerSearchEntry` lacks thumbnail and description |
+| J10 | Earth places palette (`earthPlaces`, flyTo action) | body | NEEDS-JOINT | ~140 | `LayerSearchEntry` is focus-only; second core reader `nearestEarthPlace` (sky view) |
 | J12 | `starSphereRangeM` in core `deriveView` | starCatalog | NEEDS-JOINT | 38 | NEAR0 range is core-sized; no Layer range contribution |
-| J13 | `bodySlabRosterIds` (`SCENE_PLANETS` roster) | body | NEEDS-JOINT | ~35 | known #2; per-body slab on `LayerBody` (backlog) |
-| S1 | v2 analytic Milky Way field + `galaxyField` renderer | milkyWay (future) | STAYS (for now) | ~13,200 (+~5,000 WESL) | only `tools/galaxy-renderer` reads it; backlog "Draw the v2 analytic Milky Way in the milkyWay Layer" |
-| S2 | Tool-shared formats/registries (catalog, star, structure, filament, shell-mesh formats; body texture + surface-tile registries) | 9 Layers | STAYS* | ~3,500 | writer (tools/) ↔ reader (Layer) contract; needs a one-line ruling |
-| S3 | Octree stack (`gpu/octree`, `services/octree`, `utils/octree`, `data/octree`, `@types/octree`) | starCatalog today | STAYS | ~2,600 | GLADE octree #932 adds galaxyCatalog as second user |
+| J13 | `bodySlabRosterIds` (which bodies draw on a slab) | body | NEEDS-JOINT | 14 | core assumes every planet or mesh body has a slab; per-body slab on `LayerBody` (backlog) |
+| S1 | v2 analytic Milky Way field + `galaxyField` renderer | milkyWay | DONE | n/a | moved into `src/layers/milkyWay/field/` (#1099), drawn by default (#1227) |
+| S2 | Tool-shared formats/registries (catalog, star, structure, filament, shell-mesh formats; body texture + surface-tile registries) | 9 Layers | DONE | n/a | the formats live in their Layers |
+| S3 | Octree stack (`gpu/octree`, `services/octree`, `utils/octree`, `data/octree`, `@types/octree`) | starCatalog today | STAYS | ~2,600 | engine infrastructure; GLADE octree (#932) is not merged |
 | S4 | `galaxyGenerator` v1 + `shared/` | milkyWay + tools | STAYS | ~2,140 | shared with `tools/galaxy-renderer`; v1 slated for deletion |
 | S5 | Generic helpers whose only user today is one Layer | various | STAYS | ~2,200 | `utils/` convention |
 | S6 | Shaders for Layer content | all | STAYS | ~6,000 WESL | README rule |
 | S7 | Body infrastructure per spec §4, shared places, labels/markers/selection ring, tours, featured tabs, tier | shared | STAYS | n/a | shared by ≥2 Layers or engine infrastructure |
+| S8 | Receding focus mode (`recedingFocusSubsystem`, was J6) | shared | STAYS | ~190 | generic over `RecedingFocusRow`; `structure` and `stellarStreams` supply `focusRegion` |
 
-Totals: MOVE-NOW 0 (every M-item has shipped). NEEDS-JOINT ~2,870. STAYS ~27,000 including ~11,000 WESL.
+Totals: MOVE-NOW 120 (J14). NEEDS-JOINT ~970. STAYS ~13,100 including ~6,000 WESL (S3 to S6 not
+re-measured on 2026-12-27).
 
 Known items, refined:
 
 1. **Four core exhibits**: three moved to `compositions/exhibits/` (cross-Layer content); Observable Universe went with the horizon shell into the `cosmicHorizon` Layer.
-2. **`near0SphereBodies`** filters through `bodySlabRosterIds`, the hand roster (`SCENE_PLANETS` + mesh bodies) (J13).
+2. **`near0SphereBodies`** filters through `bodySlabRosterIds` (`SCENE_PLANETS` + mesh bodies) (J13).
 3. **blackHoles' "anchor" read** is a core _place_ (`galactic-centre`, shared with the S-stars, regions and Milky Way framing) and legitimately stays. The real content leak is the `sgr-a-star` row in `bodyFacts.generated` (J5). `sgrAStarMassSolar` has 3 readers, so it stays.
 
-## Open ruling
+**Ruled 2026-10-29:** `tools/` may import a Layer's format and registry files.
 
-**May `tools/` import a Layer's format/registry files?** (S2, ~3.5k LOC.) Eight `tools/` files already import
-Layer files, so precedent exists; the 2026-10-29 ruling says yes, and the Layer M1 plan moved the S2 formats.
+## MOVE-NOW
+
+### J14. IAU designation math: 120
+`utils/math/iauName` 43 and `iauRaDecSuffix` 77 (which `iauName` reads) are used only by the
+galaxyCatalog Layer, but `iauName` reads the composed `APP_SOURCE_REGISTRY`, which Layer files may
+not import. Point it at the Layer's own `sources/galaxyCatalogSourceRecord`, keeping the throw for a
+non-galaxy source, and both move with their tests. No contract change.
 
 ## NEEDS-JOINT: a contract member or seam is missing. Each one needs the user's yes.
 
-### J2. Selection presentation tables: ~1,300 movable behind them
-The per-kind core tables this item named (`BUILD_FOCUSABLE`, `REF_OF`, `focusFraming`, `mayHaveLabel`, `targetIdentityKey`, `selectionHaloTable`) are gone: each Layer's `selection.kinds` declares `toFocusable`, `focus` and `mayHaveLabel`, read through `selectionKindOf`. What still sits in core behind the galaxy, structure and MW kinds:
-- `helpers/buildGalaxyInfo` 264, plus `famousDisplayName` 36 and `utils/format/{formatMorphology,formatLookback,famousWikipediaTitle}` 82.
-- Galaxy math reached only through `buildGalaxyInfo`'s barrel import: `sdssName` 82, `galaxyType`+3 117+108, `iauName`+`iauRaDecSuffix` 120, `sdss{Explorer,Thumbnail,Navigate}Url` 97, `dssThumbnailUrl` 49, `aladinLiteUrl` 32, `ned*Url` 67, `galaxyThumbnailFovArcmin` 29, `lookbackTimeGyr` 40, `earthEraForLookback` 56, `hubbleVelocityKmS` 45, `cartesianToRaDecZ` 86, `format{Ra,Dec}Sexagesimal` 85. About 913 in all.
-- The galaxyCatalog fact selectors in `state/engine/selectors.ts`; the palette and the remote read `selectFamousGalaxiesMeta` too.
-
-**Joint.** Delivered by [the selection-kind-facts spec](../superpowers/specs/completed/2026-11-05-selection-kind-facts-design.md) as each Layer's static `selection.kinds`; what remains is moving the files above.
-
-### J5. `bodyFacts.generated`: 500
-One table of card facts for 41 ids: planets, moons, craft and `sgr-a-star`. It is read by core's shared `BodyDetailCard` and by `blackHoles/ui/BlackHoleDetailCard`. **Joint:** per-row facts (`LayerBody.facts?`), or one generated facts file per Layer. Either way the seed and generator split.
-
-### J6. Receding focus mode: ~290
-`subsystems/recedingFocusSubsystem` 146 + `RecedingFocusSubsystem.d.ts` 66 + `ZERO_FOCUS`. `engine.ts` creates it and `frameContext` reads it. It feeds core's focus uniform (`focusUniform`/`focusBgl`), which galaxy, filament and structure shaders read. **Joint:** a Layer-provided focus-uniform producer. It also owns a private `createFadeController`, which contradicts "A Layer never drives a fade", so moving it means turning it into a declared fade.
+### J5. `bodyFacts.generated`: 529
+One table of card facts for 46 ids: planets, moons, craft and `sgr-a-star`. `BodyDetailCard` now
+lives in the body Layer (`earthScenes`, `missions` and `probeSpheres` reuse it), and
+`blackHoles/markers/ui/BlackHoleDetailCard` reads the table too. Core also reads it:
+`data/bodies/trailCentres` takes `massKg` for the Hill radius, and `utils/format/formatBodyMass`
+takes Earth's mass. **Joint:** per-row facts (`LayerBody.facts?`), or one generated facts file per
+Layer. Either way the seed and generator split, and the core readers need another source.
 
 ### J7. Palette famous / alias / structure arms: ~250
-`ScoredRow` kinds `famous` / `alias` / `structure` in `rankPaletteMatches` and `paletteRows` use thumbnails (`/images/famous/<id>.webp`, `structureShotUrl`), description matching and capped lists. **Joint:** widen `LayerSearchEntry` (`thumbnail?`, `description?`, a capped class).
+`ScoredRow` kinds `famous` / `alias` / `structure` in `utils/palette/rankPaletteMatches` and
+`CommandPalette/paletteRows` use thumbnails (`/images/famous/<id>.webp`, `structureShotUrl`),
+description matching and capped lists. **Joint:** widen `LayerSearchEntry` (`thumbnail?`,
+`description?`).
 
-### J10. Earth places palette: ~60
-`data/palette/earthPlaces` 49 + the `flyTo` palette action. `LayerSearchEntry.id` is a focus id only. **Joint:** a search-entry action.
+### J10. Earth places palette: ~140
+`data/palette/earthPlaces` 141 + the `flyTo` palette action. `LayerSearchEntry.id` is a focus id
+only. **Joint:** a search-entry action. `EARTH_PLACES` has a second core reader,
+`utils/places/nearestEarthPlace`, which `placeLabel` uses for the sky view, so the data may have to
+stay.
 
 ### J12. `starSphereRangeM` in core `deriveView`: 38
-The NEAR0 view brackets the star-sphere range itself. **Joint:** a Layer range contribution to the NEAR0 row. This is small and may reasonably stay as slab infrastructure.
+`deriveView` and `slabs` bracket the star-sphere range themselves. **Joint:** a Layer range
+contribution to the NEAR0 row. This is small and may reasonably stay as slab infrastructure.
 
-### J13. `bodySlabRosterIds`: ~35 (known item 2)
-See the refinement above. Backlogged as `2026-10-28-per-body-slab-declaration.md` (`LayerBody` slab declaration).
+### J13. `bodySlabRosterIds`: 14 (known item 2)
+The roster is derived from the Layers' body rows: `SCENE_PLANETS` is `APP_BODY_REGISTRY` filtered by
+`isPlanetBody`. What remains is core's implicit rule that every planet or mesh body draws on a slab.
+It breaks on a planet body without a slab row. Backlogged as `2026-10-28-per-body-slab-declaration.md`.
 
 ---
 
 ## STAYS: shared or infrastructure
 
-- **S1. v2 analytic MW field: ~13,200 TS + ~5,000 WESL.** `services/gpu/renderers/galaxyField` 5,810 and `galaxyGenerator/v2` 3,762 (both now `src/layers/milkyWay/field/`), most of `@types/galaxy`, `utils/galaxy/ismMap*`, `healpixNest`, etc. 243 core files are reached *only* from `tools/` (the galaxy-renderer workbench); no app code draws them. This is real content with no Layer yet, but it is unshipped. Its home is milkyWay, per the backlog's "Draw the v2 analytic Milky Way in the milkyWay Layer" (prep joints named there: field camera, `{view,size}` targets, host into `src/`).
-- **S2. Tool-shared formats and registries: ~3,500.** `galaxyCatalogFormat`, `starPhotometryLut`, `structureCatalogFormat`, `filamentBinaryFormat`, `shellMeshFormat`, `scalarFieldPalettes`, `flowFieldConstants`, `bodyTextureRegistry`, `surfaceTileParams`, `{earth,mars}SurfaceParams`, `utils/surfaceTiles/*`, `tierTargets`. Each is one Layer plus a `tools/` builder. They stay unless the user rules that tools may import Layer files; eight tools files already do, so precedent exists. *A one-line ruling decides ~3.5k LOC.*
-- **S3. Octree stack: ~2,600.** It is starCatalog-only today, but GLADE galaxy octree #932 is executing and adds galaxyCatalog, so it is engine infrastructure.
+- **S1. v2 analytic MW field.** Moved into `src/layers/milkyWay/field/` (#1099) and drawn by default (#1227).
+- **S2. Tool-shared formats and registries.** Moved into their Layers. `scalarFieldPalettes` is in `packages/shared` (several readers) and `starPhotometryLut` is still in `src/data/starCatalog/`.
+- **S3. Octree stack: ~2,600.** starCatalog is the only user. GLADE galaxy octree (#932) would add galaxyCatalog and is not merged.
 - **S4. `galaxyGenerator` v1 + `shared/`: ~2,140.** Shared with `tools/galaxy-renderer`; v1 is slated for deletion.
 - **S5. Generic helpers with one user today: ~2,200.** `utils/math/{cubeSphereMesh,annulusMesh,mortonDecode3,…}`, `utils/camera/{composeBodyMvp,camPosLocal,frustumPlanesFromViewProj,…}`, `rampLut`, `PaletteSelect`, `jsonFetcher`, `mulberry32`. They stay in `utils/` by convention.
 - **S6. WESL for Layer content: ~6,000.** The README rule keeps shaders in `src/services/gpu/shaders/<family>/`.
 - **S7. Shared and engine infrastructure.**
-  - Spec §4 body infrastructure: the position solver, the body tables and fold, `bodyPickRenderer`, `meshBodyRenderer` (the one renderer core owns; each drawing Layer's mesh slots load into and clear from it through `deps.meshBodies`, and passes draw through it; mesh asset rows are declared by those Layers from `meshAssets.generated`), `orbitTrail*`, `bodyGlintRenderer` (4 Layers), `BodyDetailCard` (3 Layers), the `satellite`/`meshBody` makers (2 Layers each), `sceneEarth`, `utils/scene/*`.
+  - Spec §4 body infrastructure: the position solver, the body tables and fold, `bodyPickRenderer`, `meshBodyRenderer` (the one renderer core owns; each drawing Layer's mesh slots load into and clear from it through `deps.meshBodies`, and passes draw through it; mesh asset rows are declared by those Layers from `meshAssets.generated`), `orbitTrail*`, `bodyGlintRenderer` (4 Layers), the `satellite`/`meshBody` makers (2 Layers each), `sceneEarth`, `utils/scene/*`.
   - Shared places and constants: the `galactic-centre` place, `sgrAStarMassSolar`, `galacticCenter`.
   - Labels, marker lines, selection ring, debug lines.
   - Tours, `featuredTabs`, the tier slice, and `SettingsAction`, which names flow and galaxyCatalog actions for tour beats: cross-Layer editorial composition.
+- **S8. Receding focus mode: ~190.** `subsystems/recedingFocusSubsystem` and its type. It is generic over `RecedingFocusRow`, and the `structure` and `stellarStreams` Layers both supply `focusRegion`, so it is shared core infrastructure.
 
 ## Quality debt noted in passing
 
 - Layer-to-Layer `initialState` imports exist while the "Layer dependency DAG" item says a Layer may never import another; the rule and the code disagree and one needs a ruling.
-- The `src/utils/math/index.ts` barrel is already covered by the queued naming-ratchets PR.

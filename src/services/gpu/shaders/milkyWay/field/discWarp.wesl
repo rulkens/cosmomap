@@ -2,17 +2,13 @@
 // draw on: warpHeight.ts and warpSurfaceFrame.ts ported verbatim.
 // Lengths are model units.
 
+import package::milkyWay::field::armRidge::WarpSurfaceFrame;
+
 struct DiscWarp {
   strength: f32,
   twist: f32,
   startRadius: f32,
   outerRadius: f32,
-}
-
-struct WarpSurfaceFrame {
-  along: vec3<f32>,
-  across: vec3<f32>,
-  pole: vec3<f32>,
 }
 
 // warpRise.ts ported verbatim: a parabola to the disc's edge, then its tangent.

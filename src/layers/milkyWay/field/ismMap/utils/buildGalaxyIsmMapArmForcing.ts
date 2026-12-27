@@ -56,11 +56,7 @@ function applyArmForcingRecord(
   halfWidthAz: number,
   gateSpan: boolean,
 ): void {
-  if (
-    gateSpan &&
-    r < geometry.structureSource.pattern.armStartRadius * Math.exp(record.spanStartLogR)
-  )
-    return;
+  if (gateSpan && r < geometry.armStartRadius * Math.exp(record.spanStartLogR)) return;
   const envelope = armFadeEnvelope(r, geometry, record);
   if (envelope <= 0) return;
   const point = armRidgeCurvePoint(logR, geometry, record);
@@ -87,13 +83,14 @@ function computeGalaxyIsmMapArmForcing(
   geometry: GalaxyDescription,
   tuning: GalaxyFieldTuning,
 ): Float32Array {
-  const { pattern } = geometry.structureSource;
   const { rMin, rMax } = ismMapGridRadius(geometry);
   const out = new Float32Array(ISM_MAP_AZ * ISM_MAP_RINGS);
-  if (pattern.numArms <= 0) return out;
+  if (geometry.numArms <= 0) return out;
 
   const spurTuning = tuning.arms.spurs;
-  // A tuning may carry `spurs` without `gasWeight`: same carve idiom as
+  // A preset saved between spurs shipping and `gasWeight` shipping carries
+  // `spurs` with `gasWeight` missing (`migrateGalaxyFieldTuningWire` only
+  // backfills a missing `arms` section wholesale). Same carve idiom as
   // `dustParticleCloud.ts`'s `redness ?? 1`.
   const gasWeight = spurTuning.gasWeight ?? 0.5;
   // Reseeds from `geometry.seed`, the same call `galaxyFieldMixture.ts` makes
@@ -103,15 +100,15 @@ function computeGalaxyIsmMapArmForcing(
 
   for (let ring = 0; ring < ISM_MAP_RINGS; ring++) {
     const r = ismMapRingRadius(ring, ISM_MAP_RINGS, rMin, rMax);
-    if (r <= pattern.armStartRadius) continue;
-    const logR = Math.log(r / pattern.armStartRadius);
+    if (r <= geometry.armStartRadius) continue;
+    const logR = Math.log(r / geometry.armStartRadius);
     const sigmaAcross = Math.max(armCrossSigma(r, geometry, tuning), 1e-4);
     // Az-index half-width of the support band, shared by every arm/spur at
     // this ring (both r and sigmaAcross are ring-level, not record-level).
     const halfWidthAz = ((CROSS_SIGMA_SUPPORT * sigmaAcross) / r / (2 * Math.PI)) * ISM_MAP_AZ;
     const rowBase = ring * ISM_MAP_AZ;
 
-    for (const arm of pattern.arms) {
+    for (const arm of geometry.arms) {
       applyArmForcingRecord(
         out,
         rowBase,

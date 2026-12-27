@@ -13,6 +13,6 @@ import type { GalaxyDescription } from '../../../../../@types/galaxy/GalaxyDescr
  */
 export function tiltReferenceRadius(geometry: GalaxyDescription): number {
   let max = 0;
-  for (const arm of geometry.structureSource.pattern.arms) max = Math.max(max, arm.fadeRadius);
-  return max > 0 ? max : geometry.structureSource.pattern.armStartRadius;
+  for (const arm of geometry.arms) max = Math.max(max, arm.fadeRadius);
+  return max > 0 ? max : geometry.armStartRadius;
 }

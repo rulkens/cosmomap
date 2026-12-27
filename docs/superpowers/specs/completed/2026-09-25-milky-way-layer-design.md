@@ -1,6 +1,6 @@
 # The `milkyWay` Layer — design spec
 
-Parent: [`2026-09-09-layer-composition-design.md`](../2026-09-09-layer-composition-design.md) §10, the
+Parent: [`2026-09-09-layer-composition-design.md`](2026-09-09-layer-composition-design.md) §10, the
 `milkyWay` settings-only stub. Everything the parent says about the `Layer` contract,
 `createLayers`, fades and selection rows holds unless this spec says otherwise. The shape
 follows the precedents set by

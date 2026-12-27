@@ -33,7 +33,7 @@ import { tensorPipeline } from './pipelines/tensorPipeline';
 
 /**
  * ismMapRenderer: the ISM map chain as a value. Its small fixed buffers exist from the start;
- * the ~150 MB of textures and the readback staging are keyed, so a field that is off holds none
+ * the ~130 MB of textures and the readback staging are keyed, so a field that is off holds none
  * (`ensureIsmMapResources` / `releaseIsmMapResources` are the on and off edges).
  */
 export function createIsmMapRenderer(device: GPUDevice): IsmMapRenderer {

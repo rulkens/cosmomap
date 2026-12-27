@@ -22,8 +22,7 @@ export function buildDigArmEnvelopeTable(
   tuning: GalaxyFieldTuning,
   grid: { readonly rings: number; readonly rMin: number; readonly rMax: number },
 ): IsmMapCdfArmEnvelope {
-  const { pattern } = geometry.structureSource;
-  const arms = pattern.arms;
+  const arms = geometry.arms;
   const armCount = arms.length;
 
   const ageWeights = arms.map((arm) => armAgeWeight(arm));
@@ -35,7 +34,7 @@ export function buildDigArmEnvelopeTable(
   const invSigma = new Float32Array(size);
   for (let ring = 0; ring < grid.rings; ring++) {
     const radius = ismMapRingRadius(ring, grid.rings, grid.rMin, grid.rMax);
-    const logR = Math.log(radius / pattern.armStartRadius);
+    const logR = Math.log(radius / geometry.armStartRadius);
     const sigma = armCrossSigma(radius, geometry, tuning);
     const ringInvSigma = sigma > 0 ? 1 / sigma : 0;
     for (let a = 0; a < armCount; a++) {

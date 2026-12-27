@@ -5,7 +5,10 @@ import type { GalaxyFieldComponent } from '../mixture/@types/GalaxyFieldComponen
 import type { GalaxyFieldExtra } from '../mixture/@types/GalaxyFieldExtra';
 import type { GalaxyFieldMixtureInput } from '../mixture/@types/GalaxyFieldMixtureInput';
 import type { GalaxyFieldMixtureResult } from '../mixture/@types/GalaxyFieldMixtureResult';
-import { createIsmMapFluidInputs } from '../ismMap/utils/createIsmMapFluidInputs';
+import type { IsmMapArmForcing } from '../ismMap/@types/IsmMapArmForcing';
+import type { IsmMapFluidEvents } from '../ismMap/@types/IsmMapFluidEvents';
+import { buildGalaxyIsmMapArmForcing } from '../ismMap/utils/buildGalaxyIsmMapArmForcing';
+import { buildGalaxyIsmMapFluidEvents } from '../ismMap/utils/buildGalaxyIsmMapFluidEvents';
 import type { GalaxyFieldModel } from '../@types/GalaxyFieldModel';
 import type { HiiSegment } from '../starFormation/@types/HiiSegment';
 import { transformGalaxyFieldComponent } from '../mixture/utils/transformGalaxyFieldComponent';
@@ -22,6 +25,9 @@ import { computePlaceDustBudget } from '../placement/utils/computePlaceDustBudge
 import type { PlaceDustBudget } from '../placement/@types/PlaceDustBudget';
 import { EMPTY_SHELLS_AND_YOUNG } from '../starFormation/data/emptyShellsAndYoung';
 import { buildHiiRegions } from '../starFormation/utils/buildHiiRegions';
+
+const NO_FORCING: IsmMapArmForcing = new Float32Array(0);
+const NO_EVENTS: IsmMapFluidEvents = [];
 
 /**
  * The derived half of the analytic field: one memoized node per value the stage rows and the
@@ -198,7 +204,26 @@ export function createGalaxyFieldModel(): (input: GalaxyFieldMixtureInput) => Ga
       ),
   });
 
-  const fluidInputs = createIsmMapFluidInputs();
+  /** The fluid generator's two CPU inputs exist only while it runs; off, both are empty. */
+  const fluidOn = (input: GalaxyFieldMixtureInput): boolean =>
+    input.geometry !== null &&
+    input.fieldTuning.ismMap.generator !== 'none' &&
+    input.fieldTuning.ismMapFluid.steps > 0;
+
+  /** Plain call: the builder memoises on exactly the arm fields it reads, and returns the same array while they hold. */
+  const armForcing = (input: GalaxyFieldMixtureInput): IsmMapArmForcing =>
+    input.geometry && fluidOn(input)
+      ? buildGalaxyIsmMapArmForcing(input.geometry, input.fieldTuning)
+      : NO_FORCING;
+
+  const fluidEvents = createDerived<IsmMapFluidEvents, GalaxyFieldMixtureInput>({
+    key: (input) => [armForcing(input), input.geometry, input.fieldTuning.ismMapFluid, input.seed],
+    compute: (input) =>
+      input.geometry && fluidOn(input)
+        ? buildGalaxyIsmMapFluidEvents(input.geometry, input.fieldTuning, input.seed)
+        : NO_EVENTS,
+  });
+
   // One array for good: the worker re-sends an output whose identity moved.
   const noBrightness: GalaxyFieldModel['brightness'] = [];
 
@@ -214,6 +239,7 @@ export function createGalaxyFieldModel(): (input: GalaxyFieldMixtureInput) => Ga
     digBudget: digBudget.get(input),
     fieldPack: fieldPack.get(input),
     hiiPack: hiiPack.get(input),
-    ...fluidInputs(input),
+    armForcing: armForcing(input),
+    fluidEvents: fluidEvents.get(input),
   });
 }

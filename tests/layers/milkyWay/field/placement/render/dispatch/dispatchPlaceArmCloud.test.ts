@@ -31,10 +31,10 @@ describe('dispatchPlaceArmCloud', () => {
     expect(read('seed')).toBe(4294967291);
     expect(read('count')).toBe(800);
     expect(read('reservationOffset')).toBe(123);
-    expect(read('armCount')).toBe(geometry.structureSource.pattern.arms.length);
+    expect(read('armCount')).toBe(geometry.arms.length);
     expect(read('cloudFlux')).toBe(0.25);
     expect(read('outerRadius')).toBe(Math.fround(geometry.outerRadius));
-    expect(read('armFullRadius')).toBe(Math.fround(geometry.structureSource.pattern.armFullRadius));
+    expect(read('armFullRadius')).toBe(Math.fround(geometry.armFullRadius));
     const sigmas = read('discSigmaR') as number[];
     expect(sigmas[1]! / sigmas[0]!).toBeGreaterThan(1);
     expect(read('armWeightSum')).toBeGreaterThan(0);

@@ -35,7 +35,7 @@ import { ismMapGridRadius } from '../../ismMap/utils/ismMapGridRadius';
 import { ISM_MAP_AZ } from '../../ismMap/data/ismMapAz';
 import type { HiiSegment } from '../@types/HiiSegment';
 import { hiiRadiusUnits } from './hiiRadiusUnits';
-import { HII_AGE_GATE } from '../data/hiiAgeGate.constants';
+import { HII_AGE_GATE } from '../data/hiiAgeGate';
 import { HII_CLUSTER_COLOR } from '../data/hiiClusterColor';
 import { RECENT_EVENT_AGE_FRAC_CEIL } from '../data/recentEventAgeFracCeil';
 import { HiiShellsAndYoungResult } from '../@types/HiiShellsAndYoungResult';
@@ -104,9 +104,9 @@ function randomDirection(rng: () => number): Vec3 {
 
 /** World centre of one SF event, resolved on the warp surface. */
 function eventCenter(event: SfEvent, geometry: GalaxyDescription): Vec3 | undefined {
-  const arm = geometry.structureSource.pattern.arms[event.armIndex];
+  const arm = geometry.arms[event.armIndex];
   if (!arm) return undefined;
-  const armRadius = geometry.structureSource.pattern.armStartRadius * Math.exp(event.logR);
+  const armRadius = geometry.armStartRadius * Math.exp(event.logR);
   const angle = armRidgeAngle(event.logR, geometry, arm);
   const ridge = armRidgeCurvePoint(event.logR, geometry, arm);
   const frame = warpSurfaceFrame(armRadius, angle, geometry);
@@ -149,7 +149,9 @@ function candidateRegionsFromCatalog(
   for (const event of events) {
     if (event.age01 > HII_AGE_GATE) continue;
     const luminosity = hiiLuminosityOf(event);
-    // A tuning with a partial `shells` bag can reach here; 1 is the law exactly.
+    // `?? 1`: board 19 moved this off `hii` root onto `hii.shells` — a
+    // partial-shells-bag preset (see `migrateGalaxyFieldTuningWire`'s own
+    // comment) can re-enter with this hole; 1 is the law exactly.
     const radius = hiiRadiusUnits(luminosity, tuning.hii.shells.radiusScale ?? 1);
     if (radius <= 0) continue;
     const center = eventCenter(event, geometry);
@@ -329,10 +331,7 @@ export function buildHiiShellsAndYoungWithSegments(
   // events off the arm-forcing floor bias with zero arms, and its count
   // comes from `ismMapFluid.eventRate`, never `starFormation.sfActivity`).
   const isFluid = tuning.ismMap.generator === 'fluid';
-  if (
-    !isFluid &&
-    (geometry.structureSource.pattern.numArms <= 0 || starFormation.sfActivity <= 0)
-  ) {
+  if (!isFluid && (geometry.numArms <= 0 || starFormation.sfActivity <= 0)) {
     return EMPTY_SHELLS_AND_YOUNG;
   }
 

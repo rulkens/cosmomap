@@ -1,5 +1,3 @@
-import type { Vec3 } from '../../../../../../packages/shared/src/@types/math/Vec3';
-
 /**
  * GalaxyArmRidgeNode — one sample of the shared arm-ridge walk
  * (`sampleArmRidgeNodes.ts`): a uniform log-radius step along
@@ -7,6 +5,8 @@ import type { Vec3 } from '../../../../../../packages/shared/src/@types/math/Vec
  * orthonormal frame, and its UN-normalized fade*clump*survival modulation.
  * Both `pushArmRidges` and the young-star chain producer consume it.
  */
+import type { Vec3 } from '../../../../../../packages/shared/src/@types/math/Vec3';
+
 export type GalaxyArmRidgeNode = {
   readonly logR: number;
   readonly radius: number;

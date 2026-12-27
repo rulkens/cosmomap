@@ -3,16 +3,14 @@ import type { GalaxySliderSpec } from '../../@types/data/GalaxySliderSpec';
 
 /**
  * The old generators' shape knobs that no galaxy measure covers. Irregularity and bulge knobs
- * drop out as the category loses that structure; the arm knobs need a `spiral` recipe, as arms
- * drawn from curves do not read them.
+ * drop out as the category loses that structure.
  */
 export function buildShapeSliders(
   category: ReturnType<typeof classifyHubbleType>,
-  spiral: boolean,
 ): GalaxySliderSpec[] {
   const specs: GalaxySliderSpec[] = [];
   if (category !== 'irregular') specs.push({ key: 'bulgeFalloff', label: 'Bulge falloff' });
-  if (spiral && (category === 'spiral' || category === 'barred')) {
+  if (category === 'spiral' || category === 'barred') {
     specs.push({
       key: 'armStart',
       label: 'Arm start',
@@ -33,7 +31,7 @@ export function buildShapeSliders(
   specs.push({
     key: 'irregularity',
     label: 'Randomness / asymmetry',
-    seedKey: spiral ? 'asymSeed' : undefined,
+    seedKey: 'asymSeed',
   });
   return specs;
 }

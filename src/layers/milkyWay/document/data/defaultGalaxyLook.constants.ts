@@ -4,6 +4,7 @@ import { FIELD_CALIBRATION } from '../../field/data/fieldCalibration';
 import { LIGHT_MAP_SIZE } from '../../field/lightGuide/data/lightMap.constants';
 import { DEFAULT_GALAXY_FIELD_TUNING } from '../../field/mixture/utils/galaxyFieldMixture';
 import type { GalaxyLook } from '../@types/look/GalaxyLook';
+import { DEFAULT_SPIRAL_RECIPE } from './defaultSpiralRecipe.constants';
 
 const { divisors, render, exposure } = FIELD_CALIBRATION;
 const { disc, arms, dust, hii, ismMap, ismMapFluid } = DEFAULT_GALAXY_FIELD_TUNING;
@@ -12,7 +13,7 @@ const { disc, arms, dust, hii, ismMap, ismMapFluid } = DEFAULT_GALAXY_FIELD_TUNI
 export const DEFAULT_GALAXY_LOOK: GalaxyLook = {
   model: 'map',
   recipe: {
-    arms: { kind: 'curves' },
+    arms: DEFAULT_SPIRAL_RECIPE,
     bulgeFalloff: 0.5,
     irregularity: 0.6,
     youngStars: 0.5,

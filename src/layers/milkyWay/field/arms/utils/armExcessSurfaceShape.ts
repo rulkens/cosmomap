@@ -13,8 +13,5 @@ export function armExcessSurfaceShape(
   hLight: number,
   scaleRatio: number,
 ): number {
-  return Math.exp(
-    -(radius - geometry.structureSource.pattern.armFullRadius) /
-      (hLight * Math.max(scaleRatio, 1e-3)),
-  );
+  return Math.exp(-(radius - geometry.armFullRadius) / (hLight * Math.max(scaleRatio, 1e-3)));
 }

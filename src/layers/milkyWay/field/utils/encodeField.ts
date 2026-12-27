@@ -98,7 +98,7 @@ export function encodeField(
     plan,
     targets,
     ism,
-    textures: fieldFrameTextures(rig, targets),
+    textures: fieldFrameTextures(rig, ism, targets),
     headers,
     fieldCounts,
     hiiSegments: hiiPack.segments,

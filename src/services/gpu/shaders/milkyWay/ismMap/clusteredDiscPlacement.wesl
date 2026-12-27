@@ -12,7 +12,7 @@
 
 import package::milkyWay::field::armRidge::ArmRec;
 import package::milkyWay::field::armRidge::ArmRidgeGeometry;
-import package::milkyWay::field::discWarp::WarpSurfaceFrame;
+import package::milkyWay::field::armRidge::WarpSurfaceFrame;
 import package::milkyWay::field::armRidge::warpHeight;
 import package::milkyWay::field::armRidge::warpSurfaceFrame;
 import package::milkyWay::field::armRidge::armRidgeFrameAt;

@@ -19,9 +19,7 @@ describe('iauName', () => {
     // second gives "56.75". Dec = 1.396° = 1°23'45.6", but truncation to a
     // decisecond on the float-product 1.396×3600×10 = 50255.99... lands at
     // 50255 (rounded down), so the displayed seconds become 45.5.  The
-    // docstring example in sdssName.ts shows ".76+...45.6" which is the
-    // *rounded* form — the implementation truncates, so we pin the actual
-    // truncated string here.
+    // implementation truncates, so we pin the truncated string here.
     expect(iauName('sdss', 188.7365, 1.396)).toBe('SDSS J123456.75+012345.5');
   });
 

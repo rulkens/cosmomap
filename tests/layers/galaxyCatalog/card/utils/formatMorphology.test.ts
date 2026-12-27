@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { formatMorphology } from '../../../src/utils/format/formatMorphology';
+import { formatMorphology } from '../../../../../src/layers/galaxyCatalog/card/utils/formatMorphology';
 
 describe('formatMorphology', () => {
   it('labels barred spirals from an SB prefix', () => {

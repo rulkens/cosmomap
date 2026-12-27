@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { famousWikipediaTitle } from '../../../src/utils/format/famousWikipediaTitle';
+import { famousWikipediaTitle } from '../../../../../../src/layers/galaxyCatalog/records/externalLinks/utils/famousWikipediaTitle';
 
 describe('famousWikipediaTitle', () => {
   it('prefers the NGC/IC designation over a Messier short id', () => {

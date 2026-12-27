@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { formatLookback } from '../../../src/utils/format/formatLookback';
+import { formatLookback } from '../../../../../src/layers/galaxyCatalog/card/utils/formatLookback';
 
 describe('formatLookback', () => {
   it('uses Gyr at and above 1 Gyr', () => {

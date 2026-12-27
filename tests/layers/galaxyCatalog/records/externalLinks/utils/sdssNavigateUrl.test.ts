@@ -7,7 +7,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { sdssNavigateUrl } from '../../../src/utils/math/sdssNavigateUrl';
+import { sdssNavigateUrl } from '../../../../../../src/layers/galaxyCatalog/records/externalLinks/utils/sdssNavigateUrl';
 
 describe('sdssNavigateUrl', () => {
   it('builds the canonical DR18 Navigate URL', () => {

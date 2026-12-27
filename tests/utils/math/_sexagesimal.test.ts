@@ -3,7 +3,7 @@
  *
  * These functions aren't part of the public math barrel (the leading underscore
  * makes that clear), but they're imported by `formatRaSexagesimal`,
- * `formatDecSexagesimal`, `sdssName`, and `iauName`.  Since those public
+ * `formatDecSexagesimal` and `iauName`.  Since those public
  * formatters delegate the heavy lifting here, a regression in
  * `decomposeSexagesimal*` would cascade through every coordinate string the
  * UI displays — worth pinning the contract directly.

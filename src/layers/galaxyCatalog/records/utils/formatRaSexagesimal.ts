@@ -8,7 +8,7 @@
  * degree value is less readable than the traditional hours-minutes-seconds form.
  */
 
-import { decomposeSexagesimal, pad } from './_sexagesimal';
+import { decomposeSexagesimal, pad } from '../../../../utils/math/_sexagesimal';
 
 /**
  * Format Right Ascension (decimal degrees, [0, 360)) as sexagesimal

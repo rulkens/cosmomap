@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { formatDecSexagesimal } from '../../../src/utils/math/formatDecSexagesimal';
+import { formatDecSexagesimal } from '../../../../../src/layers/galaxyCatalog/records/utils/formatDecSexagesimal';
 
 describe('formatDecSexagesimal', () => {
   it('formats 1.396° as +01°23\'45.6"', () => {

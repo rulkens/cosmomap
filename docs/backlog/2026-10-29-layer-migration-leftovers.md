@@ -1,9 +1,9 @@
 # What core still holds that Layers could own
 
-**Readiness:** J2 `ready` (a pure move). Other J-items `needs-design` (each needs a consented
+**Readiness:** J14 `ready` (a small move). Other J-items `needs-design` (each needs a consented
 contract member). Surveyed at `742f6e21b`; J-items and S1 re-checked 2026-12-27.
 
-**Answer.** About **800 lines can move with no contract change** (J2), and about **1k lines sit
+**Answer.** About **120 lines can move with no contract change** (J14), and about **1k lines sit
 behind missing joints**. About **13k lines (including ~6k WESL) stay in core for a legitimate
 reason**: shared infrastructure or shaders by rule.
 
@@ -16,7 +16,7 @@ means a pure-move candidate. Core-reached files were then swept by content keywo
 
 | # | Item | Layer | Class | LOC | Blocker / joint |
 |---|------|-------|-------|-----|-----------------|
-| J2 | Galaxy card helpers and math behind `buildGalaxyInfo` | galaxyCatalog | MOVE-NOW | ~820 | none |
+| J14 | IAU designation math (`iauName`, `iauRaDecSuffix`) | galaxyCatalog | MOVE-NOW | 120 | `iauName` reads `APP_SOURCE_REGISTRY` |
 | J5 | `bodyFacts.generated` (card facts incl. `sgr-a-star`) | body, missions, blackHoles | NEEDS-JOINT | 529 | one table; `LayerBody` has no `facts`; core's `trailCentres` and `formatBodyMass` read it; `BodyDetailCard` is in the body Layer |
 | J7 | Palette famous/alias/structure arms | galaxyCatalog, structure | NEEDS-JOINT | ~250 | `LayerSearchEntry` lacks thumbnail and description |
 | J10 | Earth places palette (`earthPlaces`, flyTo action) | body | NEEDS-JOINT | ~140 | `LayerSearchEntry` is focus-only; second core reader `nearestEarthPlace` (sky view) |
@@ -31,7 +31,7 @@ means a pure-move candidate. Core-reached files were then swept by content keywo
 | S7 | Body infrastructure per spec §4, shared places, labels/markers/selection ring, tours, featured tabs, tier | shared | STAYS | n/a | shared by ≥2 Layers or engine infrastructure |
 | S8 | Receding focus mode (`recedingFocusSubsystem`, was J6) | shared | STAYS | ~190 | generic over `RecedingFocusRow`; `structure` and `stellarStreams` supply `focusRegion` |
 
-Totals: MOVE-NOW ~820 (J2). NEEDS-JOINT ~970. STAYS ~13,100 including ~6,000 WESL (S3 to S6 not
+Totals: MOVE-NOW 120 (J14). NEEDS-JOINT ~970. STAYS ~13,100 including ~6,000 WESL (S3 to S6 not
 re-measured on 2026-12-27).
 
 Known items, refined:
@@ -44,21 +44,11 @@ Known items, refined:
 
 ## MOVE-NOW
 
-### J2. Galaxy card helpers: 824 lines in 20 files
-`buildGalaxyInfo` already lives in `src/layers/galaxyCatalog/records/present/`. Every file below is
-read only by the galaxyCatalog Layer (or by another file in this list), checked with `git grep` over
-`src/`, `tools/`, `packages/` and `tests/`. Tests move with them.
-
-- `services/engine/helpers/famousDisplayName` 36.
-- `utils/format/`: `formatMorphology` 43, `formatLookback` 17, `famousWikipediaTitle` 22.
-- `utils/math/`: `iauName` 43, `iauRaDecSuffix` 77, `sdssExplorerUrl` 19, `sdssThumbnailUrl` 50,
-  `sdssNavigateUrl` 28, `dssThumbnailUrl` 49, `aladinLiteUrl` 32, `nedNearPositionUrl` 32,
-  `nedByNameUrl` 35, `galaxyThumbnailFovArcmin` 29, `lookbackTimeGyr` 40, `earthEraForLookback` 56,
-  `hubbleVelocityKmS` 45, `cartesianToRaDecZ` 86, `formatRaSexagesimal` 43,
-  `formatDecSexagesimal` 42.
-
-The fact selectors in `state/engine/selectors.ts` stay: the palette and the remote read
-`selectFamousGalaxiesMeta` too.
+### J14. IAU designation math: 120
+`utils/math/iauName` 43 and `iauRaDecSuffix` 77 (which `iauName` reads) are used only by the
+galaxyCatalog Layer, but `iauName` reads the composed `APP_SOURCE_REGISTRY`, which Layer files may
+not import. Point it at the Layer's own `sources/galaxyCatalogSourceRecord`, keeping the throw for a
+non-galaxy source, and both move with their tests. No contract change.
 
 ## NEEDS-JOINT: a contract member or seam is missing. Each one needs the user's yes.
 
@@ -111,4 +101,3 @@ It breaks on a planet body without a slab row. Backlogged as `2026-10-28-per-bod
 ## Quality debt noted in passing
 
 - Layer-to-Layer `initialState` imports exist while the "Layer dependency DAG" item says a Layer may never import another; the rule and the code disagree and one needs a ruling.
-- `src/utils/math/sdssName.ts` (82 lines) has no reader in `src/`, `tools/` or `packages/`, only its test and a convention debt list. Removable.

@@ -8,7 +8,7 @@
  *
  * @param gyr  Lookback time in gigayears. Expected non-negative.
  */
-import { formatScalar } from './formatScalar';
+import { formatScalar } from '../../../../utils/format/formatScalar';
 
 export function formatLookback(gyr: number): string {
   if (gyr >= 1) return `${formatScalar(gyr)} Gyr`;

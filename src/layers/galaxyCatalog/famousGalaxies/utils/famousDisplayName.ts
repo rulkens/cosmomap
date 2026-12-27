@@ -2,7 +2,7 @@
  * famousDisplayName — single source of truth for the human-readable
  * name shown for a famous-galaxy entry.
  *
- * Used by both `galaxyInfoBuilder.ts` (InfoCard headline) and
+ * Used by both `buildGalaxyInfo.ts` (InfoCard headline) and
  * `famousGalaxyLabelSource.ts` (the famous labels) so the two surfaces
  * can't drift: hover a dot and the string in the label matches the
  * string in the panel.
@@ -20,8 +20,7 @@
  *   empty id, so the list always contains at least one valid entry.
  *
  * Structural type rather than importing `FamousGalaxyMetaEntry` directly,
- * so build-side callers (`tools/buildFamous.ts` and friends, which
- * consume `FamousEntry`) can pass their own seed shape too.
+ * so a caller holding only a seed `FamousEntry` can pass it too.
  */
 
 type FamousNamedEntry = {

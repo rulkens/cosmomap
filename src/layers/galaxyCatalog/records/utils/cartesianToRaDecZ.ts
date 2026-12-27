@@ -20,8 +20,8 @@
  *   divide-by-zero.
  */
 
-import type { Vec3 } from '../../../packages/shared/src/@types/math/Vec3';
-import { distanceMpcToRedshift } from './distanceMpcToRedshift';
+import type { Vec3 } from '../../../../../packages/shared/src/@types/math/Vec3';
+import { distanceMpcToRedshift } from '../../../../utils/math/distanceMpcToRedshift';
 
 /**
  * Convert Cartesian (x, y, z) in Mpc → (RA in degrees, Dec in degrees, redshift).

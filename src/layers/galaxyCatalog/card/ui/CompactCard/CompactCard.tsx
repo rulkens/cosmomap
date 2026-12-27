@@ -7,9 +7,9 @@
 import type { ReactNode } from 'react';
 import type { GalaxyInfo } from '../../../records/@types/GalaxyInfo';
 import type { FamousGalaxyMetaEntry } from '../../../../../@types/loading/FamousGalaxyMetaEntry';
-import { formatMorphology } from '../../../../../utils/format/formatMorphology';
+import { formatMorphology } from '../../utils/formatMorphology';
 import { formatDistance } from '../../../../../utils/format/formatDistance';
-import { formatLookback } from '../../../../../utils/format/formatLookback';
+import { formatLookback } from '../../utils/formatLookback';
 import CardRow from '../../../../../components/InfoCard/CardRow/CardRow';
 import styles from '../../../../../components/InfoCard/compactChrome.module.css';
 import local from './CompactCard.module.css';

@@ -10,7 +10,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { earthEraForLookback } from '../../../src/utils/math/earthEraForLookback';
+import { earthEraForLookback } from '../../../../../src/layers/galaxyCatalog/records/utils/earthEraForLookback';
 
 describe('earthEraForLookback', () => {
   it('treats the boundary value as the start of the *upper* band (half-open)', () => {

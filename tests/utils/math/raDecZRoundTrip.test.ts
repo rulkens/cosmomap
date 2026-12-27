@@ -11,7 +11,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { raDecZToCartesian } from '../../../src/utils/math/raDecZToCartesian';
-import { cartesianToRaDecZ } from '../../../src/utils/math/cartesianToRaDecZ';
+import { cartesianToRaDecZ } from '../../../src/layers/galaxyCatalog/records/utils/cartesianToRaDecZ';
 
 describe('raDecZToCartesian / cartesianToRaDecZ', () => {
   it('round-trips an SDSS-ish coordinate within 1e-4 tolerance', () => {

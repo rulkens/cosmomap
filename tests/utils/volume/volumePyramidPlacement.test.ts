@@ -30,6 +30,10 @@ describe('volumePyramidPlacement', () => {
     const base2 = volumePyramidPlacement(MCPM, 2).placement;
     expect(base2.voxelSize).toBeCloseTo(3.12524, 5);
     expect(base2.dims).toEqual([168, 288, 162]);
+
+    const base3 = volumePyramidPlacement(MCPM, 3).placement;
+    expect(base3.voxelSize).toBeCloseTo(6.25048, 5);
+    expect(base3.dims).toEqual([84, 144, 81]);
   });
 
   it('places a pc sidecar where the equivalent Mpc sidecar sits', () => {

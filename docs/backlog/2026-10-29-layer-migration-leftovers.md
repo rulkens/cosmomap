@@ -1,9 +1,9 @@
 # What core still holds that Layers could own
 
-**Readiness:** J14 `ready` (a small move). Other J-items `needs-design` (each needs a consented
-contract member). Surveyed at `742f6e21b`; J-items and S1 re-checked 2026-12-27.
+**Readiness:** `needs-design` (each J-item needs a consented contract member). Surveyed at
+`742f6e21b`; J-items and S1 re-checked 2026-12-27.
 
-**Answer.** About **120 lines can move with no contract change** (J14), and about **1k lines sit
+**Answer.** **Nothing is left that can move without a contract change**; about **1k lines sit
 behind missing joints**. About **13k lines (including ~6k WESL) stay in core for a legitimate
 reason**: shared infrastructure or shaders by rule.
 
@@ -16,7 +16,6 @@ means a pure-move candidate. Core-reached files were then swept by content keywo
 
 | # | Item | Layer | Class | LOC | Blocker / joint |
 |---|------|-------|-------|-----|-----------------|
-| J14 | IAU designation math (`iauName`, `iauRaDecSuffix`) | galaxyCatalog | MOVE-NOW | 120 | `iauName` reads `APP_SOURCE_REGISTRY` |
 | J5 | `bodyFacts.generated` (card facts incl. `sgr-a-star`) | body, missions, blackHoles | NEEDS-JOINT | 529 | one table; `LayerBody` has no `facts`; core's `trailCentres` and `formatBodyMass` read it; `BodyDetailCard` is in the body Layer |
 | J7 | Palette famous/alias/structure arms | galaxyCatalog, structure | NEEDS-JOINT | ~250 | `LayerSearchEntry` lacks thumbnail and description |
 | J10 | Earth places palette (`earthPlaces`, flyTo action) | body | NEEDS-JOINT | ~140 | `LayerSearchEntry` is focus-only; second core reader `nearestEarthPlace` (sky view) |
@@ -31,7 +30,7 @@ means a pure-move candidate. Core-reached files were then swept by content keywo
 | S7 | Body infrastructure per spec §4, shared places, labels/markers/selection ring, tours, featured tabs, tier | shared | STAYS | n/a | shared by ≥2 Layers or engine infrastructure |
 | S8 | Receding focus mode (`recedingFocusSubsystem`, was J6) | shared | STAYS | ~190 | generic over `RecedingFocusRow`; `structure` and `stellarStreams` supply `focusRegion` |
 
-Totals: MOVE-NOW 120 (J14). NEEDS-JOINT ~970. STAYS ~13,100 including ~6,000 WESL (S3 to S6 not
+Totals: NEEDS-JOINT ~970. STAYS ~13,100 including ~6,000 WESL (S3 to S6 not
 re-measured on 2026-12-27).
 
 Known items, refined:
@@ -41,14 +40,6 @@ Known items, refined:
 3. **blackHoles' "anchor" read** is a core _place_ (`galactic-centre`, shared with the S-stars, regions and Milky Way framing) and legitimately stays. The real content leak is the `sgr-a-star` row in `bodyFacts.generated` (J5). `sgrAStarMassSolar` has 3 readers, so it stays.
 
 **Ruled 2026-10-29:** `tools/` may import a Layer's format and registry files.
-
-## MOVE-NOW
-
-### J14. IAU designation math: 120
-`utils/math/iauName` 43 and `iauRaDecSuffix` 77 (which `iauName` reads) are used only by the
-galaxyCatalog Layer, but `iauName` reads the composed `APP_SOURCE_REGISTRY`, which Layer files may
-not import. Point it at the Layer's own `sources/galaxyCatalogSourceRecord`, keeping the throw for a
-non-galaxy source, and both move with their tests. No contract change.
 
 ## NEEDS-JOINT: a contract member or seam is missing. Each one needs the user's yes.
 

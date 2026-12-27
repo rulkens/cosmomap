@@ -325,7 +325,7 @@ export const DATA_SOURCE_NOTES: Readonly<Record<string, DataSourceNote>> = {
   'seed-planet-facts': {
     title: 'Fact sheets of the Solar System bodies',
     description:
-      'Mass, gravity, day, year and the rest for 43 bodies of the Solar System, with a paragraph each.',
+      'Mass, gravity, day, year and the rest for 45 bodies of the Solar System and the black hole at the centre of the Milky Way, with a paragraph each.',
     shows: 'The figures and the paragraph on the card of each planet, moon and spacecraft.',
     scene: 'planets-and-their-moons',
     view: { to: 'focus=body-saturn&t=2026-10-07T12:00:00Z', label: 'Open Saturn and its card' },

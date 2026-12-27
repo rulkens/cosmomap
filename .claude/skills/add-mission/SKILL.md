@@ -181,9 +181,9 @@ raw: 'meshes.<key>' } }`, licence, the attribution string, and `bodyFromSource` 
    `rotationFromIau` composes `Rz(90 + α₀)·Rx(90 − δ₀)·Rz(W₀)`. A surface site
    uses `{ kind: 'surfaceLocked', id, headingDeg }`.
 10. **Names + facts** — `layers/missions/craft/present/craftSearch.ts` `ALIASES`
-    (designations and nicknames a reader types; the label is added for you), `data/seeds/planet_facts.seed.json` (id,
-    `wikiTitle`, `description`; `yearLength`/`distance`/`dayLength` as the
-    neighbours do), then `npm run build-planet-facts`. A figure on the card must
+    (designations and nicknames a reader types; the label is added for you), `layers/missions/craft/data/craftFactSheets.constants.ts`
+    (keyed by id: `wikiTitle`, `description`; `yearLength`/`distance`/`dayLength` as the
+    neighbours do). A figure on the card must
     agree with the ROW rather than the fact sheet — the card sits beside the body
     the elements actually draw (Hubble: `A` = 6852 km, so 480 km up and 94 min,
     not the 540 km/95 min of its better years).

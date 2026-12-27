@@ -8,6 +8,7 @@ export const ENCELADUS: LayerBody = {
     id: 'enceladus',
     label: 'Enceladus',
     datumRadiusM: 252000,
+    massKg: 1.08e20,
     albedo: [0.92, 0.92, 0.92],
   }),
   position: {

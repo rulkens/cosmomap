@@ -13,6 +13,7 @@ export const PLUTO: LayerBody = {
     id: 'pluto',
     label: 'Pluto',
     datumRadiusM: 1188300, // WGCCRE 2015 (Archinal+18), from New Horizons (Nimmo+17).
+    massKg: 1.303e22,
     albedo: [0.55, 0.5, 0.42],
   }),
   position: {

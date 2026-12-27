@@ -8,6 +8,7 @@ export const IAPETUS: LayerBody = {
     id: 'iapetus',
     label: 'Iapetus',
     datumRadiusM: 735000,
+    massKg: 1.81e21,
     albedo: [0.4, 0.37, 0.32],
   }),
   position: {

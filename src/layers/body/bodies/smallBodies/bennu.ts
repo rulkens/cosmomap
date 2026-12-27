@@ -17,6 +17,7 @@ export const BENNU: LayerBody = {
     label: 'Bennu',
     datumRadiusM: 242,
     reliefM: [-29, 50], // DSK radius extremes − datum
+    massKg: 7.33e10,
     albedo: [0.3, 0.29, 0.28],
   }),
   position: {

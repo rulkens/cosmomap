@@ -18,5 +18,8 @@ export const BLACK_HOLES: readonly BlackHoleRow[] = [
     // the seeded-body glints.
     glintTint: [1, 0.55, 0.2],
     glintBaseIntensity: 0.8,
+    wikiTitle: 'Sagittarius_A*',
+    description:
+      "The supermassive black hole at the centre of the Milky Way, about 26,700 light-years from the Sun, with the mass of about four million Suns inside a region smaller than Mercury's orbit. Its mass comes from tracking the S-stars in orbit around it. S2 passes within 120 AU at more than 7,000 km/s, and that work shared the 2020 Nobel Prize in Physics. The radius shown is the event horizon.",
   },
 ];

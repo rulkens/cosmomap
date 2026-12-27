@@ -8,6 +8,7 @@ export const OBERON: LayerBody = {
     id: 'oberon',
     label: 'Oberon',
     datumRadiusM: 761400,
+    massKg: 3.08e21,
     albedo: [0.23, 0.23, 0.23],
   }),
   position: {

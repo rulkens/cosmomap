@@ -19,6 +19,7 @@ export const VESTA: LayerBody = {
     datumRadiusM: 261400,
     // Radius extremes − datum; the top is the baked mesh's bound, a little over the DSK's.
     reliefM: [-49041, 30998],
+    massKg: 2.59e20,
     albedo: [0.45, 0.43, 0.4],
   }),
   position: {

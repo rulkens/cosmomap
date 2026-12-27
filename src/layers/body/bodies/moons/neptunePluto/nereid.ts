@@ -8,6 +8,7 @@ export const NEREID: LayerBody = {
     id: 'nereid',
     label: 'Nereid',
     datumRadiusM: 170000,
+    massKg: 3e19,
     albedo: [0.155, 0.155, 0.155],
   }),
   position: {

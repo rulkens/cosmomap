@@ -8,6 +8,7 @@ export const TETHYS: LayerBody = {
     id: 'tethys',
     label: 'Tethys',
     datumRadiusM: 531000,
+    massKg: 6.17e20,
     albedo: [0.76, 0.77, 0.77],
   }),
   position: {

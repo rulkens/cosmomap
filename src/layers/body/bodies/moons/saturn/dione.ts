@@ -8,6 +8,7 @@ export const DIONE: LayerBody = {
     id: 'dione',
     label: 'Dione',
     datumRadiusM: 561000,
+    massKg: 1.1e21,
     albedo: [0.72, 0.72, 0.72],
   }),
   position: {

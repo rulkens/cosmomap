@@ -22,6 +22,7 @@ export const MARS: LayerBody = {
       MARS_AREOID_RELIEF_M[0] + MARS_DATUM_OFFSET_M,
       MARS_AREOID_RELIEF_M[1] + MARS_DATUM_OFFSET_M,
     ],
+    massKg: 6.4169e23,
   }),
   position: {
     kind: 'orbit',

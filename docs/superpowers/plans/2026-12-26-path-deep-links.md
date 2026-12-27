@@ -370,7 +370,7 @@ shortDescription(text: string): string; // ≤ 160 characters
 redirectRules(): readonly string[];     // '/mars /app/mars/ 301'
 ```
 
-- **Text, first that exists:** the object's own (`bodyFacts.generated.ts`; the `famous_stars`, `sun`, `famous_galaxies` and `structure_anchors` seeds; `MILKY_WAY_INFO`; an exhibit's `lede`), else its card's `blurb` in `featuredTabs.ts`. None → no page. Earth → no page. Tours marked `dev` → no page.
+- **Text, first that exists:** the object's own (the body and missions Layers' fact sheets, the black-hole row; the `famous_stars`, `sun`, `famous_galaxies` and `structure_anchors` seeds; `MILKY_WAY_INFO`; an exhibit's `lede`), else its card's `blurb` in `featuredTabs.ts`. None → no page. Earth → no page. Tours marked `dev` → no page.
 - **Wikipedia:** `wikiTitle` (body facts), `wikipedia` (structures).
 - **`searchPageHtml`** replaces title, description, canonical, `og:title`, `og:description`, `og:url`, `twitter:title`, `twitter:description`; fills `#about` with `<h1>` and `<p>`; adds `about` to the JSON-LD: `{ "@type": "Thing", name, description, alternateName?, sameAs? }`. Everything is escaped for where it lands. A tag it cannot find is an error that names the tag.
 - **`shortDescription`:** whole sentences while they fit in 160; if the first does not fit, cut at a word and end with `…`. A full stop inside `approx.`, `St.` or `1.5` does not end a sentence.

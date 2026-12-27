@@ -1,12 +1,11 @@
-// src/data/bodies/bodyFacts.generated.ts
-// !!! GENERATED FILE — DO NOT EDIT BY HAND !!!
-// Regenerate with:  npm run build-planet-facts
-// Source of truth:  data/seeds/planet_facts.seed.json
-import type { BodyFacts } from '../../@types/scene/BodyFacts';
+import type { BodyFactSheet } from '../@types/BodyFactSheet';
 
-export const BODY_FACTS: Readonly<Record<string, BodyFacts>> = {
+/**
+ * The card's fact sheet for each planet, moon and small body, keyed by body id.
+ * Rounded textbook figures typed by hand; what was checked is in `docs/DATA.md`.
+ */
+export const BODY_FACT_SHEETS: Readonly<Record<string, BodyFactSheet>> = {
   mercury: {
-    massKg: 3.301e23,
     gravity: '0.38 g',
     dayLength: '58.6 Earth days',
     yearLength: '88 Earth days',
@@ -20,7 +19,6 @@ export const BODY_FACTS: Readonly<Record<string, BodyFacts>> = {
       'The smallest planet and the closest to the Sun, Mercury has almost no atmosphere to hold heat, so its surface swings from about 430 °C in daylight to −180 °C at night. A year there lasts only 88 Earth days, yet one full day-night cycle takes 176.',
   },
   venus: {
-    massKg: 4.8673e24,
     gravity: '0.90 g',
     dayLength: '243 Earth days (retrograde)',
     yearLength: '225 Earth days',
@@ -34,7 +32,6 @@ export const BODY_FACTS: Readonly<Record<string, BodyFacts>> = {
       'A thick carbon-dioxide atmosphere traps heat so effectively that Venus reaches about 464 °C, making it the hottest planet even though Mercury sits closer to the Sun. It also spins backwards, and so slowly that a Venusian day outlasts its year.',
   },
   earth: {
-    massKg: 5.9722e24,
     gravity: '1.0 g',
     dayLength: '23.9 hours',
     yearLength: '365.25 days',
@@ -48,7 +45,6 @@ export const BODY_FACTS: Readonly<Record<string, BodyFacts>> = {
       'The only world known to carry life, Earth orbits in the narrow zone where water stays liquid. Its tilted axis gives us the seasons, and a large Moon keeps that tilt steady over long stretches of time.',
   },
   mars: {
-    massKg: 6.4169e23,
     gravity: '0.38 g',
     dayLength: '24.6 hours',
     yearLength: '687 Earth days',
@@ -62,7 +58,6 @@ export const BODY_FACTS: Readonly<Record<string, BodyFacts>> = {
       'Iron oxide dust gives Mars its rusty colour. It once ran with rivers and lakes, and it still holds the tallest volcano and one of the deepest canyons in the Solar System, all under an atmosphere far too thin to keep the surface warm.',
   },
   jupiter: {
-    massKg: 1.89813e27,
     gravity: '2.53 g',
     dayLength: '9.9 hours',
     yearLength: '11.9 Earth years',
@@ -76,7 +71,6 @@ export const BODY_FACTS: Readonly<Record<string, BodyFacts>> = {
       'Jupiter is the giant of the Solar System, holding more than twice the mass of every other planet combined. Its Great Red Spot is a storm wider than Earth that has churned for centuries, and its rings and dozens of moons form a system in miniature.',
   },
   saturn: {
-    massKg: 5.6832e26,
     gravity: '1.07 g',
     dayLength: '10.7 hours',
     yearLength: '29.4 Earth years',
@@ -90,7 +84,6 @@ export const BODY_FACTS: Readonly<Record<string, BodyFacts>> = {
       'Saturn is circled by the brightest, broadest rings of any planet, built from countless chunks of ice and rock. It is also the least dense world we know, light enough that it would float if you could find an ocean large enough to hold it.',
   },
   uranus: {
-    massKg: 8.6811e25,
     gravity: '0.89 g',
     dayLength: '17.2 hours (retrograde)',
     yearLength: '83.7 Earth years',
@@ -104,7 +97,6 @@ export const BODY_FACTS: Readonly<Record<string, BodyFacts>> = {
       'Uranus travels around the Sun tipped almost completely on its side, most likely knocked over by a massive collision early in its history. Methane in its air absorbs red light and leaves the planet a pale blue-green.',
   },
   neptune: {
-    massKg: 1.02409e26,
     gravity: '1.14 g',
     dayLength: '16.1 hours',
     yearLength: '163.7 Earth years',
@@ -118,7 +110,6 @@ export const BODY_FACTS: Readonly<Record<string, BodyFacts>> = {
       'The most distant planet, Neptune is a deep blue world lashed by the fastest winds in the Solar System, over 2,000 kilometres per hour. It was found through mathematics first, predicted from the way its gravity tugged on Uranus before anyone saw it.',
   },
   pluto: {
-    massKg: 1.303e22,
     gravity: '0.063 g',
     dayLength: '6.4 Earth days (retrograde)',
     yearLength: '247.9 Earth years',
@@ -131,7 +122,6 @@ export const BODY_FACTS: Readonly<Record<string, BodyFacts>> = {
       'Counted as the ninth planet until 2006, Pluto is the largest known world in the Kuiper Belt, the field of icy debris beyond Neptune. Its bright heart, Tombaugh Regio, is a plain of frozen nitrogen named for the astronomer who spotted it in 1930.',
   },
   vesta: {
-    massKg: 2.59e20,
     gravity: '0.026 g',
     dayLength: '5.3 hours',
     yearLength: '3.6 Earth years',
@@ -141,7 +131,6 @@ export const BODY_FACTS: Readonly<Record<string, BodyFacts>> = {
       "A battered rocky world in the asteroid belt, Vesta was mapped from orbit by NASA's Dawn spacecraft. Its south pole is one giant impact basin, Rheasilvia, about 500 km across, nearly as wide as Vesta itself. The mound at its centre rises 20 to 25 km, one of the tallest peaks in the Solar System.",
   },
   ceres: {
-    massKg: 9.38e20,
     gravity: '0.029 g',
     dayLength: '9.1 hours',
     yearLength: '4.6 Earth years',
@@ -151,7 +140,6 @@ export const BODY_FACTS: Readonly<Record<string, BodyFacts>> = {
       "Ceres is the dwarf planet of the asteroid belt, mapped from orbit by NASA's Dawn spacecraft. Its isolated mountain Ahuna Mons is an ice volcano about 4 km high and 17 km wide, the youngest of its kind on Ceres.",
   },
   bennu: {
-    massKg: 7.33e10,
     gravity: '0.0000085 g',
     dayLength: '4.3 hours (retrograde)',
     yearLength: '1.2 Earth years',
@@ -161,7 +149,6 @@ export const BODY_FACTS: Readonly<Record<string, BodyFacts>> = {
       "Bennu is a near-Earth asteroid about half a kilometre across. NASA's OSIRIS-REx touched its surface on 20 October 2020 and brought 121.6 g of it back to Utah on 24 September 2023, the largest asteroid sample ever collected in space.",
   },
   moon: {
-    massKg: 7.35e22,
     gravity: '0.17 g',
     dayLength: 'Tidally locked',
     yearLength: '27.3 Earth days',
@@ -175,7 +162,6 @@ export const BODY_FACTS: Readonly<Record<string, BodyFacts>> = {
       "Earth's constant companion, the Moon always keeps the same face turned toward us as it orbits. Its pull raises the ocean tides, and its cratered surface preserves a record of impacts going back billions of years.",
   },
   phobos: {
-    massKg: 1.06e16,
     gravity: '0.0006 g',
     dayLength: 'Tidally locked',
     yearLength: '7.7 hours',
@@ -187,7 +173,6 @@ export const BODY_FACTS: Readonly<Record<string, BodyFacts>> = {
       "Phobos is the larger and closer of Mars's two small moons, orbiting so low that it races across the Martian sky several times a day. Its orbit is slowly shrinking, and in the far future it will break apart or strike the planet.",
   },
   deimos: {
-    massKg: 1.48e15,
     gravity: '0.0003 g',
     dayLength: 'Tidally locked',
     yearLength: '30.3 hours',
@@ -199,7 +184,6 @@ export const BODY_FACTS: Readonly<Record<string, BodyFacts>> = {
       'Deimos is the smaller, outer moon of Mars, a lump of dark rock only about 12 kilometres wide. Seen from the Martian surface it would shine like a bright star rather than show a disc.',
   },
   io: {
-    massKg: 8.93e22,
     gravity: '0.18 g',
     dayLength: 'Tidally locked',
     yearLength: '1.8 Earth days',
@@ -212,7 +196,6 @@ export const BODY_FACTS: Readonly<Record<string, BodyFacts>> = {
       "Io is the most volcanic body in the Solar System, kneaded and heated by Jupiter's gravity until hundreds of volcanoes erupt across it. Sulphur compounds coat the surface in vivid yellows, oranges, and reds.",
   },
   europa: {
-    massKg: 4.8e22,
     gravity: '0.13 g',
     dayLength: 'Tidally locked',
     yearLength: '3.6 Earth days',
@@ -225,7 +208,6 @@ export const BODY_FACTS: Readonly<Record<string, BodyFacts>> = {
       "Under its cracked shell of ice, Europa hides a salty ocean that may hold more water than all of Earth's seas combined. That buried ocean makes it one of the most promising places to search for life beyond Earth.",
   },
   ganymede: {
-    massKg: 1.48e23,
     gravity: '0.15 g',
     dayLength: 'Tidally locked',
     yearLength: '7.2 Earth days',
@@ -238,7 +220,6 @@ export const BODY_FACTS: Readonly<Record<string, BodyFacts>> = {
       'Ganymede is the largest moon in the Solar System, bigger even than the planet Mercury, and the only moon known to make its own magnetic field. Like Europa, it probably conceals an ocean of liquid water deep below its surface.',
   },
   callisto: {
-    massKg: 1.08e23,
     gravity: '0.13 g',
     dayLength: 'Tidally locked',
     yearLength: '16.7 Earth days',
@@ -251,7 +232,6 @@ export const BODY_FACTS: Readonly<Record<string, BodyFacts>> = {
       "Callisto is the outermost of Jupiter's four big moons and one of the most cratered worlds ever seen, its ancient face almost unchanged for billions of years. It orbits far enough out to escape the harshest of Jupiter's radiation.",
   },
   mimas: {
-    massKg: 3.75e19,
     gravity: '0.006 g',
     dayLength: 'Tidally locked',
     yearLength: '22.6 hours',
@@ -264,7 +244,6 @@ export const BODY_FACTS: Readonly<Record<string, BodyFacts>> = {
       'Mimas is a small icy moon of Saturn marked by one giant crater that gives it an uncanny resemblance to the Death Star. The impact that carved it came close to shattering the whole moon.',
   },
   enceladus: {
-    massKg: 1.08e20,
     gravity: '0.011 g',
     dayLength: 'Tidally locked',
     yearLength: '1.4 Earth days',
@@ -277,7 +256,6 @@ export const BODY_FACTS: Readonly<Record<string, BodyFacts>> = {
       "Enceladus is a brilliant white moon of Saturn that jets water vapour and ice into space through cracks near its south pole. Those plumes rise from a hidden ocean and feed one of Saturn's faint rings.",
   },
   tethys: {
-    massKg: 6.17e20,
     gravity: '0.015 g',
     dayLength: 'Tidally locked',
     yearLength: '1.9 Earth days',
@@ -290,7 +268,6 @@ export const BODY_FACTS: Readonly<Record<string, BodyFacts>> = {
       'Tethys is a moon of Saturn made almost entirely of water ice, scored by a huge crater and a canyon that runs most of the way around it. Its clean surface reflects sunlight so well that it ranks among the brightest objects in the Solar System.',
   },
   dione: {
-    massKg: 1.1e21,
     gravity: '0.023 g',
     dayLength: 'Tidally locked',
     yearLength: '2.7 Earth days',
@@ -303,7 +280,6 @@ export const BODY_FACTS: Readonly<Record<string, BodyFacts>> = {
       'Dione is an icy moon of Saturn laced with bright streaks that turned out to be towering cliffs of fractured ice. Measurements hint that it may hold a small liquid layer far beneath the crust.',
   },
   rhea: {
-    massKg: 2.31e21,
     gravity: '0.026 g',
     dayLength: 'Tidally locked',
     yearLength: '4.5 Earth days',
@@ -316,7 +292,6 @@ export const BODY_FACTS: Readonly<Record<string, BodyFacts>> = {
       "Rhea is Saturn's second largest moon, a frozen mix of ice and rock wrapped in the faintest trace of oxygen and carbon dioxide. Scientists once suspected it had a thin ring of its own, though the evidence never held up.",
   },
   titan: {
-    massKg: 1.35e23,
     gravity: '0.14 g',
     dayLength: 'Tidally locked',
     yearLength: '15.9 Earth days',
@@ -329,7 +304,6 @@ export const BODY_FACTS: Readonly<Record<string, BodyFacts>> = {
       "Titan is Saturn's largest moon and the only moon with a thick atmosphere, dense enough to hide its surface under an orange haze. Beneath it lie rivers, lakes, and rainfall of liquid methane, the only place besides Earth with stable liquid on its surface.",
   },
   iapetus: {
-    massKg: 1.81e21,
     gravity: '0.022 g',
     dayLength: 'Tidally locked',
     yearLength: '79.3 Earth days',
@@ -342,7 +316,6 @@ export const BODY_FACTS: Readonly<Record<string, BodyFacts>> = {
       'One side of Iapetus is dark as coal while the other gleams like fresh snow, a split so sharp it can be seen from Earth through a small telescope. A ridge of mountains runs along its equator, giving this moon of Saturn the outline of a walnut.',
   },
   miranda: {
-    massKg: 6.59e19,
     gravity: '0.008 g',
     dayLength: 'Tidally locked',
     yearLength: '1.4 Earth days',
@@ -355,7 +328,6 @@ export const BODY_FACTS: Readonly<Record<string, BodyFacts>> = {
       'Miranda is the smallest and innermost of the five large moons of Uranus. Its surface is a patchwork of ancient cratered plains, grooved terrain and cliffs up to 20 kilometres high, as if the moon had been broken apart and reassembled.',
   },
   ariel: {
-    massKg: 1.25e21,
     gravity: '0.027 g',
     dayLength: 'Tidally locked',
     yearLength: '2.5 Earth days',
@@ -368,7 +340,6 @@ export const BODY_FACTS: Readonly<Record<string, BodyFacts>> = {
       'Ariel is the brightest of the large moons of Uranus. Its icy surface is crossed by long canyons and fault valleys, and smooth plains on the valley floors suggest that icy material once flowed up from the interior.',
   },
   umbriel: {
-    massKg: 1.28e21,
     gravity: '0.020 g',
     dayLength: 'Tidally locked',
     yearLength: '4.1 Earth days',
@@ -381,7 +352,6 @@ export const BODY_FACTS: Readonly<Record<string, BodyFacts>> = {
       'Umbriel is the darkest of the five large moons of Uranus, with an old surface of heavily cratered ice. Its most striking mark is Wunda, a bright ring on the floor of a crater near the equator.',
   },
   titania: {
-    massKg: 3.4e21,
     gravity: '0.038 g',
     dayLength: 'Tidally locked',
     yearLength: '8.7 Earth days',
@@ -394,7 +364,6 @@ export const BODY_FACTS: Readonly<Record<string, BodyFacts>> = {
       'Titania is the largest moon of Uranus, a mix of ice and rock with a surface of craters and long fault canyons. Messina Chasmata, the largest of these, stretches for about 1,500 kilometres.',
   },
   oberon: {
-    massKg: 3.08e21,
     gravity: '0.035 g',
     dayLength: 'Tidally locked',
     yearLength: '13.5 Earth days',
@@ -407,7 +376,6 @@ export const BODY_FACTS: Readonly<Record<string, BodyFacts>> = {
       'Oberon is the outermost of the large moons of Uranus and the second largest. Its ancient surface is covered in craters, many with dark floors, and one mountain on its limb rises about 11 kilometres.',
   },
   puck: {
-    massKg: 2.9e18,
     gravity: '0.003 g',
     dayLength: 'Tidally locked',
     yearLength: '0.8 Earth days',
@@ -419,7 +387,6 @@ export const BODY_FACTS: Readonly<Record<string, BodyFacts>> = {
       "Puck is a small, dark, heavily cratered moon of Uranus that circles just outside the planet's rings. It was found in Voyager 2 images in 1985, and is the largest of the inner moons.",
   },
   triton: {
-    massKg: 2.14e22,
     gravity: '0.08 g',
     dayLength: 'Tidally locked',
     yearLength: '5.9 Earth days (retrograde)',
@@ -431,7 +398,6 @@ export const BODY_FACTS: Readonly<Record<string, BodyFacts>> = {
       'William Lassell found Triton on 10 October 1846, seventeen days after Neptune itself was discovered. It is the only large moon that circles its planet backwards, which suggests Neptune captured it from the Kuiper belt. With a surface near 38 kelvin it is one of the coldest places Voyager 2 visited, and in 1989 the probe saw dark plumes rising from its bright southern ice cap.',
   },
   proteus: {
-    massKg: 5e19,
     gravity: '0.008 g',
     dayLength: 'Tidally locked',
     yearLength: '1.1 Earth days',
@@ -443,7 +409,6 @@ export const BODY_FACTS: Readonly<Record<string, BodyFacts>> = {
       'Proteus is the second-largest moon of Neptune, about 420 kilometres across, and was first seen in Voyager 2 images in 1989. It is one of the darkest bodies in the Solar System, reflecting only about ten percent of the light that falls on it, and it is about as large as an irregular lump of rock and ice can be before its own gravity would pull it round.',
   },
   nereid: {
-    massKg: 3e19,
     gravity: '0.007 g',
     dayLength: 'About 11.6 hours',
     yearLength: '360 Earth days',
@@ -455,7 +420,6 @@ export const BODY_FACTS: Readonly<Record<string, BodyFacts>> = {
       'Gerard Kuiper discovered Nereid in 1949. It is about 340 kilometres across and follows one of the most eccentric orbits of any moon in the Solar System, swinging from about 1.4 million kilometres from Neptune out to nearly 10 million kilometres once every 360 days. That orbit suggests it was flung outward when Triton was captured.',
   },
   charon: {
-    massKg: 1.59e21,
     gravity: '0.029 g',
     dayLength: 'Tidally locked (mutual)',
     yearLength: '6.4 Earth days',
@@ -465,65 +429,5 @@ export const BODY_FACTS: Readonly<Record<string, BodyFacts>> = {
     wikiTitle: 'Charon_(moon)',
     description:
       "At half Pluto's diameter, Charon is the largest moon in the Solar System relative to the world it orbits, and the two are often called a double dwarf planet. Methane escaping Pluto freezes onto Charon's north pole, where sunlight darkens it to the deep red of Neverland Regio, the feature the New Horizons team nicknamed Mordor.",
-  },
-  whale: {
-    wikiTitle: "The_Hitchhiker's_Guide_to_the_Galaxy",
-    description:
-      "Ah … ! What's happening? it thought.\nEr, excuse me, who am I? Hello? Why am I here? What's my purpose in life?\n…\nAnd wow! Hey! What's this thing suddenly coming towards me very fast? So big and flat and round, it needs a big wide sounding name like … ow … ound … round … ground! That's it! That's a good name – ground! I wonder if it will be friends with me?\n— Douglas Adams, The Hitchhiker's Guide to the Galaxy, ch. 18",
-  },
-  petunias: {
-    wikiTitle: "The_Hitchhiker's_Guide_to_the_Galaxy",
-    description:
-      "Curiously enough, the only thing that went through the mind of the bowl of petunias as it fell was Oh no, not again.\nMany people have speculated that if we knew exactly why the bowl of petunias had thought that we would know a lot more about the nature of the Universe than we do now.\n— Douglas Adams, The Hitchhiker's Guide to the Galaxy, ch. 18",
-  },
-  voyager1: {
-    yearLength: 'None (escape trajectory)',
-    distance: '171.7 AU (Sep 2026)',
-    wikiTitle: 'Voyager_1',
-    description:
-      'Launched on 5 September 1977, Voyager 1 surveyed Jupiter and Saturn and in 2012 became the first spacecraft to cross into interstellar space. It is now about 171.7 AU from the Sun, the most distant human-made object, on a path that will never bring it back.',
-  },
-  voyager2: {
-    yearLength: 'None (escape trajectory)',
-    distance: '143.9 AU (Sep 2026)',
-    wikiTitle: 'Voyager_2',
-    description:
-      'Launched on 20 August 1977, Voyager 2 is the only spacecraft to have visited Uranus and Neptune, finishing its tour of the four giant planets in 1989. It crossed into interstellar space in 2018 and is now about 143.9 AU from the Sun, leaving the Solar System on a different heading from its twin.',
-  },
-  hubble: {
-    yearLength: '94 min (one orbit)',
-    distance: '~480 km above Earth (Sep 2026)',
-    wikiTitle: 'Hubble_Space_Telescope',
-    description:
-      'Launched on 24 April 1990 aboard the shuttle Discovery on STS-31, Hubble was the first large optical telescope placed above the atmosphere, and five shuttle servicing missions between 1993 and 2009 repaired its flawed mirror and replaced its instruments in turn. It has been observing from low Earth orbit ever since, circling once every 94 minutes.',
-  },
-  curiosity: {
-    dayLength: '24 h 39 m 35 s (1 sol)',
-    wikiTitle: 'Curiosity_(rover)',
-    description:
-      'Curiosity landed at Bradbury Landing in Gale crater (4.59°S 137.44°E) on 6 August 2012, and its work on ancient lakebed mudstone showed the crater once held a lake that could have supported life. The marker shows the rover where it stood on sol 5016 (September 2026), about 14 km south of the landing site on the slopes of Mount Sharp; Curiosity is still driving, so it has moved on since.',
-  },
-  perseverance: {
-    dayLength: '24 h 39 m 35 s (1 sol)',
-    wikiTitle: 'Perseverance_(rover)',
-    description:
-      'Perseverance landed at Octavia E. Butler Landing in Jezero crater (18.44°N 77.45°E) on 18 February 2021 to search an ancient river delta for traces of microbial life, sealing rock cores for a possible return to Earth. The marker shows the rover where it stood on sol 1980 (September 2026), about 12 km west of the landing site; Perseverance is still driving, so it has moved on since.',
-  },
-  spirit: {
-    dayLength: '24 h 39 m 35 s (1 sol)',
-    wikiTitle: 'Spirit_(rover)',
-    description:
-      'Spirit landed at Columbia Memorial Station in Gusev crater (14.57°S 175.47°E) on 4 January 2004 for a mission planned to last 90 sols, and kept working for six years before its wheels sank into soft soil. It sent its last signal in 2010 from a sand trap called Troy beside Home Plate, and the marker stands there, about 3.6 km east-southeast of the landing site.',
-  },
-  opportunity: {
-    dayLength: '24 h 39 m 35 s (1 sol)',
-    wikiTitle: 'Opportunity_(rover)',
-    description:
-      'Opportunity landed at Challenger Memorial Station on Meridiani Planum (1.95°S 354.47°E) on 25 January 2004 and drove more than 45 km over the following fourteen years, far past its 90-sol design life. It fell silent in a planet-wide dust storm in 2018 in Perseverance Valley, on the rim of Endeavour crater, and the marker stands there, about 25 km from the landing site.',
-  },
-  'sgr-a-star': {
-    wikiTitle: 'Sagittarius_A*',
-    description:
-      "The supermassive black hole at the centre of the Milky Way, about 26,700 light-years from the Sun, with the mass of about four million Suns inside a region smaller than Mercury's orbit. Its mass comes from tracking the S-stars in orbit around it. S2 passes within 120 AU at more than 7,000 km/s, and that work shared the 2020 Nobel Prize in Physics. The radius shown is the event horizon.",
   },
 };

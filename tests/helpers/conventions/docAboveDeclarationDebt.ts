@@ -1602,8 +1602,6 @@ export const DOC_ABOVE_DECLARATION_DEBT: ReadonlySet<string> = new Set([
   'src/utils/palette/cardShotUrl.ts',
   'src/utils/palette/paletteRowLabel.ts',
   'src/utils/palette/rankPaletteMatches.ts',
-  'src/utils/palette/scoreAliasMatch.ts',
-  'src/utils/palette/scoreFamousMatch.ts',
   'src/utils/photometry/asteroidApparentMagnitude.ts',
   'src/utils/physics/schwarzschildRadiusM.ts',
   'src/utils/picking/catalogPickCodes.ts',

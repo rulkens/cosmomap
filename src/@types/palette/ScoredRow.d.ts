@@ -3,9 +3,6 @@
  * `rankPaletteMatches` need not pull in the JSX `paletteRows` module.
  */
 
-import type { FamousGalaxyMetaEntry } from '../loading/FamousGalaxyMetaEntry';
-import type { AliasIndexEntry } from '../engine/AliasIndexEntry';
-import type { StructureSearchEntry } from '../engine/StructureSearchEntry';
 import type { Exhibit } from '../exhibits/Exhibit';
 import type { ExhibitId } from '../exhibits/ExhibitId';
 import type { Tour } from '../animation/tour/Tour';
@@ -21,9 +18,6 @@ import type { SkySpot } from '../camera/pose/SkySpot';
  * centre, read when picked); `place` names it after an Earth place, else it reads as coordinates.
  */
 export type ScoredRow =
-  | { kind: 'famous'; entry: FamousGalaxyMetaEntry; score: number }
-  | { kind: 'alias'; entry: AliasIndexEntry; score: number }
-  | { kind: 'structure'; entry: StructureSearchEntry; score: number }
   | { kind: 'exhibit'; exhibit: Exhibit<ExhibitId>; score: number }
   | { kind: 'tour'; tour: Tour; score: number }
   | { kind: 'place'; entry: EarthPlace; score: number }

@@ -63,8 +63,6 @@ export const INLINE_TYPE_FILES: ReadonlySet<string> = new Set([
   'src/layers/milkyWay/field/dustCdf/utils/sampleIsmMapDustCdf.ts',
   'src/utils/math/cubeSphereMesh.ts',
   'src/utils/occlusion/selectOccluderSpheresKm.ts',
-  'src/utils/palette/scoreAliasMatch.ts',
-  'src/utils/palette/scoreFamousMatch.ts',
   'src/utils/occlusion/subjectOccludedByBodies.ts',
   'src/layers/galaxyCatalog/lod/utils/byDistanceToCamera.ts',
   'packages/shared/src/utils/volume/packLogTraceVoxels.ts',

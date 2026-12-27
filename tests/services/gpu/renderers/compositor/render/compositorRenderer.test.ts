@@ -145,10 +145,10 @@ describe('createCompositorRenderer', () => {
     await make(device, 'replace', SWAP, false);
     expect(
       pipelineLabelled(device, `compositor-pipeline-replace:${SWAP}:film`).fragment!.constants,
-    ).toEqual({ FILM: 1 });
+    ).toMatchObject({ FILM: 1 });
     expect(
       pipelineLabelled(device, `compositor-pipeline-replace:${SWAP}:plain`).fragment!.constants,
-    ).toBeUndefined();
+    ).toMatchObject({ FILM: 0 });
   });
 });
 
@@ -249,7 +249,7 @@ describe('drawComposite', () => {
     await make(device, 'replace', HDR, false);
     expect(
       pipelineLabelled(device, `compositor-pipeline-replace:${HDR}:plain`).fragment!.constants,
-    ).toEqual({ DITHER: 0 });
+    ).toMatchObject({ DITHER: 0 });
   });
 });
 

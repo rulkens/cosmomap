@@ -5,34 +5,22 @@ import userEvent from '@testing-library/user-event';
 import { createElement } from 'react';
 import CommandPalette from '../../../src/components/CommandPalette/CommandPalette';
 import type { CommandPaletteProps } from '../../../src/components/CommandPalette/CommandPalette';
-import type { FamousGalaxyMetaEntry } from '../../../src/@types/loading/FamousGalaxyMetaEntry';
-import type { AliasIndexEntry } from '../../../src/@types/engine/AliasIndexEntry';
-import type { StructureSearchEntry } from '../../../src/@types/engine/StructureSearchEntry';
+import type { LayerSearchEntry } from '../../../src/@types/engine/layer/LayerSearchEntry';
 import type { PaletteTab } from '../../../src/@types/palette/PaletteTab';
 import type { PaletteAction } from '../../../src/@types/palette/PaletteAction';
 import { asSceneBodyId } from '../../../src/utils/scene/asSceneBodyId';
 
-const M31: FamousGalaxyMetaEntry = {
+const M31: LayerSearchEntry = {
   id: 'm31',
   names: ['M31', 'NGC 224', 'Andromeda Galaxy'],
-  description: 'The nearest large spiral galaxy.',
-  type: 'Sb',
+  class: 'primary',
 };
 
-const NGC4565: AliasIndexEntry = {
-  pgc: 42038,
+const NGC4565: LayerSearchEntry = {
+  id: 'pgc-42038',
   names: ['NGC 4565', 'UGC 7772'],
-  sourceLabel: 'GLADE',
-  focusId: 'pgc-42038',
-};
-
-const COMA: StructureSearchEntry = {
-  id: 'cluster-coma',
-  name: 'Coma Cluster',
-  category: 'galaxy-cluster',
-  abell: 'A1656',
-  description: 'X-ray cluster · z = 0.023',
-  featured: true,
+  class: 'catalog',
+  chip: 'GLADE',
 };
 
 // Two tabs, one card each — enough to exercise tab filtering/switching
@@ -77,7 +65,6 @@ const FIXTURE_TABS: readonly PaletteTab[] = [
 ];
 
 const DEFAULTS: CommandPaletteProps = {
-  entries: [],
   layerRows: [],
   sky: { hereOpen: false, host: asSceneBodyId('earth') },
   tabs: FIXTURE_TABS,
@@ -94,13 +81,13 @@ function renderPalette(overrides: Partial<CommandPaletteProps> = {}) {
 
 describe('CommandPalette', () => {
   it('renders nothing when closed', () => {
-    const { container } = renderPalette({ entries: [M31], open: false });
+    const { container } = renderPalette({ layerRows: [M31], open: false });
     expect(container).toBeEmptyDOMElement();
   });
 
   it('reveals matching alias rows when the user types', async () => {
     const user = userEvent.setup();
-    renderPalette({ entries: [M31], aliasIndex: [NGC4565] });
+    renderPalette({ layerRows: [M31, NGC4565] });
     // The input has no explicit role override; the default role for
     // an <input> with no `type` attribute is "textbox".  Querying by
     // placeholder is the most stable selector since the placeholder
@@ -113,7 +100,7 @@ describe('CommandPalette', () => {
   it('calls onSelect when the user clicks a result', async () => {
     const onSelect = vi.fn();
     const user = userEvent.setup();
-    renderPalette({ entries: [M31], onSelect });
+    renderPalette({ layerRows: [M31], onSelect });
     // Typing hides the featured grid (Q1), so the only 'M31' node left is
     // the results-list row — no ambiguity with the grid's own card.
     const input = screen.getByPlaceholderText(/search galaxies/i);
@@ -123,21 +110,10 @@ describe('CommandPalette', () => {
     expect(onSelect).toHaveBeenCalledWith({ kind: 'focus', focusId: 'm31' });
   });
 
-  it('surfaces a structure when searched and routes it to onSelect by its durable id', async () => {
-    const onSelect = vi.fn<(action: PaletteAction) => void>();
-    const user = userEvent.setup();
-    renderPalette({ structures: [COMA], onSelect });
-    const input = screen.getByPlaceholderText(/search galaxies/i);
-    // Search by the Abell number to also exercise the abell→names fold.
-    await user.type(input, 'A1656');
-    await user.click(await screen.findByText('Coma Cluster'));
-    expect(onSelect).toHaveBeenCalledWith({ kind: 'focus', focusId: 'cluster-coma' });
-  });
-
   it('calls onClose when the user presses Escape', async () => {
     const onClose = vi.fn();
     const user = userEvent.setup();
-    renderPalette({ entries: [M31], onClose });
+    renderPalette({ layerRows: [M31], onClose });
     // The keydown handler is bound to the backdrop div; focus needs
     // to be inside the dialog for the event to bubble up to it.  The
     // input auto-focuses on open via requestAnimationFrame, but that

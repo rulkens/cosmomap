@@ -16,6 +16,7 @@ import { galaxyCatalogPlanner } from './frame';
 import { galaxyDisksPlanner } from './disks/present/galaxyDisksPlanner';
 import { galaxyCatalogAssetRows } from './records/load/galaxyCatalogAssetRows';
 import { galaxyCatalogSourceCounts } from './records/load/galaxyCatalogSourceCounts';
+import { galaxyCatalogSearch } from './search/present/galaxyCatalogSearch';
 import { galaxyPointSpritesPass } from './pointSprites/passes/galaxyPointSpritesPass';
 import { proceduralDisksPass } from './disks/procedural/passes/proceduralDisksPass';
 import { texturedDisksPass } from './disks/textured/passes/texturedDisksPass';
@@ -37,7 +38,6 @@ export const galaxyCatalogLayer = defineLayer({
   facts: {
     famousMeta: [],
     provenanceCounts: {},
-    aliasIndex: [],
     structureMemberCount: null,
   } as GalaxyCatalogFacts,
   create,
@@ -49,6 +49,7 @@ export const galaxyCatalogLayer = defineLayer({
   ],
   assets: galaxyCatalogAssetRows,
   sagas: [watchPaletteWakeSaga],
+  search: galaxyCatalogSearch,
   sourceCounts: galaxyCatalogSourceCounts,
   guides: (runtime) => ({
     screenLabels: [famousGalaxyLabelSource(runtime)],

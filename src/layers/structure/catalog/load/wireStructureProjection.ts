@@ -1,6 +1,6 @@
 /**
  * wireStructureProjection — fills the Layer's store with its two groups and
- * publishes counts + search list with the bulk slot's status. `anchors` (from
+ * publishes counts with the bulk slot's status. `anchors` (from
  * `buildStaticAnchorStructures`) land synchronously, so both exist from frame 1
  * with `bulk: 'idle'`. `bulk` lands off the catalog slot: loading/committing
  * publish `'loading'`; ready writes the group, error and idle clear it, each
@@ -13,7 +13,6 @@
 import { STRUCTURE_IDS } from '../../../../data/structure/structureIds';
 import { buildStaticAnchorStructures } from './buildStaticAnchorStructures';
 import { structureCatalogToStructures } from './structureCatalogToStructures';
-import { toStructureSearchEntry } from './toStructureSearchEntry';
 
 import type { StructureFacts } from '../../@types/StructureFacts';
 import type { StructureRuntime } from '../../@types/StructureRuntime';
@@ -27,7 +26,6 @@ export function wireStructureProjection(
   function publishStore(bulk: StructureFacts['bulk']): void {
     publish({
       counts: Object.fromEntries(STRUCTURE_IDS.map((id) => [id, store.byCategory(id).length])),
-      searchList: store.all().map(toStructureSearchEntry),
       bulk,
     });
   }

@@ -1,6 +1,6 @@
 /**
- * wireStructureProjection — the store's two groups, and the counts, search list
- * and bulk status it publishes as the Layer's facts at boot and on every slot
+ * wireStructureProjection — the store's two groups, and the counts and bulk
+ * status it publishes as the Layer's facts at boot and on every slot
  * change.
  *
  * `buildStaticAnchorStructures` is mocked to two galaxy clusters so counts don't
@@ -45,11 +45,6 @@ import { wireStructureProjection } from '../../../../../src/layers/structure/cat
 // renders its toggle countless.
 const NO_COUNTS = Object.fromEntries(STRUCTURE_IDS.map((id) => [id, 0]));
 const ANCHOR_IDS = ['galaxy-cluster-virgo', 'galaxy-cluster-fornax'];
-const BULK_IDS = [
-  'galaxy-cluster-bulk-coma',
-  'galaxy-cluster-bulk-perseus',
-  'galaxy-cluster-bulk-hercules',
-];
 
 const threeClusters: StructureCatalogPayload = {
   catalog: {
@@ -67,15 +62,12 @@ const threeClusters: StructureCatalogPayload = {
   ],
 };
 
-/** A real store + slot, wired, each publish recorded (search list as ids) beside the slot state it saw. */
+/** A real store + slot, wired, each publish recorded beside the slot state it saw. */
 function wire() {
   const runtime = { store: createStructureStore(), slot: createStructureCatalogSlot() };
   const published: Array<{ slotKind: string; patch: object }> = [];
-  wireStructureProjection(runtime, ({ searchList, ...rest }: Partial<StructureFacts>) => {
-    published.push({
-      slotKind: runtime.slot.state().kind,
-      patch: searchList ? { ...rest, searchList: searchList.map((e) => e.id) } : rest,
-    });
+  wireStructureProjection(runtime, (patch: Partial<StructureFacts>) => {
+    published.push({ slotKind: runtime.slot.state().kind, patch });
   });
   return { runtime, published };
 }
@@ -91,7 +83,6 @@ describe('wireStructureProjection', () => {
     expect(published).toHaveLength(1);
     expect(published[0]!.patch).toEqual({
       counts: { ...NO_COUNTS, 'galaxy-cluster': 2 },
-      searchList: ANCHOR_IDS,
       bulk: 'idle',
     });
   });
@@ -117,7 +108,6 @@ describe('wireStructureProjection', () => {
 
     expect(published.at(-1)!.patch).toEqual({
       counts: { ...NO_COUNTS, 'galaxy-cluster': 5 },
-      searchList: [...ANCHOR_IDS, ...BULK_IDS],
       bulk: 'ready',
     });
   });
@@ -133,7 +123,6 @@ describe('wireStructureProjection', () => {
 
     expect(published.at(-1)!.patch).toEqual({
       counts: { ...NO_COUNTS, 'galaxy-cluster': 2 },
-      searchList: ANCHOR_IDS,
       bulk: 'idle',
     });
   });
@@ -148,7 +137,6 @@ describe('wireStructureProjection', () => {
     expect(runtime.store.byCategory('galaxy-cluster').map((s) => s.id)).toEqual(ANCHOR_IDS);
     expect(published.at(-1)!.patch).toEqual({
       counts: { ...NO_COUNTS, 'galaxy-cluster': 2 },
-      searchList: ANCHOR_IDS,
       bulk: 'idle',
     });
 
@@ -165,7 +153,6 @@ describe('wireStructureProjection', () => {
 
     expect(published.at(-1)!.patch).toEqual({
       counts: { ...NO_COUNTS, 'galaxy-cluster': 2 },
-      searchList: ANCHOR_IDS,
       bulk: 'error',
     });
   });

@@ -10,11 +10,6 @@ import { COMPOSITOR_LAYOUT } from '../layouts/compositorLayout';
 /** Blend, target format and the overrides are baked in: one pipeline per variant. */
 export function compositorPipeline(opts: CompositorOptions): RenderPipelineSpec {
   const { blend, dstFormat, film } = opts;
-  // A float target (the HDR canvas) has no 8-bit step to hide.
-  const float = dstFormat.endsWith('float');
-  const constants: Record<string, number> = {};
-  if (film) constants.FILM = 1;
-  if (float) constants.DITHER = 0;
   return {
     label: `compositor-pipeline-${blend}:${dstFormat}:${film ? 'film' : 'plain'}`,
     layout: [COMPOSITOR_LAYOUT],
@@ -22,7 +17,8 @@ export function compositorPipeline(opts: CompositorOptions): RenderPipelineSpec 
     fragment: {
       module: FRAGMENT,
       entryPoint: 'fs',
-      constants: film || float ? constants : undefined,
+      // A float target (the HDR canvas) has no 8-bit step to hide.
+      constants: { FILM: film ? 1 : 0, DITHER: dstFormat.endsWith('float') ? 0 : 1 },
       targets: [{ format: dstFormat, blend: COMPOSITE_BLENDS[blend].blend }],
     },
     primitive: { topology: 'triangle-list' },

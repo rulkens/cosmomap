@@ -130,8 +130,8 @@ fn fs(in: FullscreenOut) -> @location(0) vec4<f32> {
   if (FILM) {
     out = filmGrade(out, in.uv);
   }
-  // Half a step of an 8-bit target each way, so a light's last step to black has no edge.
-  // Black stays black: an additive or over draw of an empty layer must add nothing.
+  // Half a step of an 8-bit target each way, so a faint light fades out without contour lines.
+  // An empty pixel stays empty.
   if (DITHER) {
     let noise = vec3<f32>((hash21Hq(in.pos.xy) - 0.5) / 255.0);
     out = select(out, max(out + noise, vec3<f32>(0.0)), out > vec3<f32>(0.0));

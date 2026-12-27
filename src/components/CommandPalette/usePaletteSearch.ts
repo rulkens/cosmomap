@@ -14,9 +14,6 @@ import { wrapIndex } from './utils/wrapIndex';
 import { gridIndexStep } from './utils/gridIndexStep';
 import { measureGridColumns } from './utils/measureGridColumns';
 import type { ScoredRow } from '../../@types/palette/ScoredRow';
-import type { FamousGalaxyMetaEntry } from '../../@types/loading/FamousGalaxyMetaEntry';
-import type { AliasIndexEntry } from '../../@types/engine/AliasIndexEntry';
-import type { StructureSearchEntry } from '../../@types/engine/StructureSearchEntry';
 import type { LayerSearchEntry } from '../../@types/engine/layer/LayerSearchEntry';
 import type { PaletteAction } from '../../@types/palette/PaletteAction';
 import type { PaletteSkyContext } from '../../@types/palette/PaletteSkyContext';
@@ -25,9 +22,6 @@ import type { PaletteCard } from '../../@types/palette/PaletteCard';
 const GRID_KEYS: readonly string[] = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'];
 
 type UsePaletteSearchInput = {
-  entries: readonly FamousGalaxyMetaEntry[];
-  aliasIndex?: readonly AliasIndexEntry[];
-  structures?: readonly StructureSearchEntry[];
   layerRows: readonly LayerSearchEntry[];
   sky: PaletteSkyContext;
   /** The shown tab's cards — drives the grid navigator and its Enter target. */
@@ -57,9 +51,6 @@ type UsePaletteSearch = {
 };
 
 export function usePaletteSearch({
-  entries,
-  aliasIndex,
-  structures,
   layerRows,
   sky,
   cards,
@@ -74,10 +65,7 @@ export function usePaletteSearch({
   const inputRef = useRef<HTMLInputElement | null>(null);
   const gridRef = useRef<HTMLUListElement | null>(null);
 
-  const matches = useMemo(
-    () => rankPaletteMatches(entries, aliasIndex, structures, layerRows, query, sky),
-    [entries, aliasIndex, structures, layerRows, query, sky],
-  );
+  const matches = useMemo(() => rankPaletteMatches(layerRows, query, sky), [layerRows, query, sky]);
 
   // Reset highlight when the query changes — otherwise we'd point past the
   // end of a shrinking results list.

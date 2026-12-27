@@ -5,7 +5,6 @@ import type { LayerSearchEntry } from '../../../src/@types/engine/layer/LayerSea
 import { ROW_VIEW } from '../../../src/components/CommandPalette/paletteRows';
 import { SCENE_EARTH } from '../../../src/data/bodies/sceneEarth';
 import { SCENE_STARS } from '../../../src/layers/starCatalog/bodies/sceneStars';
-import type { StructureSearchEntry } from '../../../src/@types/engine/StructureSearchEntry';
 import type { ScoredRow } from '../../../src/@types/palette/ScoredRow';
 
 const bodyEntry = (id: string): LayerSearchEntry => ({
@@ -48,28 +47,28 @@ describe('ROW_VIEW star rows', () => {
   });
 });
 
-describe('ROW_VIEW structure rows', () => {
-  const entry: StructureSearchEntry = {
-    id: 'galaxy-cluster-virgo-m87',
-    name: 'Virgo Cluster',
-    category: 'galaxy-cluster',
-    abell: null,
-    description: '',
-    featured: true,
-  };
-
-  it('a featured structure renders its captured shot off its focus id', () => {
-    const leading = ROW_VIEW.structure({ kind: 'structure', entry, score: 0 }).leading;
-    expect(isValidElement(leading) && leading.type).toBe('img');
+describe('ROW_VIEW layer-row own thumbnail', () => {
+  it("wins over the card shot filed under the row's focus id", () => {
+    const entry: LayerSearchEntry = {
+      id: 'star-sirius',
+      class: 'primary',
+      names: ['Sirius'],
+      thumbnailUrl: '/images/own.webp',
+    };
+    const leading = ROW_VIEW.layer({ kind: 'layer', entry, score: 0 }).leading;
     expect(isValidElement(leading) && (leading.props as { src: string }).src).toBe(
-      '/images/structures/galaxy-cluster-virgo-m87.webp',
+      '/images/own.webp',
     );
   });
 
-  it('a bulk structure has no shot on disk, so it renders the letter glyph', () => {
-    const bulk = { ...entry, id: 'galaxy-cluster-bulk-x1', featured: false };
-    const leading = ROW_VIEW.structure({ kind: 'structure', entry: bulk, score: 0 }).leading;
-    expect(isValidElement(leading) && leading.type).toBe('span');
+  it('keys two catalogs holding one galaxy apart', () => {
+    const key = (chip: string) =>
+      ROW_VIEW.layer({
+        kind: 'layer',
+        entry: { id: 'pgc-1', names: ['NGC 1'], class: 'catalog', chip },
+        score: 0,
+      }).key;
+    expect(key('GLADE')).not.toBe(key('2MRS'));
   });
 });
 

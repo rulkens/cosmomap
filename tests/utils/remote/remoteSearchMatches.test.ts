@@ -10,14 +10,11 @@ const NO_SKY: PaletteSkyContext = { hereOpen: false, host: asSceneBodyId('earth'
 const entries = Array.from({ length: 15 }, (_, i) => ({
   id: `zork-${i}`,
   names: [`Zork ${i}`],
-  description: '',
-  type: '',
+  class: 'primary' as const,
 }));
 
 describe('remoteSearchMatches', () => {
   it('caps at ten', () => {
-    expect(
-      remoteSearchMatches(rankPaletteMatches(entries, [], [], [], 'zork', NO_SKY)),
-    ).toHaveLength(10);
+    expect(remoteSearchMatches(rankPaletteMatches(entries, 'zork', NO_SKY))).toHaveLength(10);
   });
 });

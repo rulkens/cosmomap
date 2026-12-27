@@ -39,7 +39,8 @@ diameter from `structureCutoutMargin.ts` — 10× for globular clusters, whose s
 half-light radius — clamped to 0.1°–8°). `structureCutoutOverrides.ts` swaps survey and field for one
 anchor (Trumpler 14 uses 2MASS, since DSS2 saturates in Carina). It needs no dev server. `--force <focusId…>` refetches the named ones. DSS2 is a red/blue
 photographic survey, so dust-obscured fields (the Galactic Centre clusters) come out near-black;
-those are left as they are.
+those are left as they are. The Pillars of Creation are a crop of the Webb image their volume is baked
+from (5650 px square at x 2300, y 2250 of `data/raw/nebulae/pillars-of-creation/image.jpg`), not a cutout.
 
 ## Skip rules
 

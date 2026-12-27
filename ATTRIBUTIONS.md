@@ -832,6 +832,8 @@ unclear, and no entry here reads them as a licence.
 - **Enters CosmoMap:** `npm run fetch-nebula-images` →
   `data/raw/nebulae/<id>/image.jpg` → `npm run bake-nebula` →
   `data/raw/nebulae/cache/<id>/`; the credit is in `src/data/creditGroups.ts`.
+  The thumbnail `public/images/structures/nebula-pillars-of-creation.webp` is a
+  crop of it.
 - **Modified:** Yes. Stars are removed and the picture is made into a 3D volume
   whose depth is partly modelled.
 - **Checked:** 2026-12-27: <https://esawebb.org/copyright/>,

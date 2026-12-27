@@ -9,7 +9,14 @@ const INITIAL: UiState = {
   autoRotate: false,
   compare: false,
   wipe: 0.5,
-  openSections: { look: true, view: true, compare: true },
+  openSections: {
+    look: true,
+    view: true,
+    compare: true,
+    recipe: true,
+    dust: false,
+    light: false,
+  },
 };
 
 const uiSlice = createSlice({

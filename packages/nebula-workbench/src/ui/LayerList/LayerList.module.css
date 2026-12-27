@@ -1,0 +1,49 @@
+.root {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.layer {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--border-control);
+  background: transparent;
+  color: var(--color-fg-base);
+  font: inherit;
+  font-size: var(--font-size-lg);
+  text-align: left;
+  cursor: pointer;
+}
+
+.layer:hover {
+  border-color: var(--border-hover);
+}
+
+.layer:focus-visible {
+  outline: 2px solid var(--color-accent-bright);
+  outline-offset: 1px;
+}
+
+.picked {
+  background: var(--surface-control-active);
+  border-color: var(--border-hover);
+  color: var(--color-fg);
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.basis,
+.source {
+  color: var(--color-fg-faint);
+  font-size: var(--font-size-md);
+}

@@ -8,6 +8,7 @@ import { autoRotateSet, compareSet } from '../../state/slices/uiSlice';
 import CompareSectionContainer from '../containers/CompareSectionContainer';
 import ImageWipeContainer from '../containers/ImageWipeContainer';
 import LookSectionContainer from '../containers/LookSectionContainer';
+import RecipePanelContainer from '../containers/RecipePanelContainer';
 import ViewSectionContainer from '../containers/ViewSectionContainer';
 import ControlsPanel from '../ControlsPanel/ControlsPanel';
 import Viewport from '../Viewport/Viewport';
@@ -72,6 +73,7 @@ function App(): ReactNode {
         <span aria-hidden>◧</span> {comparing ? 'Hide image' : 'Compare with image'}
       </button>
       {comparing && <ImageWipeContainer rect={imageRect} />}
+      <RecipePanelContainer />
       <ControlsPanel widthPx={PANEL_WIDTH_PX}>
         <LookSectionContainer />
         <ViewSectionContainer />

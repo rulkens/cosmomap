@@ -2,7 +2,9 @@ import { useRef, type KeyboardEvent, type PointerEvent, type ReactNode } from 'r
 import cx from 'classnames';
 import type { NebulaRecipe } from '../../../../../src/@types/data/nebula/NebulaRecipe';
 import type { PointAddress } from '../../../@types/recipe/PointAddress';
+import { nearestRecipePoint } from '../../utils/recipe/nearestRecipePoint';
 import { recipeDepthColour } from '../../utils/recipe/recipeDepthColour';
+import { POINT_REACH_PX } from './data/pointReachPx.constants';
 import styles from './DepthMap.module.css';
 
 export type DepthMapProps = {
@@ -27,7 +29,8 @@ function DepthMap({
   onMove,
   onDelete,
 }: DepthMapProps): ReactNode {
-  const dragging = useRef(false);
+  // The grabbed point's offset from the pointer, image px; null between drags.
+  const grab = useRef<{ dx: number; dy: number } | null>(null);
   const [width, height] = recipe.image.sizePx;
 
   const imagePx = (event: PointerEvent<SVGSVGElement>): { x: number; y: number } => {
@@ -38,17 +41,30 @@ function DepthMap({
     };
   };
   const press = (event: PointerEvent<SVGSVGElement>): void => {
+    // Before any pick, so an open depth box blurs and commits to the picked point. No scroll:
+    // the map would move from under the pointer that is about to be read.
+    event.currentTarget.focus({ preventScroll: true, focusVisible: false });
     if (event.button !== 0) return;
-    dragging.current = true;
     event.currentTarget.setPointerCapture(event.pointerId);
-    // A press on a point has picked it already.
-    if (!(event.target instanceof SVGCircleElement)) onAdd(imagePx(event));
+    const at = imagePx(event);
+    const reach = (POINT_REACH_PX * width) / event.currentTarget.getBoundingClientRect().width;
+    const hit = nearestRecipePoint(recipe.layers, at, reach);
+    if (!hit) {
+      grab.current = { dx: 0, dy: 0 };
+      onAdd(at);
+      return;
+    }
+    const [x, y] = recipe.layers[hit.layer]!.points[hit.index]!;
+    grab.current = { dx: x - at.x, dy: y - at.y };
+    onPick(hit);
   };
   const drag = (event: PointerEvent<SVGSVGElement>): void => {
-    if (dragging.current) onMove(imagePx(event));
+    if (!grab.current) return;
+    const at = imagePx(event);
+    onMove({ x: at.x + grab.current.dx, y: at.y + grab.current.dy });
   };
   const release = (): void => {
-    dragging.current = false;
+    grab.current = null;
   };
   const key = (event: KeyboardEvent): void => {
     if (event.key !== 'Backspace' && event.key !== 'Delete') return;
@@ -64,7 +80,7 @@ function DepthMap({
         tabIndex={0}
         role="application"
         aria-label="Depth points on the image. Click to add one, drag to move, Backspace to delete."
-        onPointerDown={press}
+        onPointerDownCapture={press}
         onPointerMove={drag}
         onPointerUp={release}
         onPointerCancel={release}
@@ -85,7 +101,6 @@ function DepthMap({
                 r={picked ? 17 : 12}
                 style={measured ? { fill: colour } : { stroke: colour }}
                 data-basis={entry.basis}
-                onPointerDown={() => onPick({ layer: i, index })}
               />
             );
           }),

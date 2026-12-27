@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { createTraceDrag } from '../../../../tools/famous-curator/ui/trace/utils/createTraceDrag';
 import { redone, undone } from '../../../../tools/famous-curator/ui/state/document/documentSlice';
 import { galaxyLoaded } from '../../../../tools/famous-curator/ui/state/subject/subjectSlice';
-import { runStructureCommand } from '../../../../tools/famous-curator/ui/trace/utils/runStructureCommand';
+import { structureCommanded } from '../../../../tools/famous-curator/ui/state/structure/structureCommanded';
 import type { TraceSubject } from '../../../../tools/famous-curator/@types/trace/TraceSubject';
 import { traceStoreWith } from './traceStoreWith';
 
@@ -48,7 +48,11 @@ describe('createTraceDrag', () => {
   it('widens nothing once another curve is picked', () => {
     const store = traceStoreWith([curve, { ...curve, id: 'arm-2' }]);
     const drag = createTraceDrag(store);
-    runStructureCommand(store, { type: 'press', pick: { type: 'curve', id: 'arm-2', node: null } });
+    store.dispatch(
+      structureCommanded({
+        command: { type: 'press', pick: { type: 'curve', id: 'arm-2', node: null } },
+      }),
+    );
     drag.scrollWidth('arm-1', 1, 2);
     expect(store.getState().document.history.past).toHaveLength(0);
   });
@@ -113,7 +117,7 @@ describe('createTraceDrag', () => {
     const store = traceStoreWith([curve]);
     const drag = createTraceDrag(store);
     drag.grab({ type: 'node', node: 1 });
-    runStructureCommand(store, { type: 'scaleWidth', factor: 2 });
+    store.dispatch(structureCommanded({ command: { type: 'scaleWidth', factor: 2 } }));
     drag.point({ angle: 0.3, radius: 0.9 });
     drag.release();
     expect(armOf(store).nodes[1]!.width).toBeCloseTo(0.1);
@@ -132,7 +136,7 @@ describe('createTraceDrag', () => {
 
   it('keeps the redo history through a cancelled drag', () => {
     const store = traceStoreWith([curve]);
-    runStructureCommand(store, { type: 'scaleWidth', factor: 2 });
+    store.dispatch(structureCommanded({ command: { type: 'scaleWidth', factor: 2 } }));
     store.dispatch(undone());
     const drag = createTraceDrag(store);
     drag.pressLine(0.5, { angle: 0.25, radius: 0.35 }, false);

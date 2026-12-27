@@ -6,8 +6,8 @@ import { strokeEnded } from '../../state/document/documentSlice';
 import { selectCentre } from '../../state/document/selectCentre';
 import { selectCurves } from '../../state/document/selectCurves';
 import { selectSettledCurves } from '../../state/document/selectSettledCurves';
+import { structureCommanded } from '../../state/structure/structureCommanded';
 import { useTraceDispatch, useTraceSelector, useTraceStore } from '../../store/hooks';
-import { runStructureCommand } from '../../trace/utils/runStructureCommand';
 import styles from './TraceSelectedContainer.module.css';
 
 function TraceSelectedContainer(): ReactNode {
@@ -33,9 +33,9 @@ function TraceSelectedContainer(): ReactNode {
   const setWidth = useCallback(
     (width: number): void => {
       if (store.getState().view.hidden) return;
-      runStructureCommand(store, { type: 'setMeanWidth', width }, 'width');
+      dispatch(structureCommanded({ command: { type: 'setMeanWidth', width }, step: 'width' }));
     },
-    [store],
+    [store, dispatch],
   );
   const endWidth = useCallback(() => void dispatch(strokeEnded()), [dispatch]);
   const widthOf = widened ?? held;

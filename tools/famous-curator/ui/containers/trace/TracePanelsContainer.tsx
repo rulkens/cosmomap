@@ -6,11 +6,11 @@ import { selectCentre } from '../../state/document/selectCentre';
 import { selectCurves } from '../../state/document/selectCurves';
 import { selectDisc } from '../../state/document/selectDisc';
 import { hoverChanged } from '../../state/selection/selectionSlice';
+import { structureCommanded } from '../../state/structure/structureCommanded';
 import { settingsChanged } from '../../state/view/viewSlice';
 import { useTraceDispatch, useTraceSelector, useTraceStore } from '../../store/hooks';
 import TracePanels from '../../trace/components/TracePanels/TracePanels';
 import type { createTraceDrag } from '../../trace/utils/createTraceDrag';
-import { runStructureCommand } from '../../trace/utils/runStructureCommand';
 import { NO_CURVES } from './data/noCurves.constant';
 
 export type TracePanelsContainerProps = {
@@ -47,10 +47,10 @@ function TracePanelsContainer({ images, drag, proposed }: TracePanelsContainerPr
     (at: DiscMark, on: string | null): void => {
       const { selection, view } = store.getState();
       if (selection.tool === 'draw' && !view.hidden) {
-        runStructureCommand(store, { type: 'draftPoint', at, on });
+        dispatch(structureCommanded({ command: { type: 'draftPoint', at, on } }));
       }
     },
-    [store],
+    [store, dispatch],
   );
   const togglePolar = useCallback(
     () => void dispatch(settingsChanged({ polar: !store.getState().view.settings.polar })),
@@ -59,8 +59,10 @@ function TracePanelsContainer({ images, drag, proposed }: TracePanelsContainerPr
   const hover = useCallback((id: string | null) => void dispatch(hoverChanged(id)), [dispatch]);
   const pick = useCallback(
     (id: string) =>
-      runStructureCommand(store, { type: 'press', pick: { type: 'curve', id, node: null } }),
-    [store],
+      void dispatch(
+        structureCommanded({ command: { type: 'press', pick: { type: 'curve', id, node: null } } }),
+      ),
+    [dispatch],
   );
 
   return (

@@ -398,6 +398,7 @@ After the panel redesign, which removes the "Show structure" button and its stat
 **As built (tasks 4–6):** `createTraceDrag` stays as the curator's thin adapter over `createStructureDrag`; the draw
 helpers live in `tools/galaxy-editor/draw/`; `ArmTile` and `TurnCopies` are components of their own; the curator
 took the shared spacing tokens; its View section lost the Hide drawing and Face-on rows (both are on the toolbar).
+The curator's edits are made by `watchStructureSaga` on the `structureCommanded` action; its `runStructureCommand` is gone.
 
 ## The curator switches
 

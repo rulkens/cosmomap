@@ -2,8 +2,8 @@ import { createStructureDrag } from '../../../../galaxy-editor/edit/createStruct
 import type { TraceSession } from '../../../@types/trace/TraceSession';
 import { strokeCancelled, strokeEnded } from '../../state/document/documentSlice';
 import { scrollEnded, selectionChanged } from '../../state/selection/selectionSlice';
+import { structureCommanded } from '../../state/structure/structureCommanded';
 import { createCursorStore } from './createCursorStore';
-import { runStructureCommand } from './runStructureCommand';
 import { structureSnapshotOf } from './structureSnapshotOf';
 
 /** The pointer over either panel: the shared drag on the trace store, and the mirrored cursor. */
@@ -12,7 +12,7 @@ export function createTraceDrag(session: Pick<TraceSession, 'getState' | 'dispat
   const { dispatch } = session;
   const drag = createStructureDrag({
     read: () => structureSnapshotOf(session.getState()),
-    apply: (command, from, step) => runStructureCommand(session, command, step, from),
+    apply: (command, from, step) => void dispatch(structureCommanded({ command, step, from })),
     end: () => {
       dispatch(strokeEnded());
       dispatch(scrollEnded());

@@ -7,15 +7,14 @@ import { doneToggled } from '../../state/document/documentSlice';
 import { selectSettledDoc } from '../../state/document/selectSettledDoc';
 import { reloadRequested } from '../../state/list/listSlice';
 import { retryRequested } from '../../state/save/saveSlice';
-import { useTraceDispatch, useTraceSelector, useTraceStore } from '../../store/hooks';
+import { structureCommanded } from '../../state/structure/structureCommanded';
+import { useTraceDispatch, useTraceSelector } from '../../store/hooks';
 import TraceStatusBar from '../../trace/components/TraceStatusBar/TraceStatusBar';
 import { TRACE_KEY_HELP } from '../../trace/data/traceKeyHelp.constant';
 import { useSettledStructureEnv } from './useSettledStructureEnv';
-import { runStructureCommand } from '../../trace/utils/runStructureCommand';
 
 function TraceStatusBarContainer(): ReactNode {
   const dispatch = useTraceDispatch();
-  const store = useTraceStore();
   const env = useSettledStructureEnv();
   const save = useTraceSelector((s) =>
     s.save.failed ? 'failed' : s.save.waiting || s.save.outstanding ? 'saving' : 'saved',
@@ -26,7 +25,10 @@ function TraceStatusBarContainer(): ReactNode {
   const done = useTraceSelector((s) => selectSettledDoc(s).done ?? false);
   const savable = useTraceSelector((s) => selectDisc(s) !== null);
   const toggleDone = useCallback(() => void dispatch(doneToggled()), [dispatch]);
-  const finish = useCallback(() => runStructureCommand(store, { type: 'finishDraft' }), [store]);
+  const finish = useCallback(
+    () => void dispatch(structureCommanded({ command: { type: 'finishDraft' } })),
+    [dispatch],
+  );
   const keys = useMemo(() => [...keyHelpRows(STRUCTURE_ACTIONS, env), ...TRACE_KEY_HELP], [env]);
   return (
     <TraceStatusBar

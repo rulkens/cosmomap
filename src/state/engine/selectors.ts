@@ -36,8 +36,6 @@ import type { StructureId } from '../../@types/data/structure/StructureId';
 import type { LoadProgressState } from '../../@types/loading/LoadProgressState';
 import type { ProvenanceCounts } from '../../@types/engine/ProvenanceCounts';
 import type { FamousGalaxyMetaEntry } from '../../@types/loading/FamousGalaxyMetaEntry';
-import type { StructureSearchEntry } from '../../@types/engine/StructureSearchEntry';
-import type { AliasIndexEntry } from '../../@types/engine/AliasIndexEntry';
 import type { LayerSearchEntry } from '../../@types/engine/layer/LayerSearchEntry';
 
 const selectEngine = (state: RootState): CoreEngineSliceState => state[engineRoute];
@@ -56,9 +54,7 @@ export const selectEngineFacts = (state: RootState): Partial<EngineSliceState> =
 /** Stable identities for the pre-seed window, so a subscriber sees no spurious change. */
 const NO_FAMOUS_META: readonly FamousGalaxyMetaEntry[] = [];
 const NO_PROVENANCE: Partial<Record<SourceId, ProvenanceCounts>> = {};
-const NO_ALIAS_INDEX: readonly AliasIndexEntry[] = [];
 const NO_STRUCTURE_COUNTS: Partial<Record<StructureId, number>> = {};
-const NO_STRUCTURE_SEARCH_LIST: readonly StructureSearchEntry[] = [];
 
 export const selectEngineStatus = (state: RootState): EngineStatus => selectEngine(state).status;
 
@@ -88,13 +84,6 @@ export const selectLoadProgress = (state: RootState): LoadProgressState | null =
   selectEngine(state).loadProgress;
 
 /**
- * The command palette's structure search index, a structure Layer fact on the
- * same pre-seed contract: the anchors from boot, the bulk catalog once it lands.
- */
-export const selectStructureSearchList = (state: RootState): readonly StructureSearchEntry[] =>
-  selectEngineFacts(state).structure?.searchList ?? NO_STRUCTURE_SEARCH_LIST;
-
-/**
  * Every Layer's published palette rows, flattened for the ranker. The one
  * `createSelector` here: the flatten mints a new array, which as a plain arrow
  * would re-fire the palette's `useMemo` on every unrelated store write.
@@ -112,14 +101,6 @@ export const selectLayerSearchRows = createSelector(
  */
 export const selectFamousGalaxiesMeta = (state: RootState): readonly FamousGalaxyMetaEntry[] =>
   selectEngineFacts(state).galaxyCatalog?.famousMeta ?? NO_FAMOUS_META;
-
-/**
- * The command palette's PGC alias index (Ruling 1), on the same pre-seed
- * contract as `selectFamousGalaxiesMeta`. Rebuilt by `frame` on every
- * `catalogsVersion` bump, so a tier swap's stale row set never lingers.
- */
-export const selectAliasIndex = (state: RootState): readonly AliasIndexEntry[] =>
-  selectEngineFacts(state).galaxyCatalog?.aliasIndex ?? NO_ALIAS_INDEX;
 
 /**
  * The selected structure's "N galaxies" figure (Ruling 3), on the same

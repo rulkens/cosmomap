@@ -23,12 +23,7 @@ import { remotePaired, remotePairingStarted } from './remoteSlice';
 import { selectRemote } from './selectors';
 import { inputSourceSaga } from '../input/inputSourceSaga';
 import { setUiHidden } from '../ui/uiSlice';
-import {
-  selectAliasIndex,
-  selectFamousGalaxiesMeta,
-  selectLayerSearchRows,
-  selectStructureSearchList,
-} from '../engine/selectors';
+import { selectLayerSearchRows } from '../engine/selectors';
 import { parseRemoteCommand } from '../../utils/remote/parseRemoteCommand';
 import { runRemoteCommand } from '../../utils/remote/runRemoteCommand';
 import { REMOTE_MENU } from './remoteMenu';
@@ -182,14 +177,10 @@ export function* remoteReceiverSaga(
         }
         case 'search': {
           const state: RootState = yield* select();
-          const ranked = rankPaletteMatches(
-            selectFamousGalaxiesMeta(state),
-            selectAliasIndex(state),
-            selectStructureSearchList(state),
-            selectLayerSearchRows(state),
-            message.query,
-            { hereOpen: selectSkyEntry(state) !== null, host: selectSkyHost(state) },
-          );
+          const ranked = rankPaletteMatches(selectLayerSearchRows(state), message.query, {
+            hereOpen: selectSkyEntry(state) !== null,
+            host: selectSkyHost(state),
+          });
           const matches = remoteSearchMatches(ranked);
           const { requestId } = message;
           send({ kind: 'searchResults', requestId, matches });

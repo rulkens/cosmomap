@@ -75,12 +75,12 @@ describe('SCENE_S_STARS', () => {
       source: 'sStar',
       index: SCENE_S_STARS.findIndex((star) => star.id === 's2'),
     });
-    const s2Rows = rankPaletteMatches([], [], [], starRows, 'S2', NO_SKY).filter(
+    const s2Rows = rankPaletteMatches(starRows, 'S2', NO_SKY).filter(
       (row) => row.kind === 'layer' && row.entry.id === s2Id,
     );
     expect(s2Rows).toHaveLength(1);
 
-    const siriusRows = rankPaletteMatches([], [], [], starRows, 'Sirius', NO_SKY);
+    const siriusRows = rankPaletteMatches(starRows, 'Sirius', NO_SKY);
     expect(siriusRows[0]).toMatchObject({ kind: 'layer', entry: { id: 'star-sirius' } });
   });
 });

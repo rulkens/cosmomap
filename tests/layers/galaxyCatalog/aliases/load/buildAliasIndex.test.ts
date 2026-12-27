@@ -32,8 +32,8 @@ describe('buildAliasIndex', () => {
     ]);
     const out = buildAliasIndex({ records, aliasMap });
     expect(out).toEqual([
-      { pgc: 100, names: ['NGC 1'], sourceLabel: 'GLADE', focusId: 'pgc-100' },
-      { pgc: 300, names: ['NGC 3'], sourceLabel: 'GLADE', focusId: 'pgc-300' },
+      { id: 'pgc-100', names: ['NGC 1'], class: 'catalog', chip: 'GLADE' },
+      { id: 'pgc-300', names: ['NGC 3'], class: 'catalog', chip: 'GLADE' },
     ]);
   });
 
@@ -44,7 +44,7 @@ describe('buildAliasIndex', () => {
     const aliasMap = new Map<bigint, readonly string[]>([[100n, ['NGC 1']]]);
     const out = buildAliasIndex({ records, aliasMap });
     expect(out).toHaveLength(1);
-    expect(out[0]!.pgc).toBe(100);
+    expect(out[0]!.id).toBe('pgc-100');
   });
 
   it('skips PGCs whose alias list is empty', () => {
@@ -71,7 +71,7 @@ describe('buildAliasIndex', () => {
       [200n, ['T']],
     ]);
     const out = buildAliasIndex({ records, aliasMap });
-    expect(out.map((e) => e.sourceLabel)).toEqual(['GLADE', '2MRS']);
-    expect(out.map((e) => e.pgc)).toEqual([100, 200]);
+    expect(out.map((e) => e.chip)).toEqual(['GLADE', '2MRS']);
+    expect(out.map((e) => e.id)).toEqual(['pgc-100', 'pgc-200']);
   });
 });

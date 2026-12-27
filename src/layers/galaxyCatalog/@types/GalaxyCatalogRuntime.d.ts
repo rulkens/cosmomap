@@ -41,7 +41,7 @@ export type GalaxyCatalogRuntime = {
   readonly pgcAlias: AssetSlot<PgcAliasMap, void>;
   /** A getter over the meta slot's private cell, so the runtime literal is complete in one expression. */
   readonly famousMeta: readonly FamousGalaxyMetaEntry[];
-  /** Bumped by every point-slot commit; the two `frame` reconciles key on it. */
+  /** Bumped by every point-slot commit; the `frame` reconcile and the search feed key on it. */
   readonly catalogsVersion: number;
   /** Captured at `create` the way the pick renderer captures it (see the comment in `create.ts` on why that is safe): passes read the engine's `@group(3)` focus group here, not off `state.gpu`. */
   readonly focusBindGroup: GPUBindGroup;

@@ -48,11 +48,10 @@
  * silently re-admit the non-serializable shapes the migration removed.
  *
  * The `ignoredPaths` / `ignoredActionPaths` entries below are a SIZE exemption,
- * not a serializability one: the alias index's ~48k rows are plain JSON (D1
- * chose `number` over `bigint` for `pgc` for exactly this reason), so skipping
- * them only spares the STATE walk (`ignoredPaths`) and the `factsReported`
- * ACTION walk (`ignoredActionPaths`, same rows as that action's payload) a
- * deep walk on every dispatch — not a correctness guard.
+ * not a serializability one: the Layers' palette rows (tens of thousands) are
+ * plain JSON, so skipping them only spares the STATE walk (`ignoredPaths`) and
+ * the `layerSearchReported` ACTION walk (`ignoredActionPaths`, the same rows as
+ * that action's payload) a deep walk on every dispatch — not a correctness guard.
  */
 
 import { configureStore } from '@reduxjs/toolkit';
@@ -71,13 +70,10 @@ import type { RootState, SagaContext, RunSaga } from './types';
 // omitted; main.tsx seeds it explicitly for a fresh boot-time localStorage read.)
 export type PreloadedState = Partial<RootState>;
 
-// The galaxyCatalog Layer's alias index (D6 facts) — the one fact both dev
-// checks are told to skip, at rest in state AND in transit as a
-// `factsReported` payload. One leaf name feeds both path strings below so
-// they can never drift from each other.
-const ALIAS_INDEX_FACT_KEY = 'aliasIndex';
-const ALIAS_INDEX_STATE_PATH = `engine.galaxyCatalog.${ALIAS_INDEX_FACT_KEY}`;
-const ALIAS_INDEX_ACTION_PATH = `payload.patch.${ALIAS_INDEX_FACT_KEY}`;
+// Every Layer's palette rows: the one large list both dev checks are told to
+// skip, at rest in state AND in transit as a `layerSearchReported` payload.
+const SEARCH_ROWS_STATE_PATH = 'engine.layerSearch';
+const SEARCH_ROWS_ACTION_PATH = 'payload.rows';
 // A mission profile's wall→sim table is two Float64Arrays of thousands of rows: not plain, and not worth a per-dispatch walk.
 const MISSION_PROFILE_STATE_PATH = 'time.profile';
 const MISSION_PROFILE_ACTION_PATH = 'payload.profile';
@@ -90,10 +86,10 @@ export function createAppStore(preloadedState?: PreloadedState) {
     middleware: (getDefaultMiddleware) =>
       getDefaultMiddleware({
         serializableCheck: {
-          ignoredPaths: [ALIAS_INDEX_STATE_PATH, MISSION_PROFILE_STATE_PATH],
-          ignoredActionPaths: [ALIAS_INDEX_ACTION_PATH, MISSION_PROFILE_ACTION_PATH],
+          ignoredPaths: [SEARCH_ROWS_STATE_PATH, MISSION_PROFILE_STATE_PATH],
+          ignoredActionPaths: [SEARCH_ROWS_ACTION_PATH, MISSION_PROFILE_ACTION_PATH],
         },
-        immutableCheck: { ignoredPaths: [ALIAS_INDEX_STATE_PATH, MISSION_PROFILE_STATE_PATH] },
+        immutableCheck: { ignoredPaths: [SEARCH_ROWS_STATE_PATH, MISSION_PROFILE_STATE_PATH] },
       }).concat(sagaMiddleware),
   });
   sagaMiddleware.run(mainSaga);

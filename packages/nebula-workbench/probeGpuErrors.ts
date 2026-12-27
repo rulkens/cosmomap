@@ -33,7 +33,7 @@ async function main(): Promise<void> {
     const shown = page.getByText(/^(shipped|draft) volume$/);
     await shown.waitFor({ timeout: BOOT_TIMEOUT_MS });
     await page.waitForTimeout(SETTLE_MS);
-    for (const name of ['Side', 'Back', 'Close', 'Draft', 'Shipped', 'Sun']) {
+    for (const name of ['Side', 'Back', 'Close', 'Draft', 'Shipped', 'Sun', 'Compare with image']) {
       const button = page.getByRole('button', { name, exact: true });
       if ((await button.count()) === 0 || (await button.isDisabled())) {
         console.log(`skipped ${name}: no such control`);

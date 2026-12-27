@@ -7,7 +7,9 @@ const INITIAL: UiState = {
   view: 'sun',
   viewNonce: 0,
   autoRotate: false,
-  openSections: { look: true, view: true },
+  compare: false,
+  wipe: 0.5,
+  openSections: { look: true, view: true, compare: true },
 };
 
 const uiSlice = createSlice({
@@ -20,6 +22,20 @@ const uiSlice = createSlice({
     autoRotateSet(state, { payload }: PayloadAction<boolean>) {
       return { ...state, autoRotate: payload };
     },
+    compareSet(state, { payload }: PayloadAction<boolean>) {
+      if (!payload) return { ...state, compare: false };
+      // The image only lines up with a still camera at the Sun.
+      return {
+        ...state,
+        compare: true,
+        view: 'sun',
+        viewNonce: state.viewNonce + 1,
+        autoRotate: false,
+      };
+    },
+    wipeMoved(state, { payload }: PayloadAction<number>) {
+      return { ...state, wipe: payload };
+    },
     sectionToggled(state, { payload }: PayloadAction<UiSectionId>) {
       return {
         ...state,
@@ -29,5 +45,6 @@ const uiSlice = createSlice({
   },
 });
 
-export const { viewRequested, autoRotateSet, sectionToggled } = uiSlice.actions;
+export const { viewRequested, autoRotateSet, compareSet, wipeMoved, sectionToggled } =
+  uiSlice.actions;
 export default uiSlice.reducer;

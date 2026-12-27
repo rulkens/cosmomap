@@ -4,7 +4,9 @@ import Hud from '@cosmomap/shared/src/components/Hud/Hud';
 import type { PerfReport } from '@cosmomap/shared/src/@types/engine/PerfReport';
 import { connectEngineBridge } from '../../state/engineBridge';
 import { useAppDispatch, useAppSelector, useAppStore } from '../../state/hooks';
-import { autoRotateSet } from '../../state/slices/uiSlice';
+import { autoRotateSet, compareSet } from '../../state/slices/uiSlice';
+import CompareSectionContainer from '../containers/CompareSectionContainer';
+import ImageWipeContainer from '../containers/ImageWipeContainer';
 import LookSectionContainer from '../containers/LookSectionContainer';
 import ViewSectionContainer from '../containers/ViewSectionContainer';
 import ControlsPanel from '../ControlsPanel/ControlsPanel';
@@ -27,14 +29,26 @@ function App(): ReactNode {
     passes: [],
     timingEnabled: false,
   });
+  const compare = useAppSelector((state) => state.ui.compare);
+  const [imageRect, setImageRect] = useState<DOMRectReadOnly | null>(null);
   const disconnect = useRef<(() => void) | null>(null);
 
   const handleEngine = (engine: NebulaEngineHandle | null): void => {
     disconnect.current?.();
-    disconnect.current = engine ? connectEngineBridge(store, engine) : null;
+    disconnect.current = null;
+    if (!engine) return;
+    const unbridge = connectEngineBridge(store, engine);
+    const unlisten = engine.onImageRect(setImageRect);
+    disconnect.current = () => {
+      unbridge();
+      unlisten();
+    };
   };
 
   const volume = onScreen === `${id}:${choice}` ? `${choice} volume` : 'loading volume…';
+
+  // Moving the camera drops the image; the toggle then offers it again.
+  const comparing = compare && imageRect !== null;
 
   return (
     <div
@@ -49,9 +63,19 @@ function App(): ReactNode {
           onToggle={() => dispatch(autoRotateSet(!autoRotate))}
         />
       </div>
+      <button
+        type="button"
+        className={styles.compareToggle}
+        aria-pressed={comparing}
+        onClick={() => dispatch(compareSet(!comparing))}
+      >
+        <span aria-hidden>◧</span> {comparing ? 'Hide image' : 'Compare with image'}
+      </button>
+      {comparing && <ImageWipeContainer rect={imageRect} />}
       <ControlsPanel widthPx={PANEL_WIDTH_PX}>
         <LookSectionContainer />
         <ViewSectionContainer />
+        <CompareSectionContainer />
       </ControlsPanel>
     </div>
   );

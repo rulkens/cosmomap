@@ -16,4 +16,7 @@ level 0, so it is softer up close than the app.
 
 **Views.** `Sun` looks as the telescope did. Drag rotates, right-drag pans, the wheel zooms.
 
+**Compare with image.** The bake's starless image over the volume, left of a line you drag (or move
+with the arrow keys). It shows only from the `Sun` view, before the camera is moved.
+
 It has no build and no deploy: its dev server is also what reads and writes `data/nebulae/`.

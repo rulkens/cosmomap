@@ -1,1 +1,1 @@
-export type UiSectionId = 'look' | 'view';
+export type UiSectionId = 'look' | 'view' | 'compare';

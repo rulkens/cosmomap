@@ -43,7 +43,7 @@
  *     triangle scaling the running mean by (1 − w) ahead of the fields.
  *
  * Folding any of them into a shared "over"/"additive" name would invite a silent
- * visual bug, so they stay inline at their single call site.
+ * visual bug, so they stay beside the renderers that use them.
  *
  * (This file exports two consts — the one-symbol-per-file rule is a `utils/`
  * and `@types/` rule; the gpu-wide shared-primitives `lib/` (a sibling to

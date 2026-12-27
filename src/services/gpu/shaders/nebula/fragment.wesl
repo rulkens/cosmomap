@@ -6,9 +6,8 @@
 
 import package::lib::volumeRaymarch::localRayFromWorld;
 import package::lib::volumeRaymarch::intersectAabb;
-import package::lib::volumeSample::RegionSpans;
 import package::lib::volumeSample::RegionUniforms;
-import package::lib::volumeSample::regionSpan;
+import package::lib::volumeSample::regionSpans;
 import package::lib::volumeSample::sampleVolume;
 import package::lib::volumeSample::volumeLodOffset;
 import package::nebula::io::NebulaUniforms;
@@ -28,39 +27,36 @@ override REGION: u32 = 0u;   // 0 base only, 1 steady, 2 fading
 const PC_PER_MPC: f32 = 1000000.0;
 const OPAQUE_TRANSMITTANCE: f32 = 0.01;
 
+// One slice of the mask per frame, so any `slices` consecutive frames read each slice once.
+fn blueNoise(texel: vec2<u32>) -> f32 {
+  let maskDims = textureDimensions(jitterMask);
+  let slice = u32(uniforms.jitterIndex) % (maskDims.y / maskDims.x);
+  let inSlice = texel % vec2<u32>(maskDims.x);
+  return textureLoad(jitterMask, vec2<u32>(inSlice.x, slice * maskDims.x + inSlice.y), 0).r;
+}
+
 @fragment
 fn fs_main(in: VsOut) -> @location(0) vec4<f32> {
-  let ray = localRayFromWorld(uniforms.invModelMatrix, uniforms.cameraPosWorld, in.worldPos);
+  // The ray leaves from a random spot in the pixel: far off, a pixel is wider than the coarsest
+  // voxel, and the running mean would settle on whatever its centre happened to hit.
+  let texel = vec2<u32>(in.clip.xy);
+  let spot = vec2<f32>(blueNoise(texel + vec2<u32>(47u, 13u)), blueNoise(texel + vec2<u32>(19u, 71u))) - 0.5;
+  let exitWorld = in.worldPos + dpdx(in.worldPos) * spot.x + dpdy(in.worldPos) * spot.y;
+  let ray = localRayFromWorld(uniforms.invModelMatrix, uniforms.cameraPosWorld, exitWorld);
   let tRange = intersectAabb(ray.origin, ray.dir, vec3<f32>(0.0), vec3<f32>(1.0));
   if (tRange.y <= tRange.x) {
     discard;
   }
-  // One slice of the mask per frame, so any `slices` consecutive frames read each slice once.
-  let maskDims = textureDimensions(jitterMask);
-  let slices = maskDims.y / maskDims.x;
-  let frame = u32(uniforms.jitterIndex);
-  let texel = vec2<u32>(in.clip.xy) % vec2<u32>(maskDims.x);
-  let phase = textureLoad(jitterMask, vec2<u32>(texel.x, (frame % slices) * maskDims.x + texel.y), 0).r;
+  let phase = blueNoise(texel);
 
   let mpcPerT = length((uniforms.modelMatrix * vec4<f32>(ray.dir, 0.0)).xyz);
   let lodOffset = volumeLodOffset(mpcPerT, uniforms.cam.pxPerRad, uniforms.baseVoxelMpc);
-  var spans = RegionSpans(vec2<f32>(0.0), vec2<f32>(0.0), vec2<f32>(0.0));
-  if (REGION != 0u) {
-    let tGate = uniforms.cam.pxPerRad * region.voxelMpc / mpcPerT;
-    spans.settledSpan = regionSpan(ray.origin, ray.dir, region.settledLo, region.settledHi, tGate);
-    if (REGION == 2u) {
-      spans.intoSpan = regionSpan(ray.origin, ray.dir, region.intoLo, region.intoHi, tGate);
-      spans.outSpan = regionSpan(ray.origin, ray.dir, region.outLo, region.outHi, tGate);
-    }
-  }
+  let tGate = uniforms.cam.pxPerRad * region.voxelMpc / mpcPerT;
+  let spans = regionSpans(region, REGION, ray.origin, ray.dir, tGate);
 
-  // Step edges are log-spaced in distance + bias (Mpc), so steps grow with distance.
-  // The bias is `steps` voxels, so no step is shorter than about one voxel of the finest level read.
-  var voxelMpc = uniforms.baseVoxelMpc;
-  if (REGION != 0u) {
-    voxelMpc = region.voxelMpc;
-  }
-  let bias = uniforms.steps * voxelMpc;
+  // Step edges are log-spaced in distance + bias (Mpc), so steps grow with distance and start at
+  // about a base voxel. The phase covers each step over the frames, so region voxels resolve too.
+  let bias = uniforms.steps * uniforms.baseVoxelMpc;
   let near = tRange.x * mpcPerT + bias;
   let growth = pow((tRange.y * mpcPerT + bias) / near, 1.0 / uniforms.steps) - 1.0;
   let maxLod = f32(textureNumLevels(volume) - 1u);

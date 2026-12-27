@@ -1,6 +1,6 @@
 // additiveUpsample/fragment.wesl — sample a reduced-resolution offscreen
 // with a 4-tap rotated-grid low-pass kernel and emit the result for
-// additive blending into HDR.
+// blending into HDR: added, or laid over it premultiplied (overUpsamplePipeline).
 //
 // ## Why filter, not just magnify
 //
@@ -44,7 +44,8 @@
 // per-fragment SUM rather than an order-dependent composite.  A sum is
 // linear, and a low-pass of a sum is the sum of the low-passes —
 // averaging four bilinear-filtered samples therefore reconstructs the
-// same quantity, just band-limited.  The pipeline's own additive blend
+// same quantity, just band-limited. A premultiplied (radiance, opacity) mean is linear too, so
+// the over blend may filter it alike.  The pipeline's own additive blend
 // ((one, one) for both color and alpha) then adds that value to HDR.
 // Break the additivity at either end and the equivalence goes with it.
 

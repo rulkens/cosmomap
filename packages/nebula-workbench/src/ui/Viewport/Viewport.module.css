@@ -1,0 +1,19 @@
+.root {
+  position: fixed;
+  inset: 0;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-family-mono);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  /* Without this, the browser claims drag gestures for native pan/zoom and
+     fires pointercancel mid-drag (orbit input then freezes on touch). */
+  touch-action: none;
+  cursor: grab;
+}

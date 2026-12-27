@@ -12,4 +12,5 @@ export const DEV_PORTS = {
   sceneWorkbench: 5600,
   albedoBench: 5700,
   website: 5800,
+  nebulaWorkbench: 5950,
 } as const;

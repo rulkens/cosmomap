@@ -15,8 +15,14 @@ const SKIP = ['tools/stars-rs/target', '/node_modules/'];
 const SUFFIXES = ['', '.ts', '.tsx', '.d.ts', '.wesl', '.css', '/index.ts'];
 
 function walkPackageDirs(): string[] {
-  return ['packages/shared', 'packages/mcpm-workbench', 'packages/website', 'packages/desktop']
-    .flatMap((pkg) => ['src', 'tests'].map((d) => `${pkg}/${d}`))
+  return [
+    'packages/shared',
+    'packages/mcpm-workbench',
+    'packages/nebula-workbench',
+    'packages/website',
+    'packages/desktop',
+  ]
+    .flatMap((pkg) => ['src', 'tests', 'plugin'].map((d) => `${pkg}/${d}`))
     .filter(existsSync);
 }
 

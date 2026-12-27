@@ -24,6 +24,14 @@ type Scope = {
 
 const SCOPES: readonly Scope[] = [
   {
+    name: 'nebula-workbench',
+    roots: ['packages/nebula-workbench/src/ui'],
+    containers: ['packages/nebula-workbench/src/ui/containers'],
+    storeModules: ['packages/nebula-workbench/src/state/hooks', 'react-redux'],
+    compositionRoots: ['packages/nebula-workbench/src/ui/App/App.tsx'],
+    allowed: [],
+  },
+  {
     name: 'mcpm-workbench',
     roots: ['packages/mcpm-workbench/src/ui'],
     containers: ['packages/mcpm-workbench/src/ui/containers'],

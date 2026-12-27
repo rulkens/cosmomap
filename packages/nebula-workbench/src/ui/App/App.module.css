@@ -1,0 +1,15 @@
+/* The page reset sets no text colour, so every un-coloured descendant would be black on black. */
+.root {
+  position: fixed;
+  inset: 0;
+  color: var(--color-fg-base);
+  font-family: var(--font-family-mono);
+}
+
+.autoRotatePill {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+}

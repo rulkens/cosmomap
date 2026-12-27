@@ -16,6 +16,7 @@ type Scope = {
 };
 
 const SCOPES: readonly Scope[] = [
+  { name: 'nebula-workbench', roots: ['packages/nebula-workbench/src/ui'], allowed: [] },
   { name: 'mcpm-workbench', roots: ['packages/mcpm-workbench/src/ui'], allowed: [] },
   { name: 'famous-curator', roots: ['tools/famous-curator/ui'], allowed: [] },
 ];

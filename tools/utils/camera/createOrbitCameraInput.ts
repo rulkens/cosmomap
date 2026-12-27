@@ -27,6 +27,7 @@ export function createOrbitCameraInput(
   const cam = { az: start.az, el: start.el, dist: start.dist, target, fov: options.fovRad };
   const camAnim = { az: cam.az, el: cam.el, dist: cam.dist }; // damped shadow copy
   let autoRotate = options.autoRotate;
+  let panRate = options.panRate;
   let insetL = 0;
   let insetR = 0; // CSS px occupied by side panels (for off-center framing)
   let lastInteract = performance.now();
@@ -49,7 +50,7 @@ export function createOrbitCameraInput(
     if (panning) {
       // Right/middle-drag pans: shift the orbit target along the camera's right & up axes.
       const { right, up } = panAxes(camAnim.az, camAnim.el);
-      const s = camAnim.dist * options.panRate; // screen-constant pan speed
+      const s = camAnim.dist * panRate; // screen-constant pan speed
       const dx = (e.clientX - lx) * s;
       const dy = (e.clientY - ly) * s;
       for (let i = 0; i < 3; i++) cam.target[i] = cam.target[i]! + (-right[i]! * dx + up[i]! * dy);
@@ -119,6 +120,10 @@ export function createOrbitCameraInput(
       // already said stop.
       if (on) lastInteract = Number.NEGATIVE_INFINITY;
       else camAnim.az = cam.az;
+    },
+
+    setPanRate(rate: number): void {
+      panRate = rate;
     },
 
     setInsets(left: number, right: number): void {

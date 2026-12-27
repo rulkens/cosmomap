@@ -4,6 +4,11 @@
   "private": true,
   "type": "module",
   "peerDependencies": {
-    "@cosmomap/shared": "*"
+    "@cosmomap/shared": "*",
+    "@reduxjs/toolkit": "*",
+    "react": "*",
+    "react-dom": "*",
+    "react-redux": "*",
+    "wgpu-matrix": "*"
   }
 }

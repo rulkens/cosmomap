@@ -14,6 +14,7 @@ const ROOTS = [
   'packages/shared/tests',
   'tools',
   'packages/mcpm-workbench',
+  'packages/nebula-workbench',
   'packages/website/src',
   'packages/desktop/src',
   'packages/desktop/scripts',

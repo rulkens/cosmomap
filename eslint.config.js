@@ -16,7 +16,7 @@
 // filename === export name) live in tests/conventions/ as structural tests —
 // a per-file AST linter is the wrong shape for file-level facts.
 //
-// Scope is `src`, `tools`, `packages/shared/src` and `packages/mcpm-workbench`; tests are excluded
+// Scope is `src`, `tools`, `packages/shared/src` and the two workbench packages; tests are excluded
 // because the hooks rules false-positive on `useX()` test helpers. The two trees have separate
 // tsconfigs, so each gets its own parser block.
 
@@ -176,6 +176,7 @@ export default tseslint.config(
       'src/**/*.{ts,tsx}',
       'packages/shared/src/**/*.{ts,tsx}',
       'packages/mcpm-workbench/src/**/*.{ts,tsx}',
+      'packages/nebula-workbench/src/**/*.{ts,tsx}',
       'tools/**/*.{ts,tsx}',
     ],
     ignores: [

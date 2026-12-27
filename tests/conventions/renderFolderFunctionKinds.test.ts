@@ -22,9 +22,12 @@ const KIND_OF_FOLDER: Readonly<Record<string, string>> = {
 };
 const ALLOWLIST: ReadonlySet<string> = new Set();
 
-const renderDirs = ['src', 'tools', 'packages/desktop/src'].flatMap((root) =>
-  dirsNamed(root, 'render'),
-);
+const renderDirs = [
+  'src',
+  'tools',
+  'packages/desktop/src',
+  'packages/nebula-workbench/src',
+].flatMap((root) => dirsNamed(root, 'render'));
 // Files in a Layer `render/` root that predate the rule (src/layers/**, the shared renderers);
 // each moves to the role folder it belongs to (or out of `render/`) and leaves this list.
 const ROOT_ALLOWLIST: ReadonlySet<string> = new Set([

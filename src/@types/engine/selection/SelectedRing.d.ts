@@ -4,7 +4,6 @@ import type { SelectionHalo } from './SelectionHalo';
 export type SelectedRing = {
   /** The subject's position this frame (a body's live one, not its pick snapshot). */
   readonly worldPos: SelectionHalo['worldPos'];
-  readonly slab: SelectionHalo['slab'];
   /** Outer edge of the ring's ink, device px; the selected label's leader ends here. */
   readonly ringRadiusPx: number;
   /** Visible stroke width, device px. */

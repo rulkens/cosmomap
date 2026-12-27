@@ -36,7 +36,6 @@ export function selectedRingOf(state: PassState, ctx: FrameView): SelectedRing |
   );
   return {
     worldPos,
-    slab: halo.slab,
     ringRadiusPx,
     strokePx: SELECTION_STROKE_CSS_PX * ctx.dpr,
     apparentRadiusPx,

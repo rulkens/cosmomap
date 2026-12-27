@@ -1,11 +1,15 @@
-import { useRef, useState, type ReactNode } from 'react';
+import { useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import AutoRotateToggle from '@cosmomap/shared/src/components/AutoRotateToggle/AutoRotateToggle';
 import Hud from '@cosmomap/shared/src/components/Hud/Hud';
 import type { PerfReport } from '@cosmomap/shared/src/@types/engine/PerfReport';
 import { connectEngineBridge } from '../../state/engineBridge';
 import { useAppDispatch, useAppSelector, useAppStore } from '../../state/hooks';
 import { autoRotateSet } from '../../state/slices/uiSlice';
+import LookSectionContainer from '../containers/LookSectionContainer';
+import ViewSectionContainer from '../containers/ViewSectionContainer';
+import ControlsPanel from '../ControlsPanel/ControlsPanel';
 import Viewport from '../Viewport/Viewport';
+import { PANEL_WIDTH_PX } from './data/panelWidthPx.constant';
 import type { NebulaEngineHandle } from '../../../@types/engine/NebulaEngineHandle';
 import styles from './App.module.css';
 
@@ -33,8 +37,11 @@ function App(): ReactNode {
   const volume = onScreen === `${id}:${choice}` ? `${choice} volume` : 'loading volume…';
 
   return (
-    <div className={styles.root}>
-      <Viewport insetRightPx={0} onEngine={handleEngine} onPerf={setPerf} />
+    <div
+      className={styles.root}
+      style={{ '--panel-width': `${PANEL_WIDTH_PX}px` } as CSSProperties}
+    >
+      <Viewport insetRightPx={PANEL_WIDTH_PX} onEngine={handleEngine} onPerf={setPerf} />
       <Hud title="Nebula workbench" perf={perf} badges={error ? [volume, error] : [volume]} />
       <div className={styles.autoRotatePill}>
         <AutoRotateToggle
@@ -42,6 +49,10 @@ function App(): ReactNode {
           onToggle={() => dispatch(autoRotateSet(!autoRotate))}
         />
       </div>
+      <ControlsPanel widthPx={PANEL_WIDTH_PX}>
+        <LookSectionContainer />
+        <ViewSectionContainer />
+      </ControlsPanel>
     </div>
   );
 }

@@ -9,7 +9,7 @@
 .autoRotatePill {
   position: absolute;
   top: 20px;
-  left: 50%;
+  left: calc((100% - var(--panel-width)) / 2);
   transform: translateX(-50%);
   z-index: 25;
 }

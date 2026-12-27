@@ -1,0 +1,10 @@
+.save {
+  composes: blockButton from '@cosmomap/shared/src/components/common/shared.module.css';
+  margin-top: 8px;
+}
+
+.error {
+  margin-top: 6px;
+  font-size: var(--font-size-md);
+  color: var(--color-fg-base);
+}

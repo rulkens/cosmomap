@@ -100,7 +100,6 @@ function makeFakeEngine(blackOnCall?: number): {
     })),
     grab,
     getCamera: vi.fn<GalaxyEngineHandle['getCamera']>(() => ({ az: 0, el: 0, dist: 1 })),
-    getIsmMapTexture: vi.fn<GalaxyEngineHandle['getIsmMapTexture']>(),
     dispose: vi.fn<GalaxyEngineHandle['dispose']>(),
   };
   return { engine, setParams, grab };

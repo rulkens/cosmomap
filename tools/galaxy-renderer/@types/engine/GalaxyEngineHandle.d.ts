@@ -26,8 +26,5 @@ export type GalaxyEngineHandle = {
   sample(): Promise<{ mean: number; max: number; litPct: number; stars: number }>;
   grab(size?: number): Promise<{ S: number; data: Uint8ClampedArray }>; // see createOffscreenProbe
   getCamera(): ViewPose;
-  // The ISM-map generator's packed output (gas / stars / activity / dust,
-  // log-polar) — see the field renderer's `ismMap` stage row.
-  getIsmMapTexture(): GPUTexture;
   dispose(): void;
 };

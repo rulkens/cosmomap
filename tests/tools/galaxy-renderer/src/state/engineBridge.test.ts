@@ -62,7 +62,6 @@ function makeFakeEngine(): { engine: GalaxyEngineHandle; mocks: EngineMocks } {
       .fn<GalaxyEngineHandle['grab']>()
       .mockResolvedValue({ S: 0, data: new Uint8ClampedArray() }),
     getCamera: vi.fn<GalaxyEngineHandle['getCamera']>().mockReturnValue({ az: 0, el: 0, dist: 1 }),
-    getIsmMapTexture: vi.fn<GalaxyEngineHandle['getIsmMapTexture']>(),
     dispose: vi.fn<GalaxyEngineHandle['dispose']>(),
   };
   return { engine, mocks };

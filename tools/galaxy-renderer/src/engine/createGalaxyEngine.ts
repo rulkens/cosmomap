@@ -643,10 +643,6 @@ export async function createGalaxyEngine(
     step: (now?: number): void => drawFrame(now ?? performance.now()),
     sample: offscreenProbe.sample,
     getCamera: camera.getCamera,
-    // The ISM-map generator's packed output (ismMapFluidPack.wesl) — a
-    // persistent GPU texture, always non-null, whose CONTENT is only
-    // meaningful once the `ismMap` stage row has run at least once (setParams).
-    getIsmMapTexture: (): GPUTexture => ismTexture(rig.ism, 'map'),
     grab: offscreenProbe.grab,
     dispose(): void {
       rafLoop.stop();

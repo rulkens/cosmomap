@@ -109,6 +109,11 @@ export default defineConfig(({ command }) => ({
         main: join(import.meta.dirname, toolPages.app, 'index.html'),
         remote: join(import.meta.dirname, 'remote.html'),
       },
+      // A static import elsewhere silently undoes a lazy chunk; thrown so the build fails.
+      onLog(level, log, defaultHandler) {
+        if (log.code === 'INEFFECTIVE_DYNAMIC_IMPORT') throw new Error(log.message);
+        defaultHandler(level, log);
+      },
     },
   },
 }));

@@ -6,7 +6,6 @@ say which is which:
 | folder          | tier                                                                          |
 | --------------- | ----------------------------------------------------------------------------- |
 | `sprites/`      | **v1** — the sprite-star tier (`galaxyGenerator/v1/`), scheduled for deletion |
-| `field/`        | **v2** — the analytic Gaussian-mixture field (`milkyWay/field/`)              |
 | `ismMap/`       | **v2** — the fluid ISM-map generator and its orientation chain                |
 | everything else | tier-independent: both tiers use it, or neither does                          |
 
@@ -39,8 +38,7 @@ The v2 field/ISM orchestration — the field host the app shares
 packers, encode passes, and `createKeyedRebuild` — lives in
 [`src/layers/milkyWay/field/`](../../../../src/layers/milkyWay/field/)
 and [`src/services/gpu/lib/`](../../../../src/services/gpu/lib/); this
-tree keeps only what stayed tool-local (v1 sprites, debug samples and the
-render targets).
+tree keeps only what stayed tool-local (v1 sprites and the render targets).
 
 ## Deleting v1
 

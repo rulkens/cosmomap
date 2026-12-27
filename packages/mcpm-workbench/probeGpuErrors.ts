@@ -2,11 +2,10 @@
  * probeGpuErrors — headless WebGPU *error* probe for the MCPM workbench.
  *
  *   npx tsx packages/mcpm-workbench/probeGpuErrors.ts   # or: npm run mcpm-workbench:probe
- * Structure and infra (own ephemeral-port dev server, chromium-channel launch
- * with a headless-shell fallback, the `requestDevice` monkey-patch, the step
- * queue + settle-frame + drain loop) mirror `tools/galaxy-renderer/probeGpuErrors.ts`
- * — copied for its structure, not its content. It judges nothing about the
- * picture, only what the GPU itself complained about.
+ * No headless WebGPU runtime reaches this tool's GPU code from the test suite, so
+ * a destroyed buffer in a bind group or a shader that stops linking would otherwise
+ * need a human watching the canvas. This drives the real UI in real Chromium.
+ * It judges nothing about the picture, only what the GPU itself complained about.
  */
 
 import { chromium, type Browser, type Page, type ConsoleMessage } from '@playwright/test';
@@ -251,8 +250,7 @@ async function openSection(page: Page, title: string): Promise<void> {
   if ((await fold.getAttribute('aria-expanded')) !== 'true') await fold.click();
 }
 
-/** Drive a `role="slider"` pill by keyboard — Slider.tsx has no native input to set
- * (galaxy-renderer/probeGpuErrors.ts's own helper of the same name). */
+/** Drive a `role="slider"` pill by keyboard — Slider.tsx has no native input to set. */
 async function pressSlider(page: Page, label: string, keys: readonly string[]): Promise<void> {
   const slider = page.getByRole('slider', { name: label, exact: true });
   for (const key of keys) await slider.press(key);

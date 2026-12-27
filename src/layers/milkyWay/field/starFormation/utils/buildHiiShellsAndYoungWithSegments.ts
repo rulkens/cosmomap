@@ -102,7 +102,7 @@ function randomDirection(rng: () => number): Vec3 {
   return [v[0] / len, v[1] / len, v[2] / len];
 }
 
-/** World centre of one SF event, resolved on the warp surface — identical technique to `buildDustBubblePlacements.ts`, not re-derived. */
+/** World centre of one SF event, resolved on the warp surface. */
 function eventCenter(event: SfEvent, geometry: GalaxyDescription): Vec3 | undefined {
   const arm = geometry.structureSource.pattern.arms[event.armIndex];
   if (!arm) return undefined;

@@ -8,8 +8,6 @@
  * slider is a CPU rebuild rather than a regenerate.
  */
 
-import { vertexBuffer } from '../../../../../src/services/gpu/resources/vertexBuffer';
-import type { DebugViewKind } from '../../../../../src/layers/milkyWay/field/header/@types/DebugViewKind';
 import type { EngineStats } from '../../../@types/engine/EngineStats';
 import type { InstanceDraw } from '../../../@types/engine/InstanceDraw';
 import type { LodSettings } from '../../../@types/engine/LodSettings';
@@ -32,12 +30,6 @@ import { normalizeGenerationSeed } from '../../../../../src/utils/galaxy/normali
 import { ismMapRingMeans } from '../../../../../src/utils/galaxy/ismMapRingMeans';
 import { arrayMean } from '../../../../../src/utils/math/arrayMean';
 
-import { DEBUG_VIEWS } from '../../data/debugViews';
-import { createKeyedRebuild } from '../../../../../src/services/gpu/lib/createKeyedRebuild';
-import { createRenderer } from '../../../../../src/services/gpu/createRenderer';
-import { destroyRenderer } from '../../../../../src/services/gpu/destroyRenderer';
-import { rendererDef } from '../../../../../src/services/gpu/rendererDef';
-import { ensureBufferBytes } from '../../../../../src/services/gpu/resources/ensureBufferBytes';
 import { generateGalaxy } from '../sprites/generateGalaxy';
 import { orientationCoherenceStats } from '../ismMap/orientationCoherenceStats';
 import { writeVertices } from '../../../../../src/utils/gpu/writeVertices';
@@ -73,7 +65,7 @@ export type GalaxyModelDeps = {
   ) => Promise<GalaxyIsmMapOrientation | null>;
   /** Writes the per-ring means the ISM overlay reads: the non-fluid generator's seeding-view fallback. */
   readonly writeRingMeans: (means: Float32Array) => void;
-  /** The engine's live bag, merged in place by `setRender`. Read for the bubble and seeding views. */
+  /** The engine's live bag, merged in place by `setRender`. Read for the seeding view. */
   readonly render: Readonly<RenderSettings & LodSettings>;
   readonly onStats?: (stats: EngineStats) => void;
   readonly onOrientationDiagnostics?: (diagnostics: OrientationDiagnostics) => void;
@@ -116,10 +108,6 @@ export async function createGalaxyModel(deps: GalaxyModelDeps): Promise<GalaxyMo
   const { device, render } = deps;
   let orientationSettle: ReturnType<typeof setTimeout> | undefined;
   let orientationGeneration = 0;
-
-  // One debug view's live weight, through `DEBUG_VIEWS` rather than a named
-  // settings key — what the rebuild gates' `wanted` predicates read.
-  const viewIntensity = (kind: DebugViewKind): number => render[DEBUG_VIEWS[kind].intensityKey];
 
   // One `genUbo` for the CENTRAL galaxy only: `setParams` rewrites it in place
   // on every regeneration. Each extra gets its own per-extra UBO in

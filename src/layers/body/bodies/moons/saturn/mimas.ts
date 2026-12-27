@@ -4,6 +4,7 @@ import { satelliteBody } from '../../makers/satelliteBody';
 import { SAT_ICE } from '../../../../../data/bodies/palette';
 
 export const MIMAS: LayerBody = {
+  massKg: 3.75e19,
   body: satelliteBody({
     id: 'mimas',
     label: 'Mimas',

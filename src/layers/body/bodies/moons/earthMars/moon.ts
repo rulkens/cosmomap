@@ -12,6 +12,7 @@ import {
 } from '../../../surfaceTiles/format/data/moonSurfaceParams';
 
 export const MOON: LayerBody = {
+  massKg: 7.35e22,
   body: satelliteBody({
     id: 'moon',
     label: 'Moon',

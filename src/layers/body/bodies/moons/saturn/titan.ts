@@ -4,6 +4,7 @@ import { satelliteBody } from '../../makers/satelliteBody';
 import { TITAN_ORANGE } from '../../../../../data/bodies/palette';
 
 export const TITAN: LayerBody = {
+  massKg: 1.35e23,
   body: satelliteBody({
     id: 'titan',
     label: 'Titan',

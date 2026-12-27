@@ -4,6 +4,7 @@ import { satelliteBody } from '../../makers/satelliteBody';
 import { SAT_ROCK } from '../../../../../data/bodies/palette';
 
 export const IAPETUS: LayerBody = {
+  massKg: 1.81e21,
   body: satelliteBody({
     id: 'iapetus',
     label: 'Iapetus',

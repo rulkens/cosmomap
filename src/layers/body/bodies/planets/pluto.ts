@@ -6,6 +6,7 @@ import { asSceneBodyId } from '../../../../utils/scene/asSceneBodyId';
 import { PLUTO_TAN } from '../../../../data/bodies/palette';
 
 export const PLUTO: LayerBody = {
+  massKg: 1.303e22,
   // Appended after Iapetus rather than filed with the other heliocentric bodies:
   // SCENE_PLANETS is append-only, because a pick decodes to a body by array
   // position (see `bodySelectionRow.ts`'s `resolvePick`).

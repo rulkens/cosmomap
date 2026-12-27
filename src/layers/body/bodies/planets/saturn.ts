@@ -6,6 +6,7 @@ import { asSceneBodyId } from '../../../../utils/scene/asSceneBodyId';
 import { SATURN_GOLD } from '../../../../data/bodies/palette';
 
 export const SATURN: LayerBody = {
+  massKg: 5.6832e26,
   body: heliocentricPlanet({
     id: 'saturn',
     label: 'Saturn',

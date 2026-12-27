@@ -4,6 +4,7 @@ import { satelliteBody } from '../../makers/satelliteBody';
 import { SAT_ICE } from '../../../../../data/bodies/palette';
 
 export const DIONE: LayerBody = {
+  massKg: 1.1e21,
   body: satelliteBody({
     id: 'dione',
     label: 'Dione',

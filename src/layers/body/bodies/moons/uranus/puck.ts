@@ -4,6 +4,7 @@ import { satelliteBody } from '../../makers/satelliteBody';
 import { SAT_ICE } from '../../../../../data/bodies/palette';
 
 export const PUCK: LayerBody = {
+  massKg: 2.9e18,
   body: satelliteBody({
     id: 'puck',
     label: 'Puck',

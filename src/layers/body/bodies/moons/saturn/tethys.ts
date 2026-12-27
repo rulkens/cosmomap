@@ -4,6 +4,7 @@ import { satelliteBody } from '../../makers/satelliteBody';
 import { SAT_ICE } from '../../../../../data/bodies/palette';
 
 export const TETHYS: LayerBody = {
+  massKg: 6.17e20,
   body: satelliteBody({
     id: 'tethys',
     label: 'Tethys',

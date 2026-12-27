@@ -4,6 +4,7 @@ import { satelliteBody } from '../../makers/satelliteBody';
 import { SAT_ICE } from '../../../../../data/bodies/palette';
 
 export const ARIEL: LayerBody = {
+  massKg: 1.25e21,
   body: satelliteBody({
     id: 'ariel',
     label: 'Ariel',

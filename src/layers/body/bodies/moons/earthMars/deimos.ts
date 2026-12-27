@@ -4,6 +4,7 @@ import { satelliteBody } from '../../makers/satelliteBody';
 import { SAT_ROCK } from '../../../../../data/bodies/palette';
 
 export const DEIMOS: LayerBody = {
+  massKg: 1.48e15,
   body: satelliteBody({
     id: 'deimos',
     label: 'Deimos',

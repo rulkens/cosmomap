@@ -4,6 +4,7 @@ import { satelliteBody } from '../../makers/satelliteBody';
 import { CHARON_GREY } from '../../../../../data/bodies/palette';
 
 export const CHARON: LayerBody = {
+  massKg: 1.59e21,
   body: satelliteBody({
     id: 'charon',
     label: 'Charon',

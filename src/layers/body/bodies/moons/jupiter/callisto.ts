@@ -4,6 +4,7 @@ import { satelliteBody } from '../../makers/satelliteBody';
 import { SAT_ROCK } from '../../../../../data/bodies/palette';
 
 export const CALLISTO: LayerBody = {
+  massKg: 1.08e23,
   body: satelliteBody({
     id: 'callisto',
     label: 'Callisto',

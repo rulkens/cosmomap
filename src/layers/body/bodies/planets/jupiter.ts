@@ -6,6 +6,7 @@ import { asSceneBodyId } from '../../../../utils/scene/asSceneBodyId';
 import { JUPITER_TAN } from '../../../../data/bodies/palette';
 
 export const JUPITER: LayerBody = {
+  massKg: 1.89813e27,
   body: heliocentricPlanet({
     id: 'jupiter',
     label: 'Jupiter',

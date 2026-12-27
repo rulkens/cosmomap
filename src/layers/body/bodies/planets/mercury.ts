@@ -6,6 +6,7 @@ import { asSceneBodyId } from '../../../../utils/scene/asSceneBodyId';
 import { MERCURY_GREY } from '../../../../data/bodies/palette';
 
 export const MERCURY: LayerBody = {
+  massKg: 3.301e23,
   body: heliocentricPlanet({
     id: 'mercury',
     label: 'Mercury',

@@ -6,6 +6,7 @@ import { asSceneBodyId } from '../../../../utils/scene/asSceneBodyId';
 import { URANUS_CYAN } from '../../../../data/bodies/palette';
 
 export const URANUS: LayerBody = {
+  massKg: 8.6811e25,
   body: heliocentricPlanet({
     id: 'uranus',
     label: 'Uranus',

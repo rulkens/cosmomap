@@ -4,6 +4,7 @@ import { satelliteBody } from '../../makers/satelliteBody';
 import { SAT_ICE } from '../../../../../data/bodies/palette';
 
 export const UMBRIEL: LayerBody = {
+  massKg: 1.28e21,
   body: satelliteBody({
     id: 'umbriel',
     label: 'Umbriel',

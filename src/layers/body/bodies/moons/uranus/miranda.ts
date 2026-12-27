@@ -4,6 +4,7 @@ import { satelliteBody } from '../../makers/satelliteBody';
 import { SAT_ICE } from '../../../../../data/bodies/palette';
 
 export const MIRANDA: LayerBody = {
+  massKg: 6.59e19,
   // Uranian moon albedos are geometric albedos (NSSDC Uranian Satellite Fact Sheet); the
   // texture build reads them back as the mean of each Schenk mosaic's brightness.
   body: satelliteBody({

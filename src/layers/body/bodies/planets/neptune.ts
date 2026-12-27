@@ -6,6 +6,7 @@ import { asSceneBodyId } from '../../../../utils/scene/asSceneBodyId';
 import { NEPTUNE_BLUE } from '../../../../data/bodies/palette';
 
 export const NEPTUNE: LayerBody = {
+  massKg: 1.02409e26,
   body: heliocentricPlanet({
     id: 'neptune',
     label: 'Neptune',

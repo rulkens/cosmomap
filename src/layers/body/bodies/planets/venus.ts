@@ -6,6 +6,7 @@ import { asSceneBodyId } from '../../../../utils/scene/asSceneBodyId';
 import { VENUS_CREAM } from '../../../../data/bodies/palette';
 
 export const VENUS: LayerBody = {
+  massKg: 4.8673e24,
   body: heliocentricPlanet({
     id: 'venus',
     label: 'Venus',

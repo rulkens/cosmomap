@@ -11,6 +11,7 @@ const NODE_RATE_DEG_PER_CTY = -1.4529;
 const PERI_RATE_DEG_PER_CTY = 2.6639;
 
 export const CERES: LayerBody = {
+  massKg: 9.38e20,
   // Appended after Vesta: SCENE_PLANETS is append-only (a pick decodes by array position).
   body: smallBody({
     id: 'ceres',

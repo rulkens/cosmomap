@@ -4,6 +4,7 @@ import { satelliteBody } from '../../makers/satelliteBody';
 import { SAT_ICE } from '../../../../../data/bodies/palette';
 
 export const RHEA: LayerBody = {
+  massKg: 2.31e21,
   body: satelliteBody({
     id: 'rhea',
     label: 'Rhea',

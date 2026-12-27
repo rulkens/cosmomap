@@ -11,6 +11,7 @@ const NODE_RATE_DEG_PER_CTY = -1.3496;
 const PERI_RATE_DEG_PER_CTY = 3.0156;
 
 export const BENNU: LayerBody = {
+  massKg: 7.33e10,
   // Appended after Ceres: SCENE_PLANETS is append-only (a pick decodes by array position).
   body: smallBody({
     id: 'bennu',

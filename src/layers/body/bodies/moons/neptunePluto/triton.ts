@@ -4,6 +4,7 @@ import { satelliteBody } from '../../makers/satelliteBody';
 import { SAT_ICE } from '../../../../../data/bodies/palette';
 
 export const TRITON: LayerBody = {
+  massKg: 2.14e22,
   // Neptunian moon albedos are geometric albedos (NSSDC Neptunian Satellite Fact Sheet).
   body: satelliteBody({
     id: 'triton',

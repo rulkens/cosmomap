@@ -10,6 +10,7 @@ import { EARTH_BLUE } from '../../../../data/bodies/palette';
 // `EarthBody` carries no flat `albedo` (it is always textured, the Blue Marble riding
 // the keyed `bodyTextures` slot family), where a `PlanetBody` carries one.
 export const EARTH: LayerBody = {
+  massKg: 5.9722e24,
   body: {
     id: asSceneBodyId('earth'),
     label: 'Earth',

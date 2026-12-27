@@ -11,6 +11,7 @@ import {
 } from '../../surfaceTiles/format/data/marsSurfaceParams';
 
 export const MARS: LayerBody = {
+  massKg: 6.4169e23,
   body: heliocentricPlanet({
     id: 'mars',
     label: 'Mars',

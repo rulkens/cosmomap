@@ -30,9 +30,12 @@
  */
 
 import { memo } from 'react';
-import type { ToneMapCurve as ToneMapCurveT } from '../../@types/data/ToneMapCurve';
+import type { ToneMapCurve as ToneMapCurveT } from '../../../packages/shared/src/@types/data/ToneMapCurve';
 import type { OrientationFrameId } from '../../@types/camera/orientation/OrientationFrameId';
-import { ALL_TONE_MAP_CURVES, toneMapCurveLabel } from '../../data/toneMapCurve';
+import {
+  ALL_TONE_MAP_CURVES,
+  toneMapCurveLabel,
+} from '../../../packages/shared/src/data/toneMapCurve';
 import { orientationFrameLabel } from '../../data/orientation/orientationFrameLabel';
 import { ORIENTATION_FRAMES } from '../../data/orientation/orientationFrames';
 import { DEFAULT_ORIENTATION } from '../../data/defaults';

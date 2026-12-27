@@ -22,6 +22,7 @@ const CONCERN_ROOTS = [
   'packages/shared/src/@types/camera',
   // The desktop app follows the same concern-module shape (docs/DESKTOP.md).
   'packages/desktop/src',
+  'packages/nebula-workbench/src',
 ];
 const BAG_NAMES = ['helpers', 'misc', 'common', 'shared', 'other'];
 const ROLE_FOLDERS = [

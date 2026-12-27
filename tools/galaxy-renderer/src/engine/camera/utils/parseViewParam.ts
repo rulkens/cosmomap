@@ -1,4 +1,4 @@
-import type { ViewPose } from '../../../../@types/engine/ViewPose';
+import type { ViewPose } from '../../../../../@types/camera/ViewPose';
 
 /**
  * parseViewParam — the workbench's `?view=az,el,dist[,tx,ty,tz]` deep link,

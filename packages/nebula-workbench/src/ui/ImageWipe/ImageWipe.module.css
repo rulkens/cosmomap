@@ -1,0 +1,79 @@
+/* Only the line takes the pointer, so a drag elsewhere still orbits. */
+.root {
+  position: absolute;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* A wide hit area around a hairline. */
+.line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 24px;
+  transform: translateX(-50%);
+  cursor: ew-resize;
+  pointer-events: auto;
+  touch-action: none;
+  outline: none;
+}
+
+.line::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 11px;
+  width: 2px;
+  background: var(--color-accent-bright);
+}
+
+.grip {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 6px 7px;
+  border-radius: 9px;
+  border: 1px solid var(--border-hover);
+  background: var(--surface-panel);
+  color: var(--color-fg);
+  font-size: var(--font-size-md);
+  white-space: nowrap;
+}
+
+.line:hover .grip,
+.line:focus-visible .grip {
+  border-color: var(--color-accent-bright);
+  background: var(--surface-control-active);
+}
+
+.line:focus-visible .grip {
+  outline: 2px solid var(--color-accent-bright);
+  outline-offset: 2px;
+}
+
+.imageTag,
+.volumeTag {
+  position: absolute;
+  bottom: 12px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--surface-panel);
+  color: var(--color-fg);
+  font-size: var(--font-size-md);
+}
+
+.imageTag {
+  right: 20px;
+}
+
+.volumeTag {
+  left: 20px;
+}

@@ -1,0 +1,6 @@
+# The bench draws with the app's own shaders, so its WESL root is the runtime's shader tree.
+# vite.config.ts passes this file to weslStaticPlugin explicitly.
+
+edition = "unstable_2025"
+include = ["../../src/services/gpu/shaders/**/*.wesl"]
+root = "../../src/services/gpu/shaders"

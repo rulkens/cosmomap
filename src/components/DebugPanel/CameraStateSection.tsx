@@ -19,7 +19,7 @@ import { selectCameraBase, selectCameraTuning } from '../../state/camera/selecto
 import { shareUrlFor } from '../../state/url/shareUrlFor';
 import { useAppSelector, useAppStore } from '../../store/hooks';
 import { deg } from '../../utils/format/deg';
-import CopyButton from '../common/CopyButton/CopyButton';
+import CopyButton from '../../../packages/shared/src/components/common/CopyButton/CopyButton';
 import { copyTextOf } from './copyTextOf';
 import DebugSection from './DebugSection';
 import { modelOf } from './modelOf';

@@ -15,7 +15,6 @@ say which is which:
 ```
 createGalaxyEngine.ts   device, the v1 and post pipelines, the per-frame encode;
                         the field draws through the shared field host
-createRafLoop.ts        the rAF driver
 
 sprites/   encodeStarPass, encodeTransmittanceDust, packCloudUniforms,
            toMilkyWayCloudTuning, generateGalaxy
@@ -35,7 +34,7 @@ post/      toBloomPassInputs (feeds the app's encodeBloom), packGradeUniforms, g
 gpu/       createGalaxyRenderTargets, readTextureChannelSum — the field/ISM
            render targets stay HERE, tool-owned
 camera/    orbit input
-timing/    the frame median + the per-pass GPU spans (`timingSlots.ts`)
+timing/    the GPU timing slot names (`timingSlots.ts`); loop and timers: tools/utils/
 probe/     the headless readback paths the matcher drives
 ```
 

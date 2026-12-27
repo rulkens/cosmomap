@@ -5,7 +5,7 @@
 
 import type { ReactNode } from 'react';
 import cx from 'classnames';
-import PlayIcon from '../../icons/PlayIcon/PlayIcon';
+import PlayIcon from '../../../../packages/shared/src/components/icons/PlayIcon/PlayIcon';
 import { REMOTE_SHOW_KINDS } from '../../../data/remote/remoteShowKinds';
 import type { RemoteCommand } from '../../../@types/remote/RemoteCommand';
 import type { RemoteMenu } from '../../../@types/remote/RemoteMenu';

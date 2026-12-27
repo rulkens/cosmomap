@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest';
 import { parseOnlyProject } from '../helpers/conventions/parseOnlyProject';
 import { walkFiles } from '../helpers/conventions/walkFiles';
 
-const files = ['src', 'tools', 'packages/desktop/src']
+const files = ['src', 'tools', 'packages/desktop/src', 'packages/nebula-workbench/src']
   .flatMap((root) => walkFiles(root, ['.ts']))
   .filter(
     (file) =>

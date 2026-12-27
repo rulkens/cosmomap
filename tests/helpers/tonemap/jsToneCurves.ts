@@ -3,7 +3,10 @@
  * catches a shader regression without WebGPU: change one, change the other.
  */
 
-import { REINHARD_WHITEPOINT, ASINH_SOFTNESS } from '../../../src/data/toneMapCurve';
+import {
+  REINHARD_WHITEPOINT,
+  ASINH_SOFTNESS,
+} from '../../../packages/shared/src/data/toneMapCurve';
 
 export function linearClamp(c: number, exposure: number): number {
   return Math.max(0, Math.min(1, c * exposure));

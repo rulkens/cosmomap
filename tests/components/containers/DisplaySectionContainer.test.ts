@@ -31,7 +31,7 @@ import DisplaySectionContainer from '../../../src/components/containers/DisplayS
 import { createTestStore as createAppStore } from '../../support/createTestStore';
 import { selectToneMapCurve } from '../../../src/state/settings/selectors';
 import { setToneMapCurve } from '../../../src/state/settings/core/tonemapSlice';
-import { ToneMapCurve } from '../../../src/data/toneMapCurve';
+import { ToneMapCurve } from '../../../packages/shared/src/data/toneMapCurve';
 import type { AppStore } from '../../../src/store/types';
 
 function makeWrapper(store: AppStore) {

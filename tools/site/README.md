@@ -68,6 +68,7 @@ One-shot generators for the website's committed assets and its hero media. Each 
 | `mcpm`    | `mcpm https://cosmomap.org/mcpm/ --quality 40`                                              |
 | `flow`    | `flow http://localhost:<port>/ --fill intensity=0.8 --wheel=-4000 --settle 25000`           |
 | `scene`   | `scene http://localhost:<port>/ --settle 25000`                                             |
+| `nebula`  | `nebula http://localhost:5950/ --settle 15000`                                              |
 | `curator` | `curator --from-master`, after the steps under the table                                    |
 | `albedo`  | `albedo http://localhost:5700/ --settle 15000`                                              |
 | `audit`   | `audit file://<repo>/tools/structure-audit/out/structureAudit.html --dark --click Layering` |

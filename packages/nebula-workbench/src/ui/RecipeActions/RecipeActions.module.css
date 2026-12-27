@@ -1,0 +1,15 @@
+.root {
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  gap: 6px;
+}
+
+.mirrored {
+  display: inline-flex;
+  transform: scaleX(-1);
+}
+
+.error {
+  margin-top: 6px;
+  font-size: var(--font-size-md);
+}

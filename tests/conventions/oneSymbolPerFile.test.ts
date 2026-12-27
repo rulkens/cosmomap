@@ -76,7 +76,7 @@ const RENDER_SYMBOL_ALLOWLIST: ReadonlySet<string> = new Set([
   'src/layers/flow/streamlines/render/uniforms/flowUniforms.ts',
 ]);
 
-const renderSymbolFiles = ['src', 'packages/desktop/src']
+const renderSymbolFiles = ['src', 'packages/desktop/src', 'packages/nebula-workbench/src']
   .flatMap((root) => dirsNamed(root, 'render'))
   .flatMap((render) => RENDER_SYMBOL_FOLDERS.map((role) => join(render, role)))
   .filter((dir) => existsSync(dir))

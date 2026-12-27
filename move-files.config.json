@@ -31,6 +31,12 @@
       "suffixes": [".test.ts", ".test.tsx"]
     },
     {
+      "from": "packages/nebula-workbench/",
+      "to": "packages/nebula-workbench/tests/",
+      "sources": [".ts", ".tsx"],
+      "suffixes": [".test.ts", ".test.tsx"]
+    },
+    {
       "from": "packages/desktop/src/",
       "to": "packages/desktop/tests/",
       "sources": [".ts", ".tsx", ".cts"],

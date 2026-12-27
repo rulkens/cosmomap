@@ -19,6 +19,8 @@ import { degToRad } from '../../../../../src/utils/math/degToRad';
 import { radToDeg } from '../../../../../src/utils/math/radToDeg';
 import { mulberry32 } from '../../../../../packages/shared/src/utils/random/mulberry32';
 import Button from '../../../../../packages/shared/src/components/common/Button/Button';
+import ControlsRail from '../../../../../packages/shared/src/components/ControlsRail/ControlsRail';
+import { CONTROLS_WIDTH_PX } from '../../data/controlsWidthPx.constants';
 import CompactInfoTip from '../../../../../packages/shared/src/components/common/CompactInfoTip/CompactInfoTip';
 import { useAppDispatch, useAppSelector } from '../../state/hooks';
 import { paramsPatched } from '../../state/slices/galaxySlice';
@@ -30,7 +32,7 @@ import { hubbleTypePatch } from '../../data/hubbleStagePatches';
 import { randomGalaxyParams } from '../../data/randomGalaxyParams';
 import { classifyHubbleType } from '../../../../../src/services/engine/galaxyGenerator/shared/classifyHubbleType';
 import ArmFieldSection from '../ArmFieldSection/ArmFieldSection';
-import CollapsibleSection from '../../../../../src/components/common/CollapsibleSection/CollapsibleSection';
+import CollapsibleSection from '../../../../../packages/shared/src/components/common/CollapsibleSection/CollapsibleSection';
 import DebugViewsSection from '../DebugViewsSection/DebugViewsSection';
 import DustSection from '../DustSection/DustSection';
 import DustCloudSection from '../DustCloudSection/DustCloudSection';
@@ -39,8 +41,8 @@ import FieldSection from '../FieldSection/FieldSection';
 import HiiSection from '../HiiSection/HiiSection';
 import ParamSlider from '../../../../../packages/shared/src/components/common/ParamSlider/ParamSlider';
 import IsmMapSection from '../IsmMapSection/IsmMapSection';
-import SliderGroup from '../../../../../src/components/common/SliderGroup/SliderGroup';
-import TonemapSelect from '../TonemapSelect/TonemapSelect';
+import SliderGroup from '../../../../../packages/shared/src/components/common/SliderGroup/SliderGroup';
+import TonemapSelect from '../../../../../packages/shared/src/components/TonemapSelect/TonemapSelect';
 import TypePicker from '../TypePicker/TypePicker';
 import MultiGalaxySection from '../MultiGalaxySection/MultiGalaxySection';
 import PerfSection from '../PerfSection/PerfSection';
@@ -331,81 +333,80 @@ function ControlsPanel({ fade, orientationDiagnostics }: ControlsPanelProps): Re
   };
 
   return (
-    <div className={styles.root}>
-      <div className={styles.scroll}>
-        <Button
-          className={styles.randomizeButton}
-          onClick={() => {
-            const rng = freshRng();
-            // A "full" random draw, but merged onto the current bags rather
-            // than dispatched as-is: `includeSize: false` means the draft
-            // simply omits `radius`/`starCount`, and `paramsPatched` replaces
-            // a bag wholesale (see `galaxySlice`'s docblock), so leaving
-            // those two fields alone means spreading the draft OVER the
-            // current bags here, not handing it to the store raw.
-            const draft = randomGalaxyParams(rng, { includeSize: false });
-            dispatch(
-              paramsPatched({
-                type: draft.type,
-                shared: { ...galaxy.shared, ...draft.shared },
-                legacy: { ...galaxy.legacy, ...draft.legacy },
-              }),
-            );
-          }}
-        >
-          Randomize
-        </Button>
+    <ControlsRail widthPx={CONTROLS_WIDTH_PX}>
+      <Button
+        className={styles.randomizeButton}
+        onClick={() => {
+          const rng = freshRng();
+          // A "full" random draw, but merged onto the current bags rather
+          // than dispatched as-is: `includeSize: false` means the draft
+          // simply omits `radius`/`starCount`, and `paramsPatched` replaces
+          // a bag wholesale (see `galaxySlice`'s docblock), so leaving
+          // those two fields alone means spreading the draft OVER the
+          // current bags here, not handing it to the store raw.
+          const draft = randomGalaxyParams(rng, { includeSize: false });
+          dispatch(
+            paramsPatched({
+              type: draft.type,
+              shared: { ...galaxy.shared, ...draft.shared },
+              legacy: { ...galaxy.legacy, ...draft.legacy },
+            }),
+          );
+        }}
+      >
+        Randomize
+      </Button>
 
-        {/* The two global selectors, ahead of everything else: both feed
+      {/* The two global selectors, ahead of everything else: both feed
             BOTH models (the Hubble type gates which sliders even show, the
             shape/size knobs drive whichever generator is on), so neither
             belongs inside ANALYTIC MODEL or LEGACY MODEL specifically. */}
-        <CollapsibleSection
-          title="MORPHOLOGY · HUBBLE SEQUENCE"
-          open={ui.openSections.morphology}
-          onToggle={() => dispatch(sectionToggled('morphology'))}
-          copyPayload={{ galaxy: { type: galaxy.type } }}
-        >
-          <TypePicker
-            activeType={galaxy.type}
-            onSelect={(type) => dispatch(paramsPatched(hubbleTypePatch(galaxy, type)))}
-          />
-        </CollapsibleSection>
+      <CollapsibleSection
+        title="MORPHOLOGY · HUBBLE SEQUENCE"
+        open={ui.openSections.morphology}
+        onToggle={() => dispatch(sectionToggled('morphology'))}
+        copyPayload={{ galaxy: { type: galaxy.type } }}
+      >
+        <TypePicker
+          activeType={galaxy.type}
+          onSelect={(type) => dispatch(paramsPatched(hubbleTypePatch(galaxy, type)))}
+        />
+      </CollapsibleSection>
 
-        <CollapsibleSection
-          title="SHAPE & SIZE"
-          open={ui.openSections.shape}
-          onToggle={() => dispatch(sectionToggled('shape'))}
-          copyPayload={{
-            galaxy: { ...galaxyValues(galaxy, shapeSliders), seed: galaxy.shared.seed },
+      <CollapsibleSection
+        title="SHAPE & SIZE"
+        open={ui.openSections.shape}
+        onToggle={() => dispatch(sectionToggled('shape'))}
+        copyPayload={{
+          galaxy: { ...galaxyValues(galaxy, shapeSliders), seed: galaxy.shared.seed },
+        }}
+      >
+        <SliderGroup title="Size">
+          {shapeSliders.filter((s) => SIZE_KEYS.has(s.key)).map(renderGalaxySlider)}
+        </SliderGroup>
+        <SliderGroup title="Bulge & disc">
+          {shapeSliders.filter((s) => BULGE_DISC_KEYS.has(s.key)).map(renderGalaxySlider)}
+        </SliderGroup>
+        {(category === 'spiral' || category === 'barred') && (
+          <SliderGroup title="Arms">
+            {shapeSliders.filter((s) => ARM_KEYS.has(s.key)).map(renderGalaxySlider)}
+          </SliderGroup>
+        )}
+        <SliderGroup title="Warp & irregularity">
+          {shapeSliders.filter((s) => WARP_KEYS.has(s.key)).map(renderGalaxySlider)}
+        </SliderGroup>
+        <Button
+          className={styles.newSeedButton}
+          onClick={() => {
+            const rng = freshRng();
+            dispatch(paramsPatched(patchGalaxyField(galaxy, 'seed', (rng() * 1e9) | 0)));
           }}
         >
-          <SliderGroup title="Size">
-            {shapeSliders.filter((s) => SIZE_KEYS.has(s.key)).map(renderGalaxySlider)}
-          </SliderGroup>
-          <SliderGroup title="Bulge & disc">
-            {shapeSliders.filter((s) => BULGE_DISC_KEYS.has(s.key)).map(renderGalaxySlider)}
-          </SliderGroup>
-          {(category === 'spiral' || category === 'barred') && (
-            <SliderGroup title="Arms">
-              {shapeSliders.filter((s) => ARM_KEYS.has(s.key)).map(renderGalaxySlider)}
-            </SliderGroup>
-          )}
-          <SliderGroup title="Warp & irregularity">
-            {shapeSliders.filter((s) => WARP_KEYS.has(s.key)).map(renderGalaxySlider)}
-          </SliderGroup>
-          <Button
-            className={styles.newSeedButton}
-            onClick={() => {
-              const rng = freshRng();
-              dispatch(paramsPatched(patchGalaxyField(galaxy, 'seed', (rng() * 1e9) | 0)));
-            }}
-          >
-            ⟲ New random seed
-          </Button>
-        </CollapsibleSection>
+          ⟲ New random seed
+        </Button>
+      </CollapsibleSection>
 
-        {/* The analytic field is a closed-form line integral of a Gaussian
+      {/* The analytic field is a closed-form line integral of a Gaussian
             mixture, evaluated into its OWN reduced-resolution target and
             additively blended into HDR alongside the sprites' — derived from
             the generator's own geometry in `galaxyFieldMixture.ts`. Its
@@ -415,291 +416,288 @@ function ControlsPanel({ fade, orientationDiagnostics }: ControlsPanelProps): Re
             (FLUX FIELD, ARM OVERDENSITIES) has its OWN pill choosing which
             mixture part builds. No copyPayload: it's a pure grouping, every
             value it holds already has a home in the sections nested inside. */}
-        <CollapsibleSection
-          title="ANALYTIC MODEL"
-          open={ui.openSections.analyticModel}
-          onToggle={() => dispatch(sectionToggled('analyticModel'))}
-          headerToggle={render.analyticField}
-          onHeaderToggleChange={(value) => dispatch(renderPatched({ analyticField: value }))}
-          variant="group"
-        >
-          <DebugViewsSection />
-          <IsmMapSection diagnostics={orientationDiagnostics} />
-          <FieldSection />
-          <ArmFieldSection />
-          <HiiSection />
-          <DustSection />
-          <DustCloudSection />
-        </CollapsibleSection>
+      <CollapsibleSection
+        title="ANALYTIC MODEL"
+        open={ui.openSections.analyticModel}
+        onToggle={() => dispatch(sectionToggled('analyticModel'))}
+        headerToggle={render.analyticField}
+        onHeaderToggleChange={(value) => dispatch(renderPatched({ analyticField: value }))}
+        variant="group"
+      >
+        <DebugViewsSection />
+        <IsmMapSection diagnostics={orientationDiagnostics} />
+        <FieldSection />
+        <ArmFieldSection />
+        <HiiSection />
+        <DustSection />
+        <DustCloudSection />
+      </CollapsibleSection>
 
-        {/* Everything the sprite generator drives, one fold below the analytic
+      {/* Everything the sprite generator drives, one fold below the analytic
             model: a reference to compare against. The header pill is
             `render.spriteField`, symmetric with ANALYTIC MODEL's, but it gates
             only the legacy STAR half: the legacy DUST half keeps its OWN pill
             on DUST (LEGACY) below, because dust gates upstream, at
             generation, not the draw list this one empties. */}
+      <CollapsibleSection
+        title="LEGACY MODEL"
+        open={ui.openSections.legacyModel}
+        onToggle={() => dispatch(sectionToggled('legacyModel'))}
+        headerToggle={render.spriteField}
+        onHeaderToggleChange={(value) => dispatch(renderPatched({ spriteField: value }))}
+        variant="group"
+      >
         <CollapsibleSection
-          title="LEGACY MODEL"
-          open={ui.openSections.legacyModel}
-          onToggle={() => dispatch(sectionToggled('legacyModel'))}
-          headerToggle={render.spriteField}
-          onHeaderToggleChange={(value) => dispatch(renderPatched({ spriteField: value }))}
-          variant="group"
+          title="STAR BUDGET (TO BE DELETED)"
+          open={ui.openSections.starBudget}
+          onToggle={() => dispatch(sectionToggled('starBudget'))}
+          copyPayload={{ galaxy: galaxyValues(galaxy, STAR_BUDGET_SLIDERS) }}
         >
-          <CollapsibleSection
-            title="STAR BUDGET (TO BE DELETED)"
-            open={ui.openSections.starBudget}
-            onToggle={() => dispatch(sectionToggled('starBudget'))}
-            copyPayload={{ galaxy: galaxyValues(galaxy, STAR_BUDGET_SLIDERS) }}
-          >
-            {STAR_BUDGET_SLIDERS.map(renderGalaxySlider)}
-          </CollapsibleSection>
-
-          {armSliders.length > 0 && (
-            <CollapsibleSection
-              title="SPIRAL ARMS"
-              open={ui.openSections.arms}
-              onToggle={() => dispatch(sectionToggled('arms'))}
-              copyPayload={{ galaxy: galaxyValues(galaxy, armSliders) }}
-            >
-              {armSliders.map(renderGalaxySlider)}
-            </CollapsibleSection>
-          )}
-
-          <CollapsibleSection
-            title="POPULATIONS"
-            open={ui.openSections.pop}
-            onToggle={() => dispatch(sectionToggled('pop'))}
-            copyPayload={{ galaxy: galaxyValues(galaxy, popSliders) }}
-          >
-            {popSliders.map(renderGalaxySlider)}
-          </CollapsibleSection>
-
-          {/* The pill gates the sprite generator's dust output (see the gate in
-              `engineBridge.ts`), not this section's sliders — they stay live so
-              legacy values can still be dialled and compared while off. */}
-          {dustSliders.length > 0 && (
-            <CollapsibleSection
-              title="DUST (LEGACY)"
-              open={ui.openSections.dust}
-              onToggle={() => dispatch(sectionToggled('dust'))}
-              headerToggle={render.legacyDustEnabled}
-              onHeaderToggleChange={(value) =>
-                dispatch(renderPatched({ legacyDustEnabled: value }))
-              }
-              copyPayload={{
-                galaxy: galaxyValues(galaxy, dustSliders),
-                render: { legacyDustEnabled: render.legacyDustEnabled },
-              }}
-            >
-              {dustSliders.map(renderGalaxySlider)}
-            </CollapsibleSection>
-          )}
-
-          {/* Sprite-generated clusters, not analytic: the legacy model's own
-              globular population. */}
-          <CollapsibleSection
-            title="GLOBULAR CLUSTERS"
-            open={ui.openSections.glob}
-            onToggle={() => dispatch(sectionToggled('glob'))}
-            copyPayload={{ galaxy: galaxyValues(galaxy, GLOB_SLIDERS) }}
-          >
-            {GLOB_SLIDERS.map(renderGalaxySlider)}
-          </CollapsibleSection>
+          {STAR_BUDGET_SLIDERS.map(renderGalaxySlider)}
         </CollapsibleSection>
 
+        {armSliders.length > 0 && (
+          <CollapsibleSection
+            title="SPIRAL ARMS"
+            open={ui.openSections.arms}
+            onToggle={() => dispatch(sectionToggled('arms'))}
+            copyPayload={{ galaxy: galaxyValues(galaxy, armSliders) }}
+          >
+            {armSliders.map(renderGalaxySlider)}
+          </CollapsibleSection>
+        )}
+
         <CollapsibleSection
-          title="RENDERING"
-          open={ui.openSections.render}
-          onToggle={() => dispatch(sectionToggled('render'))}
-          copyPayload={{
-            render: {
-              exposure: render.exposure,
-              bloom: render.bloom,
-              bloomThreshold: render.bloomThreshold,
-              sizeScale: render.sizeScale,
-              starIntensity: render.starIntensity,
-              starPxMin: render.starPxMin,
-              starPxMax: render.starPxMax,
-              softness: render.softness,
-              tonemap: render.tonemap,
-            },
-          }}
+          title="POPULATIONS"
+          open={ui.openSections.pop}
+          onToggle={() => dispatch(sectionToggled('pop'))}
+          copyPayload={{ galaxy: galaxyValues(galaxy, popSliders) }}
         >
-          {/* Exposure / bloom / tone curve mirror the app's own knobs, over the
+          {popSliders.map(renderGalaxySlider)}
+        </CollapsibleSection>
+
+        {/* The pill gates the sprite generator's dust output (see the gate in
+              `engineBridge.ts`), not this section's sliders — they stay live so
+              legacy values can still be dialled and compared while off. */}
+        {dustSliders.length > 0 && (
+          <CollapsibleSection
+            title="DUST (LEGACY)"
+            open={ui.openSections.dust}
+            onToggle={() => dispatch(sectionToggled('dust'))}
+            headerToggle={render.legacyDustEnabled}
+            onHeaderToggleChange={(value) => dispatch(renderPatched({ legacyDustEnabled: value }))}
+            copyPayload={{
+              galaxy: galaxyValues(galaxy, dustSliders),
+              render: { legacyDustEnabled: render.legacyDustEnabled },
+            }}
+          >
+            {dustSliders.map(renderGalaxySlider)}
+          </CollapsibleSection>
+        )}
+
+        {/* Sprite-generated clusters, not analytic: the legacy model's own
+              globular population. */}
+        <CollapsibleSection
+          title="GLOBULAR CLUSTERS"
+          open={ui.openSections.glob}
+          onToggle={() => dispatch(sectionToggled('glob'))}
+          copyPayload={{ galaxy: galaxyValues(galaxy, GLOB_SLIDERS) }}
+        >
+          {GLOB_SLIDERS.map(renderGalaxySlider)}
+        </CollapsibleSection>
+      </CollapsibleSection>
+
+      <CollapsibleSection
+        title="RENDERING"
+        open={ui.openSections.render}
+        onToggle={() => dispatch(sectionToggled('render'))}
+        copyPayload={{
+          render: {
+            exposure: render.exposure,
+            bloom: render.bloom,
+            bloomThreshold: render.bloomThreshold,
+            sizeScale: render.sizeScale,
+            starIntensity: render.starIntensity,
+            starPxMin: render.starPxMin,
+            starPxMax: render.starPxMax,
+            softness: render.softness,
+            tonemap: render.tonemap,
+          },
+        }}
+      >
+        {/* Exposure / bloom / tone curve mirror the app's own knobs, over the
               app's own ranges (exposure 0.1–4.0, per DEFAULT_EXPOSURE's
               docblock) so a value read off this panel can be typed straight
               into the app's settings. */}
-          <ParamSlider
-            label="Exposure"
-            value={render.exposure}
-            min={0.1}
-            max={4}
-            step={0.02}
-            onChange={(v) => dispatch(renderPatched({ exposure: v }))}
-            path="render.exposure"
-          />
-          <ParamSlider
-            label="Bloom glow"
-            value={render.bloom}
-            min={0}
-            max={2}
-            step={0.02}
-            onChange={(v) => dispatch(renderPatched({ bloom: v }))}
-            path="render.bloom"
-          />
-          <ParamSlider
-            label="Bloom threshold"
-            value={render.bloomThreshold}
-            min={0}
-            max={6}
-            step={0.05}
-            onChange={(v) => dispatch(renderPatched({ bloomThreshold: v }))}
-            path="render.bloomThreshold"
-          />
-          {/* The star-pass block. These are the app's `MilkyWayCloudTuning` knobs,
+        <ParamSlider
+          label="Exposure"
+          value={render.exposure}
+          min={0.1}
+          max={4}
+          step={0.02}
+          onChange={(v) => dispatch(renderPatched({ exposure: v }))}
+          path="render.exposure"
+        />
+        <ParamSlider
+          label="Bloom glow"
+          value={render.bloom}
+          min={0}
+          max={2}
+          step={0.02}
+          onChange={(v) => dispatch(renderPatched({ bloom: v }))}
+          path="render.bloom"
+        />
+        <ParamSlider
+          label="Bloom threshold"
+          value={render.bloomThreshold}
+          min={0}
+          max={6}
+          step={0.05}
+          onChange={(v) => dispatch(renderPatched({ bloomThreshold: v }))}
+          path="render.bloomThreshold"
+        />
+        {/* The star-pass block. These are the app's `MilkyWayCloudTuning` knobs,
               over the app's own ranges (`src/layers/milkyWay/tuning/data/milkyWayCloudSliderFields.ts`),
               driving the app's own `milkyWay/sprites/` shaders — so a number read
               off this panel can be typed straight into the app's DebugPanel.
               `Star size` and `Star intensity` keep this tool's narrower ranges:
               they are the two knobs the reference-gallery auto-fit drives. */}
-          <ParamSlider
-            label="Star size"
-            value={render.sizeScale}
-            min={0.2}
-            max={1.1}
-            step={0.05}
-            onChange={(v) => dispatch(renderPatched({ sizeScale: v }))}
-            path="render.sizeScale"
+        <ParamSlider
+          label="Star size"
+          value={render.sizeScale}
+          min={0.2}
+          max={1.1}
+          step={0.05}
+          onChange={(v) => dispatch(renderPatched({ sizeScale: v }))}
+          path="render.sizeScale"
+        />
+        <ParamSlider
+          label="Star intensity"
+          value={render.starIntensity}
+          min={0.02}
+          max={0.4}
+          step={0.01}
+          onChange={(v) => dispatch(renderPatched({ starIntensity: v }))}
+          path="render.starIntensity"
+        />
+        <ParamSlider
+          label="Star px floor"
+          value={render.starPxMin}
+          min={0}
+          max={8}
+          step={0.25}
+          format={(v) => v.toFixed(2)}
+          onChange={(v) => dispatch(renderPatched({ starPxMin: v }))}
+          path="render.starPxMin"
+          info="The two px knobs clamp a sprite's on-screen half-extent in pixels of the star target, which the divisor below shrinks — at divisor 2 one unit here is two screen pixels. Softness blends the tight core+glow profile toward a broad Gaussian at equal integral, changing shape without changing emitted light."
+        />
+        <ParamSlider
+          label="Star px cap"
+          value={render.starPxMax}
+          min={1}
+          max={256}
+          step={1}
+          format={(v) => String(Math.round(v))}
+          onChange={(v) => dispatch(renderPatched({ starPxMax: v }))}
+          path="render.starPxMax"
+        />
+        <ParamSlider
+          label="Star softness"
+          value={render.softness}
+          min={0}
+          max={1}
+          step={0.01}
+          format={(v) => v.toFixed(2)}
+          onChange={(v) => dispatch(renderPatched({ softness: v }))}
+          path="render.softness"
+        />
+        <div className={styles.toneWrap}>
+          <div className={styles.toneLabel}>Tone mapping</div>
+          <TonemapSelect
+            value={render.tonemap}
+            onChange={(mode) => dispatch(renderPatched({ tonemap: mode }))}
           />
-          <ParamSlider
-            label="Star intensity"
-            value={render.starIntensity}
-            min={0.02}
-            max={0.4}
-            step={0.01}
-            onChange={(v) => dispatch(renderPatched({ starIntensity: v }))}
-            path="render.starIntensity"
-          />
-          <ParamSlider
-            label="Star px floor"
-            value={render.starPxMin}
-            min={0}
-            max={8}
-            step={0.25}
-            format={(v) => v.toFixed(2)}
-            onChange={(v) => dispatch(renderPatched({ starPxMin: v }))}
-            path="render.starPxMin"
-            info="The two px knobs clamp a sprite's on-screen half-extent in pixels of the star target, which the divisor below shrinks — at divisor 2 one unit here is two screen pixels. Softness blends the tight core+glow profile toward a broad Gaussian at equal integral, changing shape without changing emitted light."
-          />
-          <ParamSlider
-            label="Star px cap"
-            value={render.starPxMax}
-            min={1}
-            max={256}
-            step={1}
-            format={(v) => String(Math.round(v))}
-            onChange={(v) => dispatch(renderPatched({ starPxMax: v }))}
-            path="render.starPxMax"
-          />
-          <ParamSlider
-            label="Star softness"
-            value={render.softness}
-            min={0}
-            max={1}
-            step={0.01}
-            format={(v) => v.toFixed(2)}
-            onChange={(v) => dispatch(renderPatched({ softness: v }))}
-            path="render.softness"
-          />
-          <div className={styles.toneWrap}>
-            <div className={styles.toneLabel}>Tone mapping</div>
-            <TonemapSelect
-              value={render.tonemap}
-              onChange={(mode) => dispatch(renderPatched({ tonemap: mode }))}
-            />
-          </div>
-        </CollapsibleSection>
+        </div>
+      </CollapsibleSection>
 
-        {/* The app's visibility fade, which multiplies into BOTH halves of the
+      {/* The app's visibility fade, which multiplies into BOTH halves of the
             spike above — so the sprite/analytic comparison holds as the cloud
             dims instead of being interrupted by it. */}
-        <FadeSection readout={fade} />
+      <FadeSection readout={fade} />
 
-        {/* Saturation, vignette, and the gamma encode have NO app counterpart.
+      {/* Saturation, vignette, and the gamma encode have NO app counterpart.
             They drive the tool-only `grade/` trailer, which is skipped
             entirely while all three sit at the identity defaults shown here —
             so out of the box this tool's image is the app's image. They stay
             available because matching reference astrophotography sometimes
             wants them; their own section keeps "this is a departure from app
             parity" visible rather than mixed in with the shared knobs. */}
-        <CollapsibleSection
-          title="TOOL-ONLY GRADE (NOT IN THE APP)"
-          open={ui.openSections.grade}
-          onToggle={() => dispatch(sectionToggled('grade'))}
-          copyPayload={{
-            render: {
-              saturation: render.saturation,
-              vignette: render.vignette,
-              gammaEncode: render.gammaEncode,
-            },
-          }}
-        >
-          <ParamSlider
-            label="Saturation"
-            value={render.saturation}
-            min={0.6}
-            max={1.6}
-            step={0.02}
-            onChange={(v) => dispatch(renderPatched({ saturation: v }))}
-            path="render.saturation"
-          />
-          <ParamSlider
-            label="Vignette"
-            value={render.vignette}
-            min={0}
-            max={1}
-            step={0.02}
-            onChange={(v) => dispatch(renderPatched({ vignette: v }))}
-            path="render.vignette"
-          />
-          <div className={styles.toggleRow}>
-            <CompactInfoTip
-              label="The app writes tone-mapped linear light straight into a non-sRGB swap chain with no encode. Whether that is right is an open question — this toggle is the A/B."
-              align="start"
-            >
-              <button type="button" className={styles.infoIcon} aria-label="About gamma encode">
-                ⓘ
-              </button>
-            </CompactInfoTip>
-            <label className={styles.toggleLabel}>
-              <span>Gamma encode (pow 1/2.2)</span>
-              <input
-                type="checkbox"
-                className={styles.checkbox}
-                checked={render.gammaEncode}
-                onChange={(e) => dispatch(renderPatched({ gammaEncode: e.target.checked }))}
-              />
-            </label>
-          </div>
-        </CollapsibleSection>
+      <CollapsibleSection
+        title="TOOL-ONLY GRADE (NOT IN THE APP)"
+        open={ui.openSections.grade}
+        onToggle={() => dispatch(sectionToggled('grade'))}
+        copyPayload={{
+          render: {
+            saturation: render.saturation,
+            vignette: render.vignette,
+            gammaEncode: render.gammaEncode,
+          },
+        }}
+      >
+        <ParamSlider
+          label="Saturation"
+          value={render.saturation}
+          min={0.6}
+          max={1.6}
+          step={0.02}
+          onChange={(v) => dispatch(renderPatched({ saturation: v }))}
+          path="render.saturation"
+        />
+        <ParamSlider
+          label="Vignette"
+          value={render.vignette}
+          min={0}
+          max={1}
+          step={0.02}
+          onChange={(v) => dispatch(renderPatched({ vignette: v }))}
+          path="render.vignette"
+        />
+        <div className={styles.toggleRow}>
+          <CompactInfoTip
+            label="The app writes tone-mapped linear light straight into a non-sRGB swap chain with no encode. Whether that is right is an open question — this toggle is the A/B."
+            align="start"
+          >
+            <button type="button" className={styles.infoIcon} aria-label="About gamma encode">
+              ⓘ
+            </button>
+          </CompactInfoTip>
+          <label className={styles.toggleLabel}>
+            <span>Gamma encode (pow 1/2.2)</span>
+            <input
+              type="checkbox"
+              className={styles.checkbox}
+              checked={render.gammaEncode}
+              onChange={(e) => dispatch(renderPatched({ gammaEncode: e.target.checked }))}
+            />
+          </label>
+        </div>
+      </CollapsibleSection>
 
-        <PerfSection />
+      <PerfSection />
 
-        <CollapsibleSection
-          title="MULTIPLE GALAXIES"
-          open={ui.openSections.multi}
-          onToggle={() => dispatch(sectionToggled('multi'))}
-          // `regenNonce` is a reroll trigger, not a value — same exclusion the
-          // preset wire format makes.
-          copyPayload={{ extras: { enabled: extras.enabled, count: extras.count } }}
-        >
-          <MultiGalaxySection />
-        </CollapsibleSection>
+      <CollapsibleSection
+        title="MULTIPLE GALAXIES"
+        open={ui.openSections.multi}
+        onToggle={() => dispatch(sectionToggled('multi'))}
+        // `regenNonce` is a reroll trigger, not a value — same exclusion the
+        // preset wire format makes.
+        copyPayload={{ extras: { enabled: extras.enabled, count: extras.count } }}
+      >
+        <MultiGalaxySection />
+      </CollapsibleSection>
 
-        <PresetsSection />
-      </div>
-    </div>
+      <PresetsSection />
+    </ControlsRail>
   );
 }
 

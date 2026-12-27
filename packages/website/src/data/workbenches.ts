@@ -69,6 +69,20 @@ export const WORKBENCHES: readonly Workbench[] = [
     },
   },
   {
+    id: 'nebula',
+    name: 'Nebula workbench',
+    script: 'nebula-workbench',
+    port: 5950,
+    manual: 'packages/nebula-workbench/README.md',
+    picture: {
+      title: 'The nebula workbench with the Pillars of Creation',
+      caption:
+        'The volume as seen from the Sun. On the left, the telescope image it was made from, with the points that set how far away each part is.',
+      alt: 'Orange pillars of dust in blue gas on black, between a panel holding a small photograph of the same pillars dotted with coloured points and a panel of sliders.',
+      credit: 'NASA, ESA, CSA, STScI (telescope image)',
+    },
+  },
+  {
     id: 'curator',
     name: 'Named-galaxy curator',
     script: 'curate-famous',

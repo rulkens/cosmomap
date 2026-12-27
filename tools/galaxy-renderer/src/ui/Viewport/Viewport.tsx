@@ -11,13 +11,15 @@ import type { GalaxyEngineHandle } from '../../../@types/engine/GalaxyEngineHand
 import type { EngineStats } from '../../../@types/engine/EngineStats';
 import type { MilkyWayFadeReadout } from '../../../@types/engine/MilkyWayFadeReadout';
 import type { OrientationDiagnostics } from '../../../@types/engine/OrientationDiagnostics';
-import type { PerfReport } from '../../../@types/engine/PerfReport';
+import type { PerfReport } from '../../../../../packages/shared/src/@types/engine/PerfReport';
 import { createGalaxyEngine } from '../../engine/createGalaxyEngine';
 import { DEFAULT_GALAXY_PARAMS } from '../../data/defaultGalaxyParams';
 import { DEFAULT_RENDER_SETTINGS } from '../../data/defaultRenderSettings';
 import { DEFAULT_LOD_SETTINGS } from '../../data/defaultLodSettings';
 import { parseViewParam } from '../../engine/camera/utils/parseViewParam';
 import { hasUrlGate } from '../../../../../packages/shared/src/utils/url/hasUrlGate';
+import GpuBootStatus from '../../../../../packages/shared/src/components/GpuBootStatus/GpuBootStatus';
+import type { GpuBootState } from '../../../../../packages/shared/src/@types/components/GpuBootState';
 import styles from './Viewport.module.css';
 
 /** `?probeReadback`-gated bridge so `probeGpuErrors.ts` (a page.evaluate, no React tree) can reach the live engine handle — see `readbackRingMeans`. */
@@ -33,9 +35,7 @@ export type ViewportProps = {
 
 // `createGalaxyEngine` throws these two bare messages;
 // anything else is an unexpected failure and gets shown verbatim.
-type BootStatus = 'loading' | 'live' | 'no-webgpu' | 'no-adapter' | 'error';
-
-function statusFromError(err: unknown): BootStatus {
+function statusFromError(err: unknown): GpuBootState {
   const message = err instanceof Error ? err.message : String(err);
   if (message === 'no-webgpu' || message === 'no-adapter') return message;
   return 'error';
@@ -49,7 +49,7 @@ function Viewport({
   onOrientationDiagnostics,
 }: ViewportProps): ReactNode {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [status, setStatus] = useState<BootStatus>('loading');
+  const [status, setStatus] = useState<GpuBootState>('loading');
   const [errorDetail, setErrorDetail] = useState('');
 
   useEffect(() => {
@@ -106,43 +106,15 @@ function Viewport({
     // eslint-disable-next-line react-hooks/exhaustive-deps -- boot-once effect: onEngine/onPerf/onStats/onFade/onOrientationDiagnostics are read only inside the one-time engine construction above; listing them would re-run the boot on every new inline callback from the parent
   }, []);
 
-  const showFallback = status === 'no-webgpu' || status === 'no-adapter' || status === 'error';
-
   return (
     <div className={styles.root}>
       <canvas ref={canvasRef} className={styles.canvas} />
-      {status === 'loading' && (
-        <div className={styles.loading}>
-          <div className={styles.spinner} />
-          <div className={styles.loadingLabel}>Initializing WebGPU · generating stars…</div>
-        </div>
-      )}
-      {showFallback && (
-        <div className={styles.fallback}>
-          <div className={styles.fallbackCard}>
-            <div className={styles.fallbackGlyph}>✦</div>
-            <div className={styles.fallbackTitle}>WebGPU is required</div>
-            <div className={styles.fallbackBody}>
-              This renderer draws hundreds of thousands of stars on the GPU and needs a browser with
-              WebGPU enabled.
-            </div>
-            <ul className={styles.fallbackHints}>
-              <li>Use Chrome or Edge 113+ (desktop), or Safari 18+.</li>
-              <li>
-                Firefox: enable <code>dom.webgpu.enabled</code> in about:config.
-              </li>
-              <li>On a laptop, make sure hardware acceleration is on.</li>
-            </ul>
-            <div className={styles.fallbackDetail}>
-              {status === 'no-webgpu'
-                ? 'WebGPU not available'
-                : status === 'no-adapter'
-                  ? 'No compatible GPU adapter found'
-                  : errorDetail}
-            </div>
-          </div>
-        </div>
-      )}
+      <GpuBootStatus
+        status={status}
+        loadingLabel="Initializing WebGPU · generating stars…"
+        explanation="This renderer draws hundreds of thousands of stars on the GPU and needs a browser with WebGPU enabled."
+        errorDetail={errorDetail}
+      />
     </div>
   );
 }

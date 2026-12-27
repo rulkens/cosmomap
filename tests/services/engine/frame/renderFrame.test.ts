@@ -44,7 +44,7 @@ vi.mock('../../../../src/layers/galaxyCatalog/pointSprites/render/draw/drawGalax
     ...rest: unknown[]
   ) => renderer.draw(pass, ...rest),
 }));
-import { ToneMapCurve } from '../../../../src/data/toneMapCurve';
+import { ToneMapCurve } from '../../../../packages/shared/src/data/toneMapCurve';
 import { renderFrame } from '../../../../src/services/engine/frame/renderFrame';
 import { deriveView } from '../../../../src/services/engine/frame/deriveView';
 import { faceViewSpec } from '../../../../src/utils/camera/viewRig/faceViewSpec';

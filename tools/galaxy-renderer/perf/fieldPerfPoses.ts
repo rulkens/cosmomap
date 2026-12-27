@@ -1,5 +1,5 @@
 import type { FieldPerfPose } from '../@types/perf/FieldPerfPose';
-import { orbitEye } from '../src/engine/camera/orbitEye';
+import { orbitEye } from '../../utils/camera/orbitEye';
 import {
   MILKY_WAY_DISC_RADIUS_KPC,
   SUN_GALACTOCENTRIC_RADIUS_KPC,

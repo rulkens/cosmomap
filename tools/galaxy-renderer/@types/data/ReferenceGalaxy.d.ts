@@ -10,7 +10,7 @@
  * `classifyHubbleType(params.type)`, derived on demand rather than duplicated.
  */
 import type { GalaxyParams } from '../../../../src/@types/galaxy/GalaxyParams';
-import type { ViewPose } from '../engine/ViewPose';
+import type { ViewPose } from '../../../@types/camera/ViewPose';
 
 export type ReferenceGalaxy = {
   readonly id: string;

@@ -43,7 +43,7 @@ import {
 } from '../../state/settings/core/bloomSlice';
 import { setFilmEnabled } from '../../state/settings/core/filmSlice';
 import { requestOrientationChange } from '../../state/camera/orientationActions';
-import type { ToneMapCurve } from '../../@types/data/ToneMapCurve';
+import type { ToneMapCurve } from '../../../packages/shared/src/@types/data/ToneMapCurve';
 import type { OrientationFrameId } from '../../@types/camera/orientation/OrientationFrameId';
 
 function DisplaySectionContainer(): React.ReactElement {

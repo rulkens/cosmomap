@@ -7,7 +7,7 @@
  * this type will be baked into the step sequence itself.
  */
 
-import type { ToneMapCurve } from '../data/ToneMapCurve';
+import type { ToneMapCurve } from '../../../packages/shared/src/@types/data/ToneMapCurve';
 import type { FilmLook } from './FilmLook';
 
 export type ToneMap = {

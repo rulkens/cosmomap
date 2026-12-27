@@ -12,7 +12,7 @@
  */
 
 import { memo, useCallback } from 'react';
-import AutoRotateToggle from '../AutoRotateToggle/AutoRotateToggle';
+import AutoRotateToggle from '../../../packages/shared/src/components/AutoRotateToggle/AutoRotateToggle';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { selectAutoRotate, selectAutoRotateRate } from '../../state/camera/selectors';
 import { setAutoRotate } from '../../state/camera/cameraIntentSlice';

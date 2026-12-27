@@ -2,7 +2,7 @@ import type { GalaxyEngineHandle } from '../../@types/engine/GalaxyEngineHandle'
 import type { GalaxyEngineOptions } from '../../@types/engine/GalaxyEngineOptions';
 import type { InstanceDraw } from '../../@types/engine/InstanceDraw';
 import type { MilkyWayFadeReadout } from '../../@types/engine/MilkyWayFadeReadout';
-import type { PassTiming } from '../../@types/engine/PassTiming';
+import type { PassTiming } from '../../../../packages/shared/src/@types/engine/PassTiming';
 import type { RenderSettings } from '../../@types/engine/RenderSettings';
 import type { LodSettings } from '../../@types/engine/LodSettings';
 import type { GalaxyIsmMap } from '../../../../src/@types/galaxy/GalaxyIsmMap';
@@ -11,10 +11,10 @@ import type { Vec2 } from '../../../../packages/shared/src/@types/math/Vec2';
 import { createGpuTimingService } from '../../../../src/services/gpu/timing/gpuTimingService';
 import { hasUrlGate } from '../../../../packages/shared/src/utils/url/hasUrlGate';
 
-import { createFrameTimer } from './timing/createFrameTimer';
-import { createReportThrottle } from './timing/createReportThrottle';
+import { createFrameTimer } from '../../../utils/perf/createFrameTimer';
+import { createReportThrottle } from '../../../utils/perf/createReportThrottle';
 import { TIMING_SLOTS } from './timing/timingSlots';
-import { createRafLoop } from './createRafLoop';
+import { createRafLoop } from '../../../utils/async/createRafLoop';
 import { createFieldRig } from '../../../../src/layers/milkyWay/field/stages/utils/createFieldRig';
 import { createFieldState } from '../../../../src/layers/milkyWay/field/stages/utils/createFieldState';
 import { createFieldProbe } from '../../../../src/layers/milkyWay/field/probe/utils/createFieldProbe';
@@ -33,11 +33,12 @@ import type { FieldHostTuning } from '../../../../src/layers/milkyWay/field/host
 import { createGalaxyRenderTargets } from './gpu/createGalaxyRenderTargets';
 import type { TargetDivisors } from '../../@types/engine/TargetDivisors';
 import { readTextureChannelSum } from './gpu/readTextureChannelSum';
-import { createOrbitCameraInput } from './camera/createOrbitCameraInput';
-import { createPassTimingWindows } from './timing/createPassTimingWindows';
+import { createOrbitCameraInput } from '../../../utils/camera/createOrbitCameraInput';
+import { GALAXY_ORBIT_CAMERA } from '../data/galaxyOrbitCamera.constants';
+import { createPassTimingWindows } from '../../../utils/perf/createPassTimingWindows';
 import { beginClearPass } from '../../../../src/services/gpu/lib/beginClearPass';
 import { encodeBloom } from '../../../../src/services/gpu/renderers/bloom/render/encode/encodeBloom';
-import { toBloomPassInputs } from './post/toBloomPassInputs';
+import { toBloomPassInputs } from '../../../utils/gpu/toBloomPassInputs';
 import { createGradePipeline, GRADE_LAYOUT } from './post/createGradePipeline';
 import { bindGroup } from '../../../../packages/shared/src/services/gpu/pipelines/bindGroup';
 import { createCloudPipelines } from './sprites/createCloudPipelines';
@@ -263,7 +264,10 @@ export async function createGalaxyEngine(
   });
 
   // ---- camera state (orbit) ----
-  const camera = createOrbitCameraInput(canvas, { autoRotate: opts.autoRotate !== false });
+  const camera = createOrbitCameraInput(canvas, {
+    ...GALAXY_ORBIT_CAMERA,
+    autoRotate: opts.autoRotate !== false,
+  });
 
   // The targets module never reads the render bag, so every divisor is handed
   // at once.

@@ -5,4 +5,5 @@ export const WESL_TOMLS: readonly string[] = [
   'tools/flow-workbench/wesl.toml',
   'tools/galaxy-renderer/wesl.toml',
   'packages/mcpm-workbench/wesl.toml',
+  'packages/nebula-workbench/wesl.toml',
 ];

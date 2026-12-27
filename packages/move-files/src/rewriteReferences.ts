@@ -64,7 +64,14 @@ export function rewriteReferences(
         const [file, suffix] = splitSuffix(reference.value);
         const abs = posix.resolve(oldDir, file);
         let value: string | null = null;
-        if (hasBefore(abs)) {
+        // Not a file beside it: a `composes` from a package by name.
+        const named = hasBefore(abs) ? null : resolveReference(file, path, hasBefore, scopes);
+        if (named?.alias) {
+          const target = moves.get(named.target) ?? named.target;
+          if (moved || target !== named.target) {
+            value = spellReference(named, file, newPath ?? path, target, hasAfter, scopes) + suffix;
+          }
+        } else if (hasBefore(abs)) {
           const target = moves.get(abs) ?? abs;
           if (moved || target !== abs) value = relativeSpecifier(newDir, target) + suffix;
         } else if (moved && file.startsWith('.')) {

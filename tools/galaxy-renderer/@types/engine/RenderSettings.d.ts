@@ -9,7 +9,7 @@
  * app's `MilkyWayCloudTuning`; `starIntensity` and `sizeScale` are renamed.
  */
 
-import type { ToneMapCurve } from '../../../../src/@types/data/ToneMapCurve';
+import type { ToneMapCurve } from '../../../../packages/shared/src/@types/data/ToneMapCurve';
 import type { FadeAnchor } from './FadeAnchor';
 
 export type RenderSettings = {

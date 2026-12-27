@@ -4,7 +4,7 @@ import { useAppDispatch, useAppSelector } from '../../state/hooks';
 import { lodPatched } from '../../state/slices/lodSlice';
 import { renderPatched } from '../../state/slices/renderSlice';
 import ParamSlider from '../../../../../packages/shared/src/components/common/ParamSlider/ParamSlider';
-import SliderGroup from '../../../../../src/components/common/SliderGroup/SliderGroup';
+import SliderGroup from '../../../../../packages/shared/src/components/common/SliderGroup/SliderGroup';
 
 type RenderSliderGroupsProps = {
   readonly groups: readonly RenderSliderGroup[];

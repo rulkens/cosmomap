@@ -1,0 +1,21 @@
+.caption {
+  margin-bottom: 8px;
+  font-size: var(--font-size-md);
+  color: var(--color-fg-faint);
+}
+
+.rows {
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 0;
+}
+
+.row dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}

@@ -6,7 +6,7 @@ tokens. [ADR 0017](../../docs/adrs/0017-shared-leaf-package.md) records why it e
 
 ## What belongs here
 
-A file both the app's `src/` and a tool app need, moved together with everything it imports. The
+A file both the app's `src/` and a tool app need, or two tool apps need, moved together with everything it imports. The
 package is a leaf: it imports only its own files and npm packages (`react`, `classnames`).
 
 Not here: anything that imports a Layer, a composition, the store or the engine, and code only one
@@ -15,9 +15,10 @@ fails on a relative import, `composes` or `@import` that leaves `packages/shared
 
 ## Importing it
 
-By relative path (`../../packages/shared/src/utils/math/cross3`), never as `@cosmomap/shared`: in a
-worktree without its own install a package name resolves to the main checkout's copy, so a branch
-would build against main's code. Files keep the sub-path they had under `src/`.
+A new package imports it by name: `@cosmomap/shared/src/utils/math/cross3`. That needs an `npm ci` in
+the checkout; without one the name resolves to the main checkout's copy (ADR 0017, amendment). The
+app, `tools/` and the older packages use relative paths (`../../packages/shared/src/utils/math/cross3`)
+until they are converted together. Files keep the sub-path they had under `src/`.
 
 ## Tests
 

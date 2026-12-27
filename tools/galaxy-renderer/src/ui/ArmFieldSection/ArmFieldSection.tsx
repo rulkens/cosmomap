@@ -11,7 +11,7 @@ import { useAppDispatch, useAppSelector } from '../../state/hooks';
 import { fieldTuningPatched } from '../../state/slices/fieldTuningSlice';
 import { sectionToggled } from '../../state/slices/uiSlice';
 import ArmCloudSection from '../ArmCloudSection/ArmCloudSection';
-import CollapsibleSection from '../../../../../src/components/common/CollapsibleSection/CollapsibleSection';
+import CollapsibleSection from '../../../../../packages/shared/src/components/common/CollapsibleSection/CollapsibleSection';
 import ParamSlider from '../../../../../packages/shared/src/components/common/ParamSlider/ParamSlider';
 import SpursSection from '../SpursSection/SpursSection';
 import styles from './ArmFieldSection.module.css';

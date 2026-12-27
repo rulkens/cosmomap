@@ -30,7 +30,7 @@ is a leaf: it imports only itself and npm packages. Consumers import it by relat
   Its tests mirror it under `packages/shared/tests/` and run in the root suite.
 - `sharedPackageBoundary.test.ts` fails on any relative import, `composes` or `@import` in
   `packages/shared/src/` that resolves outside it. Its allowlist is empty.
-- Nobody imports `@cosmomap/shared` by name. The `package.json` exists so npm knows the workspace and
+- Nobody imports `@cosmomap/shared` by name (amended below: a new package does). The `package.json` exists so npm knows the workspace and
   its peer dependencies (`react`, `classnames`).
 
 Not decided here: moving the workbench itself, and where code only one tool app uses should live.
@@ -69,6 +69,17 @@ Not decided here: moving the workbench itself, and where code only one tool app 
   from doing so.
 - Code another tool app shares with the app joins the package the same way: move it with its whole
   closure, or keep it in its consumer.
+
+## Amendment (2026-12-27): a new package imports it by name
+
+Owner's ruling with `packages/nebula-workbench`: it imports `@cosmomap/shared/src/…`, in TypeScript
+and in CSS `composes`, and never reaches the package by a relative path. There is no `exports` map:
+the deep path with `src/` in it is the file's path, and tsc, tsx, Vite and Vitest resolve it as is.
+
+The reason for relative paths still holds, so a test covers it: in a checkout without its own
+`npm ci` the name resolves to the main checkout's copy, and `nebulaWorkbenchBoundary.test.ts` fails
+when `node_modules/@cosmomap/shared` is not this checkout's `packages/shared`. Existing consumers
+keep their relative paths until someone converts them all at once.
 
 ## References
 

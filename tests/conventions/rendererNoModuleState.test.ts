@@ -39,7 +39,13 @@ const HELPER_ALLOWLIST: ReadonlySet<string> = new Set([
   'src/utils/gpu/writeVertices.ts', // the interleave staging, written and uploaded in one call
 ]);
 
-const sources = ['src', 'tools', 'packages/desktop/src', 'packages/shared/src']
+const sources = [
+  'src',
+  'tools',
+  'packages/desktop/src',
+  'packages/shared/src',
+  'packages/nebula-workbench/src',
+]
   .flatMap((root) => walkFiles(root, ['.ts']))
   .filter((file) => !file.endsWith('.d.ts') && !file.includes('node_modules'));
 

@@ -18,7 +18,7 @@
 - `passes/beginClearPass.ts`, `encodePresentOverlay.ts`, `encodeSceneComposites.ts` — the shared pass vocabulary both tiers use.
 - `post/` — `encodeBloomPyramid.ts` (mirrors app's `runBloom` order by hand), `createGradePipeline.ts` + `packGradeUniforms.ts` + `gradeIsActive.ts` — **the one deliberately tool-only pass** (saturation/vignette/optional gamma), skipped at identity defaults so default chain == app chain (`tools/galaxy-renderer/README.md:200-205`).
 - `probe/createOffscreenProbe.ts`, `sampleLuminanceStats.ts`, `swizzleToRgba.ts` — headless readback path the auto-fit matcher drives.
-- `timing/` — `createFrameTimer.ts`, `createPassTimingWindows.ts`, `createReportThrottle.ts`, `timingSlots.ts`.
+- `timing/` — `timingSlots.ts` (the frame timer, pass windows and report throttle are in `tools/utils/perf/`).
 
 **Shaders — already shared via symlinks, not tool-only:** `tools/galaxy-renderer/wesl.toml:1-83` documents the arrangement: `src/engine/shaders/milkyWay/sprites`, `.../field/` (real dir with per-file leaf symlinks + dir symlinks for `fieldSplat/`, `hiiSplat/`, `dustMap/`, `dustPresent/`, `bubblePresent/`), `.../ismMap`, `additiveUpsample`, `bloom`, `compositor`, and several `lib/*.wesl` files all symlink into `src/services/gpu/shaders/...`. The one non-symlinked shader is `src/engine/shaders/grade.wesl` (tool-only). **All `.wesl` under `src/services/gpu/shaders/milkyWay/field/` and `.../ismMap/` already exist in `src/` and are consumed by the tool through the symlink** — the shaders for v2 are NOT tool-only; only the TypeScript orchestration around them is.
 

@@ -25,7 +25,7 @@ import {
   ToneMapCurve,
   ALL_TONE_MAP_CURVES,
   toneMapCurveSaturation,
-} from '../../../../src/data/toneMapCurve';
+} from '../../../../packages/shared/src/data/toneMapCurve';
 
 const ALL_CURVES = [linearClamp, reinhardExtended, asinhStretch, gamma2, acesFilmic];
 

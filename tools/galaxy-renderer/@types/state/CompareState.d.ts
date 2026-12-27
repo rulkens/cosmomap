@@ -14,7 +14,7 @@
  * plan 03 Task 3) rather than drifting independently.
  */
 
-import type { ViewPose } from '../engine/ViewPose';
+import type { ViewPose } from '../../../@types/camera/ViewPose';
 import type { MatchReport } from '../matcher/MatchReport';
 
 export type CompareState = {

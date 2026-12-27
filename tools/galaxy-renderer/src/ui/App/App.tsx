@@ -13,21 +13,23 @@
  * `useState` and feed `Hud` directly, never the store.
  */
 import { useRef, useState, type ReactNode } from 'react';
-import cx from 'classnames';
 import type { GalaxyEngineHandle } from '../../../@types/engine/GalaxyEngineHandle';
 import type { EngineStats } from '../../../@types/engine/EngineStats';
 import type { MilkyWayFadeReadout } from '../../../@types/engine/MilkyWayFadeReadout';
 import type { OrientationDiagnostics } from '../../../@types/engine/OrientationDiagnostics';
-import type { PerfReport } from '../../../@types/engine/PerfReport';
+import type { PerfReport } from '../../../../../packages/shared/src/@types/engine/PerfReport';
 import { useAppDispatch, useAppSelector, useAppStore } from '../../state/hooks';
 import { connectEngineBridge } from '../../state/engineBridge';
 import { comparePanelToggled } from '../../state/slices/compareSlice';
 import { autoRotateSet } from '../../state/slices/uiSlice';
-import AutoRotateToggle from '../../../../../src/components/AutoRotateToggle/AutoRotateToggle';
+import { formatCount } from '../../utils/formatCount';
+import AutoRotateToggle from '../../../../../packages/shared/src/components/AutoRotateToggle/AutoRotateToggle';
+import CompareToggle from '../../../../../packages/shared/src/components/CompareToggle/CompareToggle';
 import Viewport from '../Viewport/Viewport';
-import Hud from '../Hud/Hud';
+import Hud from '../../../../../packages/shared/src/components/Hud/Hud';
 import ComparePanel from '../ComparePanel/ComparePanel';
 import ControlsPanel from '../ControlsPanel/ControlsPanel';
+import { CONTROLS_WIDTH_PX } from '../../data/controlsWidthPx.constants';
 import styles from './App.module.css';
 
 const NO_STATS: EngineStats = { stars: 0, dust: 0 };
@@ -68,20 +70,24 @@ function App(): ReactNode {
         onFade={setFade}
         onOrientationDiagnostics={setOrientationDiagnostics}
       />
-      <Hud perf={perf} stars={stats.stars} dust={stats.dust} />
+      <Hud
+        title="Galaxy Explorer"
+        perf={perf}
+        badges={[`${formatCount(stats.stars)} stars`, `${formatCount(stats.dust)} dust`]}
+      />
       <div className={styles.autoRotatePill}>
         <AutoRotateToggle
           playing={autoRotate}
           onToggle={() => dispatch(autoRotateSet(!autoRotate))}
         />
       </div>
-      <button
-        type="button"
-        className={cx(styles.compareToggle, compareOpen && styles.compareToggleActive)}
-        onClick={() => dispatch(comparePanelToggled())}
+      <CompareToggle
+        pressed={compareOpen}
+        panelWidthPx={CONTROLS_WIDTH_PX}
+        onToggle={() => dispatch(comparePanelToggled())}
       >
-        <span aria-hidden>◧</span> {compareOpen ? 'Hide reference' : 'Compare vs. real'}
-      </button>
+        {compareOpen ? 'Hide reference' : 'Compare vs. real'}
+      </CompareToggle>
       {compareOpen && <ComparePanel engine={engine} />}
       <ControlsPanel fade={fade} orientationDiagnostics={orientationDiagnostics} />
     </div>

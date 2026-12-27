@@ -27,7 +27,7 @@ Subagent sweep, 2026-09-17, `main` @ `845720549`. Unverified; open the cited fil
 **Navigation and camera**
 
 - Orbit drag, scroll / pinch zoom, continuous zoom across 19 orders of magnitude — `src/services/camera/orbitControls.ts`, ADR 0010.
-- Auto-rotate — `src/components/AutoRotateToggle/`.
+- Auto-rotate — `packages/shared/src/components/AutoRotateToggle/`.
 - Home (Earth) — `src/components/HomeButton/`, `state/selection/goHome.ts`.
 - Click to select, hover to preview, `F` to focus; per-kind framing distances — `engine/interaction/clickHandler.ts`, `state/selection/watchFocusTweenSaga.ts`.
 - Body follow / approach, surface-relative stepping — `engine/camera/bodyFrame/applyFocusedBodyPivot.ts`, `services/engine/camera/arms/body/gesture/surfaceStep.ts`, `engine/camera/arms/site/siteCameraArm.ts`.

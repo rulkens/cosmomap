@@ -7,8 +7,8 @@
 import type { ReactNode } from 'react';
 import AlertIcon from '../../../../../../../src/components/icons/AlertIcon/AlertIcon';
 import CheckIcon from '../../../../../../../src/components/icons/CheckIcon/CheckIcon';
-import PauseIcon from '../../../../../../../src/components/icons/PauseIcon/PauseIcon';
-import PlayIcon from '../../../../../../../src/components/icons/PlayIcon/PlayIcon';
+import PauseIcon from '../../../../../../shared/src/components/icons/PauseIcon/PauseIcon';
+import PlayIcon from '../../../../../../shared/src/components/icons/PlayIcon/PlayIcon';
 import type { SyncState } from '../../@types/SyncState';
 import { describeStatus } from '../../utils/describeStatus';
 import { syncProgressDetail } from '../../utils/syncProgressDetail';

@@ -14,7 +14,7 @@ import { argValue } from '../../utils/cli/argValue';
 import { DEV_PORTS } from '../../utils/io/devPorts';
 import { median } from '../../utils/perf/median';
 import type { RenderSettings } from '../@types/engine/RenderSettings';
-import type { ViewPose } from '../@types/engine/ViewPose';
+import type { ViewPose } from '../../@types/camera/ViewPose';
 import type { FieldPerfPose } from '../@types/perf/FieldPerfPose';
 import type { FieldPerfRow } from '../@types/perf/FieldPerfRow';
 import type { FieldPerfKnockout } from '../@types/perf/FieldPerfKnockout';

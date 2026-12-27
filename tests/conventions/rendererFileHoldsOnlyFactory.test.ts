@@ -11,7 +11,7 @@ import { walkFiles } from '../helpers/conventions/walkFiles';
 
 const ALLOWLIST: ReadonlySet<string> = new Set([]);
 
-const files = ['src', 'tools', 'packages/desktop/src']
+const files = ['src', 'tools', 'packages/desktop/src', 'packages/nebula-workbench/src']
   .flatMap((root) => walkFiles(root, ['.ts']))
   .filter((file) => file.endsWith('Renderer.ts') && !file.endsWith('.d.ts'));
 

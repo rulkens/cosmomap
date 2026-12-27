@@ -19,6 +19,7 @@ modelled elsewhere, and the recipe says which is which.
 ```bash
 npm run fetch-nebula-images                              # the source images
 npm run bake-nebula -- pillars-of-creation               # levels 2 and 3, about 30 s
+npm run bake-nebula -- pillars-of-creation --draft       # cache's draft/recipe.json → draft/, for the workbench
 npm run bake-nebula -- pillars-of-creation --finest 0    # level 0 too: about 4 min, 34 GB, 40 GB free needed
 npm run build-nebula -- pillars-of-creation              # sidecar and whole levels → public/data
 npm run build-nebula-bricks -- pillars-of-creation       # level 0 bricks → public/data
@@ -48,6 +49,11 @@ The app draws the result in its `nebulae` Layer (switch "3D nebulae" in Labels &
 Pillars: 0.158 at level 0, 0.162 at level 2, 0.203 at level 3. Look at `front.png` (image left, bake
 right), `views.png` (0°, ±35°, 80°, 180°) and `closeup.png` (level 2 left, level 0 right) after every
 bake.
+
+`--draft` is the coarse bake of `cache/<id>/draft/recipe.json`, written into `draft/` with
+`sidecar.json`, `L2.bin` and `L3.bin` (rgba8, x fastest) beside it. It touches neither `public/data`
+nor the full bake. The workbench's dev server runs it
+([`nebulaPlugin`](../../packages/nebula-workbench/plugin/nebulaPlugin.ts)).
 
 `bake.json` is written last, so without it the volumes are unfinished. An interrupted level 0 run
 leaves a `slabs/` folder and goes on from it; the folder is safe to delete.

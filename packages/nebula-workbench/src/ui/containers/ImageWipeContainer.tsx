@@ -12,15 +12,12 @@ function ImageWipeContainer({ rect }: ImageWipeContainerProps): ReactNode {
   const dispatch = useAppDispatch();
   const position = useAppSelector((state) => state.ui.wipe);
   const id = useAppSelector((state) => state.nebula.id);
-  const choice = useAppSelector((state) => state.nebula.choice);
-
-  const stamp = useAppSelector((state) => state.nebula.draftStamp);
 
   if (!id) return null;
   return (
     <ImageWipe
       rect={rect}
-      src={`${nebulaBakeUrl(id, choice, 'starless.png')}?v=${stamp}`}
+      src={nebulaBakeUrl(id, 'shipped', 'starless.png')}
       position={position}
       onPosition={(next) => dispatch(wipeMoved(next))}
     />

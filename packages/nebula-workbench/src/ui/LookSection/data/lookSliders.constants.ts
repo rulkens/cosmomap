@@ -4,5 +4,9 @@ import type { LookSliderSpec } from '../../../../@types/ui/LookSliderSpec';
 export const LOOK_SLIDERS: readonly LookSliderSpec[] = [
   { key: 'exposure', label: 'Exposure' },
   { key: 'emissionScale', label: 'Emission scale' },
-  { key: 'extinctionScale', label: 'Extinction scale' },
+  {
+    key: 'extinctionScale',
+    label: 'Extinction scale',
+    info: 'Changes how much the dust hides, not the baked shadows.',
+  },
 ];

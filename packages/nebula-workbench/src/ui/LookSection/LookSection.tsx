@@ -36,12 +36,12 @@ function LookSection({
 
   return (
     <CollapsibleSection title="LOOK" open={open} onToggle={onToggle}>
-      {LOOK_SLIDERS.map(({ key, label }) => (
+      {LOOK_SLIDERS.map(({ key, label, info }) => (
         <div key={key} onDoubleClick={(event) => reset(event, key)}>
           <ParamSlider
             label={label}
             path={`look.edited.${key}`}
-            info="Double-click to reset to the saved value."
+            info={[info, 'Double-click to reset to the saved value.'].filter(Boolean).join(' ')}
             value={look[key]}
             min={0}
             max={4}
@@ -51,7 +51,7 @@ function LookSection({
         </div>
       ))}
       <Button className={styles.save} variant="primary" disabled={!dirty} onClick={onSave}>
-        {justSaved ? 'Saved' : 'Save look'}
+        {justSaved && !dirty ? 'Saved' : 'Save look'}
       </Button>
       {error && (
         <div className={styles.error} role="alert">

@@ -1,5 +1,6 @@
 import type { AppStore } from '../../../@types/state/AppStore';
 import { lookSaved, lookSaveFailed } from '../slices/lookSlice';
+import { putNebulaFile } from './putNebulaFile';
 
 /** Writes the edited look to `look.json`; the app picks it up on reload. */
 export async function saveLook(store: AppStore): Promise<void> {
@@ -7,12 +8,7 @@ export async function saveLook(store: AppStore): Promise<void> {
   const look = store.getState().look.edited;
   if (!id || !look) return;
   try {
-    const response = await fetch(`/api/nebula/${id}/look`, {
-      method: 'PUT',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(look),
-    });
-    if (!response.ok) throw new Error(`${response.status}`);
+    await putNebulaFile(id, 'look', look);
     store.dispatch(lookSaved(look));
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error);

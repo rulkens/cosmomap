@@ -1,5 +1,6 @@
 import type { AppStore } from '../../../@types/state/AppStore';
 import { recipeSaved, recipeSaveFailed } from '../slices/recipeSlice';
+import { putNebulaFile } from './putNebulaFile';
 
 /** Writes the edited recipe to `recipe.json`. */
 export async function saveRecipe(store: AppStore): Promise<void> {
@@ -7,12 +8,7 @@ export async function saveRecipe(store: AppStore): Promise<void> {
   const recipe = store.getState().recipe.history?.now;
   if (!id || !recipe) return;
   try {
-    const response = await fetch(`/api/nebula/${id}/recipe`, {
-      method: 'PUT',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(recipe),
-    });
-    if (!response.ok) throw new Error(((await response.json()) as { error: string }).error);
+    await putNebulaFile(id, 'recipe', recipe);
     store.dispatch(recipeSaved(recipe));
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error);

@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 
 import structureSeed from '../../../data/seeds/structure_anchors.seed.json';
-import { PILLARS_OF_CREATION_ANCHOR } from '../../../src/data/places/pillarsOfCreation';
+import { PILLARS_OF_CREATION_ANCHOR } from '../../../src/data/places/pillarsOfCreation.constants';
 import { SCALE_UNITS } from '../../../src/data/scaleUnits';
 import { raDecDistToCartesian } from '../../../src/utils/math/raDecDistToCartesian';
 

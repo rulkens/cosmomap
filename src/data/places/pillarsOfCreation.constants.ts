@@ -1,8 +1,3 @@
-/**
- * PILLARS_OF_CREATION_ANCHOR — the Pillars as a PLACE, for the nebula volume's distance band.
- * The structure seed row is the only place the position is written: the bake reads it too.
- */
-
 import structureSeed from '../../../data/seeds/structure_anchors.seed.json';
 import { raDecDistToEqCart } from '../../../packages/shared/src/utils/math/raDecDistToEqCart';
 import { findByIdOrThrow } from '../../utils/object/findByIdOrThrow';
@@ -13,6 +8,10 @@ import type { PlaceId } from '../../@types/scene/PlaceId';
 
 const row = findByIdOrThrow(structureSeed, 'pillars-of-creation', 'pillarsOfCreation');
 
+/**
+ * the Pillars as a PLACE, for the nebula volume's distance band.
+ * The structure seed row is the only place the position is written: the bake reads it too.
+ */
 export const PILLARS_OF_CREATION_ANCHOR: AnchorBody & { readonly id: PlaceId } = {
   id: 'pillars-of-creation',
   positionMpc: raDecDistToEqCart({

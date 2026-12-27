@@ -153,10 +153,10 @@ function nebulaRotation(raDeg: number, decDeg: number, rollDeg: number): Vec4;
 - The crop-loss check runs only where the box is smaller than the grid.
 - The three shipped fields must build byte-identical files: check by rebuilding `mcpm-2mrs` at one level into the scratchpad and comparing.
 
-- [ ] Tests: `keeps four channels apart and in order`: a 12×12×1 level with r, g, b and a in four different constant codes and a second with **colour but alpha 0**, through `basisuEncodeLevel` for `astc6` and `bc7`, decoded with `basisu -unpack`; every channel within 4 codes. Skipped with a message where `basisu` is missing, like the existing encode test.
-- [ ] Tests for `nebulaRotation` with the Pillars' numbers: z axis times 1 points from the nebula to the Sun within 1e-9; the box point `[0, 0, -1690]` lands on the seed row's position; +y is 2.6° from north; **the side**: Webb's image has its up direction on the side of north that `rollDeg`'s sign says (ESA Webb page: "North is 2.6° right of vertical"), so north has a positive box-x component for a positive roll; and east has a negative box-x component (the sky from inside is not mirrored).
-- [ ] Implement. Commit `feat(volume): four-channel pyramids and bricks`.
-- [ ] `npm run build-nebula -- pillars-of-creation` (levels 2 and 3, three formats). Commit nothing from `public/data`.
+- [x] Tests: `keeps four channels apart and in order`: a 12×12×1 level with r, g, b and a in four different constant codes and a second with **colour but alpha 0**, through `basisuEncodeLevel` for `astc6` and `bc7`, decoded with `basisu -unpack`; every channel within 4 codes. Skipped with a message where `basisu` is missing, like the existing encode test.
+- [x] Tests for `nebulaRotation` with the Pillars' numbers: z axis times 1 points from the nebula to the Sun within 1e-9; the box point `[0, 0, -1690]` lands on the seed row's position; +y is 2.6° from north; **the side**: Webb's image has its up direction on the side of north that `rollDeg`'s sign says (ESA Webb page: "North is 2.6° right of vertical"), so north has a positive box-x component for a positive roll; and east has a negative box-x component (the sky from inside is not mirrored).
+- [x] Implement. Commit `feat(volume): four-channel pyramids and bricks`.
+- [x] `npm run build-nebula -- pillars-of-creation` (levels 2 and 3, three formats). Commit nothing from `public/data`.
 
 ### Task 4: The slot and the source row
 
@@ -182,8 +182,8 @@ type NebulaeSettings = { enabled: boolean }; // true at start
 - Visibility: one show entry, key `nebulae`, band `pillars: { from: 'pillars-of-creation', out: [150 pc, 250 pc] }`. Asset rows: near gate on that band, `edge: 'out'`, `lead` 1.2, `release` 2; `gates: 'nebulae'`; plus the jitter mask, as `interstellarDustAssetRows`.
 - The slot refuses a sidecar whose curves are not `cbrt`, naming the file.
 - Base level: `{ small: 3, medium: 2, large: 2 }`; region bricks `{ small: 5, medium: 5, large: 8 }`; channels `rgba`.
-- [ ] Test `no two nebulae's bands overlap`: over the source rows, the distance between places exceeds the sum of the outer band edges; with one row it also asserts that the band's `from` is the row's `place`.
-- [ ] Commit `feat(nebulae): the source row, its slot and its band`.
+- [x] Test `no two nebulae's bands overlap`: over the source rows, the distance between places exceeds the sum of the outer band edges; with one row it also asserts that the band's `from` is the row's `place`.
+- [x] Commit `feat(nebulae): the source row, its slot and its band`.
 
 ### Task 5: The march and the composite
 

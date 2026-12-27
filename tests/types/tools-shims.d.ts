@@ -46,6 +46,10 @@ declare module 'pngjs' {
   export const PNG: {
     readonly sync: {
       read(buffer: Buffer): DecodedPNG;
+      write(
+        png: DecodedPNG,
+        options?: { readonly colorType?: 0 | 2 | 4 | 6; readonly inputColorType?: 0 | 2 | 4 | 6 },
+      ): Buffer;
     };
   };
 }

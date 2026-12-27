@@ -27,6 +27,9 @@ vi.mock('../../src/compositions/appClips', () => ({
 
 describe('core with an empty body registry', () => {
   it('loads its entry modules and derives only core places', () => {
-    expect([...deriveBodyStates(CONST_J2000).keys()]).toEqual(['galactic-centre']);
+    expect([...deriveBodyStates(CONST_J2000).keys()]).toEqual([
+      'galactic-centre',
+      'pillars-of-creation',
+    ]);
   });
 });

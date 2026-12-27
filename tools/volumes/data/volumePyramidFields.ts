@@ -18,13 +18,21 @@ const TWOMRS_GRID: Vec3 = [672, 672, 632];
 const TWOMRS_ORIGIN_MPC: Vec3 = [-240.5420150756836, -246.93067169189453, -251.3658447265625];
 const TWOMRS_PEAK = 4080;
 
-/** Keyed by the builder's CLI argument; the one place a field name is written. Boxes obey the crop rule (spec §4); the builder checks. */
+/** Keyed by the builder's CLI argument; the one place a field name is written. A nebula's row comes
+ *  from its bake (`nebulaFieldRow`). Boxes obey the crop rule (spec §4); the builder checks. */
 export const VOLUME_PYRAMID_FIELDS: Readonly<Record<string, VolumePyramidFieldRow>> = {
   mcpm: {
     id: MCPM_ENTRY.binBaseName,
-    npy: { dir: 'mcpm.dir', stem: 'mcpm_sdss' },
-    nativePeak: MCPM_PEAK,
-    codeTop: { value: MCPM_PEAK, quantile: 1 },
+    channels: 'r',
+    sources: [
+      {
+        npy: { dir: 'mcpm.dir', stem: 'mcpm_sdss' },
+        nativePeak: MCPM_PEAK,
+        codeTop: { value: MCPM_PEAK, quantile: 1 },
+        codeCurve: 'log1p',
+        zeroBelowRaw: 0,
+      },
+    ],
     gridDims: MCPM_GRID,
     unit: 'Mpc',
     voxelSize: MCPM_VOXEL_MPC,
@@ -34,14 +42,20 @@ export const VOLUME_PYRAMID_FIELDS: Readonly<Record<string, VolumePyramidFieldRo
     frame: 'equatorial-cartesian',
     rotation: [0, 0, 0, 1],
     dataBox: { originVox: [40, 40, 40], dims: [672, 1152, 648] },
-    codeCurve: 'log1p',
-    zeroBelowRaw: 0,
   },
   'mcpm-2mrs': {
     id: MCPM_2MRS_ENTRY.binBaseName,
-    npy: { dir: 'mcpm-workbench.dir', stem: '2mrs/mcpm_2mrs' },
-    nativePeak: TWOMRS_PEAK,
-    codeTop: { value: TWOMRS_PEAK, quantile: 1 },
+    channels: 'r',
+    sources: [
+      {
+        npy: { dir: 'mcpm-workbench.dir', stem: '2mrs/mcpm_2mrs' },
+        nativePeak: TWOMRS_PEAK,
+        codeTop: { value: TWOMRS_PEAK, quantile: 1 },
+        codeCurve: 'log1p',
+        // Codes below a fifth of the log scale: near-empty voxels that cost size without showing.
+        zeroBelowRaw: Math.expm1(0.2 * Math.log1p(TWOMRS_PEAK)),
+      },
+    ],
     gridDims: TWOMRS_GRID,
     unit: 'Mpc',
     voxelSize: 0.75,
@@ -49,16 +63,20 @@ export const VOLUME_PYRAMID_FIELDS: Readonly<Record<string, VolumePyramidFieldRo
     frame: 'equatorial-cartesian',
     rotation: [0, 0, 0, 1],
     dataBox: { originVox: [0, 0, 0], dims: TWOMRS_GRID },
-    codeCurve: 'log1p',
-    // Codes below a fifth of the log scale: near-empty voxels that cost size without showing.
-    zeroBelowRaw: Math.expm1(0.2 * Math.log1p(TWOMRS_PEAK)),
   },
   // extractDustCube.py's grid: 1248 voxel centres at -1247..+1247 pc, so the box edge is ±1248.
   'edenhofer-dust': {
     id: EDENHOFER_DUST_ENTRY.binBaseName,
-    npy: { dir: 'edenhofer.cache-dir', stem: 'edenhofer_median' },
-    nativePeak: 0.20548726618289948,
-    codeTop: { value: 0.20548726618289948, quantile: 1 },
+    channels: 'r',
+    sources: [
+      {
+        npy: { dir: 'edenhofer.cache-dir', stem: 'edenhofer_median' },
+        nativePeak: 0.20548726618289948,
+        codeTop: { value: 0.20548726618289948, quantile: 1 },
+        codeCurve: DUST_CODE_CURVE,
+        zeroBelowRaw: DUST_ZERO_BELOW_RAW,
+      },
+    ],
     gridDims: [1248, 1248, 1248],
     unit: 'pc',
     voxelSize: 2,
@@ -66,7 +84,5 @@ export const VOLUME_PYRAMID_FIELDS: Readonly<Record<string, VolumePyramidFieldRo
     frame: 'galactic',
     rotation: [0, 0, 0, 1],
     dataBox: { originVox: [0, 0, 0], dims: [1248, 1248, 1248] },
-    codeCurve: DUST_CODE_CURVE,
-    zeroBelowRaw: DUST_ZERO_BELOW_RAW,
   },
 };

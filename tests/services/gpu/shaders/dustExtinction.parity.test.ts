@@ -237,7 +237,7 @@ describe('the extinction march from the Sun', () => {
 // Diffuse dust is most of a sight line's column: the dust row's codes must keep it, decoded the way
 // the runtime packs the scale, to within half a code.
 describe('the dust code scale', () => {
-  const row = VOLUME_PYRAMID_FIELDS['edenhofer-dust']!;
+  const source = VOLUME_PYRAMID_FIELDS['edenhofer-dust']!.sources[0];
   it.each([1e-4, 3e-4])('keeps %f ZGR23/pc through the bake and the runtime decode', (rho) => {
     const one: Vec3 = [1, 1, 1];
     const box = { originVox: [0, 0, 0] as Vec3, dims: one };
@@ -245,11 +245,11 @@ describe('the dust code scale', () => {
       Float64Array.of(rho),
       one,
       box,
-      row.codeTop.value,
-      row.codeCurve,
-      row.zeroBelowRaw,
+      source.codeTop.value,
+      source.codeCurve,
+      source.zeroBelowRaw,
     )[0]!;
-    const top = packedTop(row.codeTop.value);
+    const top = packedTop(source.codeTop.value);
     const codeOf = (v: number) => 255 * Math.cbrt(v / top);
     expect(Math.abs(code - codeOf(rho))).toBeLessThanOrEqual(0.5 + 1e-4);
   });

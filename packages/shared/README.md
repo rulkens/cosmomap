@@ -15,9 +15,10 @@ fails on a relative import, `composes` or `@import` that leaves `packages/shared
 
 ## Importing it
 
-By relative path (`../../packages/shared/src/utils/math/cross3`), never as `@cosmomap/shared`: in a
-worktree without its own install a package name resolves to the main checkout's copy, so a branch
-would build against main's code. Files keep the sub-path they had under `src/`.
+A new package imports it by name: `@cosmomap/shared/src/utils/math/cross3`. That needs an `npm ci` in
+the checkout; without one the name resolves to the main checkout's copy (ADR 0017, amendment). The
+app, `tools/` and the older packages use relative paths (`../../packages/shared/src/utils/math/cross3`)
+until they are converted together. Files keep the sub-path they had under `src/`.
 
 ## Tests
 

@@ -14,7 +14,8 @@
 - Serial dispatches in this worktree. Commit with explicit `git add <paths>`. New files follow `.claude/rules/`.
 - Shared UI first: a component the galaxy bench or the app already has is moved to `packages/shared` and used, never copied (R10).
 - Moves are their own commits, with no behaviour change.
-- The package imports itself and `packages/shared` freely; anything else only from the boundary test's list.
+- The package imports `packages/shared` by name, `@cosmomap/shared/src/…`, in TypeScript and in CSS `composes`, never by a relative path (owner's ruling; ADR 0017's amendment).
+- It imports itself and `@cosmomap/shared` freely; anything else only from the boundary test's list.
 - The package passes every convention test, and is a root in each one that lists roots, from its first commit and with no exemption (owner's ruling; list in Task 4).
 - Local only: no `:build` script, no deploy subpath.
 - Read `docs/superpowers/conventions/ui-ux.md` and load `create-component` before any component work.
@@ -78,6 +79,13 @@ tools/galaxy-renderer/src/engine/timing/{createFrameTimer,
 with the types they read (`ViewPose` and the like → `tools/@types/`). Leave a file where it is if it turns out to carry galaxy-specific constants, and say so in the reply.
 
 - [ ] Commit `refactor(tools): the bench's camera, loop and timers are tool helpers`.
+
+### Task 2b: `move-files` follows imports by name
+
+**Files:** `packages/move-files/src/{isRelativeSpecifier,resolveReference,spellReference,findTsReferences,findCssReferences}.ts` as needed, its tests, its README
+
+- [ ] Failing test first: moving a file inside `packages/shared/src` rewrites `@cosmomap/shared/src/<old>` in a TypeScript importer, a CSS `composes` and an `import()` type to `@cosmomap/shared/src/<new>`, still by name. Moving it out of the package rewrites the import to a relative path.
+- [ ] Commit `fix(move-files): imports of the shared package by name`.
 
 ### Task 3: The draft volume and the dev endpoint
 
@@ -152,7 +160,7 @@ type NebulaView = 'sun' | 'side' | 'back' | 'close' | { readonly pose: ViewPose 
 - A test whose roots are fixed to `src` gains a root; its rule does not change. If a rule cannot apply to a package, name the test in the reply rather than adding an exemption.
 - Name files by the rules in `.claude/rules/` from the start. The galaxy bench predates some of them: copy its structure, not its exceptions.
 
-- [ ] Boundary test on the pattern of `mcpmWorkbenchBoundary.test.ts`, with an exact list.
+- [ ] Boundary test on the pattern of `mcpmWorkbenchBoundary.test.ts`, with an exact list. It also fails on a relative path into `packages/shared`, on an `@cosmomap/shared/…` path that names no file, and when `node_modules/@cosmomap/shared` is not this checkout's `packages/shared` (the message says: run `npm ci`).
 - [ ] `npm run nebula-workbench:probe` opens the page headless and fails on any WebGPU error, as `galaxy-renderer:probe` does.
 - [ ] Commits: `feat(nebula-workbench): the package and its engine`, `feat(nebula-workbench): the look`.
 

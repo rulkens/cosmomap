@@ -1,7 +1,7 @@
 import type { Plain } from './@types/Plain';
 import type { TaskFnOf } from './@types/TaskFnOf';
 import type { TaskName } from './@types/TaskName';
-import { PINNED_TASKS } from './pinnedTasks';
+import { APP_PINNED_TASKS } from '../../compositions/appPinnedTasks';
 import { enqueueTask } from './taskPool';
 
 /**
@@ -18,5 +18,5 @@ export async function runTask<N extends TaskName>(
     const { runTaskInline } = await import('./runTaskInline');
     return (await runTaskInline(name, args as Plain[])) as never;
   }
-  return (await enqueueTask(name, args as Plain[], PINNED_TASKS.has(name))) as never;
+  return (await enqueueTask(name, args as Plain[], APP_PINNED_TASKS.has(name))) as never;
 }

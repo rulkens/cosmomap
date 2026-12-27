@@ -7,7 +7,7 @@
 - **Superseded by:** —
 - **Related:** [ADR 0011](0011-engine-composition-bundle-rows.md) ·
   [ADR 0012](0012-layers-declare-visibility.md) ·
-  [Layer composition design spec](../superpowers/specs/2026-09-09-layer-composition-design.md)
+  [Layer composition design spec](../superpowers/specs/completed/2026-09-09-layer-composition-design.md)
   (§4.6 seam table, §4.7 source rows) ·
   [grill transcript](../grill-sessions/cross-layer-content-2026-10-29.md) ·
   the registry ledger, `src/compositions/README.md` ·

@@ -1,7 +1,7 @@
 # Grill Session: the cosmicWebDensity Layer — 2026-09-22
 
 Source: layer-composition step 4 (the settings-only `src/layers/volume/` stub,
-[`2026-09-09-layer-composition-design.md`](../superpowers/specs/2026-09-09-layer-composition-design.md)
+[`2026-09-09-layer-composition-design.md`](../superpowers/specs/completed/2026-09-09-layer-composition-design.md)
 §10(e)), a read-only inventory of the scalar-volume surface in core, and the
 backlog items
 [`2026-09-13-volume-field-vram-release.md`](../backlog/2026-09-13-volume-field-vram-release.md)

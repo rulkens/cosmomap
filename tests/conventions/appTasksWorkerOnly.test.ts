@@ -1,5 +1,5 @@
 /**
- * Only the worker body and the dev-only inline runner import `taskRegistry` at runtime. Any other
+ * Only the worker body and the dev-only inline runner import `appTasks` at runtime. Any other
  * runtime import puts every task loader in the main graph, and Vite then emits a second,
  * never-fetched copy of each task chunk into every deploy. Type-only imports are erased and fine.
  */
@@ -15,12 +15,12 @@ const importsRegistryAtRuntime = (path: string): boolean =>
     .getImportDeclarations()
     .some(
       (d) =>
-        /\/taskRegistry$/.test(d.getModuleSpecifierValue()) &&
+        /\/appTasks$/.test(d.getModuleSpecifierValue()) &&
         !d.isTypeOnly() &&
         !d.getNamedImports().every((n) => n.isTypeOnly()),
     );
 
-it('no module but the worker body and the inline runner imports taskRegistry at runtime', () => {
+it('no module but the worker body and the inline runner imports appTasks at runtime', () => {
   const files = walkFiles('src', ['.ts', '.tsx']);
   expect(files.length).toBeGreaterThan(0);
   const offenders = files.filter(

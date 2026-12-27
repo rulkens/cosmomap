@@ -362,7 +362,7 @@ After the panel redesign, which removes the "Show structure" button and its stat
 
 ### Task 0b: The generator's spurs as a function
 **review: yes** (random draw order)
-**Files:** `src/layers/milkyWay/document/utils/invent/spurs/{inventSpurs,branchSpur,featherSpur,nodeOfArms,armClassOf,armWindingOf,spurStream,inventedSpur,inventedMissingSpurs}.ts`, `invent/arms/{appendCurve,curveFits,shadedNodes,inventArms}.ts`. A tool composes `rules.spurs` as `{ one: inventedSpur, missing: inventedMissingSpurs }`; the curator passes `missing: null`.
+**Files:** `src/layers/milkyWay/document/utils/invent/spurs/{inventSpurs,branchSpur,featherSpur,nodeOfArms}.ts`, `tools/galaxy-editor/spurs/{armClassOf,armWindingOf,spurStream,inventedSpur,inventedMissingSpurs}.ts`, `invent/arms/{appendCurve,curveFits,shadedNodes,inventArms}.ts`. A tool composes `rules.spurs` as `{ one: inventedSpur, missing: inventedMissingSpurs }`; the curator passes `missing: null`.
 **Test first:** `inventArms.test.ts`: `a seed still draws the same galaxy` (a digest taken before the move); `a second top-up adds nothing` (in `spurs/inventedMissingSpurs.test.ts`).
 
 ### Task 1: Types and curve commands

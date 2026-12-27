@@ -1,9 +1,9 @@
 /** Risk: generating spurs keeps adding, crosses what is drawn, or puts one off its arm. */
 import { describe, expect, it } from 'vitest';
-import type { GalaxyArmCurve } from '../../../../../../../src/@types/galaxy/GalaxyArmCurve';
-import { inventedMissingSpurs } from '../../../../../../../src/layers/milkyWay/document/utils/invent/spurs/inventedMissingSpurs';
-import { inventedSpur } from '../../../../../../../src/layers/milkyWay/document/utils/invent/spurs/inventedSpur';
-import { nearestOnCurve } from '../../../../../../../src/utils/galaxy/structure/curves/nearestOnCurve';
+import type { GalaxyArmCurve } from '../../../../src/@types/galaxy/GalaxyArmCurve';
+import { inventedMissingSpurs } from '../../../../tools/galaxy-editor/spurs/inventedMissingSpurs';
+import { inventedSpur } from '../../../../tools/galaxy-editor/spurs/inventedSpur';
+import { nearestOnCurve } from '../../../../src/utils/galaxy/structure/curves/nearestOnCurve';
 
 /** A two-armed spiral at a steady 15 degrees. */
 const arms: GalaxyArmCurve[] = [0, Math.PI].map((from, k) => ({

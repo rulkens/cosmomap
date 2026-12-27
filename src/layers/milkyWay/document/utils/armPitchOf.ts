@@ -1,6 +1,6 @@
 import type { GalaxyArmCurve } from '../../../../@types/galaxy/GalaxyArmCurve';
 import { radToDeg } from '../../../../utils/math/radToDeg';
-import { leastSquaresSlope } from './leastSquaresSlope';
+import { leastSquaresSlope } from '../../../../utils/math/leastSquaresSlope';
 
 /**
  * Pitch in degrees of a galaxy's arms, from the log spiral fitted to each; null without arms.

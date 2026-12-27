@@ -1,7 +1,7 @@
 import type { Galaxy } from '../../@types/galaxy/Galaxy';
 import { generatesMaps } from '../../field/mapModel/utils/generatesMaps';
 import { decodeGalaxyMap } from '../../../../utils/galaxy/decodeGalaxyMap';
-import { leastSquaresSlope } from './leastSquaresSlope';
+import { leastSquaresSlope } from '../../../../utils/math/leastSquaresSlope';
 
 /** Inside this share of the radius a disc's light is flat or still the centre's. */
 const FIT_FROM = 0.2;

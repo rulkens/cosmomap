@@ -3,8 +3,8 @@ import { CURVE_RADIUS_LIMITS } from '../../../../src/data/galaxy/curveLimits.con
 import type { Galaxy } from '../../../../src/layers/milkyWay/@types/galaxy/Galaxy';
 import { armStrengthOf } from '../../../../src/layers/milkyWay/document/utils/armStrengthOf';
 import { armWidthOf } from '../../../../src/layers/milkyWay/document/utils/armWidthOf';
-import { inventedMissingSpurs } from '../../../../src/layers/milkyWay/document/utils/invent/spurs/inventedMissingSpurs';
-import { inventedSpur } from '../../../../src/layers/milkyWay/document/utils/invent/spurs/inventedSpur';
+import { inventedMissingSpurs } from '../../../galaxy-editor/spurs/inventedMissingSpurs';
+import { inventedSpur } from '../../../galaxy-editor/spurs/inventedSpur';
 import { DRAWN_ARMS_USUAL_CONTRAST } from '../../../../src/layers/milkyWay/document/data/usualArmContrast.constants';
 
 /** An arm's width, outer radii, on a galaxy with none to copy it from. */

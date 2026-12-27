@@ -21,6 +21,7 @@ Pillars of Creation come first, then Orion from the Roman first-light image, lat
 | R7 | One texture holds colour and dust |
 | R8 | `rotation` is required in every sidecar, the three shipped ones included |
 | R9 | The prep refactors land first, as their own PR |
+| R10 | The workbench is its own package, modelled on the galaxy bench, on shared UI components wherever possible |
 
 Calls made in this spec, open to a veto:
 
@@ -73,7 +74,7 @@ function pickVolumePyramidFormat(
 | Token | GPU format | Block | Bytes per texel | Level 0 bricks | Empty block |
 |---|---|---|---|---|---|
 | `astc6` | `astc-6x6-unorm` | 6 | 16/36 | yes | void extent, RGBA all 0 |
-| `bc7` | `bc7-rgba-unorm` | 4 | 1 | yes | encoded by basisu from a zero slice, pinned by a test |
+| `bc7` | `bc7-rgba-unorm` | 4 | 1 | yes | mode 6, all zero (`0x40`, then zeros) |
 | `rgba8` | `rgba8unorm` | 1 | 4 | no | 4 zero bytes |
 
 The `r` list's empty ASTC block decodes to alpha 1. Used for RGBA it would fill empty space with
@@ -82,8 +83,8 @@ solid dust, so each kind has its own.
 Each row says whether it has level 0 bricks (`bricks: boolean`; true for all three `r` rows). The
 brick builder and the detail region read that field, so no other code knows which format lacks them.
 
-`VolumePyramidRequest` and the detail-region host's deps gain `channels`. `basisuEncodeLevel` takes
-the channel kind and writes grey or RGBA slices.
+`loadVolumePyramid` and the detail-region host's deps gain `channels`. The encoder's RGBA path is not
+prep: it lands with the Pillars bake, its first caller.
 
 ### P2: geometry, coding, rotation
 
@@ -102,8 +103,9 @@ type NebulaVolumeSidecar = VolumePyramidGeometry & {
 ```
 
 - `volumePyramidPlacement` and `volumePyramidLevels` take a `VolumePyramidGeometry`.
-- The per-tier gain leaves the loader for a helper the cosmic web calls. The dust slot stops
-  overriding it.
+- The loader takes the geometry from its caller instead of fetching the sidecar a second time.
+- The per-tier gain leaves the loader for a helper the cosmic web calls. The dust volume no longer
+  has a gain to override.
 - `fetchVolumePyramidSidecar` throws, naming the file, when `rotation` is missing. Without that, an old
   desktop data mirror or a cached manifest would feed `undefined` into the matrix and the volume would
   vanish without an error.
@@ -298,8 +300,25 @@ rows checks that no two places are close enough for their bands to overlap.
 
 ## Workbench
 
-`tools/nebula-workbench/`, a sibling of the other workbenches in shape, local only. It draws with the
-Layer's own renderer, so what you tune is what ships.
+`packages/nebula-workbench/`, its own workspace package like `packages/mcpm-workbench`, modelled on
+the galaxy bench (`tools/galaxy-renderer`): the same shell (viewport, head-up line, controls panel on
+the right, compare panel on the left), its own store, an engine handle behind it. Local only. It draws
+with the Layer's own renderer, so what you tune is what ships.
+
+**Shared UI first.** Per ADR 0017, a component two apps use lives in `packages/shared`. So the
+workbench PR opens with move-only commits, and the galaxy bench imports the moved files:
+
+| Moves to `packages/shared` | Now in |
+|---|---|
+| `CollapsibleSection` (with `CopyButton`), `SliderGroup`, `AutoRotateToggle` | `src/components/` |
+| `Hud`, `PassTimings`, `TonemapSelect` | `tools/galaxy-renderer/src/ui/` |
+
+`Button`, `ToolButton`, `Slider`, `ParamSlider` and `CompactInfoTip` are there already. The galaxy
+bench's `ControlsPanel`, `ComparePanel` and `Viewport` are tied to its store and engine: the panels'
+frame is split out if that is a clean cut, and the contents stay its own. No component is copied.
+
+A boundary test like `mcpmWorkbenchBoundary.test.ts` lists the few `src/` files the package may import:
+the nebula Layer's renderer, its data types and the volume loader.
 
 - **Look:** the three `look.json` values, live.
 - **Recipe:** depth points over the starless image, dragged in x and y, z typed or dragged. Measured
@@ -331,7 +350,6 @@ the colours are infrared. Text goes through the `copy` skill.
 
 Only what can break unnoticed:
 
-- Every format's empty block decodes to zero in all channels of its kind.
 - `volumePyramidPlacement` with a real rotation puts the Pillars' box centre at the seed's position, with +z at the
   Sun and +y within 2.6° of north, on the correct side.
 - `fetchVolumePyramidSidecar` refuses a sidecar without a rotation.
@@ -363,6 +381,6 @@ Only what can break unnoticed:
    deploy.
 2. **Pillars:** recipe, bake, builders' RGBA path, Layer, card. The owner's R2 sync of the volume comes before
    the deploy.
-3. **Workbench.**
+3. **Workbench:** the shared-component moves as their own commits first, then the package.
 
 The Pillars PR needs the workbench only for tuning; its first recipe is the approved prototype's.

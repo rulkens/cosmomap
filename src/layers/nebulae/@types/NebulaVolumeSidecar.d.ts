@@ -1,5 +1,5 @@
 import type { VolumeChannelCoding } from './VolumeChannelCoding';
-import type { VolumePyramidGeometry } from './VolumePyramidGeometry';
+import type { VolumePyramidGeometry } from '../../../@types/data/volume/VolumePyramidGeometry';
 
 /** A nebula pyramid's JSON file: rgb is glowing gas, alpha is dust. */
 export type NebulaVolumeSidecar = VolumePyramidGeometry & {

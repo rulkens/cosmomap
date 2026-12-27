@@ -114,6 +114,7 @@ describe('Settings page', () => {
     /^zoneOfAvoidance\.(intensity|radialFalloff|edgeSharpness|color|labelColor)$/,
     /^probeSpheres\./,
     /^interstellarDust\.(extinction|glow|density)\.\w+$/,
+    /^nebulae\.enabled$/,
     /^film\.(letterbox|letterboxAspect|grade\.\w+|glow\.\w+)$/,
   ];
 

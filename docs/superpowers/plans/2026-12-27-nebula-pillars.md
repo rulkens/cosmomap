@@ -182,8 +182,8 @@ type NebulaeSettings = { enabled: boolean }; // true at start
 - Visibility: one show entry, key `nebulae`, band `pillars: { from: 'pillars-of-creation', out: [150 pc, 250 pc] }`. Asset rows: near gate on that band, `edge: 'out'`, `lead` 1.2, `release` 2; `gates: 'nebulae'`; plus the jitter mask, as `interstellarDustAssetRows`.
 - The slot refuses a sidecar whose curves are not `cbrt`, naming the file.
 - Base level: `{ small: 3, medium: 2, large: 2 }`; region bricks `{ small: 5, medium: 5, large: 8 }`; channels `rgba`.
-- [ ] Test `no two nebulae's bands overlap`: over the source rows, the distance between places exceeds the sum of the outer band edges; with one row it also asserts that the band's `from` is the row's `place`.
-- [ ] Commit `feat(nebulae): the source row, its slot and its band`.
+- [x] Test `no two nebulae's bands overlap`: over the source rows, the distance between places exceeds the sum of the outer band edges; with one row it also asserts that the band's `from` is the row's `place`.
+- [x] Commit `feat(nebulae): the source row, its slot and its band`.
 
 ### Task 5: The march and the composite
 

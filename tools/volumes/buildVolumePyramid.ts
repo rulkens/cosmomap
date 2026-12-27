@@ -27,8 +27,8 @@ import { volumePyramidLevelPath } from '../../src/utils/volume/volumePyramidLeve
 import { volumePyramidLevels } from '../../src/utils/volume/volumePyramidLevels';
 import type { VolumeChannelSource } from '../@types/volumes/VolumeChannelSource';
 import type { VolumePyramidFieldRow } from '../@types/volumes/VolumePyramidFieldRow';
-import type { NebulaVolumeSidecar } from '../../src/@types/data/volume/NebulaVolumeSidecar';
-import type { VolumeChannelCoding } from '../../src/@types/data/volume/VolumeChannelCoding';
+import type { NebulaVolumeSidecar } from '../../src/layers/nebulae/@types/NebulaVolumeSidecar';
+import type { VolumeChannelCoding } from '../../src/layers/nebulae/@types/VolumeChannelCoding';
 import type { VolumePyramidGeometry } from '../../src/@types/data/volume/VolumePyramidGeometry';
 import type { VolumePyramidSidecar } from '../../src/@types/data/volume/VolumePyramidSidecar';
 import type { Vec3 } from '../../packages/shared/src/@types/math/Vec3';

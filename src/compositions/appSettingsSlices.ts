@@ -13,6 +13,7 @@ import { flowLayerSettings } from '../layers/flow/state/slices';
 import { galaxyCatalogLayerSettings } from '../layers/galaxyCatalog/state/slices';
 import { localBubbleLayerSettings } from '../layers/localBubble/state/slices';
 import { interstellarDustLayerSettings } from '../layers/interstellarDust/state/slices';
+import { nebulaeLayerSettings } from '../layers/nebulae/state/slices';
 import { stellarStreamsLayerSettings } from '../layers/stellarStreams/state/slices';
 import { milkyWayLayerSettings } from '../layers/milkyWay/state/slices';
 import { starCatalogLayerSettings } from '../layers/starCatalog/state/slices';
@@ -35,6 +36,7 @@ export const APP_SETTINGS_SLICE_REGISTRY = [
   ...galaxyCatalogLayerSettings,
   ...localBubbleLayerSettings,
   ...interstellarDustLayerSettings,
+  ...nebulaeLayerSettings,
   ...stellarStreamsLayerSettings,
   ...milkyWayLayerSettings,
   ...starCatalogLayerSettings,

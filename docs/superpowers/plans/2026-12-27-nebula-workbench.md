@@ -116,9 +116,9 @@ npm run bake-nebula -- <id> --draft    reads  data/raw/nebulae/cache/<id>/draft/
 
 **Files:**
 - Create: `packages/nebula-workbench/{package.json,index.html,vite.config.ts,tsconfig.json,wesl.toml,README.md,probeGpuErrors.ts}`, `src/main.tsx`, `src/state/{createStore,engineBridge,hooks}.ts`, `src/state/slices/{nebula,look,post,ui}Slice.ts`, `src/engine/createNebulaEngine.ts` with its parts, `src/ui/{App,Viewport,ControlsPanel,LookSection,ViewSection,PerfSection}/`, `src/ui/containers/*`, `@types/engine/NebulaEngineHandle.d.ts`, `tests/conventions/nebulaWorkbenchBoundary.test.ts`
-- Modify: `tools/utils/io/devPorts.ts` (`nebulaWorkbench: 6000`), `package.json` (`nebula-workbench`, `nebula-workbench:probe`), `tsconfig.json`, `tsconfig.tools.json`, `eslint.config.js`, `vitest.config.ts`, the `tests/conventions/*` that name `packages/mcpm-workbench`, `CLAUDE.md` (one command line)
+- Modify: `tools/utils/io/devPorts.ts` (`nebulaWorkbench: 5950`), `package.json` (`nebula-workbench`, `nebula-workbench:probe`), `tsconfig.json`, `tsconfig.tools.json`, `eslint.config.js`, `vitest.config.ts`, the `tests/conventions/*` that name `packages/mcpm-workbench`, `CLAUDE.md` (one command line)
 
-6000 is a port browsers refuse; if so take 5950. Check in Chrome before settling.
+5950, not 5900 (macOS Screen Sharing) or 6000 (browsers refuse it).
 
 **Contract:**
 

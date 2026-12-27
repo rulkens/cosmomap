@@ -1,5 +1,5 @@
-import { smoothstep } from '../../../../../utils/math/smoothstep';
-import type { GalaxyStructure } from '../../structure/@types/GalaxyStructure';
+import { smoothstep } from '../../../src/utils/math/smoothstep';
+import type { GalaxyStructure } from '../@types/GalaxyStructure';
 
 const FOUR_LN_2 = 4 * Math.LN2;
 /** Widest crest FWHM, disc units: a stellar arm's width would wash the dust lane out. */

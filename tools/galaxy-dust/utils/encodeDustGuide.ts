@@ -1,4 +1,4 @@
-import type { GalaxyDustGuide } from '../@types/GalaxyDustGuide';
+import type { GalaxyDustGuide } from '../../../src/layers/milkyWay/field/dustGen/@types/GalaxyDustGuide';
 
 /** Coverage below which a cell is stored as unmeasured; the same bar `splitDustGuide` reads at. */
 const KNOWN_COVERAGE = 0.6;

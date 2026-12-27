@@ -1,5 +1,5 @@
-import type { GalaxyBar } from '../../../@types/galaxy/GalaxyBar';
-import type { GalaxyBarGuide } from '../../../field/lightGuide/@types/GalaxyBarGuide';
+import type { GalaxyBar } from '../../../src/layers/milkyWay/@types/galaxy/GalaxyBar';
+import type { GalaxyBarGuide } from '../../../src/layers/milkyWay/field/lightGuide/@types/GalaxyBarGuide';
 
 /** A guide bar's blobs in the bar's own size, and how wide and tall it is per half-length. */
 export function barShapeOfGuide(

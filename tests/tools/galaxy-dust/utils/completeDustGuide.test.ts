@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { completeDustGuide } from '../../../../../../src/layers/milkyWay/field/dustGen/guide/completeDustGuide';
-import { buildDustLibrary } from '../../../../../../src/layers/milkyWay/field/dustGen/guide/buildDustLibrary';
-import { splitDustGuide } from '../../../../../../src/layers/milkyWay/field/dustGen/guide/splitDustGuide';
+import { completeDustGuide } from '../../../../tools/galaxy-dust/utils/completeDustGuide';
+import { buildDustLibrary } from '../../../../tools/galaxy-dust/utils/buildDustLibrary';
+import { splitDustGuide } from '../../../../tools/galaxy-dust/utils/splitDustGuide';
 
 const AZ = 48;
 const RINGS = 24;

@@ -1,4 +1,4 @@
-import type { GalaxyDustGuide } from '../@types/GalaxyDustGuide';
+import type { GalaxyDustGuide } from '../../../src/layers/milkyWay/field/dustGen/@types/GalaxyDustGuide';
 import type { GalaxyDustGuideFile } from '../@types/GalaxyDustGuideFile';
 
 export function decodeDustGuide(bytes: Uint8Array, file: GalaxyDustGuideFile): GalaxyDustGuide {

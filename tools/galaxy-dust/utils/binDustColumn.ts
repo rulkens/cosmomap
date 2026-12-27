@@ -1,4 +1,4 @@
-import type { GalaxyDustGuide } from '../@types/GalaxyDustGuide';
+import type { GalaxyDustGuide } from '../../../src/layers/milkyWay/field/dustGen/@types/GalaxyDustGuide';
 
 /**
  * A log-polar column map averaged into guide cells: the area-weighted mean of each cell's

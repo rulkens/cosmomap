@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dustGuideArmField } from '../../../../../../src/layers/milkyWay/field/dustGen/guide/dustGuideArmField';
+import { dustGuideArmField } from '../../../../tools/galaxy-dust/utils/dustGuideArmField';
 
 const node = { angle: 0, radius: 0.15, width: 0.02, gas: 1, clump: 1, contrast: 1 };
 const RINGS = 64;

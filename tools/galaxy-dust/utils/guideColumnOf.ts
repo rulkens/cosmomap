@@ -1,6 +1,6 @@
-import { decodeDustGuide } from '../../dustGen/guide/decodeDustGuide';
-import type { GalaxyDustMeasured } from '../../dustGen/@types/GalaxyDustMeasured';
-import type { GalaxyLightGrid } from '../@types/GalaxyLightGrid';
+import { decodeDustGuide } from './decodeDustGuide';
+import type { GalaxyDustMeasured } from '../@types/GalaxyDustMeasured';
+import type { GalaxyLightGrid } from '../../../src/layers/milkyWay/field/lightGuide/@types/GalaxyLightGrid';
 
 /** A measured dust column read at every cell of a light guide's grid. */
 export function guideColumnOf(dust: GalaxyDustMeasured, grid: GalaxyLightGrid): Float32Array {

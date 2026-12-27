@@ -1,8 +1,8 @@
-import { DEFAULT_ARM_WIDTH_SCALE } from '../../mixture/data/defaultArmWidthScale.constants';
-import { DEFAULT_ARM_CONTRAST } from '../../mixture/data/defaultArmContrast.constants';
-import { smoothstep } from '../../../../../utils/math/smoothstep';
-import type { GalaxyCurve } from '../../../../../@types/galaxy/GalaxyCurve';
-import type { GalaxyFieldTuning } from '../../mixture/@types/GalaxyFieldTuning';
+import { DEFAULT_ARM_WIDTH_SCALE } from '../data/defaultArmWidthScale.constants';
+import { DEFAULT_ARM_CONTRAST } from '../data/defaultArmContrast.constants';
+import { smoothstep } from '../../../src/utils/math/smoothstep';
+import type { GalaxyCurve } from '../../../src/@types/galaxy/GalaxyCurve';
+import type { GalaxyFieldTuning } from '../../../src/layers/milkyWay/field/mixture/@types/GalaxyFieldTuning';
 import type { GalaxyStructure } from '../@types/GalaxyStructure';
 import type { GalaxyStructureCurve } from '../@types/GalaxyStructureCurve';
 

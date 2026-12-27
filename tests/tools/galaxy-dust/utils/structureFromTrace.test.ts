@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_GALAXY_FIELD_TUNING as TUNING } from '../../../../../../src/layers/milkyWay/field/mixture/utils/galaxyFieldMixture';
-import { structureFromTrace } from '../../../../../../src/layers/milkyWay/field/structure/utils/structureFromTrace';
-import type { GalaxyCurve } from '../../../../../../src/@types/galaxy/GalaxyCurve';
+import { DEFAULT_GALAXY_FIELD_TUNING as TUNING } from '../../../../src/layers/milkyWay/field/mixture/utils/galaxyFieldMixture';
+import { structureFromTrace } from '../../../../tools/galaxy-dust/utils/structureFromTrace';
+import type { GalaxyCurve } from '../../../../src/@types/galaxy/GalaxyCurve';
 
 /** A straight radial run, so arc length equals radius travelled. */
 const run = (radii: readonly number[], parent: number | null): GalaxyCurve => ({

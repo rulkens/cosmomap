@@ -1,5 +1,5 @@
 import type { GalaxyBar } from '../../../src/layers/milkyWay/@types/galaxy/GalaxyBar';
-import { barShapeOfGuide } from '../../../src/layers/milkyWay/document/utils/invent/barShapeOfGuide';
+import { barShapeOfGuide } from './barShapeOfGuide';
 import { degToRad } from '../../../src/utils/math/degToRad';
 import type { GalaxyLightParts } from '../@types/GalaxyLightParts';
 import type { StatedBar } from '../@types/StatedBar';

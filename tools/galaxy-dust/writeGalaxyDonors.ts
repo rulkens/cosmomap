@@ -9,7 +9,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
-import { binDustColumn } from '../../src/layers/milkyWay/field/dustGen/guide/binDustColumn';
+import { binDustColumn } from './utils/binDustColumn';
 import type { GalaxyDonor } from '../../src/layers/milkyWay/field/guideDonor/@types/GalaxyDonor';
 import { DONOR_GUIDE } from '../../src/layers/milkyWay/field/guideDonor/data/donorGuide.constants';
 import { rawDataPath } from '../utils/io/rawDataRegistry';

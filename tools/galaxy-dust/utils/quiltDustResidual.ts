@@ -1,4 +1,4 @@
-import { mulberry32 } from '../../../../../../packages/shared/src/utils/random/mulberry32';
+import { mulberry32 } from '../../../packages/shared/src/utils/random/mulberry32';
 import type { GalaxyDustGuideParts } from '../@types/GalaxyDustGuideParts';
 import type { GalaxyDustPatchSource } from '../@types/GalaxyDustPatchSource';
 

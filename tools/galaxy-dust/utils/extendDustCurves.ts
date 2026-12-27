@@ -1,6 +1,6 @@
-import type { GalaxyStructure } from '../../structure/@types/GalaxyStructure';
-import type { GalaxyStructureCurve } from '../../structure/@types/GalaxyStructureCurve';
-import type { GalaxyDustGuide } from '../@types/GalaxyDustGuide';
+import type { GalaxyStructure } from '../@types/GalaxyStructure';
+import type { GalaxyStructureCurve } from '../@types/GalaxyStructureCurve';
+import type { GalaxyDustGuide } from '../../../src/layers/milkyWay/field/dustGen/@types/GalaxyDustGuide';
 
 const STEP_RADIANS = 0.1;
 const MAX_STEPS = 40;

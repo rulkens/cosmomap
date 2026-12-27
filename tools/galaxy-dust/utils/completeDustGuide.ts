@@ -3,7 +3,7 @@ import { DUST_LIBRARY_STEP } from '../data/dustLibraryStep.constants';
 import { DUST_LIBRARY_UNKNOWN } from '../data/dustLibraryUnknown.constants';
 import type { GalaxyDustPatchSource } from '../@types/GalaxyDustPatchSource';
 import type { GalaxyDustExemplar } from '../@types/GalaxyDustExemplar';
-import type { GalaxyDustGuide } from '../@types/GalaxyDustGuide';
+import type { GalaxyDustGuide } from '../../../src/layers/milkyWay/field/dustGen/@types/GalaxyDustGuide';
 import type { GalaxyDustLibrary } from '../@types/GalaxyDustLibrary';
 import { dustRingExcess } from './dustRingExcess';
 import { extendDustCurves } from './extendDustCurves';

@@ -1,4 +1,4 @@
-import type { GalaxyCurve } from '../../../../../@types/galaxy/GalaxyCurve';
+import type { GalaxyCurve } from '../../../src/@types/galaxy/GalaxyCurve';
 import type { GalaxyDustGuideFile } from './GalaxyDustGuideFile';
 
 /** One measured galaxy as tools/galaxy-dust writes it; plain JSON, so it travels in a tuning. */

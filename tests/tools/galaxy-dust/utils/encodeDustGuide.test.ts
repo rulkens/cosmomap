@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { decodeDustGuide } from '../../../../../../src/layers/milkyWay/field/dustGen/guide/decodeDustGuide';
-import { encodeDustGuide } from '../../../../../../src/layers/milkyWay/field/dustGen/guide/encodeDustGuide';
+import { decodeDustGuide } from '../../../../tools/galaxy-dust/utils/decodeDustGuide';
+import { encodeDustGuide } from '../../../../tools/galaxy-dust/utils/encodeDustGuide';
 
 describe('dust guide bytes', () => {
   it('keeps unmeasured cells apart from measured black ones', () => {

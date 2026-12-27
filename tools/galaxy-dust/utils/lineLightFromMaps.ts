@@ -1,7 +1,7 @@
 import type { GalaxyMap } from '../../../src/@types/galaxy/GalaxyMap';
 import type { GalaxyHiiRegion } from '../../../src/layers/milkyWay/@types/galaxy/GalaxyHiiRegion';
 import type { GalaxyLightGuide } from '../../../src/layers/milkyWay/field/lightGuide/@types/GalaxyLightGuide';
-import { guideColumnOf } from '../../../src/layers/milkyWay/field/lightGuide/utils/guideColumnOf';
+import { guideColumnOf } from './guideColumnOf';
 import { lightGridOf } from '../../../src/layers/milkyWay/field/lightGuide/utils/lightGridOf';
 import { lineLightOf } from '../../../src/layers/milkyWay/field/lightGuide/utils/lineLightOf';
 import { decodeGalaxyMap } from '../../../src/utils/galaxy/decodeGalaxyMap';

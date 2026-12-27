@@ -6,13 +6,13 @@
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { binDustColumn } from '../../../src/layers/milkyWay/field/dustGen/guide/binDustColumn';
-import { buildDustLibrary } from '../../../src/layers/milkyWay/field/dustGen/guide/buildDustLibrary';
-import { completeDustGuide } from '../../../src/layers/milkyWay/field/dustGen/guide/completeDustGuide';
-import { encodeDustGuide } from '../../../src/layers/milkyWay/field/dustGen/guide/encodeDustGuide';
-import { splitDustGuide } from '../../../src/layers/milkyWay/field/dustGen/guide/splitDustGuide';
+import { binDustColumn } from '../utils/binDustColumn';
+import { buildDustLibrary } from '../utils/buildDustLibrary';
+import { completeDustGuide } from '../utils/completeDustGuide';
+import { encodeDustGuide } from '../utils/encodeDustGuide';
+import { splitDustGuide } from '../utils/splitDustGuide';
 import { DEFAULT_GALAXY_FIELD_TUNING } from '../../../src/layers/milkyWay/field/mixture/utils/galaxyFieldMixture';
-import { structureFromTrace } from '../../../src/layers/milkyWay/field/structure/utils/structureFromTrace';
+import { structureFromTrace } from '../utils/structureFromTrace';
 import type { GalaxyCurve } from '../../../src/@types/galaxy/GalaxyCurve';
 import { dustColumnMapToScoreImage } from '../../galaxy-renderer/src/matcher/dustScore/dustColumnMapToScoreImage';
 import { parseArmNetWeights } from '../../galaxy-renderer/src/matcher/learnedTrace/net/parseArmNetWeights';

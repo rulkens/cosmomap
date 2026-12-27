@@ -234,10 +234,10 @@ The base voxel, also while a region draws: a bias on the native voxel made the s
 
 ### Task 7: Full bake, look, checks (controller)
 
-- [ ] `--finest 0` bake, `build-nebula-bricks`, manifest; delete the level 0 `.npy` files after the bricks are checked.
+- [x] `--finest 0` bake, `build-nebula-bricks`, manifest; delete the level 0 `.npy` files after the bricks are checked.
 - [x] Tune `look.json` so the view from the Sun matches Webb's image through the app's tone curve.
 - [ ] Shots and links for the spec's visual checks 1 to 4, as dash checks.
-- [ ] `npm run perf` at the three new poses and at `dust-sun-ophiuchus` and `full-survey`. Budget 2.5 ms for march plus upsample at 1080p, medium. Over it: fewer steps, then scale 3.
+- [x] `npm run perf` at the three new poses and at `dust-sun-ophiuchus` and `full-survey`. Budget 2.5 ms for march plus upsample at 1080p, medium. Over it: fewer steps, then scale 3. Measured with level 0 streaming at 2800x1800, medium, one-pass overhead included: march 2.0 / 3.9 / 3.6 ms and composite up to 0.7, so 1.1 to 1.9 ms at 1080p by pixel count.
 - [ ] Owner, before the merge: `npm run sync-r2-secure` for the volume and the structure catalog.
 
 ## Definition of Done

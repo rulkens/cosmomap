@@ -210,18 +210,18 @@ Rules:
 
 The grid is padded to the builders' crop rule (x and y in 96s, z in 8s). Native voxel: 2.56 mpc.
 
-### Sizes (computed; the first real bake replaces them)
+### Sizes (first real bake, 2026-12-27)
 
 | | ASTC | BC7 | RGBA8 |
 |---|---|---|---|
 | Level 2, whole (216×360×432) | 15 MB | 34 MB | 134 MB |
 | Level 3, whole | 1.9 MB | 4.2 MB | 17 MB |
+| Level 0, hosted, gzipped (15,393 of 19,440 bricks) | 468 MB | 851 MB | none |
 | Region texture, 5 bricks per axis | 6 MB | 14 MB | none |
 | Region texture, 8 bricks per axis | 25 MB | 57 MB | none |
 
 **Level 0 is not mostly empty.** In the prototype 12% of the bricks hold dust, but the glowing gas
-fills more: with the zeroing above, 56% of the bricks have content. That is about 0.5 GB of ASTC and
-1.2 GB of BC7 before gzip. RGBA8 would add 4.8 GB, so **RGBA8 gets no level 0**: its format row
+fills more: in the first bake 79% of the bricks have content. RGBA8 would add 4.8 GB, so **RGBA8 gets no level 0**: its format row
 says so (P1), and those devices draw the base only. What one visitor downloads is bounded
 by the region: 125 bricks of 49 kB (ASTC) or 111 kB (BC7) at 5 per axis, before gzip.
 

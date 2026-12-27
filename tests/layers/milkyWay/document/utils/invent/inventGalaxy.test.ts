@@ -176,31 +176,31 @@ describe('inventGalaxy, spheroids and floored values', () => {
 
   // A break in the outer profile reads as the disc's round outline: what is drawn past 0.7 of
   // the radius must fall at much the same rate up to the radius.
-  it('fades a lenticular’s disc with no break in its slope', () => {
-    for (let seed = 1; seed <= 12; seed++) {
-      const { maps, disc, radiusKpc } = inventGalaxy(
-        'S0',
-        seed,
-        drawShapeValues('S0', mulberry32(seed)),
-        library,
-      );
-      const [map] = mapLightOf({ ...maps, ...disc, light: disc.light, radiusKpc }).mips;
-      /** The ring's mean light, all channels of the light map's first layer. */
-      const at = (radius: number) => {
-        let sum = 0;
-        for (let k = 0; k < 90; k++) {
-          const angle = (k / 90) * 2 * Math.PI;
-          const texel = (of: number) =>
-            Math.floor(((radius * of) / (2 * LIGHT_MAP_REACH) + 0.5) * LIGHT_MAP_SIZE);
-          const word = map![texel(Math.sin(angle)) * LIGHT_MAP_SIZE + texel(Math.cos(angle))]!;
-          const channels = (word & 511) + ((word >>> 9) & 511) + ((word >>> 18) & 511);
-          sum += 2 ** ((word >>> 27) - 24) * channels;
-        }
-        return sum;
-      };
-      const slopes = [0.7, 0.8, 0.9].map((from) => Math.log(at(from) / at(from + 0.1)));
-      expect(Math.max(...slopes) / Math.min(...slopes), `seed ${seed}`).toBeLessThan(1.8);
-    }
+  // A test a seed: together their light maps outrun a slow machine's time limit.
+  const SEEDS = Array.from({ length: 12 }, (_, i) => i + 1);
+  it.each(SEEDS)('fades lenticular %i’s disc with no break in its slope', (seed) => {
+    const { maps, disc, radiusKpc } = inventGalaxy(
+      'S0',
+      seed,
+      drawShapeValues('S0', mulberry32(seed)),
+      library,
+    );
+    const [map] = mapLightOf({ ...maps, ...disc, light: disc.light, radiusKpc }).mips;
+    /** The ring's mean light, all channels of the light map's first layer. */
+    const at = (radius: number) => {
+      let sum = 0;
+      for (let k = 0; k < 90; k++) {
+        const angle = (k / 90) * 2 * Math.PI;
+        const texel = (of: number) =>
+          Math.floor(((radius * of) / (2 * LIGHT_MAP_REACH) + 0.5) * LIGHT_MAP_SIZE);
+        const word = map![texel(Math.sin(angle)) * LIGHT_MAP_SIZE + texel(Math.cos(angle))]!;
+        const channels = (word & 511) + ((word >>> 9) & 511) + ((word >>> 18) & 511);
+        sum += 2 ** ((word >>> 27) - 24) * channels;
+      }
+      return sum;
+    };
+    const slopes = [0.7, 0.8, 0.9].map((from) => Math.log(at(from) / at(from + 0.1)));
+    expect(Math.max(...slopes) / Math.min(...slopes)).toBeLessThan(1.8);
   });
 
   it('does not call a floored value drawn', () => {

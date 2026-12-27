@@ -1,6 +1,6 @@
 import type { JobFn } from '../../../../../@types/rendering/JobFn';
 import { writeUniformBuffer } from '../../../../../utils/gpu/writeUniformBuffer';
-import type { MapDrawDef } from '../../mapModel/@types/MapDrawDef';
+import type { MapDrawDef } from '../../mapModel/frame/@types/MapDrawDef';
 import { CENTRAL_GAUSSIAN_COUNT } from '../../lightGuide/data/centralGaussianCount.constants';
 import type { GalaxyLightMap } from '../../lightGuide/@types/GalaxyLightMap';
 import { CENTRAL_LIGHT_UNIFORMS } from '../uniforms/centralLightUniforms';

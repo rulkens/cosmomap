@@ -5,7 +5,8 @@
 import { describe, expect, it } from 'vitest';
 import { MILKY_WAY_GALAXY_PARAMS } from '../../../../../src/data/milkyWay/milkyWayGalaxyParams';
 import { DEFAULT_GALAXY_FIELD_TUNING } from '../../../../../src/layers/milkyWay/field/mixture/utils/galaxyFieldMixture';
-import { createFieldModelWorker } from '../../../../../src/layers/milkyWay/field/subsystems/createFieldModelWorker';
+import { createModelWorker } from '../../../../../src/layers/milkyWay/field/subsystems/createModelWorker';
+import { createGalaxyFieldModel } from '../../../../../src/layers/milkyWay/field/subsystems/createGalaxyFieldModel';
 import { describeGalaxy } from '../../../../../src/services/engine/galaxyGenerator/shared/describeGalaxy';
 import { normalizeGenerationSeed } from '../../../../../src/utils/galaxy/normalizeGenerationSeed';
 import type { GalaxyFieldModel } from '../../../../../src/layers/milkyWay/field/@types/GalaxyFieldModel';
@@ -48,7 +49,7 @@ const PINNED: Readonly<Record<string, readonly [field: string, hii: string]>> = 
 
 describe('the Field model', () => {
   it.each(Object.entries(GALAXIES))('%s packs what main packs', (name, params) => {
-    const reply = createFieldModelWorker()(
+    const reply = createModelWorker(createGalaxyFieldModel())(
       {
         geometry: describeGalaxy(params),
         fieldTuning: DEFAULT_GALAXY_FIELD_TUNING,
@@ -57,7 +58,6 @@ describe('the Field model', () => {
         sigmaDerivTexels: 1,
         sigmaIntegTexels: 3,
         orientationViewWanted: false,
-        model: 'field',
       },
       -1,
     );

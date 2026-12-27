@@ -13,7 +13,6 @@ const RUNTIME = fake<MilkyWayRuntime>({});
 const PLANNER = milkyWayPlanner(RUNTIME);
 const LIVE: FieldPlannerValue = {
   tuning: {} as never,
-  model: 'field',
   plan: { encodes: ['dustMap', 'field'], composites: ['field'], youngDiscFade: 1 },
 };
 

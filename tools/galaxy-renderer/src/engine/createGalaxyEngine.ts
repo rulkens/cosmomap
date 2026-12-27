@@ -19,20 +19,21 @@ import type { GalaxyReadout } from '../../@types/engine/GalaxyReadout';
 import { createGalaxyFieldHost } from '../../../../src/layers/milkyWay/field/host/utils/createGalaxyFieldHost';
 import { releaseMap } from '../../../../src/layers/milkyWay/field/mapModel/utils/releaseMap';
 import { releaseGalaxyFieldHost } from '../../../../src/layers/milkyWay/field/host/utils/releaseGalaxyFieldHost';
-import { FIELD_MODELS } from '../../../../src/layers/milkyWay/field/data/fieldModels.constants';
+import { fieldModelRowOf } from '../../../../src/layers/milkyWay/field/host/utils/fieldModelRowOf';
 import type { FieldModelSync } from '../../../../src/layers/milkyWay/field/host/@types/FieldModelSync';
 import { destroyField } from '../../../../src/layers/milkyWay/field/stages/utils/destroyField';
-import { fieldMixtureInputOf } from '../../../../src/layers/milkyWay/field/stages/utils/fieldMixtureInputOf';
 import { sameRequest } from '../../../../src/utils/loading/sameRequest';
 import { encodeMapPreview } from '../../../../src/layers/milkyWay/field/overlay/render/encode/encodeMapPreview';
 import type { MapPreviewSource } from '../../../../src/layers/milkyWay/field/overlay/@types/MapPreviewSource';
-import { dustLayerFor } from '../../../../src/layers/milkyWay/field/utils/dustLayerFor';
+import { mapDustLayerFor } from '../../../../src/layers/milkyWay/field/mapModel/utils/mapDustLayerFor';
 import type { IsmMapDef } from '../../../../src/layers/milkyWay/field/ismMap/@types/IsmMapDef';
 import type { Ready } from '../../../../src/@types/rendering/Ready';
 import type { StructureUnder } from '../../@types/structure/StructureUnder';
 import { drawFieldOverlay } from '../../../../src/layers/milkyWay/field/overlay/render/draw/drawFieldOverlay';
 import { readbackOrientation } from '../../../../src/layers/milkyWay/field/ismMap/render/jobs/readbackOrientation';
 import type { FieldHostTuning } from '../../../../src/layers/milkyWay/field/host/@types/FieldHostTuning';
+import type { GalaxyHostTuning } from '../../../../src/layers/milkyWay/field/host/@types/GalaxyHostTuning';
+import type { MapHostTuning } from '../../../../src/layers/milkyWay/field/host/@types/MapHostTuning';
 import { createGalaxyRenderTargets } from './gpu/createGalaxyRenderTargets';
 import type { TargetDivisors } from '../../@types/engine/TargetDivisors';
 import { createOrbitCameraInput } from './camera/createOrbitCameraInput';
@@ -47,7 +48,7 @@ import { encodeStarPass } from './sprites/encodeStarPass';
 import { encodeTransmittanceDust } from './sprites/encodeTransmittanceDust';
 import { createGalaxyModel } from './model/createGalaxyModel';
 import { createDerived } from '../../../../src/utils/cache/createDerived';
-import { fieldHostTuningOfDocument } from '../../../../src/layers/milkyWay/document/utils/fieldHostTuningOfDocument';
+import { mapHostTuningOfDocument } from '../../../../src/layers/milkyWay/document/utils/mapHostTuningOfDocument';
 import type { Galaxy } from '../../../../src/layers/milkyWay/@types/galaxy/Galaxy';
 import { DEFAULT_GALAXY_LOOK } from '../../../../src/layers/milkyWay/document/data/defaultGalaxyLook.constants';
 import type { GalaxyLook } from '../../../../src/layers/milkyWay/document/@types/look/GalaxyLook';
@@ -300,41 +301,44 @@ export async function createGalaxyEngine(
   let pending = false;
   let opened: Galaxy | null = null;
   let openedLook: GalaxyLook = DEFAULT_GALAXY_LOOK;
-  const openedTuning = createDerived<FieldHostTuning, Galaxy>({
+  const openedTuning = createDerived<MapHostTuning, Galaxy>({
     key: (galaxy) => [galaxy, openedLook],
-    compute: (galaxy) => fieldHostTuningOfDocument(galaxy, { ...openedLook, model: 'map' }),
+    compute: (galaxy) => mapHostTuningOfDocument(galaxy, openedLook),
   });
   /** Map draws the open galaxy itself; the loose settings only when none is open. */
   const drawsDocument = (): boolean => opened !== null && render.model === 'map';
   /** The drawn model's last sync; it stands while sprites draw. */
   let synced: FieldModelSync | null = null;
 
-  /** The field host's whole tuning for this frame; null until `setParams` gives the galaxy a geometry. */
-  function fieldHostTuning(views: ToolFrameView): FieldHostTuning | null {
-    if (drawsDocument()) {
+  /** The host's whole tuning for this frame; null until there is a galaxy for the chosen model. */
+  function hostTuningFor(views: ToolFrameView): GalaxyHostTuning | null {
+    const lanes = () => fieldHostRender(render, views, model.ismMapSeedingView);
+    // Map draws the open galaxy itself, or nothing.
+    if (render.model === 'map') {
+      if (!opened) return null;
+      const { colourStrength, dustWindow, dustShapeSize, dustWindowSize } = render;
       return {
-        ...openedTuning.get(opened!),
-        render: fieldHostRender(render, views, model.ismMapSeedingView),
+        ...openedTuning.get(opened),
+        render: { ...lanes(), colourStrength, dustWindow, dustShapeSize, dustWindowSize },
       };
     }
     const geometry = model.geometry;
     if (!geometry) return null;
     return {
+      model: 'field',
       geometry,
       seed: model.seed,
-      model: render.model,
       // Background galaxies' HII is a field component: no model draws it with their sprites.
       extras: NO_EXTRAS,
       field: model.fieldTuning,
-      render: fieldHostRender(render, views, model.ismMapSeedingView),
+      render: lanes(),
     };
   }
 
   const bench = createBenchHooks({
     device,
-    rig,
-    fieldState,
-    fieldModelSlot,
+    host: fieldHost,
+    drawsMap: () => render.model === 'map',
     geometry: () => model.geometry,
     dustMapTex: () => targets.dustMapTex,
   });
@@ -492,15 +496,14 @@ export async function createGalaxyEngine(
     ism: Ready<IsmMapDef>,
     canvasView: GPUTextureView,
   ): void {
-    const { committed, ledger } = fieldState;
+    const { committed, ledger } = fieldHost.map;
     const maps = rig.map.current;
     // Only Map has maps to show.
-    if (!maps || committed?.input.model !== 'map') return;
+    if (!maps || !committed) return;
     let source: MapPreviewSource | null = null;
     if (mapPreview === 'dust') {
-      const layer = committed && dustLayerFor(committed, maps.column);
-      source = layer ? { kind: 'dust', column: layer.column } : null;
-    } else if (committed?.model.lightMap && mapPreview !== 'galaxy') source = { kind: mapPreview };
+      source = { kind: 'dust', column: mapDustLayerFor(committed.model, maps.column).column };
+    } else if (committed.model.lightMap && mapPreview !== 'galaxy') source = { kind: mapPreview };
     const token = ledger.tokens.get(mapPreview === 'dust' ? 'bake:dustColumn' : 'upload:light');
     const overlay = ready(device, rig.overlay!);
     if (!source || !token || !overlay) return;
@@ -571,23 +574,20 @@ export async function createGalaxyEngine(
     // Sprites draws no field. No model request and no sync: a `null` tuning would free the
     // field's textures and make switching back slow.
     const sprites = render.model === 'sprites';
-    const hostTuning = sprites ? null : fieldHostTuning(frameView);
+    const hostTuning = sprites ? null : hostTuningFor(frameView);
+    const row = hostTuning && fieldModelRowOf(hostTuning);
     let modelBehind = false;
     if (hostTuning) {
       // Every knob edit reaches the worker as a new input; the slot keeps the old model drawing
       // until the new one lands.
-      const input = fieldMixtureInputOf(hostTuning);
+      const slot = row!.slot(fieldHost);
+      const input = row!.request(hostTuning);
       // One build in flight: a drag's newer inputs wait, and the latest goes out when it lands.
-      const busy = ['loading', 'committing'].includes(fieldModelSlot.state().kind);
-      if (!busy && !sameRequest(fieldModelSlot.lastRequest(), input)) {
-        void fieldModelSlot.load(input);
-      }
-      modelBehind = !sameRequest(fieldModelSlot.lastRequest(), input);
+      const busy = ['loading', 'committing'].includes(slot.state().kind);
+      if (!busy && !sameRequest(slot.lastRequest(), input)) void slot.load(input);
+      modelBehind = !sameRequest(slot.lastRequest(), input);
     }
-    const drawnModel = hostTuning && (hostTuning.model === 'map' ? 'map' : 'field');
-    const sync =
-      drawnModel &&
-      FIELD_MODELS[drawnModel].sync(fieldHost, hostTuning!, () => model.noteIsmMapLanded());
+    const sync = row && row.sync(fieldHost, hostTuning!, () => model.noteIsmMapLanded());
     if (!sprites && !hostTuning) releaseGalaxyFieldHost(fieldHost);
     // Sprites keeps the field for a quick way back; Map's textures go with Map.
     if (sprites) releaseMap(fieldHost);
@@ -610,13 +610,8 @@ export async function createGalaxyEngine(
       overlayReady !== null &&
       sync?.drawable === true;
     const plan =
-      fieldLive && drawnModel
-        ? FIELD_MODELS[drawnModel].plan(
-            fieldHost,
-            hostTuning,
-            FIELD_TARGET_IDS,
-            frameView.camera.eye,
-          )
+      fieldLive && row
+        ? row.plan(fieldHost, hostTuning, FIELD_TARGET_IDS, frameView.camera.eye)
         : null;
 
     const timingCtx = timing.beginFrame();
@@ -639,8 +634,8 @@ export async function createGalaxyEngine(
     });
     // Read per frame, not captured: a resize or a divisor drag replaces rows.
     const fieldTargets = targets.fieldTargets;
-    if (plan && hostTuning && drawnModel) {
-      FIELD_MODELS[drawnModel].encode(enc, fieldHost, {
+    if (plan && hostTuning && row) {
+      row.encode(enc, fieldHost, {
         tuning: hostTuning,
         plan,
         camera: frameView.camera,
@@ -681,9 +676,9 @@ export async function createGalaxyEngine(
       // its own weight — summation order carries no meaning. The tool-only
       // dust view shares the gate its pass ran under inside `encodeField`.
       drawUpsample(pass, aggregateUpsample, targets.aggregateTex.createView());
-      if (fieldLive && plan && drawnModel) {
+      if (fieldLive && plan && row) {
         // The tool has no dust map, so the field composites are the plain additive upsample.
-        pass = FIELD_MODELS[drawnModel].composite(
+        pass = row.composite(
           pass,
           (p, view) => drawUpsample(p, aggregateUpsample, view),
           fieldHost,
@@ -715,16 +710,9 @@ export async function createGalaxyEngine(
         strength: render.bloom,
         timestamps: timing.descriptorFor('bloom'),
         drawGlow:
-          fieldLive && plan && drawnModel && render.bloom > 0
+          fieldLive && plan && row && render.bloom > 0
             ? (pass) =>
-                FIELD_MODELS[drawnModel].glow(
-                  pass,
-                  fieldHost,
-                  plan,
-                  fieldTargets,
-                  render.bloomThreshold,
-                  sharpen,
-                )
+                row.glow(pass, fieldHost, plan, fieldTargets, render.bloomThreshold, sharpen)
             : undefined,
       }),
     );
@@ -812,6 +800,7 @@ export async function createGalaxyEngine(
       destroyRenderer(aggregateUpsampleRenderer);
       void fieldHost.patches.stop();
       fieldModelSlot.cancel();
+      fieldHost.map.modelSlot.cancel();
       releaseGalaxyFieldHost(fieldHost);
       destroyField(rig, fieldState);
       // The size-dependent targets outlive every other resource here — the

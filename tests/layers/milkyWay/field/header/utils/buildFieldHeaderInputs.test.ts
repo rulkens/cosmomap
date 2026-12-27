@@ -38,7 +38,6 @@ const frameAt = (fade: number) =>
     exposure: DEFAULT_RENDER_SETTINGS.analyticExposure,
     fade,
     dustReachR: 5,
-    dustLayered: false,
     youngDiscFade: 1,
     render,
   });

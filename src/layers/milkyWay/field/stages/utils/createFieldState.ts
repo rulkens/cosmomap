@@ -1,4 +1,3 @@
-import { createDustWindowState } from '../../dustWindow/utils/createDustWindowState';
 import { createAssetSlot } from '../../../../../../packages/shared/src/services/loading/AssetSlot';
 import type { GalaxyIsmMap } from '../../../../../@types/galaxy/GalaxyIsmMap';
 import type { FieldState } from '../@types/FieldState';
@@ -17,7 +16,6 @@ export function createFieldState(ism: IsmMapRenderer, requestRender: () => void)
   return {
     committed: null,
     ledger: { keys: new Map(), tokens: new Map() },
-    dustWindow: createDustWindowState(),
     active: false,
     bake: { running: false, failed: false, abort: null },
     ismMap: createAssetSlot<null, IsmMapFluidRequest>({

@@ -224,16 +224,8 @@ export function createGalaxyFieldModel(): (input: GalaxyFieldMixtureInput) => Ga
         : NO_EVENTS,
   });
 
-  // One array for good: the worker re-sends an output whose identity moved.
-  const noBrightness: GalaxyFieldModel['brightness'] = [];
-
   return (input) => ({
     centralField: centralField.get(input),
-    // Map's outputs: `createGalaxyMapModel` fills them.
-    lightMap: null,
-    brightness: noBrightness,
-    mapDust: null,
-    mapDustNumbers: null,
     dustHeaderLanes: dustHeaderLanes.get(input),
     dustBudget: dustBudget.get(input),
     digBudget: digBudget.get(input),

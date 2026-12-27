@@ -20,6 +20,7 @@ import { fieldDrawable } from '../../../src/layers/milkyWay/field/stages/utils/f
 import { planField } from '../../../src/layers/milkyWay/field/utils/planField';
 import { syncField } from '../../../src/layers/milkyWay/field/stages/utils/syncField';
 import type { FieldHostTuning } from '../../../src/layers/milkyWay/field/host/@types/FieldHostTuning';
+import type { MapHostTuning } from '../../../src/layers/milkyWay/field/host/@types/MapHostTuning';
 import { milkyWayInverseModelCached } from '../../../src/layers/milkyWay/cloud/render/milkyWayInverseModelCached';
 
 const PLAN: FieldFramePlan = {
@@ -28,23 +29,30 @@ const PLAN: FieldFramePlan = {
   youngDiscFade: 1,
 };
 
-const TUNING = { render: {} } as FieldHostTuning;
+const TUNING = { model: 'field', render: {} } as FieldHostTuning;
+const MAP_TUNING = { model: 'map', render: {} } as MapHostTuning;
 const INPUT = { seed: 1 };
 const SLOT = { current: () => COMMITTED };
 const COMMITTED = {
   input: INPUT,
-  model: { fieldPack: { counts: { emission: 0, dust: 0 } }, hiiPack: { packed: new Float32Array() } },
+  model: {
+    fieldPack: { counts: { emission: 0, dust: 0 } },
+    hiiPack: { packed: new Float32Array() },
+  },
   seq: 1,
 };
 
 vi.mock('../../../src/layers/milkyWay/field/stages/utils/syncField', () => ({
   syncField: vi.fn(() => ({ pending: false, rebuilt: {} })),
 }));
-vi.mock('../../../src/layers/milkyWay/field/mapModel/utils/mapDrawable', () => ({
+vi.mock('../../../src/layers/milkyWay/field/mapModel/frame/utils/mapDrawable', () => ({
   mapDrawable: () => true,
 }));
 vi.mock('../../../src/layers/milkyWay/field/mapModel/utils/syncMap', () => ({
   syncMap: () => ({ pending: false, rebuilt: {} }),
+}));
+vi.mock('../../../src/layers/milkyWay/field/mapModel/frame/utils/planMap', () => ({
+  planMap: () => PLAN,
 }));
 vi.mock('../../../src/layers/milkyWay/field/stages/utils/fieldDrawable', () => ({
   fieldDrawable: vi.fn(() => true),
@@ -59,8 +67,8 @@ function makeRuntime(cloudPending = false) {
     fieldHost: {
       rig: { map: { current: null } },
       patches: { resume: () => {} },
-      field: { active: false, committed: COMMITTED, dustWindow: { pending: false } },
-      map: { column: { lastRequest: () => null } },
+      field: { active: false, committed: COMMITTED },
+      map: { column: { lastRequest: () => null }, committed: null, dustWindow: { pending: false } },
       modelSlot: SLOT,
     },
     fieldTuningFor: () => TUNING,
@@ -126,7 +134,6 @@ describe('milkyWay frame planner', () => {
     expect(syncField).not.toHaveBeenCalled();
     expect(planner.plan(snapshotStub, viewsStub, stateStub(true, 1, 'v2'), 1).value).toEqual({
       tuning: TUNING,
-      model: 'field',
       plan: PLAN,
     });
     vi.mocked(fieldDrawable).mockReturnValueOnce(false);
@@ -145,8 +152,8 @@ describe('milkyWay frame planner', () => {
   });
 
   it('votes loading while the near-camera dust window is still baking', () => {
-    const runtime = makeRuntime();
-    runtime.fieldHost.field.dustWindow.pending = true;
+    const runtime = { ...makeRuntime(), fieldTuningFor: () => MAP_TUNING };
+    runtime.fieldHost.map.dustWindow.pending = true;
     const result = milkyWayPlanner(runtime).plan(
       snapshotStub,
       viewsStub,
@@ -170,11 +177,7 @@ describe('milkyWay frame planner', () => {
     const field = vi.spyOn(FIELD_MODELS.field, 'sync');
     const runtime = {
       ...makeRuntime(),
-      fieldTuningFor: () => ({
-        model: 'map',
-        render: {},
-        field: { dustGuide: {}, lightGuide: {} },
-      }),
+      fieldTuningFor: () => MAP_TUNING,
     } as unknown as MilkyWayRuntime;
     milkyWayPlanner(runtime).plan(snapshotStub, viewsStub, stateStub(true, 1, 'v2'), 1);
     expect(map).toHaveBeenCalledOnce();

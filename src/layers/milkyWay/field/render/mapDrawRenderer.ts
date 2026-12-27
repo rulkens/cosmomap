@@ -3,7 +3,7 @@ import { rendererDef } from '../../../../services/gpu/rendererDef';
 import { keyed } from '../../../../services/gpu/resources/keyed';
 import { textureSpec } from '../../../../services/gpu/resources/textureSpec';
 import { uniformBuffer } from '../../../../services/gpu/resources/uniformBuffer';
-import type { MapDrawRenderer } from '../mapModel/@types/MapDrawRenderer';
+import type { MapDrawRenderer } from '../mapModel/frame/@types/MapDrawRenderer';
 import { STAR_BLOCK_SIDE, STAR_BLOCK_SLOPES } from '../data/starBlock.constants';
 import { dustLayerPipeline } from './pipelines/dustLayerPipeline';
 import { dustSharpenPipeline } from './pipelines/dustSharpenPipeline';

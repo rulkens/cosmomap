@@ -4,6 +4,7 @@ import { DUST_PATCHES_DRAFT_COARSE } from '../../dustPatches/data/dustPatches.co
 import { generateDrawnMaps } from '../../dustPatches/render/jobs/generateDrawnMaps';
 import { createPatchGenerator } from '../../dustPatches/utils/createPatchGenerator';
 import { createFieldModelSlot } from '../../model/utils/createFieldModelSlot';
+import { createMapModelSlot } from '../../mapModel/utils/createMapModelSlot';
 import { ensureMapRig } from '../../mapModel/utils/ensureMapRig';
 import { createMapState } from '../../mapModel/utils/createMapState';
 import { createFieldRig } from '../../stages/utils/createFieldRig';
@@ -11,7 +12,7 @@ import { createFieldState } from '../../stages/utils/createFieldState';
 
 /**
  * A field host that holds and compiles nothing until a model's sync asks. `onLanded` is called
- * when a GPU build lands, `onModel` when the slot's model does.
+ * when a GPU build lands, `onModel` when a slot's model does.
  */
 export function createGalaxyFieldHost(
   device: GPUDevice,
@@ -27,14 +28,14 @@ export function createGalaxyFieldHost(
   const patches = createPatchGenerator(
     (request) => maps(request, DUST_PATCHES_DRAFT_COARSE),
     (request) => maps(request, 1),
-    () => modelSlot.forceReload(),
+    () => mapSlot.forceReload(),
   );
-  const modelSlot = createFieldModelSlot(onModel, patches.generate);
+  const mapSlot = createMapModelSlot(onModel, patches.generate);
   return {
     rig,
     field: createFieldState(rig.ism, onLanded),
-    map: createMapState(() => ensureMapRig(rig).net, onLanded),
-    modelSlot,
+    map: createMapState(mapSlot, () => ensureMapRig(rig).net, onLanded),
+    modelSlot: createFieldModelSlot(onModel),
     patches,
   };
 }

@@ -10,6 +10,7 @@ import {
   MILKY_WAY_FADE_GONE_PX,
   MILKY_WAY_CLOUD_TUNING_DEFAULTS,
 } from '../../../../src/services/engine/galaxyGenerator/v1/milkyWayCalibration';
+import { MAP_CALIBRATION } from '../../../../src/layers/milkyWay/field/mapModel/data/mapCalibration.constants';
 import { FIELD_CALIBRATION } from '../../../../src/layers/milkyWay/field/data/fieldCalibration';
 
 /**
@@ -56,15 +57,15 @@ export const DEFAULT_RENDER_SETTINGS: RenderSettings = {
   starGrainWarpAmp: FIELD_CALIBRATION.render.starGrainWarpAmp,
   cutFloor: FIELD_CALIBRATION.render.cutFloor,
   dustWindow: true,
-  dustShapeSize: FIELD_CALIBRATION.render.dustShapeSize,
-  dustWindowSize: FIELD_CALIBRATION.render.dustWindowSize,
+  dustShapeSize: MAP_CALIBRATION.dustShapeSize,
+  dustWindowSize: MAP_CALIBRATION.dustWindowSize,
   dustSharpen: true,
   youngDiscFadeGone: FIELD_CALIBRATION.render.youngDiscFadeGone,
   youngDiscFadeFull: FIELD_CALIBRATION.render.youngDiscFadeFull,
   orientationSigmaDerivTexels: FIELD_CALIBRATION.render.orientationSigmaDerivTexels,
   orientationSigmaIntegTexels: FIELD_CALIBRATION.render.orientationSigmaIntegTexels,
   analyticExposure: FIELD_CALIBRATION.exposure,
-  colourStrength: FIELD_CALIBRATION.render.colourStrength,
+  colourStrength: MAP_CALIBRATION.colourStrength,
   model: 'map',
   // 0 at boot: the JWST view crossfades in a debug presentation of the dust
   // map, which is not the default look.

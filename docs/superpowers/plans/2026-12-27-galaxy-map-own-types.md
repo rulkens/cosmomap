@@ -57,7 +57,7 @@ Map reads its radius and warp from `Galaxy`, never from a `GalaxyDescription`.
 
 ## Tasks
 
-- [ ] **1. Map's model has its own input, result, worker task and slot.** `review: yes`
+- [x] **1. Map's model has its own input, result, worker task and slot.** `review: yes`
       Files: `field/mapModel/**`, `field/subsystems/createFieldModelWorker.ts`,
       `field/model/utils/{createFieldModelSlot,reuseEqualInput}.ts`, `field/tasks/`,
       `src/compositions/{appTasks,appPinnedTasks}.ts`, `field/@types/GalaxyFieldModel.d.ts`,
@@ -66,26 +66,26 @@ Map reads its radius and warp from `Galaxy`, never from a `GalaxyDescription`.
       `field/fieldModelAssetRows.ts`. The changed-outputs-only reply is one generic function that both
       tasks call; Field's slot, input and model go back to main's text. `generate` (light from drawn arms) belongs to
       Map's slot. The new task keeps state, so it is pinned.
-- [ ] **2. The host tuning is a union.** Files: `field/host/@types/{FieldHostTuning,FieldPlannerValue}.d.ts`,
+- [x] **2. The host tuning is a union.** Files: `field/host/@types/{FieldHostTuning,FieldPlannerValue}.d.ts`,
       `field/host/utils/milkyWayFieldHostTuningFor.ts`, `document/utils/fieldHostTuningOfDocument.ts`,
       `field/data/fieldModels.constants.ts`, `milkyWay/{frame,create}.ts`, `tools/galaxy-renderer/src/engine/`.
       The shipped Milky Way's tuning is main's code. The dev preset and the film's colour strength reach
       Map's tuning only.
-- [ ] **3. Map's state and frame are its own.** `review: yes` Files: `field/stages/**`, `field/utils/encodeField.ts`,
+- [x] **3. Map's state and frame are its own.** `review: yes` Files: `field/stages/**`, `field/utils/encodeField.ts`,
       `field/render/**`, `field/host/render/encodeFieldComposites.ts`, `field/mapModel/**`. What Map drew last,
       its stage ledger and its dust window live in `MapState`; `syncField`, `encodeField` and
       `encodeFieldFrame` go back to main's text and Map's row calls its own sync, encode and composite,
       which use the same low-level draws. **Stop rule:** if this adds more than 150 lines net, or needs the
       frame's pass order written twice, don't: keep one frame encoder with one optional Map argument, and
       say so in the report.
-- [ ] **4. What is left in shared code is listed** in `field/README.md`, three lines at most: the shader's
+- [x] **4. What is left in shared code is listed** in `field/README.md`, three lines at most: the shader's
       `MAP_LANES` override, `colourStrength`, and whatever task 3 kept.
 
 ## Done when
 
-- [ ] `git diff` against main over the files both have: nothing about Map in the types named above.
-- [ ] No `input.model === 'map'` test on a committed model anywhere.
-- [ ] Map: m51, m74, m104 and an invented Sb equal the pictures before within the same-page noise (0 pixels so far). A difference from rounding (radius no longer goes through a slider value) is at most 1 level, and is reported.
-- [ ] Field in the app: the default Milky Way equals main's, from two poses.
-- [ ] Workbench: Map → Field → Sprites → Map keeps drawing; an arm edit redraws; an invented galaxy lands.
-- [ ] Tests, types and lint pass. Net line count over the four tasks is zero or below, not counting this plan.
+- [x] `git diff` against main over the files both have: nothing about Map in the types named above.
+- [x] No `input.model === 'map'` test on a committed model anywhere.
+- [x] Map: m51, m74, m104 and an invented Sb equal the pictures before within the same-page noise (0 pixels so far). A difference from rounding (radius no longer goes through a slider value) is at most 1 level, and is reported.
+- [x] Field in the app: the default Milky Way equals main's, from two poses. The only difference is the dither: 1 level at most (one pixel at 2).
+- [x] Workbench: Map → Field → Sprites → Map keeps drawing; an arm edit redraws; an invented galaxy lands.
+- [x] Tests, types and lint pass. Net line count: +71, over the zero aimed for; the types split cost more wiring than it removed.

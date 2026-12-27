@@ -3,7 +3,7 @@ import { destroyRenderer } from '../../../../../services/gpu/destroyRenderer';
 import { createTextureResource } from '../../../../../services/gpu/resources/createTextureResource';
 import { runTask } from '../../../../../services/taskPool/runTask';
 import type { JobFn } from '../../../../../@types/rendering/JobFn';
-import type { MapDrawDef } from '../../mapModel/@types/MapDrawDef';
+import type { MapDrawDef } from '../../mapModel/frame/@types/MapDrawDef';
 import type { YoungClumpMaps } from '../../@types/YoungClumpMaps';
 import { YOUNG_CLUMP_MIPS } from '../../data/youngClump.constants';
 import { YOUNG_CLUMP_COLUMN_TEXTURE } from '../textures/youngClumpColumnTexture';

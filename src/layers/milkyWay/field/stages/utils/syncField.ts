@@ -9,7 +9,6 @@ import { ensureIsmMapResources } from '../../ismMap/resident/utils/ensureIsmMapR
 import { ismMapGridRadiusOrDefault } from '../../ismMap/utils/ismMapGridRadiusOrDefault';
 import type { AssetSlot } from '../../../../../../packages/shared/src/@types/loading/AssetSlot';
 import type { FieldModelAsset } from '../../@types/FieldModelAsset';
-import { enterStageTable } from './enterStageTable';
 import { fieldStageContext } from './fieldStageContext';
 import { releaseField } from './releaseField';
 import { runFieldStages } from './runFieldStages';
@@ -39,9 +38,7 @@ export function syncField(
     if (state.active) releaseField(rig, state);
     return NOTHING;
   }
-  // A model the worker built for Map's row is not Field's to draw.
-  const current = modelSlot.current();
-  const committed = current?.input.model === 'map' ? null : current;
+  const committed = modelSlot.current();
   state.committed = committed;
   const { device } = rig.field;
   if (!state.active) {
@@ -68,7 +65,6 @@ export function syncField(
   if (volumes === null || ism === null || placement === null) return { pending: true, rebuilt: {} };
 
   const ctx = fieldStageContext(rig, state)!;
-  enterStageTable(state.ledger, GALAXY_FIELD_STAGES);
   const sync = runFieldStages(GALAXY_FIELD_STAGES, state.ledger, ctx, 'sync');
   const step = runFieldStages(GALAXY_FIELD_STAGES, state.ledger, ctx, 'step');
   const rebuilt: FieldRebuilt = { ...sync, ...step };

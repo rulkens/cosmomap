@@ -7,7 +7,7 @@ import { drawnMapsOf } from '../../../../../src/layers/milkyWay/field/dustPatche
 import { LIGHT_MAP_REACH } from '../../../../../src/layers/milkyWay/field/lightGuide/data/lightMap.constants';
 import { createGalaxyMapModel } from '../../../../../src/layers/milkyWay/field/mapModel/createGalaxyMapModel';
 import { MILKY_WAY_LUMINOSITY } from '../../../../../src/layers/milkyWay/field/mapModel/data/milkyWayLuminosity.constants';
-import { fieldMixtureInputOf } from '../../../../../src/layers/milkyWay/field/stages/utils/fieldMixtureInputOf';
+import type { MapHostTuning } from '../../../../../src/layers/milkyWay/field/host/@types/MapHostTuning';
 import { unitsOfKpc } from '../../../../../src/utils/galaxy/unitsOfKpc';
 import { invented } from '../drawnArms/inventedSpiral';
 
@@ -51,14 +51,15 @@ const oldShare = (mips: readonly Uint32Array[]) => {
 
 describe('createGalaxyMapModel with maps generated from the arms', () => {
   it("keeps the galaxy's disc light, colour, bulge and dust amount", () => {
-    const input = fieldMixtureInputOf(fieldHostTuningOfDocument(measured, DEFAULT_GALAXY_LOOK));
-    const stored = createGalaxyMapModel()({ ...input, galaxy: measured });
-    const redrawn = createGalaxyMapModel()({ ...input, galaxy: measured, generated });
+    const { look } = fieldHostTuningOfDocument(measured, DEFAULT_GALAXY_LOOK) as MapHostTuning;
+    const input = { galaxy: measured, look };
+    const stored = createGalaxyMapModel()({ ...input, generated: null });
+    const redrawn = createGalaxyMapModel()({ ...input, generated });
 
     expect(oldShare(redrawn.lightMap!.mips)).toBeCloseTo(1, 2);
     // the disc's colour, the bulge and the bar
     expect(redrawn.lightMap!.uniforms).toEqual(stored.lightMap!.uniforms);
     expect(redrawn.lightMap!.central).toEqual(stored.lightMap!.central);
-    expect(redrawn.mapDustNumbers!.meanAv).toBe(0.408);
+    expect(redrawn.dustNumbers.meanAv).toBe(0.408);
   }, 30_000);
 });

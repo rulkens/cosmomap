@@ -1,5 +1,5 @@
 import type { Resourced } from '../../../../../@types/rendering/Resourced';
-import type { MapDrawDef } from '../../mapModel/@types/MapDrawDef';
+import type { MapDrawDef } from '../../mapModel/frame/@types/MapDrawDef';
 import type { DrawFn } from '../../../../../@types/rendering/DrawFn';
 import { bindGroup } from '../../../../../../packages/shared/src/services/gpu/pipelines/bindGroup';
 import { drawFullscreen } from '../../../../../services/gpu/resources/drawFullscreen';

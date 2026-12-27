@@ -1,10 +1,8 @@
 import type { GalaxyBenchHooks } from '../../../@types/engine/GalaxyBenchHooks';
 import type { GalaxyDescription } from '../../../../../src/@types/galaxy/GalaxyDescription';
-import type { AssetSlot } from '../../../../../packages/shared/src/@types/loading/AssetSlot';
-import type { FieldModelAsset } from '../../../../../src/layers/milkyWay/field/@types/FieldModelAsset';
+import type { GalaxyFieldHost } from '../../../../../src/layers/milkyWay/field/host/@types/GalaxyFieldHost';
 import type { FieldRebuilt } from '../../../../../src/layers/milkyWay/field/stages/@types/FieldRebuilt';
 import type { FieldRig } from '../../../../../src/layers/milkyWay/field/stages/@types/FieldRig';
-import type { FieldState } from '../../../../../src/layers/milkyWay/field/stages/@types/FieldState';
 import { ready } from '../../../../../src/services/gpu/ready';
 import { ismTexture } from '../../../../../src/layers/milkyWay/field/ismMap/resident/utils/ismTexture';
 import { dispatchIsmMapOutput } from '../../../../../src/layers/milkyWay/field/ismMap/render/dispatch/dispatchIsmMapOutput';
@@ -29,17 +27,19 @@ const TEXELS = ISM_MAP_AZ * ISM_MAP_RINGS;
  */
 export function createBenchHooks(deps: {
   readonly device: GPUDevice;
-  readonly rig: FieldRig;
-  readonly fieldState: FieldState;
-  readonly fieldModelSlot: AssetSlot<FieldModelAsset | null, unknown>;
+  readonly host: GalaxyFieldHost;
+  /** Whether Map is the model drawn: it keeps its own ledger and committed model. */
+  readonly drawsMap: () => boolean;
   readonly geometry: () => GalaxyDescription | null;
   readonly dustMapTex: () => GPUTexture;
 }): {
   readonly hooks: GalaxyBenchHooks;
-  /** Once a frame, after `syncField` and before the frame's encoder. */
+  /** Once a frame, after the model's sync and before the frame's encoder. */
   afterSync(rebuilt: FieldRebuilt, pending: boolean): void;
 } {
-  const { device, rig, fieldState, fieldModelSlot } = deps;
+  const { device, host } = deps;
+  const { rig, field: fieldState, map: mapState, modelSlot } = host;
+  const drawn = () => (deps.drawsMap() ? mapState : fieldState);
   let substitute: Float32Array | null = null;
   let dirty = false;
   let applying = false;
@@ -51,7 +51,7 @@ export function createBenchHooks(deps: {
   function apply(map: Float32Array): boolean {
     const geometry = deps.geometry();
     const ism = ready(device, rig.ism);
-    if (!ism || !geometry || !fieldState.active || !fieldState.committed) return false;
+    if (!ism || !geometry || !fieldState.active || !drawn().committed) return false;
     const texture = ismTexture(ism, 'map');
     const texels = new Float16Array(TEXELS * 4);
     const finish = (): void => {
@@ -65,7 +65,7 @@ export function createBenchHooks(deps: {
       dispatchRingMeans(pass, ism);
       pass.end();
       device.queue.submit([enc.finish()]);
-      fieldState.ledger.tokens.set('ismMap', {});
+      drawn().ledger.tokens.set('ismMap', {});
       void fieldState.ismCopy.load(ismMapGridRadiusOrDefault(geometry));
     };
     if (map.length === TEXELS * 4) {
@@ -94,12 +94,13 @@ export function createBenchHooks(deps: {
         !applying &&
         !rebuilt.ismMapGrid &&
         !rebuilt.orientationGrid &&
-        !busy(fieldModelSlot.state().kind) &&
+        !busy(modelSlot.state().kind) &&
+        !busy(mapState.modelSlot.state().kind) &&
         !busy(fieldState.ismCopy.state().kind);
       quiet = still ? quiet + 1 : 0;
     },
     hooks: {
-      settled: () => quiet >= QUIET_FRAMES && !fieldState.dustWindow.pending,
+      settled: () => quiet >= QUIET_FRAMES && !mapState.dustWindow.pending,
       drain: () => device.queue.onSubmittedWorkDone(),
       substituteIsmMap(map) {
         if (map && map.length !== TEXELS && map.length !== TEXELS * 4) {
@@ -111,7 +112,7 @@ export function createBenchHooks(deps: {
         dirty = map !== null;
         quiet = 0;
         // Back to generated: forget the row's key, so the next sync runs it again.
-        if (map === null) fieldState.ledger.keys.delete('ismMap');
+        if (map === null) drawn().ledger.keys.delete('ismMap');
       },
       readIsmMap: () => readRgba16f(device, ismTexture(rig.ism, 'map')),
       readDustMap: () => readRgba16f(device, deps.dustMapTex()),

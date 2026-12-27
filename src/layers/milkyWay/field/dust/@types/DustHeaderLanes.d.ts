@@ -18,7 +18,7 @@ export type DustHeaderLanes = {
   readonly carve: FieldDustCarve;
   /**
    * The splat dust's reach in generator units (io.wesl's dustSlices doc) —
-   * 3x the widest disc component's radial sigma. Feeds `drawnDustReach`, the
+   * 3x the widest disc component's radial sigma. Feeds `dustSliceEdges`, the
    * galaxy half of `dustSliceEdges`.
    */
   readonly reachR: number;

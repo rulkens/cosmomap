@@ -2,9 +2,11 @@ import { createAssetSlot } from '../../../../../../packages/shared/src/services/
 import { runTask } from '../../../../../services/taskPool/runTask';
 import { buildDustColumn } from '../../dustNet/render/jobs/buildDustColumn';
 import type { DustNetRenderer } from '../../dustNet/@types/DustNetRenderer';
+import { createDustWindowState } from '../../dustWindow/utils/createDustWindowState';
 import type { MapState } from '../@types/MapState';
 
 export function createMapState(
+  modelSlot: MapState['modelSlot'],
   dustNet: () => DustNetRenderer,
   requestRender: () => void,
 ): MapState {
@@ -19,5 +21,12 @@ export function createMapState(
     commit: async () => requestRender(),
     retry: () => 'give-up',
   });
-  return { column, assets: new WeakMap() };
+  return {
+    modelSlot,
+    column,
+    assets: new WeakMap(),
+    committed: null,
+    ledger: { keys: new Map(), tokens: new Map() },
+    dustWindow: createDustWindowState(),
+  };
 }

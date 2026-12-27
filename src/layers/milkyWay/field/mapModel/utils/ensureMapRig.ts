@@ -6,7 +6,7 @@ import { writeStarBlock } from '../../render/jobs/writeStarBlock';
 import { writeYoungClump } from '../../render/jobs/writeYoungClump';
 import { createMapDrawRenderer } from '../../render/mapDrawRenderer';
 import type { FieldRig } from '../../stages/@types/FieldRig';
-import type { MapRig } from '../@types/MapRig';
+import type { MapRig } from '../frame/@types/MapRig';
 
 /** The Map rig, made on the first ask, with the textures that depend on no galaxy on their way. */
 export function ensureMapRig(rig: FieldRig): MapRig {

@@ -9,9 +9,10 @@ import type { MilkyWayRuntime } from './@types/MilkyWayRuntime';
  * hand, in reverse construction order.
  */
 export function destroy(runtime: MilkyWayRuntime): void {
-  const { rig, field, modelSlot, patches } = runtime.fieldHost;
+  const { rig, field, map, modelSlot, patches } = runtime.fieldHost;
   void patches.stop();
   modelSlot.cancel();
+  map.modelSlot.cancel();
   releaseGalaxyFieldHost(runtime.fieldHost);
   destroyField(rig, field);
   destroyRenderer(runtime.extinctedUpsampleRenderer);

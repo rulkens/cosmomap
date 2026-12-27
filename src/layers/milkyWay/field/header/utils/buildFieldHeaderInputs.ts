@@ -31,7 +31,8 @@ type FieldHeaderModelLanes = {
 type FieldHeaderInputsDeps = {
   readonly camera: FieldView;
   readonly frame: FieldHeaderFrameLanes;
-  readonly render: FieldHostTuning['render'];
+  /** `colourStrength` is Map's lane; absent packs the identity. */
+  readonly render: FieldHostTuning['render'] & { readonly colourStrength?: number };
   readonly model: FieldHeaderModelLanes;
   /** Each target's own resolution, off its `sizePx` at `encode` time (this module never touches a texture). */
   readonly targetSizes: Readonly<Record<FieldTargetId, Vec2>>;

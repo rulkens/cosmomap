@@ -9,14 +9,12 @@ describe('syncMap', () => {
   it('drops the fluid run Field had asked for', () => {
     const release = vi.fn();
     const state = {
-      dustColumn: { lastRequest: () => null },
       ismMap: { lastRequest: () => ({}), release },
-      committed: null,
       active: false,
     };
-    const modelSlot = { current: () => null, state: () => ({ kind: 'idle' }) };
+    const map = { modelSlot: { current: () => null, state: () => ({ kind: 'idle' }) } };
     const none = {} as never;
-    syncMap(none, state as never, none, none, modelSlot as never, () => {});
+    syncMap(none, state as never, map as never, none, () => {});
     expect(release).toHaveBeenCalled();
   });
 });

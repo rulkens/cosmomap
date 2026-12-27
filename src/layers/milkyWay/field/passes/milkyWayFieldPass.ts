@@ -3,7 +3,7 @@ import type { FrameContentPlanner } from '../../../../@types/engine/frame/FrameC
 import type { MilkyWayRuntime } from '../../@types/MilkyWayRuntime';
 import type { FieldPlannerValue } from '../host/@types/FieldPlannerValue';
 import { passDef } from '../../../../services/engine/frame/passDef';
-import { FIELD_MODELS } from '../data/fieldModels.constants';
+import { fieldModelRowOf } from '../host/utils/fieldModelRowOf';
 import { extinctionInputOf } from '../../../../utils/rendering/extinctionInputOf';
 import { drawUpsample } from '../../../../services/gpu/renderers/upsample/render/draw/drawUpsample';
 import { drawExtinctedUpsample } from '../../../../services/gpu/renderers/upsample/render/draw/drawExtinctedUpsample';
@@ -38,12 +38,12 @@ export function milkyWayFieldPass(
     }),
     draw({ pass, ctx, state, renderers: { extinctedUpsample, upsample }, sampled }) {
       // Non-null: `enabled` declines a null value.
-      const { model, plan } = ctx.snapshot.plans.get(planner, ctx)!;
+      const { tuning, plan } = ctx.snapshot.plans.get(planner, ctx)!;
       const extinction = extinctionInputOf(
         sampled[EXTINCTION_TARGET_ID],
         state.settings.extinction,
       );
-      FIELD_MODELS[model].composite(
+      fieldModelRowOf(tuning).composite(
         pass,
         (p, view) => {
           if (extinction === null) drawUpsample(p, upsample, view);

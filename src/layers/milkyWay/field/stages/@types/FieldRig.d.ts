@@ -1,4 +1,4 @@
-import type { MapRig } from '../../mapModel/@types/MapRig';
+import type { MapRig } from '../../mapModel/frame/@types/MapRig';
 import type { FieldOverlayRenderer } from '../../overlay/@types/FieldOverlayRenderer';
 import type { IsmMapRenderer } from '../../ismMap/@types/IsmMapRenderer';
 import type { PlacementRenderer } from '../../placement/@types/PlacementRenderer';

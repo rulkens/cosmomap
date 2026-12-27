@@ -25,6 +25,7 @@ export const APP_TASK_REGISTRY = {
   },
   drawnMaps: { load: () => import('../layers/milkyWay/field/dustPatches/tasks/drawnMaps.task') },
   fieldModel: { load: () => import('../layers/milkyWay/field/tasks/fieldModel.task') },
+  mapModel: { load: () => import('../layers/milkyWay/field/tasks/mapModel.task') },
   starBlock: { load: () => import('../layers/milkyWay/field/tasks/starBlock.task') },
   youngClump: { load: () => import('../layers/milkyWay/field/tasks/youngClump.task') },
   inventGalaxy: { load: () => import('../layers/milkyWay/document/tasks/inventGalaxy.task') },

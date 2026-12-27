@@ -4,7 +4,7 @@ import type { GalaxyDocument } from '../../../../../../src/layers/milkyWay/docum
 import { DEFAULT_GALAXY_LOOK } from '../../../../../../src/layers/milkyWay/document/data/defaultGalaxyLook.constants';
 import { loadMilkyWayDocument } from '../../../../../../src/layers/milkyWay/field/host/utils/loadMilkyWayDocument';
 import { milkyWayFieldHostTuningFor } from '../../../../../../src/layers/milkyWay/field/host/utils/milkyWayFieldHostTuningFor';
-import { fieldMixtureInputOf } from '../../../../../../src/layers/milkyWay/field/stages/utils/fieldMixtureInputOf';
+import type { MapHostTuning } from '../../../../../../src/layers/milkyWay/field/host/@types/MapHostTuning';
 import { barredGalaxy } from '../../../document/barredGalaxy';
 
 const document: GalaxyDocument = { version: 6, galaxy: barredGalaxy, look: DEFAULT_GALAXY_LOOK };
@@ -18,26 +18,27 @@ describe('milkyWayFieldHostTuningFor', () => {
   // The host re-tunes on identity, so a fresh object each frame is a silent cost.
   it('holds one value until the strength moves, and carries the strength to Map', () => {
     const tuningFor = milkyWayFieldHostTuningFor(document);
+    const strengthOf = (dust: boolean) =>
+      (tuningFor(dust, 2) as MapHostTuning).render.colourStrength;
     expect(tuningFor(true, 1)).toBe(tuningFor(true, 1));
     const cinematic = tuningFor(true, 2);
-    expect(cinematic.render.colourStrength).toBe(2);
+    expect(strengthOf(true)).toBe(2);
     expect(tuningFor(true, 2)).toBe(cinematic);
-    expect(tuningFor(false, 2).render.colourStrength).toBe(2);
+    expect(strengthOf(false)).toBe(2);
   });
 
   it('the frozen Field model takes no strength', () => {
     const tuningFor = milkyWayFieldHostTuningFor();
-    expect(tuningFor(true, 2).render.colourStrength).toBe(1);
+    expect(tuningFor(true, 2).render).not.toHaveProperty('colourStrength');
     expect(tuningFor(true, 2)).toBe(tuningFor(true, 1));
   });
 
   it('draws a Map document as Map, never as Field, with and without dust', () => {
     const tuningFor = milkyWayFieldHostTuningFor(document);
-    for (const dust of [true, false]) {
-      expect(fieldMixtureInputOf(tuningFor(dust)).model).toBe('map');
-    }
-    expect(tuningFor(true).galaxy!.dust.meanAv).toBe(barredGalaxy.dust.meanAv);
-    expect(tuningFor(false).galaxy!.dust.meanAv).toBe(0);
+    const map = (dust: boolean) => tuningFor(dust) as MapHostTuning;
+    for (const dust of [true, false]) expect(map(dust).model).toBe('map');
+    expect(map(true).galaxy.dust.meanAv).toBe(barredGalaxy.dust.meanAv);
+    expect(map(false).galaxy.dust.meanAv).toBe(0);
   });
 
   it('keeps the shipped galaxy when the file is no document', async () => {

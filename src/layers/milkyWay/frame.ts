@@ -5,7 +5,7 @@ import { reconcileMilkyWayCloud } from './cloud/utils/reconcileMilkyWayCloud';
 import { milkyWayCamPosModel } from './cloud/render/milkyWayCamPosModel';
 import { selectMilkyWayParts } from './state/milkyWay/selectors';
 import { APP_FIELD_TARGET_IDS } from './field/data/appFieldTargetIds';
-import { FIELD_MODELS } from './field/data/fieldModels.constants';
+import { fieldModelRowOf } from './field/host/utils/fieldModelRowOf';
 import { releaseGalaxyFieldHost } from './field/host/utils/releaseGalaxyFieldHost';
 import { filmColourStrength } from '../../utils/film/filmColourStrength';
 
@@ -45,23 +45,17 @@ export function milkyWayPlanner(
       const host = runtime.fieldHost;
       // Off releases; on, the one row that draws this tuning runs and no other.
       if (tuning === null) releaseGalaxyFieldHost(host);
-      // A Sprites document draws as Field here.
-      const model = tuning && (tuning.model === 'map' ? 'map' : 'field');
-      const sync = tuning && FIELD_MODELS[model!].sync(host, tuning, runtime.requestRender);
+      const row = tuning && fieldModelRowOf(tuning);
+      const sync = tuning && row!.sync(host, tuning, runtime.requestRender);
       // Set by last frame's compute, which runs only while the disk is enabled and drawn.
-      const windowBaking =
-        settings.enabled &&
-        tuning !== null &&
-        tuning.render.dustWindow !== false &&
-        sync!.windowPending;
+      const windowBaking = settings.enabled && (sync?.windowPending ?? false);
       return {
         value:
           tuning === null || !sync!.drawable
             ? null
             : {
                 tuning,
-                model: model!,
-                plan: FIELD_MODELS[model!].plan(
+                plan: row!.plan(
                   host,
                   tuning,
                   APP_FIELD_TARGET_IDS,

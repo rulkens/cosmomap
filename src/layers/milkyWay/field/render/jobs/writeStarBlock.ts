@@ -1,7 +1,7 @@
 import { destroyedRenderers } from '../../../../../services/gpu/destroyedRenderers';
 import { runTask } from '../../../../../services/taskPool/runTask';
 import type { JobFn } from '../../../../../@types/rendering/JobFn';
-import type { MapDrawDef } from '../../mapModel/@types/MapDrawDef';
+import type { MapDrawDef } from '../../mapModel/frame/@types/MapDrawDef';
 import { STAR_BLOCK_SIDE, STAR_BLOCK_SLOPES } from '../../data/starBlock.constants';
 
 // Built once, whichever renderer asks first.

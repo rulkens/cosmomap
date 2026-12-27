@@ -18,7 +18,7 @@ const PLANE_FULL = 0.25;
 
 /**
  * @param eyeDistance  Distance from the eye to the dust's own origin (D).
- * @param reachR       The drawn dust's reach (R) — `drawnDustReach`.
+ * @param reachR       The drawn dust's reach (R): its widest splat, or the layer's grid edge.
  * @param eyeHeight    The eye over the disc plane; 0 where the dust is splats.
  */
 export function dustSliceEdges(

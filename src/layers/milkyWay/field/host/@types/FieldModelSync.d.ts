@@ -1,6 +1,6 @@
 import type { FieldSyncResult } from '../../stages/@types/FieldSyncResult';
 
-/** One frame's sync of a model: what `syncField` settled, and what the host shows of it. */
+/** One frame's sync of a model: what its sync settled, and what the host shows of it. */
 export type FieldModelSync = FieldSyncResult & {
   /** Has all it samples, so it may plan and encode. */
   readonly drawable: boolean;

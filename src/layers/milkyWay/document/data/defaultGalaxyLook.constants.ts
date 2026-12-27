@@ -1,6 +1,7 @@
 import { MILKY_WAY_GALAXY_PARAMS } from '../../../../data/milkyWay/milkyWayGalaxyParams';
 import { MILKY_WAY_CLOUD_TUNING_DEFAULTS } from '../../../../services/engine/galaxyGenerator/v1/milkyWayCalibration';
 import { FIELD_CALIBRATION } from '../../field/data/fieldCalibration';
+import { MAP_CALIBRATION } from '../../field/mapModel/data/mapCalibration.constants';
 import { LIGHT_MAP_SIZE } from '../../field/lightGuide/data/lightMap.constants';
 import { DEFAULT_GALAXY_FIELD_TUNING } from '../../field/mixture/utils/galaxyFieldMixture';
 import type { GalaxyLook } from '../@types/look/GalaxyLook';
@@ -30,8 +31,8 @@ export const DEFAULT_GALAXY_LOOK: GalaxyLook = {
       dust: divisors.dustMap,
       glow: divisors.shells,
       nearClouds: true,
-      cloudShapeSize: render.dustShapeSize,
-      nearWindowSize: render.dustWindowSize,
+      cloudShapeSize: MAP_CALIBRATION.dustShapeSize,
+      nearWindowSize: MAP_CALIBRATION.dustWindowSize,
       lightMapSize: LIGHT_MAP_SIZE,
     },
     stars: { size: 2.2, brightness: 1 },

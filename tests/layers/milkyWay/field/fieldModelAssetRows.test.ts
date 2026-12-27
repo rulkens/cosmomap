@@ -11,6 +11,9 @@ import { PriorityQueue } from '../../../../src/utils/concurrency/priorityQueue';
 import type { EngineState } from '../../../../src/@types/engine/state/EngineState';
 import { fieldModelAssetRows } from '../../../../src/layers/milkyWay/field/fieldModelAssetRows';
 import { createFieldModelSlot } from '../../../../src/layers/milkyWay/field/model/utils/createFieldModelSlot';
+import type { FieldHostTuning } from '../../../../src/layers/milkyWay/field/host/@types/FieldHostTuning';
+import { DEFAULT_GALAXY_LOOK } from '../../../../src/layers/milkyWay/document/data/defaultGalaxyLook.constants';
+import { barredGalaxy } from '../document/barredGalaxy';
 import { milkyWayFieldHostTuningFor } from '../../../../src/layers/milkyWay/field/host/utils/milkyWayFieldHostTuningFor';
 import { fieldMixtureInputOf } from '../../../../src/layers/milkyWay/field/stages/utils/fieldMixtureInputOf';
 import { milkyWayVisibility } from '../../../../src/layers/milkyWay/visibility';
@@ -28,11 +31,9 @@ vi.mock('../../../../src/services/engine/wiring/buildDemandCtx', () => ({
 }));
 
 const fieldTuningFor = milkyWayFieldHostTuningFor();
-const slot = createFieldModelSlot(
-  () => {},
-  async () => null,
-);
-const fieldInputFor = (dust: boolean) => fieldMixtureInputOf(fieldTuningFor(dust));
+const slot = createFieldModelSlot(() => {});
+const fieldInputFor = (dust: boolean) =>
+  fieldMixtureInputOf(fieldTuningFor(dust) as FieldHostTuning);
 const [ROW] = fieldModelAssetRows({
   fieldHost: { modelSlot: slot },
   fieldTuningFor,
@@ -58,6 +59,19 @@ function verdict(cameraPosMpc: Vec3) {
 }
 
 describe('fieldModelAssetRows', () => {
+  it("gates a Map document on Map's own slot", () => {
+    const mapSlot = createFieldModelSlot(() => {});
+    const [row] = fieldModelAssetRows({
+      fieldHost: { modelSlot: slot, map: { modelSlot: mapSlot } },
+      fieldTuningFor: milkyWayFieldHostTuningFor({
+        version: 6,
+        galaxy: barredGalaxy,
+        look: DEFAULT_GALAXY_LOOK,
+      }),
+    } as unknown as MilkyWayRuntime);
+    expect(row!.slot).toBe(mapSlot);
+  });
+
   it('the field model slot loads when milkyWayDisk becomes visible and not before', () => {
     expect(verdict([0, 0, 0]).demand).toBe(false);
     expect(verdict([0.01, 0, 0]).demand).toBe(true);
@@ -66,10 +80,7 @@ describe('fieldModelAssetRows', () => {
   it('with the v1 renderer selected the field model never loads and the v1 disk fades in without waiting', async () => {
     const v1 = ROW!.req({ tier: 'medium', settings: settingsWith(true, 'v1') });
     expect(v1).toBe('v1');
-    const fresh = createFieldModelSlot(
-      () => {},
-      async () => null,
-    );
+    const fresh = createFieldModelSlot(() => {});
     await fresh.load(v1 as 'v1');
     // Ready at once with nothing built: the gate on `milkyWayDisk` is open for v1's cloud.
     expect(fresh.state().kind).toBe('ready');
@@ -100,10 +111,7 @@ describe('fieldModelAssetRows', () => {
   });
 
   it('switching v2 to v1 and back builds the model again', async () => {
-    const fresh = createFieldModelSlot(
-      () => {},
-      async () => null,
-    );
+    const fresh = createFieldModelSlot(() => {});
     const row = { ...ROW!, slot: fresh, demand: 'always' as const };
     const state = {
       tier: 'medium',

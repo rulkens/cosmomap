@@ -33,7 +33,6 @@ describe('milkyWayFieldPass', () => {
   });
   const value: FieldPlannerValue = {
     tuning: {} as never,
-    model: 'field',
     plan: {
       encodes: ['dustMap', 'field', 'shells'],
       composites: ['field', 'shells'],

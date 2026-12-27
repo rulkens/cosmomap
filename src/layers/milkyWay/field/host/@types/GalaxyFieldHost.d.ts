@@ -6,7 +6,7 @@ import type { MapState } from '../../mapModel/@types/MapState';
 import type { FieldModelAsset } from '../../@types/FieldModelAsset';
 import type { PatchGenerator } from '../../dustPatches/@types/PatchGenerator';
 
-/** One galaxy's field on a device: the renderers, what they hold, and the slot its model lands in. */
+/** One galaxy on a device: the renderers, what Field and Map hold, and the slot Field's model lands in. */
 export type GalaxyFieldHost = {
   readonly rig: FieldRig;
   readonly field: FieldState;

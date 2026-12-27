@@ -1,9 +1,9 @@
-import type { RenderPipelineSpec } from '../../../../../../packages/shared/src/@types/rendering/pipelines/RenderPipelineSpec';
-import type { RendererDef } from '../../../../../@types/rendering/RendererDef';
-import type { KeyedSpec } from '../../../../../@types/rendering/resources/KeyedSpec';
-import type { SamplerSpec } from '../../../../../@types/rendering/resources/SamplerSpec';
-import type { TextureSpec } from '../../../../../@types/rendering/resources/TextureSpec';
-import type { UniformBufferSpec } from '../../../../../@types/rendering/resources/UniformBufferSpec';
+import type { RenderPipelineSpec } from '../../../../../../../packages/shared/src/@types/rendering/pipelines/RenderPipelineSpec';
+import type { RendererDef } from '../../../../../../@types/rendering/RendererDef';
+import type { KeyedSpec } from '../../../../../../@types/rendering/resources/KeyedSpec';
+import type { SamplerSpec } from '../../../../../../@types/rendering/resources/SamplerSpec';
+import type { TextureSpec } from '../../../../../../@types/rendering/resources/TextureSpec';
+import type { UniformBufferSpec } from '../../../../../../@types/rendering/resources/UniformBufferSpec';
 
 /** What only Map draws with. The splats are the field's with `MAP_LANES` on. */
 export type MapDrawDef = RendererDef<

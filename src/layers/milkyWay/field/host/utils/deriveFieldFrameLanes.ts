@@ -31,8 +31,8 @@ export function deriveFieldFrameLanes(input: {
   readonly fade: number;
   /** The dust's reach R, cached by the dust rebuild; only the slice edges are view-dependent. */
   readonly dustReachR: number;
-  /** The dust is the map-read layer, so its slices may follow the disc plane. */
-  readonly dustLayered: boolean;
+  /** Map's dust is a layer, so its slices may follow the disc plane; absent for splat dust. */
+  readonly dustEyeHeight?: number;
   /** `FieldFramePlan.youngDiscFade`: the plan gated the young pass on it, so every view's header agrees. */
   readonly youngDiscFade: number;
   readonly render: Pick<
@@ -52,11 +52,7 @@ export function deriveFieldFrameLanes(input: {
   return {
     analyticExposure: input.exposure * input.fade * FIELD_EXPOSURE_GAUGE,
     cutFloor: render.cutFloor * input.fade,
-    dustSlices: dustSliceEdges(
-      eyeDist,
-      input.dustReachR,
-      input.dustLayered ? camera.eye[1] : 0,
-    ),
+    dustSlices: dustSliceEdges(eyeDist, input.dustReachR, input.dustEyeHeight),
     starGrainFeatureScale: lerp(
       render.starGrainFeatureScaleNear,
       render.starGrainFeatureScaleFar,

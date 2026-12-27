@@ -1,6 +1,7 @@
 import type { EncodeFn } from '../../../../../@types/rendering/EncodeFn';
 import { beginClearPass } from '../../../../../services/gpu/lib/beginClearPass';
 import type { FieldFrameEncodeArgs } from '../@types/FieldFrameEncodeArgs';
+import type { MapFrameArgs } from '../@types/MapFrameArgs';
 import type { GalaxyFieldDef } from '../../@types/GalaxyFieldDef';
 import { HII_TIER_KINDS } from '../../starFormation/data/hiiTiers';
 import { findHiiSegment } from '../../starFormation/utils/findHiiSegment';
@@ -19,9 +20,12 @@ import { drawLightMapLayer } from '../draw/drawLightMapLayer';
 /**
  * One view's field passes: the five headers packed and uploaded, then exactly `plan.encodes`
  * in order. Every pass clears its own target, so a stale plan still leaves a cleared one rather
- * than last frame's content.
+ * than last frame's content. `map` swaps in Map's dust layer, splat terms and light map.
  */
-export const encodeFieldFrame: EncodeFn<GalaxyFieldDef, [args: FieldFrameEncodeArgs]> = (
+export const encodeFieldFrame: EncodeFn<
+  GalaxyFieldDef,
+  [args: FieldFrameEncodeArgs, map?: MapFrameArgs]
+> = (
   encoder,
   field,
   {
@@ -33,9 +37,9 @@ export const encodeFieldFrame: EncodeFn<GalaxyFieldDef, [args: FieldFrameEncodeA
     fieldCounts,
     hiiSegments,
     dustViewWanted,
-    map,
     timestampWrites,
   },
+  map,
 ) => {
   const { device, resources } = field;
   const upload = (buffer: GPUBuffer, header: FieldFrameEncodeArgs['headers']['field']): void =>
@@ -62,7 +66,7 @@ export const encodeFieldFrame: EncodeFn<GalaxyFieldDef, [args: FieldFrameEncodeA
         targets.dustMap.view,
         claim(id),
       );
-      if (map?.dustLayer) drawFieldDustLayer(dustMap, map.draw, field, map.dustLayer);
+      if (map) drawFieldDustLayer(dustMap, map.draw, field, map.dustLayer);
       else drawFieldDustMap(dustMap, field, ism, textures, fieldCounts.dust);
       dustMap.end();
       // Rides this id: the transmit has no divisor, slot or composite, and must follow every map rewrite.

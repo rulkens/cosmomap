@@ -9,7 +9,7 @@ import { fieldRenderTargetsOf } from '../utils/fieldRenderTargetsOf';
 import { spanTimestampWrites } from '../utils/spanTimestampWrites';
 import { MILKY_WAY_FIELD_COMPUTE_NAME } from '../data/milkyWayFieldComputeName';
 import { fieldRenderersFor } from '../utils/fieldRenderersFor';
-import { FIELD_MODELS } from '../data/fieldModels.constants';
+import { fieldModelRowOf } from '../host/utils/fieldModelRowOf';
 
 /**
  * the `mw-field` row: every field pass the planner's
@@ -33,8 +33,8 @@ export function milkyWayFieldCompute(
       const alpha = milkyWayFieldAlpha(runtime, planner, state, ctx, fade);
       if (alpha === null) return;
       // Non-null: the gate above declines a null value.
-      const { tuning, model, plan } = ctx.snapshot.plans.get(planner, ctx)!;
-      const windowUnfinished = FIELD_MODELS[model].encode(encoder, runtime.fieldHost, {
+      const { tuning, plan } = ctx.snapshot.plans.get(planner, ctx)!;
+      const windowUnfinished = fieldModelRowOf(tuning).encode(encoder, runtime.fieldHost, {
         tuning,
         plan,
         camera: deriveFieldView(ctx, runtime.fieldInverseModel),

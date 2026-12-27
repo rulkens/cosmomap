@@ -23,6 +23,6 @@ export function fieldFrameTextures(
     cartesian: ismTexture(ism, 'cartesian'),
     dustNoise: volume('dustNoise'),
     warpNoise: volume('warpNoise'),
-    starGrain: starGrainTexture(rig.volumes),
+    starGrain: starGrainTexture(rig.volumes) as GPUTexture,
   };
 }

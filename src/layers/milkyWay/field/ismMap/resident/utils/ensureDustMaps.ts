@@ -1,7 +1,7 @@
 import type { Renderer } from '../../../../../../@types/rendering/Renderer';
 import { releaseKeyed } from '../../../../../../services/gpu/resources/releaseKeyed';
 import { resourcesFor } from '../../../../../../services/gpu/resources/resourcesFor';
-import type { FieldHostTuning } from '../../../host/@types/FieldHostTuning';
+import type { MapHostTuning } from '../../../host/@types/MapHostTuning';
 import type { DustColumnDef } from '../../@types/DustColumnDef';
 
 /**
@@ -14,7 +14,7 @@ export function ensureDustMaps(
   {
     dustShapeSize,
     dustWindowSize,
-  }: Pick<FieldHostTuning['render'], 'dustShapeSize' | 'dustWindowSize'>,
+  }: Pick<MapHostTuning['render'], 'dustShapeSize' | 'dustWindowSize'>,
 ): void {
   const { device, resources } = column;
   if (resources.dustShape.cache.get('shape')?.texture.width !== dustShapeSize) {

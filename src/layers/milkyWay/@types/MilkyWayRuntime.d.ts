@@ -4,7 +4,7 @@ import type { MilkyWayPickRenderer } from '../picking/@types/MilkyWayPickRendere
 import type { ExtinctedUpsampleRenderer } from '../../../@types/rendering/ExtinctedUpsampleRenderer';
 import type { UpsampleRenderer } from '../../../@types/rendering/UpsampleRenderer';
 import type { GalaxyFieldHost } from '../field/host/@types/GalaxyFieldHost';
-import type { FieldHostTuning } from '../field/host/@types/FieldHostTuning';
+import type { GalaxyHostTuning } from '../field/host/@types/GalaxyHostTuning';
 
 /**
  * The milkyWay Layer's whole runtime: the generated point cloud, its
@@ -29,7 +29,7 @@ export type MilkyWayRuntime = {
    */
   readonly fieldHost: GalaxyFieldHost;
   /** The host tuning for a `dust` setting and colour strength: stable identity per value, so an unchanged frame re-tunes nothing. */
-  readonly fieldTuningFor: (dust: boolean, colourStrength?: number) => FieldHostTuning;
+  readonly fieldTuningFor: (dust: boolean, colourStrength?: number) => GalaxyHostTuning;
   /** World to the field's disc frame: the cloud's model space, or a dev document's. */
   readonly fieldInverseModel: Float32Array;
   readonly requestRender: () => void;

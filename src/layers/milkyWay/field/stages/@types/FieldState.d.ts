@@ -2,7 +2,6 @@ import type { AssetSlot } from '../../../../../../packages/shared/src/@types/loa
 import type { GalaxyIsmMap } from '../../../../../@types/galaxy/GalaxyIsmMap';
 import type { GalaxyIsmMapGridRadius } from '../../ismMap/@types/GalaxyIsmMapGridRadius';
 import type { FieldStageLedger } from './FieldStageLedger';
-import type { DustWindowState } from '../../dustWindow/@types/DustWindowState';
 import type { IsmMapFluidRequest } from '../../ismMap/render/@types/IsmMapFluidRequest';
 import type { FieldModelAsset } from '../../@types/FieldModelAsset';
 
@@ -12,13 +11,11 @@ import type { FieldModelAsset } from '../../@types/FieldModelAsset';
  * memoised off it. The GPU facts (what is resident, what is baked) are never mirrored here.
  */
 export type FieldState = {
-  /** The committed model with its input, as the drawing row last settled on it; null before the model commits and after the field goes off. */
+  /** The committed model with its input, as `syncField` last settled on it; null before the model commits and after the field goes off. */
   committed: FieldModelAsset | null;
   readonly ledger: FieldStageLedger;
   /** True between the field's on edge and its off edge; the edge itself is the trigger for allocation and release. */
   active: boolean;
-  /** The map-read dust layer's camera window, filled a few tiles a frame. */
-  readonly dustWindow: DustWindowState;
   /** The noise bake: running while its job is in flight; `abort` cancels a bake whose field went off. */
   bake: { running: boolean; failed: boolean; abort: AbortController | null };
   /** The ISM map rebuild: committed once its fluid run lands, and still the previous one while a rebuild runs. */

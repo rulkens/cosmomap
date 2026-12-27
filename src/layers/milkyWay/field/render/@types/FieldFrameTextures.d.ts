@@ -5,6 +5,5 @@ export type FieldFrameTextures = {
   readonly cartesian: GPUTexture;
   readonly dustNoise: GPUTexture;
   readonly warpNoise: GPUTexture;
-  /** Only Field bakes it, and only its young and extras draws bind it. */
-  readonly starGrain: GPUTexture | undefined;
+  readonly starGrain: GPUTexture;
 };

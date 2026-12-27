@@ -21,7 +21,7 @@ export function nextMapWork({
   readonly failed: boolean;
 }): { readonly draw: MapWork | null; readonly start: MapWork | null } {
   const ready = built !== null && sameRequest(built.request, wanted.request);
-  if (wanted.request === null || ready || failed) return { draw: wanted, start: null };
+  if (ready || failed) return { draw: wanted, start: null };
   const landed = built !== null && !(drawn && sameRequest(drawn.request, built.request));
   return { draw: landed ? built : drawn, start: loading ? null : wanted };
 }

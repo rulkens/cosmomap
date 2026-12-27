@@ -63,12 +63,17 @@ renderers are compiled. No row records a key before that, so a row skipped while
 exactly once when ready. `FieldState` holds the ledger, the bake's
 progress and the CPU copy of the ISM map (an asset slot, read by `youngStars.invMeanNorm`).
 
-A `GalaxyFieldHost` is one rig, state and model slot. The app and the tool draw it through
-`data/fieldModels.constants.ts` alone: the tuning's model picks the row (`map`, else `field`),
-only that row runs in a frame, and `host/utils/releaseGalaxyFieldHost.ts` is the off edge.
-The rows differ in their sync alone. `field` runs `stages/utils/syncField.ts`; `map` runs
-`mapModel/utils/syncMap.ts`, which keeps its own dust builds and commits a model only once its
+A `GalaxyFieldHost` is one rig, Field's state and model slot, and `map`, Map's own state and
+slot. The app and the tool draw it through `data/fieldModels.constants.ts` alone: the tuning's
+model picks the row (`map`, else `field`), only that row runs in a frame, and
+`host/utils/releaseGalaxyFieldHost.ts` is the off edge. A row owns its model request, sync, plan,
+encode and composites; Map's live in `mapModel/`. `syncMap` commits a model only once its dust
 column has landed (`nextMapWork`), so one frame never mixes two galaxies.
+
+What Map leaves in shared code: the splat shaders' `MAP_LANES` override and the header's
+`colourStrength` and `dustSlices.planeShare` lanes (neutral for Field),
+and `render/encode/encodeFieldFrame.ts`'s optional `map` argument, which keeps the pass order in one place.
+
 The tool also builds the overlay. Bind groups come from
 `bindGroup` at each call site. `plan` takes the eye: near the disc the app shows its
 own stars, so `host/utils/youngDiscFade.ts` fades the young tier out there and the plan drops

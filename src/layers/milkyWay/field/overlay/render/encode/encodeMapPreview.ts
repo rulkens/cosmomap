@@ -4,7 +4,7 @@ import { resourcesFor } from '../../../../../../services/gpu/resources/resources
 import { textureView } from '../../../../../../services/gpu/resources/textureView';
 import { lightMapOf } from '../../../render/utils/lightMapOf';
 import type { GalaxyFieldDef } from '../../../@types/GalaxyFieldDef';
-import type { MapDrawDef } from '../../../mapModel/@types/MapDrawDef';
+import type { MapDrawDef } from '../../../mapModel/frame/@types/MapDrawDef';
 import type { MapPreviewSource } from '../../@types/MapPreviewSource';
 import type { FieldOverlayDef } from '../../@types/FieldOverlayDef';
 import type { EncodeFn } from '../../../../../../@types/rendering/EncodeFn';

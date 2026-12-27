@@ -102,14 +102,4 @@ describe('syncField', () => {
     syncField(rig, s, tuning, COMMITTED_SLOT, () => {});
     expect(state.runs).toBe(1);
   });
-
-  // The slot still holds Map's model for the build after a switch; Field has no column for it.
-  it("never draws a model built for Map's row", () => {
-    const s = fieldState();
-    state.compiled = true;
-    const maps = { input: { geometry: null, model: 'map' }, model: {} };
-    syncField(rig, s, tuning, modelSlot(maps as unknown as FieldModelAsset, 'ready'), () => {});
-    expect(s.committed).toBeNull();
-    expect(state.runs).toBe(0);
-  });
 });

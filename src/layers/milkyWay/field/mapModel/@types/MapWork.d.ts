@@ -1,8 +1,8 @@
-import type { FieldModelAsset } from '../../@types/FieldModelAsset';
 import type { MapDustInputs } from './MapDustInputs';
+import type { MapModelAsset } from './MapModelAsset';
 
-/** A model and the dust column it needs: drawn together or not at all. Null = no dust asked for. */
+/** A model and the dust column it needs: drawn together or not at all. */
 export type MapWork = {
-  readonly asset: FieldModelAsset;
-  readonly request: MapDustInputs | null;
+  readonly asset: MapModelAsset;
+  readonly request: MapDustInputs;
 };

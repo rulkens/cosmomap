@@ -27,7 +27,6 @@ const lanes = (
     exposure: 1,
     fade: 1,
     dustReachR: 5,
-    dustLayered: false,
     youngDiscFade: 1,
     render: { ...FIELD_CALIBRATION.render, ...render },
     ...over,

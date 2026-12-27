@@ -31,14 +31,14 @@ describe('trace frames', () => {
     ['unwrapped', unwrappedFrame(1000, 1500, 90)],
   ])('%s returns the point it was given, on the turn asked for', (_, frame) => {
     const angle = 7.5; // beyond one turn, as a wound arm is
-    const at = frame.fromPanel(...frame.toPanel(angle, 0.6), angle + 1);
+    const at = frame.fromScreen(...frame.toScreen(angle, 0.6), { angle: angle + 1, radius: 0.6 });
     expect(at.angle).toBeCloseTo(angle);
     expect(at.radius).toBeCloseTo(0.6);
   });
 
   it('draws a logarithmic spiral straight in the unwrapped frame', () => {
     const frame = unwrappedFrame(1000, 1500, 0);
-    const points = [0, 1, 2].map((a) => frame.toPanel(a, 0.1 * Math.exp(0.35 * a)));
+    const points = [0, 1, 2].map((a) => frame.toScreen(a, 0.1 * Math.exp(0.35 * a)));
     expect(points[1]![1] - points[0]![1]).toBeCloseTo(points[2]![1] - points[1]![1]);
   });
 });

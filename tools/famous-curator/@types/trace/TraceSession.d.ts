@@ -1,4 +1,5 @@
-import type { TraceMark } from '../../../@types/galaxyStructure/TraceMark';
+import type { DiscMark } from '../../../galaxy-editor/@types/DiscMark';
+import type { DiscProjection } from '../../../galaxy-editor/@types/DiscProjection';
 import type { TraceDispatch } from './TraceDispatch';
 import type { TraceRootState } from './TraceRootState';
 
@@ -7,7 +8,11 @@ export type TraceSession = {
   readonly getState: () => TraceRootState;
   readonly dispatch: TraceDispatch;
   /** Where the pointer is, which the store does not hold. */
-  readonly cursor: () => TraceMark | null;
+  readonly cursor: () => DiscMark | null;
   /** Ends a drag in hand. */
   readonly release: () => void;
+  /** Puts a drag in hand back; false with none. */
+  readonly cancel: () => boolean;
+  /** The disc's place on the picture, which an arrow's screen step is taken on. */
+  readonly projection: () => DiscProjection | null;
 };

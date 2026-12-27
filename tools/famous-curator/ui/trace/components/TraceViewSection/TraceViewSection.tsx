@@ -1,60 +1,53 @@
-import { memo, type ReactNode } from 'react';
-import EyeIcon from '../../../../../../packages/shared/src/components/icons/EyeIcon/EyeIcon';
-import type { TraceViewSettings } from '../../../../@types/trace/TraceViewSettings';
+import { memo, useCallback, type ReactNode } from 'react';
 import Slider from '../../../../../../packages/shared/src/components/common/Slider/Slider';
-import ToolButton from '../../../../../../packages/shared/src/components/common/ToolButton/ToolButton';
+import LayerToggles from '../../../../../galaxy-editor/components/LayerToggles/LayerToggles';
+import type { TraceViewSettings } from '../../../../@types/trace/TraceViewSettings';
 import { DUST_SLIDER_FIELDS } from '../../data/dustSliderFields.constant';
 import styles from './TraceViewSection.module.css';
 import { VIEW_TOGGLES } from './data/viewToggles.constant';
 
 export type TraceViewSectionProps = {
   readonly view: TraceViewSettings;
-  readonly hidden: boolean;
-  readonly onToggleHidden: () => void;
   readonly hasDust: boolean;
   readonly hasTrace: boolean;
   readonly onView: (patch: Partial<TraceViewSettings>) => void;
 };
 
 function TraceViewSection(props: TraceViewSectionProps): ReactNode {
-  const { view, hasDust, onView } = props;
+  const { view, hasDust, hasTrace, onView } = props;
+  const toggle = useCallback(
+    (id: string) => {
+      const key = id as (typeof VIEW_TOGGLES)[number][0];
+      onView({ [key]: !view[key] });
+    },
+    [view, onView],
+  );
   return (
     <fieldset className={styles.root}>
       <legend>View</legend>
-      <ToolButton
-        icon={<EyeIcon size={16} struck={props.hidden} />}
-        label="Hide drawing"
-        text="Hide drawing"
-        keys="Tab"
-        pressed={props.hidden}
-        onClick={props.onToggleHidden}
+      <LayerToggles
+        rows={VIEW_TOGGLES.map(([key, label, keys, icon]) => ({
+          id: key,
+          label,
+          keys,
+          icon,
+          checked: view[key],
+          disabled: key === 'auto' ? !hasTrace : (key === 'dust' || key === 'coverage') && !hasDust,
+        }))}
+        onToggle={toggle}
       />
-      <div className={styles.toggles}>
-        {VIEW_TOGGLES.map(([key, label, hint, Glyph]) => (
-          <ToolButton
-            key={key}
-            icon={<Glyph size={16} />}
-            label={label}
-            text={label}
-            keys={hint}
-            pressed={view[key]}
-            disabled={
-              key === 'auto' ? !props.hasTrace : (key === 'dust' || key === 'coverage') && !hasDust
-            }
-            onClick={() => onView({ [key]: !view[key] })}
-          />
+      <div className={styles.sliders}>
+        {DUST_SLIDER_FIELDS.map(({ key, title, ...range }) => (
+          <div key={key} title={title}>
+            <Slider
+              {...range}
+              disabled={!hasDust}
+              value={view[key]}
+              onChange={(v) => onView({ [key]: v, dust: true })}
+            />
+          </div>
         ))}
       </div>
-      {DUST_SLIDER_FIELDS.map(({ key, title, ...range }) => (
-        <div key={key} title={title}>
-          <Slider
-            {...range}
-            disabled={!hasDust}
-            value={view[key]}
-            onChange={(v) => onView({ [key]: v, dust: true })}
-          />
-        </div>
-      ))}
     </fieldset>
   );
 }

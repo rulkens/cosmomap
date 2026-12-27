@@ -1,28 +1,27 @@
-import { createAction, createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import type { TraceSelection } from '../../../@types/trace/TraceSelection';
-import type { TraceSelectionState } from '../../../@types/trace/TraceSelectionState';
-import { nodeInserted, widthScrolled } from '../document/documentSlice';
+import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import type { StructureEditing } from '../../../../galaxy-editor/@types/StructureEditing';
+import { drawingOfDoc } from '../document/drawingOfDoc';
+import { structureApplied } from '../document/documentSlice';
 import { galaxyLoaded, subjectCleared } from '../subject/subjectSlice';
 
-const NOTHING: TraceSelectionState = {
-  curve: null,
-  node: null,
-  ellipse: null,
-  pending: null,
-  draft: null,
+const NOTHING: StructureEditing = {
+  pick: null,
+  tool: 'select',
+  draft: [],
+  draftParent: null,
   hover: null,
   scrolled: null,
 };
 
 export const selectionSlice = createSlice({
   name: 'selection',
-  initialState: NOTHING as TraceSelectionState,
+  initialState: NOTHING,
   reducers: {
-    selectionChanged: (state, action: PayloadAction<Partial<TraceSelection>>) => ({
+    selectionChanged: (state, action: PayloadAction<Partial<StructureEditing>>) => ({
       ...state,
       ...action.payload,
     }),
-    hoverChanged: (state, action: PayloadAction<number | null>) => {
+    hoverChanged: (state, action: PayloadAction<string | null>) => {
       state.hover = action.payload;
     },
     scrollEnded: (state) => {
@@ -32,25 +31,23 @@ export const selectionSlice = createSlice({
   extraReducers: (builder) => {
     builder
       .addCase(subjectCleared, () => NOTHING)
-      .addCase(galaxyLoaded, (_, { payload }) => ({
-        ...NOTHING,
-        curve: payload.base.traceCurves.length ? 0 : null,
-      }))
-      .addCase(nodeInserted, (state, { payload }) => ({
-        ...state,
-        node: Math.floor(payload.at) + 1,
-        ellipse: null,
-      }))
-      // Set in place: a further step on the same point is no change, and renders nothing.
-      .addCase(widthScrolled, (state, { payload }) => {
-        state.node = payload.node;
-        state.ellipse = null;
-        state.scrolled = payload.curve;
+      .addCase(galaxyLoaded, (_, { payload }) => {
+        const first = drawingOfDoc(payload.doc, payload.base).arms[0];
+        return {
+          ...NOTHING,
+          // A galaxy the tracer found nothing on opens with nothing picked, whatever was drawn since.
+          pick:
+            payload.base.traceCurves.length && first
+              ? { type: 'curve', id: first.id, node: null }
+              : null,
+        };
+      })
+      // The hover is the pointer's, and may have moved since a drag took its snapshot.
+      .addCase(structureApplied, (state, { payload }) => {
+        const next = payload.result.editing;
+        return next.hover === state.hover ? next : { ...next, hover: state.hover };
       });
   },
 });
 
 export const { selectionChanged, hoverChanged, scrollEnded } = selectionSlice.actions;
-
-/** Saga command: a press on a curve, which may be the second of a join or a parent. */
-export const curvePicked = createAction<number>('selection/curvePicked');

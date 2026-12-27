@@ -1,15 +1,16 @@
 import { useMemo, type ReactNode } from 'react';
 import ChevronLeftIcon from '../../../../../../packages/shared/src/components/icons/ChevronLeftIcon/ChevronLeftIcon';
 import CloseIcon from '../../../../../../src/components/icons/CloseIcon/CloseIcon';
+import StructureDrawing from '../../../../../galaxy-editor/components/StructureDrawing/StructureDrawing';
+import type { StructureDrawing as Drawing } from '../../../../../galaxy-editor/@types/StructureDrawing';
+import type { StructureEditing } from '../../../../../galaxy-editor/@types/StructureEditing';
 import type { GalaxyArmCurve } from '../../../../../../src/@types/galaxy/GalaxyArmCurve';
-import type { GalaxyOutline } from '../../../../../../src/@types/galaxy/GalaxyOutline';
-import type { TraceMark } from '../../../../../@types/galaxyStructure/TraceMark';
+import type { DiscMark } from '../../../../../galaxy-editor/@types/DiscMark';
 import type { ProposedShape } from '../../../../@types/discFinder/ProposedShape';
 import type { DiscGeometry } from '../../../../@types/trace/DiscGeometry';
 import type { PanelFrame } from '../../../../@types/trace/PanelFrame';
 import type { DiscAlignment } from '../../../../@types/trace/DiscAlignment';
 import type { TraceImages } from '../../../../@types/trace/TraceImages';
-import type { TraceSelectionState } from '../../../../@types/trace/TraceSelectionState';
 import type { TraceViewSettings } from '../../../../@types/trace/TraceViewSettings';
 import { useStableCallback } from '../../hooks/useStableCallback';
 import { useTraceLayers } from '../../hooks/useTraceLayers';
@@ -18,7 +19,8 @@ import { discBounds } from '../../utils/discBounds';
 import { faceOnFrame } from '../../utils/faceOnFrame';
 import { skyFrame } from '../../utils/skyFrame';
 import { unwrappedFrame } from '../../utils/unwrappedFrame';
-import TraceOverlay from '../TraceOverlay/TraceOverlay';
+import TraceCursor from '../TraceCursor/TraceCursor';
+import TraceProposalShape from '../TraceProposalShape/TraceProposalShape';
 import TracePanel from '../TracePanel/TracePanel';
 import styles from './TracePanels.module.css';
 import { POLAR_HOME } from './data/polarHome.constant';
@@ -30,24 +32,23 @@ export type TracePanelsProps = {
   readonly disc: DiscGeometry;
   readonly alignment: DiscAlignment;
   readonly view: TraceViewSettings;
-  readonly curves: readonly GalaxyArmCurve[];
+  readonly drawing: Drawing;
   readonly ghosts: readonly GalaxyArmCurve[];
-  readonly centre: readonly GalaxyOutline[];
   readonly proposed: readonly ProposedShape[];
   readonly drag: ReturnType<typeof createTraceDrag>;
-  readonly selection: TraceSelectionState;
+  readonly editing: StructureEditing;
   readonly hidden: boolean;
-  readonly onWidthScroll: (curve: number, node: number, factor: number) => void;
+  readonly onWidthScroll: (curve: string, node: number, factor: number) => void;
   readonly resetKey: string;
   readonly onTogglePolar: () => void;
-  readonly onHover: (curve: number | null) => void;
-  readonly onPick: (curve: number) => void;
-  readonly onClickAt: (at: TraceMark) => void;
+  readonly onHover: (id: string | null) => void;
+  readonly onPick: (id: string) => void;
+  readonly onClickAt: (at: DiscMark, on: string | null) => void;
 };
 
 /** The photo (or its face-on view) and, unless switched off, the same galaxy's polar view. */
 function TracePanels(props: TracePanelsProps): ReactNode {
-  const { images, disc, view, selection } = props;
+  const { images, disc, view, editing } = props;
   const { alignment } = props;
   const left = useMemo(
     () =>
@@ -68,15 +69,16 @@ function TracePanels(props: TracePanelsProps): ReactNode {
   );
   const leftHome = useMemo(() => discBounds(left), [left]);
 
-  const pickCurve = useStableCallback((index: number, e: React.PointerEvent): void => {
+  const pickCurve = useStableCallback((id: string, e: React.PointerEvent): void => {
     // While drawing, a click on a curve is a point of the new one.
-    if (selection.draft) return;
+    if (editing.tool === 'draw') return;
     e.stopPropagation();
-    props.onPick(index);
+    props.onPick(id);
   });
 
-  const held = selection.curve === null ? undefined : props.curves[selection.curve];
-  const takesPoints = !props.hidden && view.curves && !selection.draft && !selection.pending;
+  const { tool, pick } = editing;
+  const held = props.drawing.arms.find((c) => pick?.type === 'curve' && c.id === pick.id);
+  const takesPoints = !props.hidden && view.curves && (tool === 'select' || tool === 'move');
   const line = takesPoints && held ? held.nodes : null;
 
   const panel = (
@@ -102,24 +104,25 @@ function TracePanels(props: TracePanelsProps): ReactNode {
       onClickAt={props.onClickAt}
       line={line}
       hidden={props.hidden}
-      onInsert={(at) => props.drag.insert(selection.curve!, at)}
       onWidthScroll={props.onWidthScroll}
     >
       {(px) => (
-        <TraceOverlay
-          frame={frame}
-          px={px}
-          view={view}
-          curves={props.curves}
+        <StructureDrawing
+          drawing={props.drawing}
           ghosts={props.ghosts}
-          centre={props.centre}
-          proposed={props.proposed}
-          cursor={props.drag.cursor}
-          selection={selection}
+          editing={editing}
+          projection={frame}
+          px={px}
+          layers={view}
+          under={props.proposed.map((shape) => (
+            <TraceProposalShape key={shape.which} {...shape} frame={frame} px={px} />
+          ))}
           onHover={props.onHover}
           onPick={pickCurve}
           onGrab={props.drag.grab}
-        />
+        >
+          <TraceCursor store={props.drag.cursor} frame={frame} px={px} />
+        </StructureDrawing>
       )}
     </TracePanel>
   );

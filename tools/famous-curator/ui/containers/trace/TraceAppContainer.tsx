@@ -1,4 +1,5 @@
 import { useCallback, useMemo, type ReactNode, memo } from 'react';
+import type { ProposedShape } from '../../../@types/discFinder/ProposedShape';
 import type { TraceResources } from '../../../@types/trace/TraceResources';
 import CuratorShell from '../../components/CuratorShell/CuratorShell';
 import { useDiscProposal } from '../../discFinder/hooks/useDiscProposal';
@@ -8,7 +9,10 @@ import { selectSettledDoc } from '../../state/document/selectSettledDoc';
 import { selectDrawing } from '../../state/view/selectDrawing';
 import { useTraceDispatch, useTraceSelector, useTraceStore } from '../../store/hooks';
 import { useTraceKeys } from '../../trace/hooks/useTraceKeys';
-import { runTraceKey } from '../../trace/utils/runTraceKey';
+import { runStructureAction } from '../../trace/utils/runStructureAction';
+import type { StructureAction } from '../../../../galaxy-editor/@types/StructureAction';
+import { skyProjectionOf } from '../../trace/utils/skyProjectionOf';
+import { skyScreenScale } from '../../trace/utils/skyScreenScale';
 import TraceArmListContainer from './TraceArmListContainer';
 import TraceDiscEditorContainer from './TraceDiscEditorContainer';
 import TraceDiscSectionContainer from './TraceDiscSectionContainer';
@@ -52,12 +56,16 @@ function TraceAppContainer({ resources }: TraceAppContainerProps): ReactNode {
       dispatch,
       cursor: drag.cursorNow,
       release: drag.release,
+      cancel: drag.cancel,
+      projection: () => skyProjectionOf(store.getState(), resources.images, skyScreenScale()),
     }),
-    [store, dispatch, drag],
+    [store, dispatch, drag, resources],
   );
   useTraceKeys(session);
-  // A button does what its key does.
-  const press = useCallback((key: string): void => void runTraceKey(key, session), [session]);
+  const act = useCallback(
+    (action: StructureAction): void => void runStructureAction(action, session),
+    [session],
+  );
 
   // Dust maps are already face-on columns; only a photo has a disc to find.
   const photo = subject?.kind === 'famous' ? images : null;
@@ -77,15 +85,15 @@ function TraceAppContainer({ resources }: TraceAppContainerProps): ReactNode {
       list={<TraceGalaxyListContainer />}
       panel={
         <>
-          <TraceStatusBarContainer onKey={press} />
-          <TraceSelectedContainer onKey={press} />
+          <TraceStatusBarContainer />
+          <TraceSelectedContainer />
           <TraceArmListContainer />
-          <TraceViewSectionContainer hasDust={!!images?.dust} onKey={press} />
+          <TraceViewSectionContainer hasDust={!!images?.dust} />
           <TraceDiscSectionContainer proposal={photo ? proposal : null} shapes={proposed} />
         </>
       }
     >
-      <TraceToolStripContainer onKey={press} />
+      <TraceToolStripContainer onAction={act} />
       <div className={styles.panels}>
         {!images ? (
           <p className={styles.loading}>{error ?? 'Loading…'}</p>

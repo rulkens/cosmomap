@@ -12,12 +12,12 @@ export function unwrappedFrame(width: number, height: number, seamDeg: number): 
     width,
     height,
     wrap: width,
-    toPanel: (angle, radius) => [
+    toScreen: (angle, radius) => [
       ((angle - seam) / (2 * Math.PI)) * width,
       height * (1 - Math.log(Math.max(radius, 1e-4) / UNWRAPPED_R_MIN) / span),
     ],
-    fromPanel: (x, y, near) => ({
-      angle: nearestAngle(seam + (x / width) * 2 * Math.PI, near),
+    fromScreen: (x, y, near) => ({
+      angle: nearestAngle(seam + (x / width) * 2 * Math.PI, near.angle),
       radius: UNWRAPPED_R_MIN * Math.exp((1 - y / height) * span),
     }),
   };

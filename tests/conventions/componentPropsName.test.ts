@@ -31,6 +31,7 @@ const SCOPES: readonly Scope[] = [
   },
   { name: 'shared components', roots: ['packages/shared/src/components'], allowed: [] },
   { name: 'famous-curator', roots: ['tools/famous-curator/ui'], allowed: [] },
+  { name: 'galaxy-editor', roots: ['tools/galaxy-editor'], allowed: [] },
 ];
 
 // `{ … }`, also inside `A & { … }` or `Readonly<{ … }>`: the props' shape written where it is used.

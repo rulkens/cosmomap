@@ -1,17 +1,17 @@
-import type { BloomPassInputs } from '../../../../../src/@types/rendering/BloomPassInputs';
-import type { GalaxyRenderTargets } from '../../../@types/engine/GalaxyRenderTargets';
-import { DEFAULT_FILM } from '../../../../../src/data/film/filmDefaults';
+import type { BloomPassInputs } from '../../../src/@types/rendering/BloomPassInputs';
+import type { BloomTargets } from '../../@types/gpu/BloomTargets';
+import { DEFAULT_FILM } from '../../../src/data/film/filmDefaults';
 
 const TRANSPARENT_BLACK = { r: 0, g: 0, b: 0, a: 0 };
 
 /**
- * fills the app's `encodeBloom` from this tool's targets.
- * The tool hosts no film look, so only `hdr` and `bloom0`..`bloom4` exist and
+ * fills the app's `encodeBloom` from a bench's targets.
+ * No bench hosts a film look, so only `hdr` and `bloom0`..`bloom4` exist and
  * `DEFAULT_FILM` (off) keeps `encodeBloom` from asking for streak or veil rows.
  * `bloomMips` is read per call, never captured: a resize reallocates them.
  */
 export function toBloomPassInputs(
-  targets: GalaxyRenderTargets,
+  targets: BloomTargets,
   settings: {
     readonly threshold: number;
     readonly strength: number;
@@ -20,7 +20,7 @@ export function toBloomPassInputs(
 ): BloomPassInputs {
   const levelOf = (id: string): number => {
     const level = /^bloom(\d+)$/.exec(id)?.[1];
-    if (level === undefined) throw new Error(`galaxy-renderer: no bloom target '${id}'`);
+    if (level === undefined) throw new Error(`bench: no bloom target '${id}'`);
     return Number(level);
   };
   return {

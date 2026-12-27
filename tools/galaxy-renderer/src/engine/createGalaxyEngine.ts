@@ -38,7 +38,7 @@ import { GALAXY_ORBIT_CAMERA } from '../data/galaxyOrbitCamera.constants';
 import { createPassTimingWindows } from '../../../utils/perf/createPassTimingWindows';
 import { beginClearPass } from '../../../../src/services/gpu/lib/beginClearPass';
 import { encodeBloom } from '../../../../src/services/gpu/renderers/bloom/render/encode/encodeBloom';
-import { toBloomPassInputs } from './post/toBloomPassInputs';
+import { toBloomPassInputs } from '../../../utils/gpu/toBloomPassInputs';
 import { createGradePipeline, GRADE_LAYOUT } from './post/createGradePipeline';
 import { bindGroup } from '../../../../packages/shared/src/services/gpu/pipelines/bindGroup';
 import { createCloudPipelines } from './sprites/createCloudPipelines';

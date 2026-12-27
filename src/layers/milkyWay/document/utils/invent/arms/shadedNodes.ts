@@ -1,5 +1,5 @@
 import type { GalaxyCurveNode } from '../../../../../../@types/galaxy/GalaxyCurveNode';
-import { DRAWN_ARMS_USUAL_CONTRAST } from '../../../../field/drawnArms/data/drawnArms.constants';
+import { DRAWN_ARMS_USUAL_CONTRAST } from '../../../data/usualArmContrast.constants';
 import { INVENTED_ARMS } from '../../../data/inventedArms.constants';
 
 /** A drawn curve's contrast at `strength` times the usual arm's, faint at both ends. */

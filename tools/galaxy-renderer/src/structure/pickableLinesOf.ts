@@ -1,10 +1,10 @@
-import type { DiscMark } from '../../../../src/@types/galaxy/edit/DiscMark';
-import type { DiscProjection } from '../../../../src/@types/galaxy/edit/DiscProjection';
-import type { StructureDrawing } from '../../../../src/@types/galaxy/edit/StructureDrawing';
-import { centrePartName } from '../../../../src/utils/galaxy/structure/centrePartName';
+import type { DiscMark } from '../../../galaxy-editor/@types/DiscMark';
+import type { DiscProjection } from '../../../galaxy-editor/@types/DiscProjection';
+import type { StructureDrawing } from '../../../galaxy-editor/@types/StructureDrawing';
+import { centrePartName } from '../../../galaxy-editor/curves/centrePartName';
 import { bandOutline } from '../../../../src/utils/galaxy/structure/curves/nodes/bandOutline';
 import { sampleCurve } from '../../../../src/utils/galaxy/structure/curves/nodes/sampleCurve';
-import { ellipsePoint } from '../../../../src/utils/galaxy/structure/ellipsePoint';
+import { ellipsePoint } from '../../../galaxy-editor/curves/ellipsePoint';
 import type { PickableLine } from '../../@types/structure/PickableLine';
 
 const OUTLINE_STEPS = 96;

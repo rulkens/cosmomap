@@ -1,5 +1,5 @@
-import type { StructureRequest } from '../../../../../src/@types/galaxy/edit/StructureRequest';
-import { pruneEditing } from '../../../../../src/utils/galaxy/structure/edit/pruneEditing';
+import type { StructureRequest } from '../../../../galaxy-editor/@types/StructureRequest';
+import { pruneEditing } from '../../../../galaxy-editor/edit/pruneEditing';
 import type { TraceSession } from '../../../@types/trace/TraceSession';
 import { redone, undone } from '../../state/document/documentSlice';
 import { selectionChanged } from '../../state/selection/selectionSlice';

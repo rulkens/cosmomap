@@ -1,7 +1,7 @@
-import { createStructureDrag } from '../../../../../src/utils/galaxy/structure/edit/createStructureDrag';
+import { createStructureDrag } from '../../../../galaxy-editor/edit/createStructureDrag';
 import type { TraceSession } from '../../../@types/trace/TraceSession';
 import { strokeCancelled, strokeEnded } from '../../state/document/documentSlice';
-import { scrollEnded } from '../../state/selection/selectionSlice';
+import { scrollEnded, selectionChanged } from '../../state/selection/selectionSlice';
 import { createCursorStore } from './createCursorStore';
 import { runStructureCommand } from './runStructureCommand';
 import { structureSnapshotOf } from './structureSnapshotOf';
@@ -17,9 +17,10 @@ export function createTraceDrag(session: Pick<TraceSession, 'getState' | 'dispat
       dispatch(strokeEnded());
       dispatch(scrollEnded());
     },
-    cancelled: () => {
+    cancelled: (editing) => {
       dispatch(strokeCancelled());
-      dispatch(scrollEnded());
+      const { hover } = session.getState().selection;
+      dispatch(selectionChanged({ ...editing, hover, scrolled: null }));
     },
     moved: cursor.set,
   });

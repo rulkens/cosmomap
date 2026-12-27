@@ -1,4 +1,4 @@
-import { pruneEditing } from '../../../../../src/utils/galaxy/structure/edit/pruneEditing';
+import { pruneEditing } from '../../../../galaxy-editor/edit/pruneEditing';
 import type { AppState } from '../../../@types/state/AppState';
 import type { GalaxySnapshot } from '../../../@types/structure/GalaxySnapshot';
 import { drawingOfGalaxy } from '../../structure/drawingOfGalaxy';

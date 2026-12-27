@@ -1,7 +1,7 @@
 import type { GalaxyOutline } from '../../../../../@types/galaxy/GalaxyOutline';
 import { BAR_AXIS_RATIO } from '../../../../../data/galaxy/centreOutline.constants';
 import type { Galaxy } from '../../../@types/galaxy/Galaxy';
-import type { CentrePartName } from '../../../../../@types/galaxy/CentrePartName';
+import type { CentrePartName } from '../../../@types/galaxy/structure/CentrePartName';
 import { editGalaxy } from '../editGalaxy';
 import { withCentrePart } from './withCentrePart';
 

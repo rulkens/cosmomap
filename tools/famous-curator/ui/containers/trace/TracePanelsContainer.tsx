@@ -1,5 +1,5 @@
 import { useCallback, useMemo, type ReactNode, memo } from 'react';
-import type { DiscMark } from '../../../../../src/@types/galaxy/edit/DiscMark';
+import type { DiscMark } from '../../../../galaxy-editor/@types/DiscMark';
 import type { ProposedShape } from '../../../@types/discFinder/ProposedShape';
 import type { TraceImages } from '../../../@types/trace/TraceImages';
 import { selectCentre } from '../../state/document/selectCentre';
@@ -37,9 +37,9 @@ function TracePanelsContainer({ images, drag, proposed }: TracePanelsContainerPr
   const resetKey = useTraceSelector((s) => `${s.list.activeId}-${s.view.zoomReset}`);
 
   const scrollWidth = useCallback(
-    (node: number, factor: number): void => {
+    (curve: string, node: number, factor: number): void => {
       // A scroll begun before Tab is still on its point.
-      if (!store.getState().view.hidden) drag.scrollWidth(node, factor);
+      if (!store.getState().view.hidden) drag.scrollWidth(curve, node, factor);
     },
     [store, drag],
   );

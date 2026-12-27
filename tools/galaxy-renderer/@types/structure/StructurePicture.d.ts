@@ -1,6 +1,6 @@
-import type { DiscMark } from '../../../../src/@types/galaxy/edit/DiscMark';
-import type { DiscProjection } from '../../../../src/@types/galaxy/edit/DiscProjection';
-import type { createStructureDrag } from '../../../../src/utils/galaxy/structure/edit/createStructureDrag';
+import type { DiscMark } from '../../../galaxy-editor/@types/DiscMark';
+import type { DiscProjection } from '../../../galaxy-editor/@types/DiscProjection';
+import type { createStructureDrag } from '../../../galaxy-editor/edit/createStructureDrag';
 
 /** What an action needs and the store cannot say: the pointer, the camera and the drag in hand. */
 export type StructurePicture = {

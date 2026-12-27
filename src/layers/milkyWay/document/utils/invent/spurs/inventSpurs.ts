@@ -1,6 +1,6 @@
 import type { GalaxyCurve } from '../../../../../../@types/galaxy/GalaxyCurve';
 import { INVENTED_ARMS } from '../../../data/inventedArms.constants';
-import { normalDraw } from '../../../../field/drawnArms/utils/normalDraw';
+import { normalDraw } from '../../../../../../utils/random/normalDraw';
 import { appendCurve } from '../arms/appendCurve';
 import { branchSpur } from './branchSpur';
 import { featherSpur } from './featherSpur';

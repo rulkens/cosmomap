@@ -18,13 +18,14 @@ twice) and its Task 10 (number of arms takes another galaxy's arms).
 ## Shape
 
 ```
-src/@types/galaxy/edit/             the types below
-src/utils/galaxy/structure/edit/    the pure core: no React, no Redux, no screen
-src/components/galaxy/<Name>/       props-only React pieces (beside OutlineShape, which both tools already use)
-each tool                           store, undo, saving, document format, one adapter, one container
+tools/galaxy-editor/@types/             the types below
+tools/galaxy-editor/edit/               the pure core: no React, no Redux, no screen
+tools/galaxy-editor/curves/, draw/      geometry and SVG paths only the editor needs
+tools/galaxy-editor/components/<Name>/  props-only React pieces
+each tool                               store, undo, saving, document format, one adapter, one container
 ```
 
-- **Why `src/`, not `packages/shared/`:** `shared` is a leaf and may not import `src/`; the core needs the galaxy curve types and `src/utils/galaxy/structure/`, which the app uses. Icons and `ToolButton` stay in `shared`.
+- **Why `tools/galaxy-editor/`** (owner ruling): only the two tools use the editor, never the app, so it does not ship under `src/`, and `src/` cannot import it. What Layer code reads stays in `src/`: the curve types and `src/utils/galaxy/structure/`, and `SpurSeed`, `StructureRecut` and `CentrePartName` in the Milky Way Layer's `@types/galaxy/structure/`. Icons and `ToolButton` stay in `shared`.
 - **Drawing** = `Required<GalaxyStructure>`. A tool derives it from its document and writes the changed field back. Unchanged curves keep their identity.
 - **Projection** is passed in: disc to screen and back. The curator's three panel frames and the workbench's warped disc are four of them.
 - **Picks are by id and by part**, never by list position.
@@ -140,7 +141,7 @@ The workbench stores `bulge` and `bar` as two parts, so its adapter converts, in
 ## Contracts
 
 ```ts
-// src/@types/galaxy/edit/ — one type per file
+// tools/galaxy-editor/@types/ — one type per file
 export type DiscMark = { readonly angle: number; readonly radius: number };
 
 export type DiscProjection = {
@@ -191,6 +192,7 @@ export type SpurMaker = {
   /** What would bring arm `armId`, or every arm, to the usual number; null in a tool that invents none. */
   readonly missing: ((arms: readonly GalaxyArmCurve[], armId: string | null) => readonly SpurSeed[]) | null;
 };
+// src/layers/milkyWay/@types/galaxy/structure/ (Layer code reads it)
 export type SpurSeed = { readonly parent: string; readonly nodes: readonly GalaxyCurveNode[] };
 
 export type StructureCommand =
@@ -220,6 +222,7 @@ export type StructureCommand =
   | { readonly type: 'parent' };
 
 /** A cut or join of curves, for what is paired with them by id. The core chose the ids; no tool recomputes them. */
+// src/layers/milkyWay/@types/galaxy/structure/ (Layer code reads it)
 export type StructureRecut =
   | { readonly type: 'split'; readonly id: string; readonly node: number; readonly outer: string }
   | { readonly type: 'join'; readonly keep: string; readonly other: string };
@@ -267,7 +270,7 @@ export type StructureAction = {
   readonly run: (env: StructureEnv) => StructureCommand | StructureRequest | null;
 };
 
-// src/components/galaxy/StructureToolbar/data/structureActions.constants.ts — three rows of it
+// tools/galaxy-editor/components/StructureToolbar/data/structureActions.constant.ts — three rows of it
 { id: 'move', keys: ['m'], label: 'Move arm', icon: ArmMoveIcon,
   enabled: (e) => !e.hidden && e.editing.pick?.type === 'curve',
   pressed: (e) => e.editing.tool === 'move',
@@ -330,7 +333,7 @@ The curator switches first: it proves the shared parts against its tests before 
 
 - A rule exists once: the commit that switches a caller deletes the old code.
 - Move with `npm run move-files -- <from> <to>` (`--dry` first), rename with `npm run refactor` (`.claude/skills/refactor/SKILL.md`). No `git mv` with hand-edited imports.
-- `src/components/**`: the `create-component` skill, `<Name>Props`, a CSS module, no store. Anything seen: `docs/superpowers/conventions/ui-ux.md`, with the report it asks for.
+- `tools/galaxy-editor/components/**`: the `create-component` skill, `<Name>Props`, a CSS module, no store. Anything seen: `docs/superpowers/conventions/ui-ux.md`, with the report it asks for.
 - Curator tests in `tests/tools/famous-curator/trace/` keep their names and assertions; only their setup may change.
 
 ## Prep
@@ -339,7 +342,7 @@ The curator switches first: it proves the shared parts against its tests before 
 **Files:** the 16 conflicts. **Done:** typecheck and `tests/tools/famous-curator` green. The controller does it.
 
 ### Task P1: One projection type
-**Files:** `src/@types/galaxy/edit/{DiscProjection,DiscMark}.d.ts` (new); curator `PanelFrame.d.ts`, `faceOnFrame/skyFrame/unwrappedFrame.ts` and readers (`toPanel`→`toScreen`, `fromPanel`→`fromScreen`; `PanelFrame` takes `wrap` from it, adds `width` and `height`, and its two mappings never return null; `DiscMark` replaces `TraceMark`); `tools/galaxy-renderer/src/structure/discProjection.ts` (new, over `projectDiscPoint` and `discPointAt`), used by `StructureEditor` and `screenHandlesOf`.
+**Files:** `tools/galaxy-editor/@types/{DiscProjection,DiscMark}.d.ts` (new); curator `PanelFrame.d.ts`, `faceOnFrame/skyFrame/unwrappedFrame.ts` and readers (`toPanel`→`toScreen`, `fromPanel`→`fromScreen`; `PanelFrame` takes `wrap` from it, adds `width` and `height`, and its two mappings never return null; `DiscMark` replaces `TraceMark`); `tools/galaxy-renderer/src/structure/discProjection.ts` (new, over `projectDiscPoint` and `discPointAt`), used by `StructureEditor` and `screenHandlesOf`.
 **Test:** none new; `frames.test.ts`, `discPointAt.test.ts`.
 
 ### Task P2: The curator picks by id
@@ -364,7 +367,7 @@ After the panel redesign, which removes the "Show structure" button and its stat
 
 ### Task 1: Types and curve commands
 **review: yes** (pose maths)
-**Files:** `src/@types/galaxy/edit/*.d.ts`; `src/utils/galaxy/structure/edit/{applyStructureCommand,pruneEditing,moveArm}.ts` and one file per command group; `tests/utils/galaxy/structure/edit/*.test.ts`. Reuses `insertNode`, `removeNode`, `setNodeWidth`, `moveNode`, `splitCurve`, `joinCurves`, `removeCurve`, `copyCurve`, `carrySpurs`, `curveFromPoints`, `newCurveId`.
+**Files:** `tools/galaxy-editor/@types/*.d.ts`; `tools/galaxy-editor/edit/{applyStructureCommand,pruneEditing,moveArm}.ts` and one file per command group; `tests/tools/galaxy-editor/edit/*.test.ts`. Reuses `insertNode`, `removeNode`, `setNodeWidth`, `moveNode`, `splitCurve`, `joinCurves`, `removeCurve`, `copyCurve`, `carrySpurs`, `curveFromPoints`, `newCurveId`.
 **Tests:**
 - `delete takes the held point and holds its neighbour`
 - `a held point on a curve of two never falls through to deleting the curve`
@@ -388,12 +391,12 @@ After the panel redesign, which removes the "Show structure" button and its stat
 **Tests:** `two points finish a curve with the rules' width, contrast and look`; `a draft begun on an arm finishes as its spur, the first point on the line`; `one point does not`; `a point drafted past the radius limit lands on it`; `addOrStepOutline adds what is missing, then steps between the two`; `a squeeze to a bar keeps the pick on it`; `the axes swap only on release`; `stepBack goes draft, pending tool, point, curve, one a press`; `prune drops a pick, point or hover that undo took away`.
 
 ### Task 3: The action table and keys
-**Files:** `src/components/galaxy/StructureToolbar/data/structureActions.constants.ts`, `.../utils/{actionForKey,statusOfEditing,keyHelpRows,nudgeCommand}.ts`, `src/@types/galaxy/edit/{StructureAction,StructureEnv,StructureRequest}.d.ts`, `packages/shared/src/components/icons/{ArmMoveIcon,ArmAddIcon,CurveKindIcon,SpurParentIcon,AddPointIcon,SpurAddIcon,SpursGenerateIcon,RedoIcon}/`. Face-on stays enabled while hidden.
+**Files:** `tools/galaxy-editor/components/StructureToolbar/data/structureActions.constant.ts`, `.../utils/{actionForKey,statusOfEditing,keyHelpRows,nudgeCommand}.ts`, `tools/galaxy-editor/@types/{StructureAction,StructureEnv,StructureRequest}.d.ts`, `packages/shared/src/components/icons/{ArmMoveIcon,ArmAddIcon,CurveKindIcon,SpurParentIcon,AddPointIcon,SpurAddIcon,SpursGenerateIcon,RedoIcon}/`. Face-on stays enabled while hidden.
 `keyHelpRows` adds the pointer gestures, Shift+drag among them.
 **Tests:** `no two actions share a key`; `a hidden structure leaves only hide, undo, redo and layers enabled`; `undo with a draft drops a point, not an edit`; `Esc with nothing picked asks to leave`; `arrows nudge a held point, the arm under move, and step curves otherwise`; `every key of the old trace list has an action or is one of its view keys` (fixed list).
 
 **As built (tasks 4–6):** `createTraceDrag` stays as the curator's thin adapter over `createStructureDrag`; the draw
-helpers live in `src/utils/galaxy/structure/draw/`; `ArmTile` and `TurnCopies` are components of their own; the curator
+helpers live in `tools/galaxy-editor/draw/`; `ArmTile` and `TurnCopies` are components of their own; the curator
 took the shared spacing tokens; its View section lost the Hide drawing and Face-on rows (both are on the toolbar).
 
 ## The curator switches
@@ -407,14 +410,14 @@ One action, `structureApplied({ result, step })`, taken by both slices; `runStru
 
 ### Task 5: The picture
 **review: yes** (frame time)
-**Files:** new `src/components/galaxy/{StructureDrawing,CurveShape,PointHandles,DraftCurve}/` (`PointHandles` includes the move handle); `StructureDrawing/hooks/useGhostPoint.ts` (from `useTraceGhost`, ref writes only); `src/utils/galaxy/structure/edit/createStructureDrag.ts` (from `createTraceDrag`: rAF-coalesced, every move computed from the drawing at pointer-down, Shift on the picked line starts `moveArm`, emits a command and a step name); `move-files` `curveOutline`, `widthEnds`, `armThumbPath` to `src/utils/galaxy/structure/`; `--structure-*` tokens in `packages/shared/src/styles/tokens.css` replace both colour sets.
+**Files:** new `tools/galaxy-editor/components/{StructureDrawing,CurveShape,PointHandles,DraftCurve}/` (`PointHandles` includes the move handle); `StructureDrawing/hooks/useGhostPoint.ts` (from `useTraceGhost`, ref writes only); `tools/galaxy-editor/edit/createStructureDrag.ts` (from `createTraceDrag`: rAF-coalesced, every move computed from the drawing at pointer-down, Shift on the picked line starts `moveArm`, emits a command and a step name); `move-files` `curveOutline`, `widthEnds`, `armThumbPath` to `tools/galaxy-editor/draw/`; `--structure-*` tokens in `packages/shared/src/styles/tokens.css` replace both colour sets.
 **Deletes:** `TraceOverlay.tsx` (disc, proposals and cursor become children passed in), `TraceCurveShape.tsx`, `TraceNodeHandles.tsx`, `useTraceGhost.ts`, `createTraceDrag.ts`, `kindColours.ts`, `TraceTurns.tsx` (moves).
 **Keeps:** `memo` per curve keyed on curve and projection identity; `px` a separate prop; the same element objects in every turn copy; stable callbacks.
 **Test:** `any number of moves in a frame make one command`; `a drag there and back returns the same curves`; `Shift on the picked line moves the arm and adds no point`. Frame time below, before and after.
 
 ### Task 6: Toolbar, list, panel, help
 The strip includes add spur; generate spurs is not shown in the curator (`rules.spurs.missing` is null).
-**Files:** new `src/components/galaxy/{StructureToolbar,StructureArmList,PickedCurve,LayerToggles,StructureKeyHelp}/`, `StructureToolbar/hooks/useStructureKeys.ts` (a focused button keeps Enter, a slider keeps arrows, the help popover takes Esc first).
+**Files:** new `tools/galaxy-editor/components/{StructureToolbar,StructureArmList,PickedCurve,LayerToggles,StructureKeyHelp}/`, `StructureToolbar/hooks/useStructureKeys.ts` (a focused button keeps Enter, a slider keeps arrows, the help popover takes Esc first).
 `StructureToolbar` takes `env`, `onAction` and an `extra` slot for the tool's own buttons. `ToolButton` from `shared` gains a side placement for a vertical strip.
 **Deletes:** `TraceToolStrip`, `TraceArmList`, `TraceArmTile`, `TraceSelected`, `TraceKeyHelp` and their CSS; `ui/components/ToolButton.*` once `TraceStatusBar` and `TraceViewSection` use the shared one.
 **Test:** none new; `TraceStatusBar.test.tsx`, `useTraceKeys.test.tsx`.
@@ -518,7 +521,7 @@ arm list, layers, face-on, key help and the toolbar. If `/feature-done` finds th
 - The click-through lists pass, and the frame times hold.
 
 **Exists**
-- `src/utils/galaxy/structure/edit/`, one action table, the shared components; no `ui/StructureEditor/`, no `ui/ArmCountRow/`, no second key handler, no second toolbar.
+- `tools/galaxy-editor/edit/`, one action table, the shared components; no `ui/StructureEditor/`, no `ui/ArmCountRow/`, no second key handler, no second toolbar.
 
 **Not in scope**
 - Saving a workbench edit back into a trace; an in-plane bulge ellipse in the galaxy format; painting light or dust.

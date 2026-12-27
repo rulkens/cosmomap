@@ -1,4 +1,4 @@
-import type { StructurePick } from '../../../../src/@types/galaxy/edit/StructurePick';
+import type { StructurePick } from '../../../galaxy-editor/@types/StructurePick';
 
 /** A line on screen a click can land on, and what it picks. */
 export type PickableLine = {

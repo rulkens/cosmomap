@@ -1,7 +1,7 @@
 import { useCallback, useMemo, type ReactNode, memo } from 'react';
-import { STRUCTURE_ACTIONS } from '../../../../../src/components/galaxy/StructureToolbar/data/structureActions.constants';
-import { keyHelpRows } from '../../../../../src/components/galaxy/StructureToolbar/utils/keyHelpRows';
-import { statusOfEditing } from '../../../../../src/components/galaxy/StructureToolbar/utils/statusOfEditing';
+import { STRUCTURE_ACTIONS } from '../../../../galaxy-editor/components/StructureToolbar/data/structureActions.constant';
+import { keyHelpRows } from '../../../../galaxy-editor/components/StructureToolbar/utils/keyHelpRows';
+import { statusOfEditing } from '../../../../galaxy-editor/components/StructureToolbar/utils/statusOfEditing';
 import { selectDisc } from '../../state/document/selectDisc';
 import { doneToggled } from '../../state/document/documentSlice';
 import { selectSettledDoc } from '../../state/document/selectSettledDoc';

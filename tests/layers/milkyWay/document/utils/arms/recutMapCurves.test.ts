@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { GalaxyArmCurve } from '../../../../../../src/@types/galaxy/GalaxyArmCurve';
 import type { Galaxy } from '../../../../../../src/layers/milkyWay/@types/galaxy/Galaxy';
-import { moveCurvePoint } from '../../../../../../src/utils/galaxy/structure/curves/moveCurvePoint';
+import { moveCurvePoint } from '../../../../../../tools/galaxy-editor/curves/moveCurvePoint';
 import { recutMapCurves } from '../../../../../../src/layers/milkyWay/document/utils/arms/recutMapCurves';
 import { joinCurves } from '../../../../../../src/utils/galaxy/structure/curves/joinCurves';
 import { splitCurve } from '../../../../../../src/utils/galaxy/structure/curves/splitCurve';

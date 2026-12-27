@@ -16,7 +16,7 @@ import {
 } from '../data/drawnArms.constants';
 import { exponentialProfile } from './exponentialProfile';
 import { keyedStream } from './keyedStream';
-import { normalDraw } from './normalDraw';
+import { normalDraw } from '../../../../../utils/random/normalDraw';
 import { stretchedProfile } from './stretchedProfile';
 import { splineKnots } from './splineKnots';
 

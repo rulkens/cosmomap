@@ -1,11 +1,11 @@
-import type { StructureRules } from '../../../../src/@types/galaxy/edit/StructureRules';
+import type { StructureRules } from '../../../galaxy-editor/@types/StructureRules';
 import { CURVE_RADIUS_LIMITS } from '../../../../src/data/galaxy/curveLimits.constants';
 import type { Galaxy } from '../../../../src/layers/milkyWay/@types/galaxy/Galaxy';
 import { armStrengthOf } from '../../../../src/layers/milkyWay/document/utils/armStrengthOf';
 import { armWidthOf } from '../../../../src/layers/milkyWay/document/utils/armWidthOf';
 import { inventedMissingSpurs } from '../../../../src/layers/milkyWay/document/utils/invent/spurs/inventedMissingSpurs';
 import { inventedSpur } from '../../../../src/layers/milkyWay/document/utils/invent/spurs/inventedSpur';
-import { DRAWN_ARMS_USUAL_CONTRAST } from '../../../../src/layers/milkyWay/field/drawnArms/data/drawnArms.constants';
+import { DRAWN_ARMS_USUAL_CONTRAST } from '../../../../src/layers/milkyWay/document/data/usualArmContrast.constants';
 
 /** An arm's width, outer radii, on a galaxy with none to copy it from. */
 const WIDTH = 0.06;

@@ -1,0 +1,41 @@
+.button {
+  inline-size: var(--space-12);
+  block-size: var(--space-12);
+  padding: 0;
+  font: inherit;
+  color: var(--color-fg);
+  background: var(--surface-control);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.root {
+  margin: auto;
+  max-block-size: 90vh;
+  overflow-y: auto;
+  padding: var(--space-8);
+  font-size: var(--font-size-lg);
+  color: var(--color-fg);
+  background: var(--color-bg);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+}
+
+/* Two columns: one is taller than a 1000 px window. */
+.root ul {
+  columns: 2;
+  column-gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A fixed key column lines the two columns' words up without a shared grid. */
+.root li {
+  display: grid;
+  grid-template-columns: 24ch max-content;
+  gap: var(--space-8);
+  margin-block-end: var(--space-2);
+  break-inside: avoid;
+}

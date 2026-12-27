@@ -1,6 +1,6 @@
 import type { GalaxyOutline } from '../../../../../@types/galaxy/GalaxyOutline';
 import type { Galaxy } from '../../../@types/galaxy/Galaxy';
-import type { CentrePartName } from '../../../../../@types/galaxy/CentrePartName';
+import type { CentrePartName } from '../../../@types/galaxy/structure/CentrePartName';
 
 /** The outline of each part of the centre that has light, in disc radii. A bulge is round. */
 export function centreOutlinesOf({

@@ -1,6 +1,6 @@
-import type { DiscMark } from '../../../../../src/@types/galaxy/edit/DiscMark';
-import type { DiscProjection } from '../../../../../src/@types/galaxy/edit/DiscProjection';
-import type { StructureEnv } from '../../../../../src/@types/galaxy/edit/StructureEnv';
+import type { DiscMark } from '../../../../galaxy-editor/@types/DiscMark';
+import type { DiscProjection } from '../../../../galaxy-editor/@types/DiscProjection';
+import type { StructureEnv } from '../../../../galaxy-editor/@types/StructureEnv';
 import type { AppState } from '../../../@types/state/AppState';
 import { structureRulesOf } from '../../structure/structureRulesOf';
 import { structureSnapshotOf } from './structureSnapshotOf';

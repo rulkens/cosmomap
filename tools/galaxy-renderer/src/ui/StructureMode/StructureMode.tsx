@@ -1,9 +1,9 @@
 /** StructureMode — the picture's side of the mode: the lines over the galaxy and the tool strip. */
 import { useEffect, useMemo, type ReactNode } from 'react';
-import StructureKeyHelp from '../../../../../src/components/galaxy/StructureKeyHelp/StructureKeyHelp';
-import { STRUCTURE_ACTIONS } from '../../../../../src/components/galaxy/StructureToolbar/data/structureActions.constants';
-import { keyHelpRows } from '../../../../../src/components/galaxy/StructureToolbar/utils/keyHelpRows';
-import StructureToolbar from '../../../../../src/components/galaxy/StructureToolbar/StructureToolbar';
+import StructureKeyHelp from '../../../../galaxy-editor/components/StructureKeyHelp/StructureKeyHelp';
+import { STRUCTURE_ACTIONS } from '../../../../galaxy-editor/components/StructureToolbar/data/structureActions.constant';
+import { keyHelpRows } from '../../../../galaxy-editor/components/StructureToolbar/utils/keyHelpRows';
+import StructureToolbar from '../../../../galaxy-editor/components/StructureToolbar/StructureToolbar';
 import ToolButton from '../../../../../packages/shared/src/components/common/ToolButton/ToolButton';
 import CheckIcon from '../../../../../src/components/icons/CheckIcon/CheckIcon';
 import type { GalaxyEngineHandle } from '../../../@types/engine/GalaxyEngineHandle';
@@ -22,10 +22,11 @@ import styles from './StructureMode.module.css';
 /** A wait shorter than this needs no indicator. */
 const QUIET_MS = 1000;
 
-/** Gestures the camera keeps, after the editor's own. */
-const CAMERA_HELP = [
-  ['drag elsewhere', 'turn the camera'],
-  ['scroll elsewhere', 'zoom'],
+/** After the editor's own rows: Esc's last step here, and the gestures the camera keeps. */
+const WORKBENCH_HELP = [
+  ['esc', 'Leave the mode, with nothing picked'],
+  ['drag elsewhere', 'Turn the camera'],
+  ['scroll elsewhere', 'Zoom'],
 ] as const;
 
 const FINISH = STRUCTURE_ACTIONS.find((a) => a.id === 'finish')!;
@@ -56,7 +57,7 @@ function StructureMode({ engine, pending }: StructureModeProps): ReactNode {
   const env = useStructureEnv();
   const updating = useLingering(pending, QUIET_MS);
   const keys = useMemo(
-    () => (env ? [...keyHelpRows(STRUCTURE_ACTIONS, env), ...CAMERA_HELP] : []),
+    () => (env ? [...keyHelpRows(STRUCTURE_ACTIONS, env), ...WORKBENCH_HELP] : []),
     [env],
   );
 

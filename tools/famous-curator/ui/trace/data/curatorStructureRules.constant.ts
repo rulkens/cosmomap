@@ -1,4 +1,4 @@
-import type { StructureRules } from '../../../../../src/@types/galaxy/edit/StructureRules';
+import type { StructureRules } from '../../../../galaxy-editor/@types/StructureRules';
 import { inventedSpur } from '../../../../../src/layers/milkyWay/document/utils/invent/spurs/inventedSpur';
 
 /** A photo's lines are traced one by one, so a spur stays put when its arm's point moves. */

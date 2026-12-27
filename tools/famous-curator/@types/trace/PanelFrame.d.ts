@@ -1,5 +1,5 @@
-import type { DiscMark } from '../../../../src/@types/galaxy/edit/DiscMark';
-import type { DiscProjection } from '../../../../src/@types/galaxy/edit/DiscProjection';
+import type { DiscMark } from '../../../galaxy-editor/@types/DiscMark';
+import type { DiscProjection } from '../../../galaxy-editor/@types/DiscProjection';
 
 /** One panel's projection. It can always draw and always read, so it never answers null. */
 export type PanelFrame = Pick<DiscProjection, 'wrap'> & {

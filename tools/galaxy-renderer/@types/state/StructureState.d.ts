@@ -1,5 +1,5 @@
-import type { StructureDrawing } from '../../../../src/@types/galaxy/edit/StructureDrawing';
-import type { StructureEditing } from '../../../../src/@types/galaxy/edit/StructureEditing';
+import type { StructureDrawing } from '../../../galaxy-editor/@types/StructureDrawing';
+import type { StructureEditing } from '../../../galaxy-editor/@types/StructureEditing';
 import type { Galaxy } from '../../../../src/layers/milkyWay/@types/galaxy/Galaxy';
 
 /** The structure mode's own state, which the picture and the panel both read; none of it is saved. */

@@ -9,7 +9,7 @@ import type { DrawnArmsRequest } from '../@types/DrawnArmsRequest';
 import { DRAWN_ARMS_YOUNG_SCALE } from '../data/drawnArms.constants';
 import { armStretches } from './armStretches';
 import { keyedStream } from './keyedStream';
-import { normalDraw } from './normalDraw';
+import { normalDraw } from '../../../../../utils/random/normalDraw';
 
 /** A stretch's regions lie about its centre: sigmas along and across the arm. */
 const SPREAD_KPC = [0.25, 0.17] as const;

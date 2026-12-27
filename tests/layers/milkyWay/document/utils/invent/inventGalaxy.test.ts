@@ -7,10 +7,8 @@ import { INVENTED_ARMS } from '../../../../../../src/layers/milkyWay/document/da
 import { inventGalaxy } from '../../../../../../src/layers/milkyWay/document/utils/invent/inventGalaxy';
 import { parseGalaxyDocument } from '../../../../../../src/layers/milkyWay/document/utils/parseGalaxyDocument';
 import { serializeGalaxyDocument } from '../../../../../../src/layers/milkyWay/document/utils/serializeGalaxyDocument';
-import {
-  DRAWN_ARMS_MOST_REACH,
-  DRAWN_ARMS_USUAL_CONTRAST,
-} from '../../../../../../src/layers/milkyWay/field/drawnArms/data/drawnArms.constants';
+import { DRAWN_ARMS_USUAL_CONTRAST } from '../../../../../../src/layers/milkyWay/document/data/usualArmContrast.constants';
+import { DRAWN_ARMS_MOST_REACH } from '../../../../../../src/layers/milkyWay/field/drawnArms/data/drawnArms.constants';
 import { drawShapeValues } from '../../../../../../tools/galaxy-renderer/src/data/drawShapeValues';
 import { decodeGalaxyMap } from '../../../../../../src/utils/galaxy/decodeGalaxyMap';
 import { GALAXY_TYPES } from '../../../../../../tools/galaxy-renderer/src/data/galaxyTypes';

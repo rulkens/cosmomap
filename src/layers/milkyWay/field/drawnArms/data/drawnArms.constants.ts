@@ -38,10 +38,8 @@ export const DRAWN_ARMS_ARM_YOUNG = [3.7, 3.7, 4.5] as const;
 export const DRAWN_ARMS_ARM_OLD = [2.5, 2.5, 4.85] as const;
 export const DRAWN_ARMS_YOUNG_WIDTH = 1.07;
 export const DRAWN_ARMS_OLD_WIDTH = 1.42;
-/** The contrast of an arm of the median donor; a curve's own, over this, scales its ratios. */
-export const DRAWN_ARMS_USUAL_CONTRAST = 1.48;
 /**
- * The same for a real galaxy, whose arms' strengths are read off its light (`armStrengthsOf`): the
+ * `DRAWN_ARMS_USUAL_CONTRAST` (`document/data/`) for a real galaxy, whose arms' strengths are read off its light (`armStrengthsOf`): the
  * median arm of the seven galaxies the patches come from.
  */
 export const DRAWN_ARMS_MEASURED_CONTRAST = 0.41;

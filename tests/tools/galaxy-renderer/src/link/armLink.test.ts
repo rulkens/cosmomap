@@ -11,7 +11,7 @@ import { galaxyAfter } from '../../../../../tools/galaxy-renderer/src/structure/
 import { withCentrePart } from '../../../../../src/layers/milkyWay/document/utils/centre/withCentrePart';
 import { galaxyValueNames } from '../../../../../src/layers/milkyWay/document/utils/galaxyValueNames';
 import { serializeGalaxyDocument } from '../../../../../src/layers/milkyWay/document/utils/serializeGalaxyDocument';
-import { moveCurvePoint } from '../../../../../src/utils/galaxy/structure/curves/moveCurvePoint';
+import { moveCurvePoint } from '../../../../../tools/galaxy-editor/curves/moveCurvePoint';
 import { removeCurve } from '../../../../../src/utils/galaxy/structure/curves/removeCurve';
 import { composeViewLink } from '../../../../../tools/galaxy-renderer/src/link/composeViewLink';
 import { contentHash } from '../../../../../tools/galaxy-renderer/src/link/contentHash';

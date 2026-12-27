@@ -1,4 +1,4 @@
-import type { DiscProjection } from '../../../../src/@types/galaxy/edit/DiscProjection';
+import type { DiscProjection } from '../../../galaxy-editor/@types/DiscProjection';
 import type { GalaxyDescription } from '../../../../src/@types/galaxy/GalaxyDescription';
 import { nearestAngle } from '../../../../src/utils/math/nearestAngle';
 import type { ViewFrame } from '../../@types/structure/ViewFrame';

@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { shallowEqual } from 'react-redux';
-import type { StructureEnv } from '../../../../../src/@types/galaxy/edit/StructureEnv';
-import { pruneEditing } from '../../../../../src/utils/galaxy/structure/edit/pruneEditing';
+import type { StructureEnv } from '../../../../galaxy-editor/@types/StructureEnv';
+import { pruneEditing } from '../../../../galaxy-editor/edit/pruneEditing';
 import { drawingOfGalaxy } from '../../structure/drawingOfGalaxy';
 import { structureRulesOf } from '../../structure/structureRulesOf';
 import { useAppSelector } from '../hooks';

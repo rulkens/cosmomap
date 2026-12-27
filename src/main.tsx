@@ -48,10 +48,6 @@ import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { Provider } from 'react-redux';
 import { App } from './components/App/App';
-import { APP_LABELS_AND_GUIDES_REGISTRY } from './compositions/appLabelsAndGuidesRows';
-import { APP_LAYER_SWITCH_ROWS } from './compositions/appLayerSwitchRows';
-import { createLocalTransport } from './services/remote/createLocalTransport';
-import { remoteReceiverSaga } from './state/remote/remoteReceiverSaga';
 import { hasUrlGate } from '../packages/shared/src/utils/url/hasUrlGate';
 import { createAppStore } from './store/createAppStore';
 import { SagaContextProvider } from './store/SagaContextProvider';
@@ -102,13 +98,28 @@ if (typeof navigator === 'undefined' || typeof navigator.gpu === 'undefined') {
     [uiRoute]: buildInitialUiState(),
   });
   // `?remote` puts this page's pairing and command receiver on the local relay.
+  // Loaded on demand: a static import here pulls every Layer into the entry chunk.
   if (hasUrlGate('remote')) {
-    runSaga(() =>
-      remoteReceiverSaga(
-        createLocalTransport(),
-        APP_LABELS_AND_GUIDES_REGISTRY,
-        APP_LAYER_SWITCH_ROWS,
-      ),
+    void Promise.all([
+      import('./compositions/appLabelsAndGuidesRows'),
+      import('./compositions/appLayerSwitchRows'),
+      import('./services/remote/createLocalTransport'),
+      import('./state/remote/remoteReceiverSaga'),
+    ]).then(
+      ([
+        { APP_LABELS_AND_GUIDES_REGISTRY },
+        { APP_LAYER_SWITCH_ROWS },
+        { createLocalTransport },
+        { remoteReceiverSaga },
+      ]) => {
+        runSaga(() =>
+          remoteReceiverSaga(
+            createLocalTransport(),
+            APP_LABELS_AND_GUIDES_REGISTRY,
+            APP_LAYER_SWITCH_ROWS,
+          ),
+        );
+      },
     );
   }
   // Store lives for the page lifetime; unsubscribe is intentionally not held.

@@ -1,12 +1,12 @@
 import { useCallback, useRef, type ReactNode } from 'react';
-import PickedCurve from '../../../../../src/components/galaxy/PickedCurve/PickedCurve';
-import StructureArmList from '../../../../../src/components/galaxy/StructureArmList/StructureArmList';
+import PickedCurve from '../../../../galaxy-editor/components/PickedCurve/PickedCurve';
+import StructureArmList from '../../../../galaxy-editor/components/StructureArmList/StructureArmList';
 import CurveIcon from '../../../../../packages/shared/src/components/icons/CurveIcon/CurveIcon';
 import BugIcon from '../../../../../packages/shared/src/components/icons/BugIcon/BugIcon';
 import SpiralIcon from '../../../../../src/components/icons/SpiralIcon/SpiralIcon';
 import { centreParts } from '../../../../../src/utils/galaxy/structure/centreParts';
-import { meanWidth } from '../../../../../src/utils/galaxy/structure/curves/meanWidth';
-import type { StructureCommand } from '../../../../../src/@types/galaxy/edit/StructureCommand';
+import { meanWidth } from '../../../../galaxy-editor/curves/meanWidth';
+import type { StructureCommand } from '../../../../galaxy-editor/@types/StructureCommand';
 import { useAppDispatch, useAppSelector, useAppStore } from '../../state/hooks';
 import { editingChanged, strokeMoved, strokeOver } from '../../state/slices/structureSlice';
 import { runStructureCommand } from '../../state/structure/runStructureCommand';

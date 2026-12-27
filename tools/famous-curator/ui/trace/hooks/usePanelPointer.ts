@@ -1,6 +1,6 @@
 import { useRef, type PointerEvent } from 'react';
-import type { DiscMark } from '../../../../../src/@types/galaxy/edit/DiscMark';
-import { useGhostPoint } from '../../../../../src/components/galaxy/StructureDrawing/hooks/useGhostPoint';
+import type { DiscMark } from '../../../../galaxy-editor/@types/DiscMark';
+import { useGhostPoint } from '../../../../galaxy-editor/components/StructureDrawing/hooks/useGhostPoint';
 import type { TracePanelProps } from '../components/TracePanel/TracePanel';
 import type { usePanelView } from './usePanelView';
 import { HOME_MARK } from '../components/TracePanel/data/homeMark.constant';

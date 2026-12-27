@@ -1,4 +1,4 @@
-import type { StructureSnapshot } from '../../../../../src/@types/galaxy/edit/StructureSnapshot';
+import type { StructureSnapshot } from '../../../../galaxy-editor/@types/StructureSnapshot';
 import type { TraceRootState } from '../../../@types/trace/TraceRootState';
 import { drawingOfDoc } from '../../state/document/drawingOfDoc';
 

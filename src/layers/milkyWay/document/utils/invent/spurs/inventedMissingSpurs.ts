@@ -1,7 +1,7 @@
-import type { SpurSeed } from '../../../../../../@types/galaxy/edit/SpurSeed';
+import type { SpurSeed } from '../../../../@types/galaxy/structure/SpurSeed';
 import type { GalaxyArmCurve } from '../../../../../../@types/galaxy/GalaxyArmCurve';
 import { sampleCurve } from '../../../../../../utils/galaxy/structure/curves/nodes/sampleCurve';
-import { normalDraw } from '../../../../field/drawnArms/utils/normalDraw';
+import { normalDraw } from '../../../../../../utils/random/normalDraw';
 import { INVENTED_ARMS } from '../../../data/inventedArms.constants';
 import { armClassOf } from './armClassOf';
 import { armWindingOf } from './armWindingOf';

@@ -1,5 +1,5 @@
 import type { Galaxy } from '../../../@types/galaxy/Galaxy';
-import type { CentrePartName } from '../../../../../@types/galaxy/CentrePartName';
+import type { CentrePartName } from '../../../@types/galaxy/structure/CentrePartName';
 import { classifyHubbleType } from '../../../../../services/engine/galaxyGenerator/shared/classifyHubbleType';
 import { editGalaxy } from '../editGalaxy';
 import { typicalGalaxy } from '../invent/typicalGalaxy';

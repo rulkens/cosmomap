@@ -1,4 +1,4 @@
-import type { StructureDrawing } from '../../../../src/@types/galaxy/edit/StructureDrawing';
+import type { StructureDrawing } from '../../../galaxy-editor/@types/StructureDrawing';
 import type { Galaxy } from '../../../../src/layers/milkyWay/@types/galaxy/Galaxy';
 import { centreOutlinesOf } from '../../../../src/layers/milkyWay/document/utils/centre/centreOutlinesOf';
 

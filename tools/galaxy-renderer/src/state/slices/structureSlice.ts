@@ -1,7 +1,7 @@
 /** structureSlice — what is picked and drawn in the structure mode. */
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import type { StructureDrawing } from '../../../../../src/@types/galaxy/edit/StructureDrawing';
-import type { StructureEditing } from '../../../../../src/@types/galaxy/edit/StructureEditing';
+import type { StructureDrawing } from '../../../../galaxy-editor/@types/StructureDrawing';
+import type { StructureEditing } from '../../../../galaxy-editor/@types/StructureEditing';
 import type { Galaxy } from '../../../../../src/layers/milkyWay/@types/galaxy/Galaxy';
 import type { StructureState } from '../../../@types/state/StructureState';
 import { DEFAULT_STRUCTURE_STATE } from '../../data/defaultStructureState';

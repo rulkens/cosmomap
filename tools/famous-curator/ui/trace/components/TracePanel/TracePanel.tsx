@@ -1,6 +1,6 @@
-import type { CSSProperties, ReactNode } from 'react';
+import { useMemo, type CSSProperties, type ReactNode } from 'react';
 import type { GalaxyCurveNode } from '../../../../../../src/@types/galaxy/GalaxyCurveNode';
-import type { DiscMark } from '../../../../../../src/@types/galaxy/edit/DiscMark';
+import type { DiscMark } from '../../../../../galaxy-editor/@types/DiscMark';
 import type { PanelFrame } from '../../../../@types/trace/PanelFrame';
 import { usePanelPointer } from '../../hooks/usePanelPointer';
 import { usePanelView } from '../../hooks/usePanelView';
@@ -33,7 +33,7 @@ export type TracePanelProps = {
   /** The selected line, when a press on it would add a point. */
   readonly line: readonly GalaxyCurveNode[] | null;
   /** A wheel step over a point of the selected curve. */
-  readonly onWidthScroll: (node: number, factor: number) => void;
+  readonly onWidthScroll: (curve: string, node: number, factor: number) => void;
 };
 
 function TracePanel(props: TracePanelProps): ReactNode {
@@ -41,6 +41,9 @@ function TracePanel(props: TracePanelProps): ReactNode {
   usePanelWheel(panel.svg, panel.zoomAt, props.onWidthScroll, props.drag.endScroll);
   const { ghost, handlers } = usePanelPointer(panel, props);
   const { px } = panel;
+  // `children` is new when what it draws is, not on a pan: without this every pan step redraws all.
+  const { children } = props;
+  const overlay = useMemo(() => children(px), [children, px]);
 
   return (
     <section className={styles.root} data-panel={props.name}>
@@ -61,10 +64,10 @@ function TracePanel(props: TracePanelProps): ReactNode {
           dustOpacity={props.dustOpacity}
           wipe={props.wipe}
         />
-        {!props.hidden && props.children(px)}
+        {!props.hidden && overlay}
         <circle ref={ghost} className={styles.ghost} data-ghost r={5 * px} visibility="hidden" />
       </svg>
-      {props.hidden && <p className={styles.note}>Drawing hidden</p>}
+      {props.hidden && <p className={styles.note}>Structure hidden</p>}
     </section>
   );
 }

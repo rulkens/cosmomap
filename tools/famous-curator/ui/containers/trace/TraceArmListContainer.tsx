@@ -3,7 +3,7 @@ import { selectSettledCurves } from '../../state/document/selectSettledCurves';
 import { hoverChanged } from '../../state/selection/selectionSlice';
 import { useTraceDispatch, useTraceSelector, useTraceStore } from '../../store/hooks';
 import { runStructureCommand } from '../../trace/utils/runStructureCommand';
-import StructureArmList from '../../../../../src/components/galaxy/StructureArmList/StructureArmList';
+import StructureArmList from '../../../../galaxy-editor/components/StructureArmList/StructureArmList';
 import styles from './TraceArmListContainer.module.css';
 
 function TraceArmListContainer(): ReactNode {

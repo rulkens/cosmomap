@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useRef } from 'react';
-import { STRUCTURE_ACTIONS } from '../../../../../../src/components/galaxy/StructureToolbar/data/structureActions.constants';
-import { useStructureKeys } from '../../../../../../src/components/galaxy/StructureToolbar/hooks/useStructureKeys';
-import { actionForKey } from '../../../../../../src/components/galaxy/StructureToolbar/utils/actionForKey';
-import type { DiscProjection } from '../../../../../../src/@types/galaxy/edit/DiscProjection';
-import type { StructureAction } from '../../../../../../src/@types/galaxy/edit/StructureAction';
-import { pickedCurve } from '../../../../../../src/utils/galaxy/structure/edit/pickedCurve';
+import { STRUCTURE_ACTIONS } from '../../../../../galaxy-editor/components/StructureToolbar/data/structureActions.constant';
+import { useStructureKeys } from '../../../../../galaxy-editor/components/StructureToolbar/hooks/useStructureKeys';
+import { actionForKey } from '../../../../../galaxy-editor/components/StructureToolbar/utils/actionForKey';
+import type { DiscProjection } from '../../../../../galaxy-editor/@types/DiscProjection';
+import type { StructureAction } from '../../../../../galaxy-editor/@types/StructureAction';
+import { pickedCurve } from '../../../../../galaxy-editor/edit/pickedCurve';
 import type { GalaxyEngineHandle } from '../../../../@types/engine/GalaxyEngineHandle';
 import { faceOnPose } from '../../../structure/faceOnPose';
 import { useAppStore } from '../../../state/hooks';
@@ -41,31 +41,38 @@ export function useStructureSession(
   }, []);
 
   const run = useCallback(
-    (action: StructureAction): boolean =>
-      runStructureAction(action, store, {
-        cursor: () => {
-          const at = pointer.current;
-          const { projection } = latest.current;
-          const snapshot = structureSnapshotOf(store.getState());
-          if (!at || !projection || !snapshot) return null;
-          // By the picked curve, so that a folded disc gives the sheet it lies on.
-          const curve = pickedCurve(snapshot.drawing, snapshot.editing)?.curve;
-          const near = curve?.nodes[Math.floor(curve.nodes.length / 2)];
-          return projection.fromScreen(at.x, at.y, near ?? { angle: 0, radius: 0.5 });
+    (action: StructureAction, step?: string): boolean =>
+      runStructureAction(
+        action,
+        store,
+        {
+          cursor: () => {
+            const at = pointer.current;
+            const { projection } = latest.current;
+            const snapshot = structureSnapshotOf(store.getState());
+            if (!at || !projection || !snapshot) return null;
+            // By the picked curve, so that a folded disc gives the sheet it lies on.
+            const curve = pickedCurve(snapshot.drawing, snapshot.editing)?.curve;
+            const near = curve?.nodes[Math.floor(curve.nodes.length / 2)];
+            return projection.fromScreen(at.x, at.y, near ?? { angle: 0, radius: 0.5 });
+          },
+          projection: () => latest.current.projection,
+          drag,
+          faceOn: () => {
+            const { engine } = latest.current;
+            if (engine) engine.setView(faceOnPose(engine.getCamera()));
+          },
         },
-        projection: () => latest.current.projection,
-        drag,
-        faceOn: () => {
-          const { engine } = latest.current;
-          if (engine) engine.setView(faceOnPose(engine.getCamera()));
-        },
-      }),
+        step,
+      ),
     [store, drag],
   );
+  // Counts the keys let go: a held key's repeats share a step, the next press does not.
+  const press = useRef(0);
   const onKey = useCallback(
     (e: KeyboardEvent): boolean => {
       const action = actionForKey(STRUCTURE_ACTIONS, e);
-      return action ? run(action) : false;
+      return action ? run(action, `key:${action.id}:${press.current}`) : false;
     },
     [run],
   );
@@ -73,6 +80,7 @@ export function useStructureSession(
     () => pointer.current?.over === true || document.activeElement === document.body,
     [],
   );
-  useStructureKeys(onKey, canHide);
+  const release = useCallback(() => void press.current++, []);
+  useStructureKeys(onKey, canHide, release);
   return { drag, run };
 }

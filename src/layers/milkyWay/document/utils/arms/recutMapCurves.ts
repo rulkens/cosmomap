@@ -1,4 +1,4 @@
-import type { StructureRecut } from '../../../../../@types/galaxy/edit/StructureRecut';
+import type { StructureRecut } from '../../../@types/galaxy/structure/StructureRecut';
 import type { Galaxy } from '../../../@types/galaxy/Galaxy';
 import { joinCurves } from '../../../../../utils/galaxy/structure/curves/joinCurves';
 import { nodeForCut } from '../../../../../utils/galaxy/structure/curves/nodes/nodeForCut';

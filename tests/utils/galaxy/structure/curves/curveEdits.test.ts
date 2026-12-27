@@ -4,14 +4,14 @@
  */
 import { describe, expect, it } from 'vitest';
 import type { GalaxyArmCurve } from '../../../../../src/@types/galaxy/GalaxyArmCurve';
-import { copyCurve } from '../../../../../src/utils/galaxy/structure/curves/copyCurve';
+import { copyCurve } from '../../../../../tools/galaxy-editor/curves/copyCurve';
 import { joinCurves } from '../../../../../src/utils/galaxy/structure/curves/joinCurves';
 import { splitCurve } from '../../../../../src/utils/galaxy/structure/curves/splitCurve';
-import { moveCurvePoint } from '../../../../../src/utils/galaxy/structure/curves/moveCurvePoint';
+import { moveCurvePoint } from '../../../../../tools/galaxy-editor/curves/moveCurvePoint';
 import { nearestOnCurve } from '../../../../../src/utils/galaxy/structure/curves/nearestOnCurve';
 import { insertNode } from '../../../../../src/utils/galaxy/structure/curves/nodes/insertNode';
 import { removeCurve } from '../../../../../src/utils/galaxy/structure/curves/removeCurve';
-import { reshapeCurve } from '../../../../../src/utils/galaxy/structure/curves/reshapeCurve';
+import { reshapeCurve } from '../../../../../tools/galaxy-editor/curves/reshapeCurve';
 
 const WINDING = 2.5;
 

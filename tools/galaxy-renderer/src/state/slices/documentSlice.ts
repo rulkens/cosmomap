@@ -8,6 +8,7 @@ import { pushHistory } from '../../../../../src/utils/history/pushHistory';
 import { redoHistory } from '../../../../../src/utils/history/redoHistory';
 import { startHistory } from '../../../../../src/utils/history/startHistory';
 import { undoHistory } from '../../../../../src/utils/history/undoHistory';
+import type { History } from '../../../../../src/@types/history/History';
 import type { DocumentState } from '../../../@types/state/DocumentState';
 import { applyGalaxyParams } from '../document/applyGalaxyParams';
 import type { GalaxyParams } from '../../../../../src/@types/galaxy/GalaxyParams';
@@ -37,11 +38,14 @@ const documentSlice = createSlice({
       const written = withLinkedCurves(galaxy.now, payload.galaxy);
       return { look, galaxy: pushHistory(galaxy, written, payload.step) };
     },
-    /** A drag given up: its value goes, with no redo. */
-    editCancelled: (state, { payload }: PayloadAction<string>) => {
+    /** A drag given up: the history as it was before the drag, so the redo it dropped is back. */
+    editCancelled: (
+      state,
+      { payload }: PayloadAction<{ step: string; before: History<Galaxy> }>,
+    ) => {
       const { galaxy, look } = state as DocumentState;
-      return galaxy?.step === payload
-        ? { look, galaxy: { ...undoHistory(galaxy), future: [] } }
+      return galaxy?.step === payload.step
+        ? { look, galaxy: { ...payload.before, step: null } }
         : (state as DocumentState);
     },
     editUndone: (state) => {

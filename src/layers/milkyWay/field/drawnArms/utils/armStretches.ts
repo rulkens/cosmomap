@@ -8,7 +8,7 @@ import {
   DRAWN_ARMS_STRETCH_YOUNG,
 } from '../data/drawnArms.constants';
 import { keyedStream } from './keyedStream';
-import { normalDraw } from './normalDraw';
+import { normalDraw } from '../../../../../utils/random/normalDraw';
 import { splineKnots } from './splineKnots';
 
 /**

@@ -1,7 +1,7 @@
 import { mulberry32 } from '../../../../../../../packages/shared/src/utils/random/mulberry32';
 import type { GalaxyCurve } from '../../../../../../@types/galaxy/GalaxyCurve';
 import type { GalaxyCurveNode } from '../../../../../../@types/galaxy/GalaxyCurveNode';
-import { normalDraw } from '../../../../field/drawnArms/utils/normalDraw';
+import { normalDraw } from '../../../../../../utils/random/normalDraw';
 import { INVENTED_ARMS } from '../../../data/inventedArms.constants';
 import type { ShapeGroup } from '../../../@types/ShapeGroup';
 import { appendCurve } from './appendCurve';

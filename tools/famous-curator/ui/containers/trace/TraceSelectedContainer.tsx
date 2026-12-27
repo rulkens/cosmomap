@@ -1,7 +1,7 @@
 import { useCallback, type ReactNode, memo } from 'react';
-import PickedCurve from '../../../../../src/components/galaxy/PickedCurve/PickedCurve';
+import PickedCurve from '../../../../galaxy-editor/components/PickedCurve/PickedCurve';
 import { centreParts } from '../../../../../src/utils/galaxy/structure/centreParts';
-import { meanWidth } from '../../../../../src/utils/galaxy/structure/curves/meanWidth';
+import { meanWidth } from '../../../../galaxy-editor/curves/meanWidth';
 import { strokeEnded } from '../../state/document/documentSlice';
 import { selectCentre } from '../../state/document/selectCentre';
 import { selectCurves } from '../../state/document/selectCurves';

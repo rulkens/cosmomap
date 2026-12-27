@@ -1,7 +1,5 @@
-import {
-  DRAWN_ARMS_MEASURED_CONTRAST,
-  DRAWN_ARMS_USUAL_CONTRAST,
-} from '../data/drawnArms.constants';
+import { DRAWN_ARMS_USUAL_CONTRAST } from '../../../document/data/usualArmContrast.constants';
+import { DRAWN_ARMS_MEASURED_CONTRAST } from '../data/drawnArms.constants';
 import type { Galaxy } from '../../../@types/galaxy/Galaxy';
 import type { DrawnArmsRequest } from '../@types/DrawnArmsRequest';
 import { galaxyRingsOf } from './galaxyRingsOf';

@@ -1,6 +1,6 @@
-import type { StructureCommand } from '../../../../../src/@types/galaxy/edit/StructureCommand';
-import type { StructureResult } from '../../../../../src/@types/galaxy/edit/StructureResult';
-import { applyStructureCommand } from '../../../../../src/utils/galaxy/structure/edit/applyStructureCommand';
+import type { StructureCommand } from '../../../../galaxy-editor/@types/StructureCommand';
+import type { StructureResult } from '../../../../galaxy-editor/@types/StructureResult';
+import { applyStructureCommand } from '../../../../galaxy-editor/edit/applyStructureCommand';
 import { galaxyAfter } from '../../structure/galaxyAfter';
 import { structureRulesOf } from '../../structure/structureRulesOf';
 import type { GalaxySnapshot } from '../../../@types/structure/GalaxySnapshot';

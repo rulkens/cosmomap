@@ -3,19 +3,19 @@
  * handles and the picked line take presses, everything else is picked by a click on the canvas.
  */
 import { useCallback, useMemo, type PointerEvent, type ReactNode } from 'react';
-import StructureDrawing from '../../../../../src/components/galaxy/StructureDrawing/StructureDrawing';
-import { useGhostPoint } from '../../../../../src/components/galaxy/StructureDrawing/hooks/useGhostPoint';
-import type { DiscMark } from '../../../../../src/@types/galaxy/edit/DiscMark';
-import type { DiscProjection } from '../../../../../src/@types/galaxy/edit/DiscProjection';
-import type { StructureGrab } from '../../../../../src/@types/galaxy/edit/StructureGrab';
+import StructureDrawing from '../../../../galaxy-editor/components/StructureDrawing/StructureDrawing';
+import { useGhostPoint } from '../../../../galaxy-editor/components/StructureDrawing/hooks/useGhostPoint';
+import type { DiscMark } from '../../../../galaxy-editor/@types/DiscMark';
+import type { DiscProjection } from '../../../../galaxy-editor/@types/DiscProjection';
+import type { StructureGrab } from '../../../../galaxy-editor/@types/StructureGrab';
 import type { Galaxy } from '../../../../../src/layers/milkyWay/@types/galaxy/Galaxy';
-import type { createStructureDrag } from '../../../../../src/utils/galaxy/structure/edit/createStructureDrag';
-import { pickedCurve } from '../../../../../src/utils/galaxy/structure/edit/pickedCurve';
-import { pruneEditing } from '../../../../../src/utils/galaxy/structure/edit/pruneEditing';
-import { centrePartName } from '../../../../../src/utils/galaxy/structure/centrePartName';
+import type { createStructureDrag } from '../../../../galaxy-editor/edit/createStructureDrag';
+import { pickedCurve } from '../../../../galaxy-editor/edit/pickedCurve';
+import { pruneEditing } from '../../../../galaxy-editor/edit/pruneEditing';
+import { centrePartName } from '../../../../galaxy-editor/curves/centrePartName';
 import { sampleCurve } from '../../../../../src/utils/galaxy/structure/curves/nodes/sampleCurve';
-import { svgPath } from '../../../../../src/utils/galaxy/structure/draw/svgPath';
-import { ellipsePoint } from '../../../../../src/utils/galaxy/structure/ellipsePoint';
+import { svgPath } from '../../../../galaxy-editor/draw/svgPath';
+import { ellipsePoint } from '../../../../galaxy-editor/curves/ellipsePoint';
 import { useAppDispatch, useAppSelector, useAppStore } from '../../state/hooks';
 import { editingChanged } from '../../state/slices/structureSlice';
 import { runStructureCommand } from '../../state/structure/runStructureCommand';

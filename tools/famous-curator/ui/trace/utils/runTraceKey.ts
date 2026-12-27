@@ -1,5 +1,5 @@
-import { STRUCTURE_ACTIONS } from '../../../../../src/components/galaxy/StructureToolbar/data/structureActions.constants';
-import { actionForKey } from '../../../../../src/components/galaxy/StructureToolbar/utils/actionForKey';
+import { STRUCTURE_ACTIONS } from '../../../../galaxy-editor/components/StructureToolbar/data/structureActions.constant';
+import { actionForKey } from '../../../../galaxy-editor/components/StructureToolbar/utils/actionForKey';
 import type { TraceSession } from '../../../@types/trace/TraceSession';
 import type { TraceViewSettings } from '../../../@types/trace/TraceViewSettings';
 import { selectDisc } from '../../state/document/selectDisc';
@@ -13,19 +13,18 @@ import {
 } from '../../state/view/viewSlice';
 import { runStructureAction } from './runStructureAction';
 
-/** The line layers' keys, which Shift leaves dead. */
-const LAYERS: Readonly<Record<string, keyof TraceViewSettings>> = {
-  c: 'curves',
-  b: 'bands',
-  h: 'auto',
-  u: 'ellipses',
-  i: 'disc',
-};
-/** The other view toggles. */
-const TOGGLES: Readonly<Record<string, keyof TraceViewSettings>> = {
-  d: 'dust',
-  v: 'coverage',
-  e: 'polar',
+/** The view's switches by key; Shift leaves the line layers' keys dead. */
+const TOGGLES: Readonly<
+  Record<string, { readonly name: keyof TraceViewSettings; readonly layer?: true }>
+> = {
+  c: { name: 'curves', layer: true },
+  b: { name: 'bands', layer: true },
+  h: { name: 'auto', layer: true },
+  u: { name: 'ellipses', layer: true },
+  i: { name: 'disc', layer: true },
+  d: { name: 'dust' },
+  v: { name: 'coverage' },
+  e: { name: 'polar' },
 };
 
 /** One key press of the trace view. Returns false for a key it does not use. */
@@ -34,7 +33,7 @@ export function runTraceKey(
   session: TraceSession,
 ): boolean {
   const action = actionForKey(STRUCTURE_ACTIONS, e);
-  if (action) return runStructureAction(action, session);
+  if (action) return runStructureAction(action, session, `key:${action.id}`);
   if (e.metaKey || e.ctrlKey || e.altKey) return false;
 
   const key = e.key.toLowerCase();
@@ -44,10 +43,13 @@ export function runTraceKey(
   const setView = (patch: Partial<TraceViewSettings>): void =>
     void dispatch(settingsChanged(patch));
 
-  if (key === 'n' || key === 'p') dispatch(stepRequested(key === 'n' ? 1 : -1));
-  else if (key in TOGGLES || (key in LAYERS && !e.shiftKey)) {
-    const name = (TOGGLES[key] ?? LAYERS[key])!;
-    setView({ [name]: !view.settings[name] });
+  const toggle = TOGGLES[key];
+  if (key === 'n' || key === 'p') {
+    // The drag in hand is this galaxy's: it lands before the step's save.
+    session.release();
+    dispatch(stepRequested(key === 'n' ? 1 : -1));
+  } else if (toggle && !(toggle.layer && e.shiftKey)) {
+    setView({ [toggle.name]: !view.settings[toggle.name] });
   } else if (key === 'w') setView({ wipe: view.settings.wipe > 0 ? 0 : 0.5, dust: true });
   else if (key === '[' || key === ']')
     setView({ seamDeg: view.settings.seamDeg + (key === '[' ? -30 : 30) });

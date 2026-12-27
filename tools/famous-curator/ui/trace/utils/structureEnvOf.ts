@@ -1,4 +1,4 @@
-import type { StructureEnv } from '../../../../../src/@types/galaxy/edit/StructureEnv';
+import type { StructureEnv } from '../../../../galaxy-editor/@types/StructureEnv';
 import type { TraceSession } from '../../../@types/trace/TraceSession';
 import { CURATOR_STRUCTURE_RULES } from '../data/curatorStructureRules.constant';
 import { structureSnapshotOf } from './structureSnapshotOf';

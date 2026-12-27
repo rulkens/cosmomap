@@ -1,5 +1,5 @@
-import type { StructureDrawing } from '../../../../src/@types/galaxy/edit/StructureDrawing';
-import type { StructureRecut } from '../../../../src/@types/galaxy/edit/StructureRecut';
+import type { StructureDrawing } from '../../../galaxy-editor/@types/StructureDrawing';
+import type { StructureRecut } from '../../../../src/layers/milkyWay/@types/galaxy/structure/StructureRecut';
 import type { GalaxyOutline } from '../../../../src/@types/galaxy/GalaxyOutline';
 import { BAR_AXIS_RATIO } from '../../../../src/data/galaxy/centreOutline.constants';
 import type { Galaxy } from '../../../../src/layers/milkyWay/@types/galaxy/Galaxy';
@@ -10,7 +10,7 @@ import { withCentrePart } from '../../../../src/layers/milkyWay/document/utils/c
 import { editGalaxy } from '../../../../src/layers/milkyWay/document/utils/editGalaxy';
 import { generatesMaps } from '../../../../src/layers/milkyWay/field/mapModel/utils/generatesMaps';
 import { normaliseOutline } from '../../../../src/utils/galaxy/structure/normaliseOutline';
-import type { CentrePartName } from '../../../../src/@types/galaxy/CentrePartName';
+import type { CentrePartName } from '../../../../src/layers/milkyWay/@types/galaxy/structure/CentrePartName';
 
 const same = (a: GalaxyOutline, b: GalaxyOutline): boolean =>
   a.a === b.a && a.b === b.b && a.angle === b.angle;

@@ -4,7 +4,7 @@ import { createWheelGesture } from '../../../../../../src/utils/input/createWhee
 
 /** A scroll that began over a point widens it until the wheel rests; any other stays the camera's. */
 export function useWidthWheel(
-  onWidth: (node: number, factor: number) => void,
+  onWidth: (curve: string, node: number, factor: number) => void,
   onEnd: () => void,
 ): void {
   const latest = useRef({ onWidth, onEnd });
@@ -13,14 +13,20 @@ export function useWidthWheel(
   });
 
   useEffect(() => {
-    const gesture = createWheelGesture<number>(() => latest.current.onEnd());
+    // Held by curve as well as number: momentum after another pick widens nothing.
+    const gesture = createWheelGesture<{ curve: string; node: number }>(() =>
+      latest.current.onEnd(),
+    );
     const wheel = (e: WheelEvent): void => {
       const point = (e.target as Element).closest?.<SVGElement>('[data-point]');
-      const held = gesture.step(e.ctrlKey, point ? Number(point.dataset.point) : null);
+      const under = point
+        ? { curve: point.dataset.curveId!, node: Number(point.dataset.point) }
+        : null;
+      const held = gesture.step(e.ctrlKey, under);
       if (held === null) return;
       e.preventDefault();
       e.stopPropagation();
-      latest.current.onWidth(held, wheelWidthFactor(e.deltaY, e.deltaMode));
+      latest.current.onWidth(held.curve, held.node, wheelWidthFactor(e.deltaY, e.deltaMode));
     };
     window.addEventListener('wheel', wheel, { capture: true, passive: false });
     return () => {

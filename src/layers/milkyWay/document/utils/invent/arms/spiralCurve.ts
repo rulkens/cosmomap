@@ -1,6 +1,6 @@
 import type { GalaxyCurveNode } from '../../../../../../@types/galaxy/GalaxyCurveNode';
 import { degToRad } from '../../../../../../utils/math/degToRad';
-import { normalDraw } from '../../../../field/drawnArms/utils/normalDraw';
+import { normalDraw } from '../../../../../../utils/random/normalDraw';
 import { INVENTED_ARMS } from '../../../data/inventedArms.constants';
 import { runOf } from './runOf';
 

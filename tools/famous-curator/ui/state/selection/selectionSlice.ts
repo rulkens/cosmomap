@@ -1,5 +1,6 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import type { StructureEditing } from '../../../../../src/@types/galaxy/edit/StructureEditing';
+import type { StructureEditing } from '../../../../galaxy-editor/@types/StructureEditing';
+import { drawingOfDoc } from '../document/drawingOfDoc';
 import { structureApplied } from '../document/documentSlice';
 import { galaxyLoaded, subjectCleared } from '../subject/subjectSlice';
 
@@ -31,7 +32,7 @@ export const selectionSlice = createSlice({
     builder
       .addCase(subjectCleared, () => NOTHING)
       .addCase(galaxyLoaded, (_, { payload }) => {
-        const first = (payload.doc.arms ?? payload.base.traceCurves)[0];
+        const first = drawingOfDoc(payload.doc, payload.base).arms[0];
         return {
           ...NOTHING,
           // A galaxy the tracer found nothing on opens with nothing picked, whatever was drawn since.

@@ -1,4 +1,4 @@
-import type { DiscMark } from '../../../../../src/@types/galaxy/edit/DiscMark';
+import type { DiscMark } from '../../../../galaxy-editor/@types/DiscMark';
 
 /** The mirrored cursor, held outside React so a pointer move re-renders only the crosshairs. */
 export function createCursorStore() {

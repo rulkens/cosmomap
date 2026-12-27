@@ -1,4 +1,4 @@
-import type { StructureDrawing } from '../../../../../src/@types/galaxy/edit/StructureDrawing';
+import type { StructureDrawing } from '../../../../galaxy-editor/@types/StructureDrawing';
 import type { TraceDoc } from '../../../@types/trace/TraceDoc';
 import type { TraceDocBase } from '../../../@types/trace/TraceDocBase';
 import { drawingOfDoc } from './drawingOfDoc';

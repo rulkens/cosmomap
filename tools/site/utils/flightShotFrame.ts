@@ -8,11 +8,11 @@ import type { FlightShotFrame } from '../@types/FlightShotFrame';
  */
 export function flightShotFrame(
   still: { width: number; height: number },
-  target: readonly [number, number],
+  targetY: number,
   focal: number,
 ): FlightShotFrame {
   const { width, height } = still;
-  const above = Math.round(target[1] * height);
+  const above = Math.round(targetY * height);
   const half = Math.max(above, height - above);
   return {
     canvas: { width, height: 2 * half },

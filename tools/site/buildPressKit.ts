@@ -2,7 +2,7 @@
  * Build the press kit the About page offers: `public/data/site/cosmomap-press-kit.zip` (gitignored; it ships to
  * R2, see docs/DEPLOY.md "Site media") and `packages/website/src/data/pressKit.json`, its name and size for the
  * page (committed). The pictures come from the shot masters (`data/shots/site/`), the film from the owner's
- * hero recording, which lives only in the main checkout: a worktree run passes its absolute path.
+ * `earthUniverseLoop` recording, which lives only in the main checkout: a worktree run passes its absolute path.
  *
  *   npm run site:press-kit -- [--recording path/to/recording.mp4]
  */

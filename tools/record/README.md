@@ -169,8 +169,8 @@ full take's hour-plus.
 npm run record-clip -- flyout
 ```
 
-Clip ids are the keys of `APP_CLIP_REGISTRY` (`src/compositions/appClips.ts`). Twelve ids are
-standalone clips and the interesting ones to record this way — `flyout`,
+Clip ids are the keys of `APP_CLIP_REGISTRY` (`src/compositions/appClips.ts`). The
+standalone clips are the interesting ones to record this way — `flyout`,
 `earthFlyout`, `sondermarkenFlyout`, `perseveranceToSondermarken`,
 `earthUniverseLoop`, `earthCosmicWebLoop`, `heroFlight`, `flowOrbit`, `flyPathDemo`,
 `famousFlythrough`, `cosmicFlows`.

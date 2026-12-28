@@ -40,7 +40,7 @@
   :root[data-flight-live] .arrive {
     --pic: max(100cqh, 222.22cqw);
     --r: calc(0.2079 * var(--pic));
-    --cy: 40cqh;
+    --cy: calc(var(--tall-y) * 100cqh);
   }
 }
 
@@ -136,7 +136,6 @@
   :root[data-flight-live] .words {
     /* On a short phone the words rise until they clear the readout on the bottom edge. */
     top: min(var(--cy) + var(--r) + 2.25rem, 100cqh - 11rem);
-    gap: var(--site-space-m);
   }
 }
 
@@ -145,7 +144,6 @@
   :root[data-flight-live] .words {
     flex-direction: row;
     justify-content: center;
-    gap: var(--site-space-m);
 
     & p {
       font-size: 2rem;

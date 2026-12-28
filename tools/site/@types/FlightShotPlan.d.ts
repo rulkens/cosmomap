@@ -3,11 +3,9 @@ import type { FlightShape } from '../../../packages/website/src/@types/FlightSha
 /** What `npm run site:flight-stills` takes; the fields are explained where they are set. */
 export type FlightShotPlan = {
   simTime: string;
-  width: Record<FlightShape, number>;
-  aspect: Record<FlightShape, number>;
+  size: Record<FlightShape, { width: number; height: number }>;
   focal: Record<FlightShape, number>;
   supersample: Record<FlightShape, number>;
-  quality: number;
   settleMs: number;
   stops: Readonly<Record<string, FlightShotStop>>;
 };

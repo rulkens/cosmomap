@@ -93,10 +93,7 @@ function Flight({
         {
           '--units': TIMELINE.units.toFixed(3),
           '--still-zoom': STILL_ZOOM,
-          '--wide-x': FLIGHT_TARGET.landscape[0],
-          '--wide-y': FLIGHT_TARGET.landscape[1],
-          '--tall-x': FLIGHT_TARGET.portrait[0],
-          '--tall-y': FLIGHT_TARGET.portrait[1],
+          '--tall-y': FLIGHT_TARGET.portrait,
         } as CSSProperties
       }
     >

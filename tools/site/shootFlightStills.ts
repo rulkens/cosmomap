@@ -17,7 +17,6 @@ import { FLIGHT_TARGET } from '../../packages/website/src/data/flightTarget';
 import { FLIGHT_STOPS } from '../../packages/website/src/data/flightStops';
 import { heroFlight } from '../../src/compositions/clips/heroFlight';
 import { evaluateClip } from '../../src/services/engine/camera/clips/evaluateClip';
-import { expandVisibilityLayers } from '../../src/utils/animation/expandVisibilityLayers';
 import { encodeFramedPose } from '../../src/utils/url/encodeFramedPose';
 import { encodeLayerSwitches } from '../../src/utils/url/encodeLayerSwitches';
 import { unixMsToJulianDays } from '../../src/utils/time/unixMsToJulianDays';
@@ -46,12 +45,9 @@ if (!base && !fromMasters) {
 const clip = heroFlight(unixMsToJulianDays(Date.parse(PLAN.simTime))).data;
 // What the clip's own `hide` cue takes out of the film.
 const layers = encodeLayerSwitches(
-  expandVisibilityLayers(['labels', 'cosmicStructure', 'milkyWayStructure', 'zoneOfAvoidance']).map(
-    (address) => ({
-      address,
-      on: false,
-    }),
-  ),
+  clip.timeline
+    .flatMap((effect) => (effect.kind === 'hide' ? effect.args : []))
+    .map((address) => ({ address, on: false })),
 );
 
 mkdirSync(MASTERS_DIR, { recursive: true });
@@ -69,8 +65,7 @@ try {
     const pose = encodeFramedPose({ frame: 'absolute', pose: evaluateClip(clip, clipSec) });
     const link = `pose=${pose}&t=${PLAN.simTime}&layers=${layers}`;
     for (const shape of SHAPES) {
-      const width = PLAN.width[shape];
-      const still = { width, height: Math.round(width / PLAN.aspect[shape]) };
+      const still = PLAN.size[shape];
       const focal = stop.focal?.[shape] ?? PLAN.focal[shape];
       const over = stop.supersample?.[shape] ?? PLAN.supersample[shape];
       const frame = flightShotFrame(
@@ -98,7 +93,7 @@ try {
       }
       const picture = sharp(master).resize({ width: still.width, kernel: 'lanczos3' });
       const file = join(OUT_DIR, `${name}.avif`);
-      const quality = stop.quality?.[shape] ?? PLAN.quality;
+      const quality = stop.quality?.[shape] ?? SHOT_ENCODING.avif.quality;
       writeFileSync(file, await picture.avif({ ...SHOT_ENCODING.avif, quality }).toBuffer());
       console.log(`${name}  ${Math.round(statSync(file).size / 1024)} KB`);
     }

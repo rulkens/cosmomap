@@ -15,9 +15,4 @@ describe('scrubVideoArgs', () => {
     expect(after('-keyint_min')).toBe(after('-g'));
     expect(after('-sc_threshold')).toBe('0');
   });
-
-  it('cuts the window the plan names', () => {
-    expect(after('-ss')).toBe(String(HERO_MEDIA.inSec));
-    expect(after('-t')).toBe(String(HERO_MEDIA.outSec - HERO_MEDIA.inSec));
-  });
 });

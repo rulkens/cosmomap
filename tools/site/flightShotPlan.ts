@@ -1,9 +1,7 @@
 import type { FlightShotPlan } from './@types/FlightShotPlan';
 
-// Vertical field of view of the clip's own lens, and of the upright lens the owner approved on a
-// canvas reaching 1.2 pictures high.
+// Vertical field of view of the clip's own lens.
 const CLIP_HALF_TAN = Math.tan((60 / 2) * (Math.PI / 180));
-const UPRIGHT_HALF_TAN = Math.tan((100 / 2) * (Math.PI / 180));
 
 /**
  * The stills of the Home flight, one row per stop of `flightStops.ts`, shot at the
@@ -15,12 +13,16 @@ const UPRIGHT_HALF_TAN = Math.tan((100 / 2) * (Math.PI / 180));
  */
 export const FLIGHT_SHOT_PLAN: FlightShotPlan = {
   simTime: '2026-12-28T12:00:00.000Z',
-  width: { landscape: 2560, portrait: 720 },
-  aspect: { landscape: 16 / 9, portrait: 9 / 20 },
-  focal: { landscape: 0.5 / CLIP_HALF_TAN, portrait: 0.6 / UPRIGHT_HALF_TAN },
+  size: {
+    landscape: { width: 2560, height: 1440 },
+    portrait: { width: 720, height: 1600 },
+  },
+  focal: {
+    landscape: 0.5 / CLIP_HALF_TAN,
+    portrait: 0.6 / Math.tan((100 / 2) * (Math.PI / 180)),
+  },
   // Upright, 1440 px are rendered for the 720 delivered: a phone's first screen has to load fast.
   supersample: { landscape: 1.5, portrait: 2 },
-  quality: 50,
   settleMs: 4000,
   stops: {
     // Surface tiles stream in after the app reports settled.

@@ -29,7 +29,7 @@ function Stops({ stops, near, pictures, captions }: StopsProps) {
               pictures.current[i] = el;
             }}
             // The earlier still lies over the later one; below zero, so words and film stay on top.
-            style={{ zIndex: -2 * i }}
+            style={{ zIndex: -i }}
           >
             <source
               media="(orientation: portrait)"

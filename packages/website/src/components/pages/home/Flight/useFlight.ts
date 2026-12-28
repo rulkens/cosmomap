@@ -9,7 +9,6 @@
 import { useCallback, useEffect } from 'react';
 
 import type { FlightOptions } from '../../../../@types/FlightOptions';
-import { FLIGHT_STOPS } from '../../../../data/flightStops.ts';
 import { clamp } from '../../../../utils/clamp.ts';
 import { flightAt } from '../../../../utils/flightAt.ts';
 import { flightDistanceKm } from '../../../../utils/flightDistanceKm.ts';
@@ -86,7 +85,7 @@ export function useFlight({
       // Under a film nobody sees the stills, so they switch like the reduced-motion ones.
       const travel = snap || film ? Math.round(pose.travel) : pose.travel;
       const zoom = snap || (filmPage && filmFits.matches) ? 1 : STILL_ZOOM;
-      const frames = flightStillFrames({ ...pose, travel }, FLIGHT_STOPS.length, zoom);
+      const frames = flightStillFrames({ ...pose, travel }, count, zoom);
       pictures.forEach((el, k) => {
         if (!el) return;
         const { opacity, scale } = frames[k]!;

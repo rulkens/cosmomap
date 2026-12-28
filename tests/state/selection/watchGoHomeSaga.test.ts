@@ -139,6 +139,7 @@ describe('watchGoHomeSaga', () => {
   });
 
   it('under Eased, Home follows the eased duration', async () => {
+    store.dispatch(setFocusMoveStyle('eased'));
     store.dispatch(setEasedDuration(1234));
 
     store.dispatch(goHome());

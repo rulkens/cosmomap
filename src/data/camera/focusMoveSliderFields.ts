@@ -12,8 +12,7 @@ export const FOCUS_MOVE_SLIDER_FIELDS: readonly SliderField<
     max: 3,
     step: 0.05,
     format: (s) => `${s.toFixed(2)} s`,
-    title:
-      'Duration of an Eased focus move. Also drives Home and the planet approach, under either style.',
+    title: 'Duration of an Eased focus move, Home and planets included.',
   },
   {
     key: 'rho',

@@ -35,14 +35,17 @@ describe('drawSelectionRing', () => {
     drawSelectionRing(pass, view, new Float32Array(16), [1280, 720], 1000, {
       worldPos: [1, 2, 3],
       ringRadiusPx: 40,
+      strokePx: 2,
       alpha: 0.25,
     });
 
-    // ringRadiusPx at float 3 and the stroke opacity at 4: the layout vertex.wesl reads.
+    // ringRadiusPx at float 3, the opacity at 4 and the stroke width at 5: the layout vertex.wesl reads.
     const selWrite = device.calls.writeBuffer.find(
       (w) => w.buffer.label === 'selectionRing.selection',
     );
-    expect(Array.from((selWrite!.data as Float32Array).slice(0, 5))).toEqual([1, 2, 3, 40, 0.25]);
+    expect(Array.from((selWrite!.data as Float32Array).slice(0, 6))).toEqual([
+      1, 2, 3, 40, 0.25, 2,
+    ]);
     expect(commandsNamed(commands, 'setPipeline')[0]!.args[0]).toBe(view.pipelines.plain);
     expect(commandsNamed(commands, 'draw').map((c) => c.args)).toEqual([[6, 1, 0, 0]]);
   });

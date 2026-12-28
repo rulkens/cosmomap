@@ -52,6 +52,8 @@ struct PlacedRecord {
   diameterPx: f32,
   color: vec4<f32>,
   drawn: bool,
+  // Selected with a ring round it: the leader ends on the ring at the ring's stroke width.
+  ringed: bool,
 };
 
 fn styleOf(recordIndex: u32) -> LabelStyle {
@@ -86,12 +88,14 @@ fn placeRecord(recordIndex: u32, style: LabelStyle) -> PlacedRecord {
     whiten = recordUniforms.hoveredWhiten;
   }
   // Selected wins over hovered: the stronger cue.
-  if (record.pick != 0u && record.pick == recordUniforms.selectedPick) {
+  let selected = record.pick != 0u && record.pick == recordUniforms.selectedPick;
+  if (selected) {
     whiten = recordUniforms.selectedWhiten;
   }
   color = vec4<f32>(mix(color.rgb, vec3<f32>(1.0), whiten), color.a);
   let drawn = subject.visible && anchor.visible && record.alpha > 0.0;
-  return PlacedRecord(subject, anchor, distanceMpc, textPx, diameterPx, color, drawn);
+  let ringed = selected && recordUniforms.selectedRingPx > 0.0;
+  return PlacedRecord(subject, anchor, distanceMpc, textPx, diameterPx, color, drawn, ringed);
 }
 
 fn premultiplied(color: vec4<f32>, alpha: f32) -> vec4<f32> {
@@ -103,21 +107,34 @@ fn ndcOf(atPx: vec2<f32>) -> vec4<f32> {
   return vec4<f32>(atPx.x / sizePx.x * 2.0 - 1.0, 1.0 - atPx.y / sizePx.y * 2.0, 0.5, 1.0);
 }
 
-// The leader's ends, px from the subject toward the text: from the gap above the
-// rim (or the centre) to LEADER_LINE_PADDING_PX under the text's ink bottom,
-// which an 'above' label's anchor is. x >= y means no room for a line.
-fn leaderSpanPx(style: LabelStyle, placed: PlacedRecord) -> vec2<f32> {
-  let pxScale = recordUniforms.out.pxScale;
-  let rimPx = select(0.0, placed.diameterPx * 0.5, (style.flags & STYLE_LEADER_FROM_RIM) != 0u);
-  let lengthPx = distance(placed.anchor.px, placed.subject.px);
-  return vec2<f32>(rimPx + style.leaderGapPx * pxScale, lengthPx - LEADER_LINE_PADDING_PX * pxScale);
-}
-
 // Unit direction from the subject to the text on screen; image-up when they coincide.
 fn leaderDirection(placed: PlacedRecord) -> vec2<f32> {
   let toAnchor = placed.anchor.px - placed.subject.px;
   let lengthPx = length(toAnchor);
   return select(placed.subject.up, toAnchor / lengthPx, lengthPx > 0.0);
+}
+
+// The leader's ends, px from the subject toward the text: from the gap above the
+// rim (or the centre) to LEADER_LINE_PADDING_PX under the text's ink bottom,
+// which an 'above' label's anchor is. x >= y means no room for a line. A ringed
+// subject's line starts where it leaves the ring, which need not be centred on
+// the subject (the Milky Way's sits round the Galactic Centre).
+fn leaderSpanPx(style: LabelStyle, placed: PlacedRecord) -> vec2<f32> {
+  let pxScale = recordUniforms.out.pxScale;
+  let rimPx = select(0.0, placed.diameterPx * 0.5, (style.flags & STYLE_LEADER_FROM_RIM) != 0u);
+  let lengthPx = distance(placed.anchor.px, placed.subject.px);
+  var startPx = rimPx + style.leaderGapPx * pxScale;
+  if (placed.ringed) {
+    let toCentre = recordUniforms.selectedRingCentrePx - placed.subject.px;
+    let along = dot(toCentre, leaderDirection(placed));
+    let radius = recordUniforms.selectedRingPx;
+    let reachSq = along * along - dot(toCentre, toCentre) + radius * radius;
+    // A line that misses the ring keeps its own start.
+    if (reachSq >= 0.0 && along + sqrt(reachSq) > 0.0) {
+      startPx = along + sqrt(reachSq);
+    }
+  }
+  return vec2<f32>(startPx, lengthPx - LEADER_LINE_PADDING_PX * pxScale);
 }
 
 fn expandRecordLeader(corner: vec2<f32>, recordIndex: u32, style: LabelStyle, placed: PlacedRecord, occludeWeight: f32) -> LeaderVsOut {
@@ -126,7 +143,12 @@ fn expandRecordLeader(corner: vec2<f32>, recordIndex: u32, style: LabelStyle, pl
   let drawn = placed.drawn && style.leaderWidthPx > 0.0 && span.y > span.x;
   let along = leaderDirection(placed);
   let across = vec2<f32>(-along.y, along.x);
-  let quadWidthPx = max(style.leaderWidthPx * recordUniforms.out.pxScale, LEADER_MIN_QUAD_PX);
+  // The edge fade takes a px of the quad (see LEADER_MIN_QUAD_PX).
+  let quadWidthPx = select(
+    max(style.leaderWidthPx * recordUniforms.out.pxScale, LEADER_MIN_QUAD_PX),
+    recordUniforms.selectedStrokePx + 1.0,
+    placed.ringed,
+  );
   let leaderPx = placed.subject.px + along * mix(span.x, span.y, corner.x)
     + across * (corner.y - 0.5) * quadWidthPx;
   let color = select(placed.color, style.leaderColor, (style.flags & STYLE_LEADER_COLOR) != 0u);

@@ -188,6 +188,7 @@ describe('near0SelectionRingPass.draw — far-plane clamp regression', () => {
     const view = farClippingView(farMpc);
     const ctx = fake<FrameView>({
       snapshot: { bodyStates: deriveBodyStates(0), simDays: 0, renderedTargets: new Set<string>() },
+      drawCamPos: view.camPos,
       drawPxPerRad: 1000,
     });
 
@@ -253,6 +254,7 @@ describe('near0SelectionRingPass.draw — live body position', () => {
         simDays,
         renderedTargets: new Set<string>(),
       },
+      drawCamPos: view.camPos,
       drawPxPerRad: 1000,
     });
 
@@ -294,6 +296,7 @@ describe('near0SelectionRingPass.draw — overflow fade', () => {
         view: { ...farClippingView(1), camPos: [x - camDist, y, z] },
         ctx: fake<FrameView>({
           snapshot: { bodyStates, simDays: 0, renderedTargets: new Set<string>() },
+          drawCamPos: [x - camDist, y, z],
           drawPxPerRad: 1000,
         }),
         state,

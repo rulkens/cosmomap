@@ -28,23 +28,25 @@ struct SelectionRingUniforms {
   // World-space position of the selected galaxy in Mpc.  Projected to
   // clip space via the shared CameraUniforms viewProj.
   worldPos: vec3<f32>,
-  // Final on-screen ring radius in pixels, CPU-computed by 'selectionRingRadiusPx'.
+  // Outer edge of the ring's ink, device px (CPU: 'selectedRingOf').
   ringRadiusPx: f32,
   // Stroke opacity, 1 = opaque.  The layer dims the ring as its subject grows
   // past the viewport ('overflowFade'); the annulus itself has no opinion.
   alpha: f32,
+  // Visible stroke width, device px.
+  strokePx: f32,
 };
 
 // ── vertex-to-fragment interface ──────────────────────────────────
 //
 // 'uv' is the unit-quad corner in [-1, +1]² — the fragment stage uses
-// 'dot(uv, uv)' for the radial annulus mask.  'ringRadiusPx' and 'alpha' are
-// forward-flat so the fragment can compute the band fraction, and dim the
-// result, without re-binding the uniform — which it has no group for.
+// 'length(uv)' for the radial annulus mask.  The flat values let it place the
+// band and dim the result without re-binding the uniform — which it has no group for.
 
 struct VsOut {
   @builtin(position) pos: vec4<f32>,
   @location(0) uv: vec2<f32>,
   @location(1) @interpolate(flat) ringRadiusPx: f32,
   @location(2) @interpolate(flat) alpha: f32,
+  @location(3) @interpolate(flat) strokePx: f32,
 };

@@ -1,29 +1,29 @@
 import type { FieldRebuilt } from '../@types/FieldRebuilt';
 import type { FieldStage } from '../@types/FieldStage';
-import type { FieldStageContext } from '../@types/FieldStageContext';
 import type { FieldStageLedger } from '../@types/FieldStageLedger';
 import { sameFieldKey } from './sameFieldKey';
 
-const tokenOf = (ledger: FieldStageLedger, name: FieldStage['name']): object => {
+function tokenOf<Name extends string>(ledger: FieldStageLedger<Name>, name: Name): object {
   let token = ledger.tokens.get(name);
   if (token === undefined) ledger.tokens.set(name, (token = {}));
   return token;
-};
+}
 
 /**
  * A dependency with no recorded key has not completed (never ran, or is pending), so this row
  * waits; an unwanted dependency never records and never blocks.
  */
-const waitsOnUnrecorded = (
-  stages: readonly FieldStage[],
-  ledger: FieldStageLedger,
-  ctx: FieldStageContext,
-  stage: FieldStage,
-): boolean =>
-  stage.after.some(
+function waitsOnUnrecorded<Context, Name extends string>(
+  stages: readonly FieldStage<Context, Name>[],
+  ledger: FieldStageLedger<Name>,
+  ctx: Context,
+  stage: FieldStage<Context, Name>,
+): boolean {
+  return stage.after.some(
     (dep) =>
       !ledger.keys.has(dep) && stages.find((row) => row.name === dep)?.wanted?.(ctx) !== false,
   );
+}
 
 /**
  * Runs every row of `phase` in table order: each is wanted and its effective key (its
@@ -33,10 +33,10 @@ const waitsOnUnrecorded = (
  * work and its downstream unmoved; so does a 'pending' return, which is the row saying its work
  * spans frames.
  */
-export function runFieldStages(
-  stages: readonly FieldStage[],
-  ledger: FieldStageLedger,
-  ctx: FieldStageContext,
+export function runFieldStages<Context extends { readonly device: GPUDevice }, Name extends string>(
+  stages: readonly FieldStage<Context, Name>[],
+  ledger: FieldStageLedger<Name>,
+  ctx: Context,
   phase: FieldStage['phase'],
 ): FieldRebuilt {
   let rebuilt: FieldRebuilt = {};

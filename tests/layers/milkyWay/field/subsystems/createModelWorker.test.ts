@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createFieldModelWorker } from '../../../../../src/layers/milkyWay/field/subsystems/createFieldModelWorker';
+import { createModelWorker } from '../../../../../src/layers/milkyWay/field/subsystems/createModelWorker';
+import { createGalaxyFieldModel } from '../../../../../src/layers/milkyWay/field/subsystems/createGalaxyFieldModel';
 import { fieldMixtureInputOf } from '../../../../../src/layers/milkyWay/field/stages/utils/fieldMixtureInputOf';
 import { milkyWayFieldHostTuningFor } from '../../../../../src/layers/milkyWay/field/host/utils/milkyWayFieldHostTuningFor';
 import { transferablesOf } from '../../../../../src/services/taskPool/transferablesOf';
@@ -20,6 +21,8 @@ const armsMoved = (): GalaxyFieldMixtureInput => {
   };
 };
 
+const fieldWorker = () => createModelWorker(createGalaxyFieldModel());
+
 const ALL = [
   'armForcing',
   'centralField',
@@ -31,16 +34,16 @@ const ALL = [
   'hiiPack',
 ];
 
-describe('the field-model worker', () => {
+describe('a model worker around the field graph', () => {
   it('an unchanged tuning returns an empty delta', () => {
-    const worker = createFieldModelWorker();
+    const worker = fieldWorker();
     const first = worker(input(), -1);
     expect(Object.keys(first.changed).sort()).toEqual(ALL);
     expect(worker(input(), first.seq).changed).toEqual({});
   });
 
   it('moving only fieldTuning.arms recomputes the arms-keyed nodes and no others', () => {
-    const worker = createFieldModelWorker();
+    const worker = fieldWorker();
     const first = worker(input(), -1);
     const { changed } = worker(armsMoved(), first.seq);
     expect(Object.keys(changed)).toEqual(expect.arrayContaining(['centralField', 'fieldPack']));
@@ -49,7 +52,7 @@ describe('the field-model worker', () => {
   });
 
   it('a base mismatch returns every output', () => {
-    const worker = createFieldModelWorker();
+    const worker = fieldWorker();
     const first = worker(input(), -1);
     worker(input(), first.seq);
     // The caller dropped that second reply, so its base is still the first's.
@@ -57,14 +60,14 @@ describe('the field-model worker', () => {
   });
 
   it('a fresh worker never accepts a base minted by a previous one', () => {
-    const old = createFieldModelWorker()(input(), -1);
-    const fresh = createFieldModelWorker();
+    const old = fieldWorker()(input(), -1);
+    const fresh = fieldWorker();
     fresh(input(), -1);
     expect(Object.keys(fresh(input(), old.seq).changed).sort()).toEqual(ALL);
   });
 
   it('a reply the pool transfers leaves the worker its own cached outputs', () => {
-    const worker = createFieldModelWorker();
+    const worker = fieldWorker();
     const first = worker(input(), -1);
     structuredClone(first, { transfer: transferablesOf(first as never) });
     expect(worker(input(), -1).changed.fieldPack?.packed.byteLength).toBeGreaterThan(0);

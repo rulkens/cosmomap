@@ -301,11 +301,13 @@ function makeState(
     impostorOn?: boolean;
     groups?: EngineState['orbitTrailGroups'];
     selection?: Partial<EngineState['selection']>;
+    kindRows?: EngineState['selectionKindRows'];
   } = {},
 ): EngineState {
   return fake<EngineState>({
     gpu: { orbitTrailRenderer },
-    selection: { select: null, focus: null, ...opts.selection },
+    selection: { select: null, focus: null, hover: null, ...opts.selection },
+    selectionKindRows: opts.kindRows ?? [],
     settings: {
       debug: {
         overlays: { 'orbit-trail-impostor': opts.impostorOn ?? false },
@@ -703,6 +705,40 @@ describe('orbitTrailsPass.draw', () => {
       expect(drawn().mock.calls[0]![2].count).toBe(expected);
     },
   );
+
+  it("brightens only the hovered body's trail", () => {
+    const mercury = BODY_TRAIL_ELEMENTS.find((e) => e.id === 'mercury')!;
+    const venus = BODY_TRAIL_ELEMENTS.find((e) => e.id === 'venus')!;
+    const pickIds = new Map([
+      [mercury.id, 111],
+      [venus.id, 222],
+    ]);
+    const renderer = makeRendererSpy();
+    orbitTrailsPass.draw({
+      sampledDepth: makeDepth(),
+      pass: PASS_STUB,
+      view: makeNear0View(),
+      ctx: makeDrawCtx(),
+      state: makeState(renderer, {
+        groups: [{ show: 'orbitTrails', rows: [mercury, venus], pickIds, fade: () => 1 }],
+        selection: { hover: { type: 'body', id: venus.id } } as never,
+        kindRows: [
+          fake<EngineState['selectionKindRows'][number]>({ type: 'body', encodePick: () => 222 }),
+        ],
+      }),
+      renderers: { orbits: renderer } as never,
+      sampled: {},
+    });
+    const { params } = drawn().mock.calls[0]![2].columns;
+    for (const [row, el, gain] of [
+      [0, mercury, 1],
+      [1, venus, 2.5],
+    ] as const) {
+      for (const i of [0, 1, 2]) {
+        expect(params[row * 4 + i]).toBeCloseTo(el.color[i]! * gain);
+      }
+    }
+  });
 
   it('rides a moon trail centre on its propagated parent, not the J2000 centre', () => {
     composeMock.mockClear();

@@ -2,6 +2,7 @@ import { passDef } from '../passDef';
 import { ORBIT_REACH_BY_REGION } from '../../../../data/bodies/orbitReachByRegion';
 import {
   CULL_PX,
+  HOVERED_TRAIL_GAIN,
   TRAIL_PICK_HALF_WIDTH_CSS_PX,
   TRAIL_PICK_MIN_FADE,
 } from '../../../../data/bodies/orbitTrailConstants';
@@ -16,6 +17,7 @@ import { orbitImpostorRenderers } from '../orbitImpostorRenderers';
 import type { ShowKey } from '../../../../@types/animation/ShowKey';
 import type { OrbitTrailImpostorRenderer } from '../../../gpu/renderers/bodies/@types/OrbitTrailImpostorRenderer';
 import type { OrbitTrailRenderer } from '../../../gpu/renderers/bodies/@types/OrbitTrailRenderer';
+import { encodeSelectionPick } from '../../../../utils/selection/encodeSelectionPick';
 import { orbitTrailView } from '../orbitTrailView';
 
 /**
@@ -61,7 +63,13 @@ export const orbitTrailsPass = passDef<
   },
 
   draw({ pass, view, sampledDepth, ctx, state, renderers: { orbits, impostor } }) {
-    const trails = visibleOrbitTrails(state, ctx);
+    const hovered = encodeSelectionPick(state.selectionKindRows, state.selection.hover);
+    const trails = visibleOrbitTrails(state, ctx).map((trail) => {
+      if (trail.pickId !== hovered) return trail;
+      const [r, g, b] = trail.color;
+      const gain = HOVERED_TRAIL_GAIN;
+      return { ...trail, color: [r * gain, g * gain, b * gain] as const };
+    });
     drawOrbitConics(pass, orbits, trails, orbitTrailView(view, sampledDepth, ctx, state), impostor);
   },
 

@@ -73,7 +73,7 @@ the orbit-trail bullet).
 
 - The trail whose `pickId` equals `encodeSelectionPick(state.selectionKindRows, state.selection.hover)` has its colour
   multiplied by `HOVERED_TRAIL_GAIN` (start at 2.5; the owner judges it live). `PassState` picks `selectionKindRows`.
-- [ ] Test: hovering a body scales only that body's colour.
+- [x] Test: hovering a body scales only that body's colour.
 
 ## Definition of Done
 

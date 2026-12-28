@@ -81,7 +81,8 @@ Curate, don't dump. Group commits into themed sections (adapt headings to what
 actually landed — e.g. *New visualisation layers*, *Engine + renderer*,
 *Testing + tooling*, *Documentation*). Lead line:
 `N commits since vPREV (<PREV date>). Highlights:`. Include the current test count
-(from the `npm test` summary). End with the cite block:
+(the sum of the six `Tests` lines of main's latest CI run:
+`gh run view <run-id> --log | grep '^test (.*  Tests '`). End with the cite block:
 
 ```markdown
 ## Cite this release

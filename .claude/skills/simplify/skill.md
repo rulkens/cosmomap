@@ -68,8 +68,8 @@ Either is fine — the skill adapts:
    dozens of files). Front-load the dispatch with the exact edit list — token
    replacements, `git mv` renames, and the precise boundary of what to touch vs. leave —
    because you can't message a running subagent mid-flight. The main thread keeps the
-   orchestration role: it runs `npm test`/`typecheck`, prettiers the touched files, and
-   commits/opens the PR (subagents can't run npm). The replacement should read like the
+   orchestration role: it runs the changed tests and `typecheck`, prettiers the touched
+   files, and commits/opens the PR (subagents can't run npm). The replacement should read like the
    surrounding code:
    - registry row / discriminated union over a second `switch`/`if` branch on the same
      discriminant (the second branch _is_ the signal to consolidate);
@@ -85,7 +85,8 @@ Either is fine — the skill adapts:
    (a load-bearing shared buffer, a bootstrap ordering constraint), **stop and surface
    it** — propose the larger move or an ADR. Re-braiding around the block to "finish" is
    the one outcome worse than leaving the knot.
-6. **Keep it green.** Run `npm test` and `npm run typecheck`. The fix isn't done until both
+6. **Keep it green.** Run the test files of what you changed, by name, and
+   `npm run typecheck`; CI runs the full suite on the draft PR. The fix isn't done until all
    pass; a parity test added in step 4 counts here. `prettier` only the files you touched
    (a repo-wide format rewrites hundreds of unrelated files).
 7. **Re-run the lens on your own diff.** Before calling it done, point the

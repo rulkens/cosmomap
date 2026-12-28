@@ -262,7 +262,7 @@ is the one list not derived: add the category **only if** it has a bulk
 ## Verify
 
 - `npm run typecheck` clean (this is what flushes the totality sites).
-- `npm test` — add the parser, seed-sanity and build tests from step 10.
+- `npm test -- <file> <file>` — the parser, seed-sanity and build tests from step 10.
 - Visual: `/dev` + `/link-data`, then confirm the category renders (rings +
   labels where `labelPlacement` says), the **Settings toggle shows a count**,
   clicking a ring opens the InfoCard, the card's Wikipedia link opens the right

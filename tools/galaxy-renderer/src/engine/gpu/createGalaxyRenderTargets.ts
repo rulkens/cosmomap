@@ -17,7 +17,7 @@ import type { Vec2 } from '../../../../../packages/shared/src/@types/math/Vec2';
 
 import { BLOOM_LEVELS, bloomScale } from '../../../../../src/data/bloomConstants';
 import { mapHiiTiers } from '../../../../../src/layers/milkyWay/splats/data/hiiTiers';
-import { DUST_TRANSMIT_LAYER_COUNT } from '../../../../../src/layers/milkyWay/models/field/data/dustTransmitRow';
+import { DUST_TRANSMIT_LAYER_COUNT } from '../../../../../src/layers/milkyWay/splats/data/dustTransmitRow';
 import { FIELD_TARGET_IDS } from '../../../../../src/layers/milkyWay/models/field/data/fieldTargetIds';
 import { reducedTargetSize } from '../../../../../src/utils/gpu/reducedTargetSize';
 import type { TargetDivisors } from '../../../@types/engine/TargetDivisors';

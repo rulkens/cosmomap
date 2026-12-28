@@ -1,18 +1,18 @@
-import type { EncodeFn } from '../../../../../@types/rendering/EncodeFn';
-import { beginClearPass } from '../../../../../services/gpu/lib/beginClearPass';
+import type { EncodeFn } from '../../../../../../@types/rendering/EncodeFn';
+import { beginClearPass } from '../../../../../../services/gpu/lib/beginClearPass';
 import type { FieldFrameEncodeArgs } from '../@types/FieldFrameEncodeArgs';
 import type { GalaxyFieldDef } from '../../@types/GalaxyFieldDef';
-import { HII_TIER_KINDS } from '../../data/hiiTiers';
-import { findHiiSegment } from '../../utils/findHiiSegment';
-import { fieldTargetOf } from '../../utils/fieldTargetOf';
-import { fieldHeaderValues } from '../../header/utils/fieldHeaderValues';
-import { writeUniformBuffer } from '../../../../../utils/gpu/writeUniformBuffer';
-import { FIELD_UNIFORMS } from '../uniforms/fieldUniforms';
+import { HII_TIER_KINDS } from '../../../../splats/data/hiiTiers';
+import { findHiiSegment } from '../../../../splats/utils/findHiiSegment';
+import { fieldTargetOf } from '../../../../splats/utils/fieldTargetOf';
+import { fieldHeaderValues } from '../../../../splats/header/utils/fieldHeaderValues';
+import { writeUniformBuffer } from '../../../../../../utils/gpu/writeUniformBuffer';
+import { FIELD_UNIFORMS } from '../../../../splats/render/uniforms/fieldUniforms';
 import { drawFieldDustMap } from '../draw/drawFieldDustMap';
-import { drawFieldDustPresent } from '../draw/drawFieldDustPresent';
-import { drawFieldDustTransmit } from '../draw/drawFieldDustTransmit';
-import { drawFieldSplat } from '../draw/drawFieldSplat';
-import { drawHiiSplat } from '../draw/drawHiiSplat';
+import { drawFieldDustPresent } from '../../../../splats/render/draw/drawFieldDustPresent';
+import { drawFieldDustTransmit } from '../../../../splats/render/draw/drawFieldDustTransmit';
+import { drawFieldSplat } from '../../../../splats/render/draw/drawFieldSplat';
+import { drawHiiSplat } from '../../../../splats/render/draw/drawHiiSplat';
 
 /**
  * One view's field passes: the five headers packed and uploaded, then exactly `plan.encodes`

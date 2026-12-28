@@ -1,8 +1,8 @@
-import type { RenderPipelineSpec } from '../../../../../packages/shared/src/@types/rendering/pipelines/RenderPipelineSpec';
-import type { RendererDef } from '../../../../@types/rendering/RendererDef';
-import type { ResizableBufferSpec } from '../../../../@types/rendering/resources/ResizableBufferSpec';
-import type { SamplerSpec } from '../../../../@types/rendering/resources/SamplerSpec';
-import type { UniformBufferSpec } from '../../../../@types/rendering/resources/UniformBufferSpec';
+import type { RenderPipelineSpec } from '../../../../../../packages/shared/src/@types/rendering/pipelines/RenderPipelineSpec';
+import type { RendererDef } from '../../../../../@types/rendering/RendererDef';
+import type { ResizableBufferSpec } from '../../../../../@types/rendering/resources/ResizableBufferSpec';
+import type { SamplerSpec } from '../../../../../@types/rendering/resources/SamplerSpec';
+import type { UniformBufferSpec } from '../../../../../@types/rendering/resources/UniformBufferSpec';
 
 /** The analytic field's draw: the seven splat and dust pipelines over the component buffers and the five per-pass headers. */
 export type GalaxyFieldDef = RendererDef<

@@ -7,7 +7,6 @@ export type SplatIsmDef = RendererDef<
   Record<never, never>,
   {
     mapGrid: UniformBufferSpec;
-    dustRenorm: StorageBufferSpec;
     armCloudRenorm: StorageBufferSpec;
     spurCloudRenorm: StorageBufferSpec;
   }

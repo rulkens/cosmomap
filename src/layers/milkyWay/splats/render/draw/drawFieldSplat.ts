@@ -1,20 +1,19 @@
 import type { Resourced } from '../../../../../@types/rendering/Resourced';
 import { ensureBufferBytes } from '../../../../../services/gpu/resources/ensureBufferBytes';
 import type { DrawFn } from '../../../../../@types/rendering/DrawFn';
-import type { Renderer } from '../../../../../@types/rendering/Renderer';
 import { bindGroup } from '../../../../../../packages/shared/src/services/gpu/pipelines/bindGroup';
-import type { GalaxyFieldDef } from '../../@types/GalaxyFieldDef';
+import type { SplatDrawDef } from '../@types/SplatDrawDef';
 import type { SplatIsmDef } from '../../@types/SplatIsmDef';
 import type { FieldFrameTextures } from '../@types/FieldFrameTextures';
 import { FIELD_SPLAT_LAYOUT } from '../layouts/fieldSplatLayout';
 
 /** One instanced quad per emission component of the primary field. */
 export const drawFieldSplat: DrawFn<
-  GalaxyFieldDef,
+  SplatDrawDef,
   [ism: Resourced<SplatIsmDef>, textures: FieldFrameTextures, count: number]
-> = (pass, field, ism, textures, count) => {
-  const { device, resources } = field;
-  pass.setPipeline(field.pipelines.fieldSplat);
+> = (pass, renderer, ism, textures, count) => {
+  const { device, resources } = renderer;
+  pass.setPipeline(renderer.pipelines.fieldSplat);
   pass.setBindGroup(
     0,
     bindGroup(device, FIELD_SPLAT_LAYOUT, {

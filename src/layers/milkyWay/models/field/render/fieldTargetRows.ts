@@ -2,7 +2,10 @@ import type { AppFieldTargetId } from '../../../splats/@types/AppFieldTargetId';
 import type { RenderTargetSpec } from '../../../../../@types/engine/frame/RenderTargetSpec';
 import { HDR_TARGET_FORMAT } from '../../../../../data/renderTargetFormats';
 import { APP_FIELD_TARGET_IDS } from '../data/appFieldTargetIds';
-import { DUST_TRANSMIT_LAYER_COUNT, DUST_TRANSMIT_ROW_ID } from '../data/dustTransmitRow';
+import {
+  DUST_TRANSMIT_LAYER_COUNT,
+  DUST_TRANSMIT_ROW_ID,
+} from '../../../splats/data/dustTransmitRow';
 import { DUST_MAP_FORMAT } from '../host/data/dustMapFormat';
 import { selectMilkyWayParts } from '../../../state/milkyWay/selectors';
 import { fieldTargetRowId } from '../utils/fieldTargetRowId';

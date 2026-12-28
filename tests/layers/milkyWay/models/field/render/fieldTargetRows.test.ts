@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { EngineState } from '../../../../../../src/@types/engine/state/EngineState';
 import type { RenderTargetSpec } from '../../../../../../src/@types/engine/frame/RenderTargetSpec';
-import { DUST_TRANSMIT_ROW_ID } from '../../../../../../src/layers/milkyWay/models/field/data/dustTransmitRow';
+import { DUST_TRANSMIT_ROW_ID } from '../../../../../../src/layers/milkyWay/splats/data/dustTransmitRow';
 import { FIELD_TARGET_ROWS } from '../../../../../../src/layers/milkyWay/models/field/render/fieldTargetRows';
 import { fieldTargetRowId } from '../../../../../../src/layers/milkyWay/models/field/utils/fieldTargetRowId';
 import { weslStructLayouts } from '../../../../../../tools/utils/wesl/weslStructLayouts';

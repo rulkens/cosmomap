@@ -1,10 +1,9 @@
 import type { Resourced } from '../../../../../@types/rendering/Resourced';
 import { ensureBufferBytes } from '../../../../../services/gpu/resources/ensureBufferBytes';
 import type { DrawFn } from '../../../../../@types/rendering/DrawFn';
-import type { Renderer } from '../../../../../@types/rendering/Renderer';
 import { bindGroup } from '../../../../../../packages/shared/src/services/gpu/pipelines/bindGroup';
 import { sampler } from '../../../../../services/gpu/resources/sampler';
-import type { GalaxyFieldDef } from '../../@types/GalaxyFieldDef';
+import type { HiiDrawDef } from '../@types/HiiDrawDef';
 import { HII_TARGET_PIPELINE } from '../../data/hiiTierDraw.constants';
 import type { SplatIsmDef } from '../../@types/SplatIsmDef';
 import { FIELD_VOLUME_SAMPLER } from '../../volumes/render/samplers/fieldVolumeSampler';
@@ -20,15 +19,15 @@ import { HII_YOUNG_LAYOUT } from '../layouts/hiiYoungLayout';
  * zero instances, which still clears the target. Each target binds the subset its shader reads.
  */
 export const drawHiiSplat: DrawFn<
-  GalaxyFieldDef,
+  HiiDrawDef,
   [ism: Resourced<SplatIsmDef>, textures: FieldFrameTextures, draw: HiiSplatDraw]
-> = (pass, field, ism, textures, { id, first, count }) => {
-  const { device, resources } = field;
+> = (pass, renderer, ism, textures, { id, first, count }) => {
+  const { device, resources } = renderer;
   const volumeSampler = sampler(device, FIELD_VOLUME_SAMPLER);
   const { mapGrid } = ism.resources;
   const { dustMapSampler } = resources;
   const hii = ensureBufferBytes(device, resources.hiiComps, 0);
-  pass.setPipeline(field.pipelines[HII_TARGET_PIPELINE[id]]);
+  pass.setPipeline(renderer.pipelines[HII_TARGET_PIPELINE[id]]);
   if (id === 'extras') {
     pass.setBindGroup(
       0,

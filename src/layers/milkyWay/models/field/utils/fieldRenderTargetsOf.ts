@@ -2,7 +2,10 @@ import type { FieldTarget } from '../../../splats/@types/FieldTarget';
 import type { FieldTargetId } from '../../../splats/@types/FieldTargetId';
 import type { GalaxyFieldRenderTargets } from '../../../splats/@types/GalaxyFieldRenderTargets';
 import type { RenderTargets } from '../../../../../@types/rendering/RenderTargets';
-import { DUST_TRANSMIT_LAYER_COUNT, DUST_TRANSMIT_ROW_ID } from '../data/dustTransmitRow';
+import {
+  DUST_TRANSMIT_LAYER_COUNT,
+  DUST_TRANSMIT_ROW_ID,
+} from '../../../splats/data/dustTransmitRow';
 import { fieldTargetRowId } from './fieldTargetRowId';
 
 /**

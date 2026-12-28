@@ -7,12 +7,12 @@ import { FIELD_COMPONENT_FLOATS } from '../../../splats/header/utils/packFieldUn
 import { DUST_MAP_SAMPLER } from './samplers/dustMapSampler';
 import { FIELD_UNIFORMS } from '../../../splats/render/uniforms/fieldUniforms';
 import { dustMapPipeline } from './pipelines/dustMapPipeline';
-import { dustPresentPipeline } from './pipelines/dustPresentPipeline';
-import { dustTransmitPipeline } from './pipelines/dustTransmitPipeline';
+import { dustPresentPipeline } from '../../../splats/render/pipelines/dustPresentPipeline';
+import { dustTransmitPipeline } from '../../../splats/render/pipelines/dustTransmitPipeline';
 import { fieldSplatPipeline } from '../../../splats/render/pipelines/fieldSplatPipeline';
 import { hiiErosionPipeline } from '../../../splats/render/pipelines/hiiErosionPipeline';
-import { hiiExtrasPipeline } from './pipelines/hiiExtrasPipeline';
-import { hiiYoungPipeline } from './pipelines/hiiYoungPipeline';
+import { hiiExtrasPipeline } from '../../../splats/render/pipelines/hiiExtrasPipeline';
+import { hiiYoungPipeline } from '../../../splats/render/pipelines/hiiYoungPipeline';
 
 /**
  * galaxyFieldRenderer: the v2 analytic field's draw as a value. Allocates only the five small

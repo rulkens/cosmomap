@@ -339,7 +339,7 @@ const ALLOWED: readonly string[] = [
   'src/layers/milkyWay/models/field/armClouds/data/spurCloudMaxCount.ts',
   'src/layers/milkyWay/models/field/arms/data/armSpanStartFrac.ts',
   'src/layers/milkyWay/models/field/data/appFieldTargetIds.ts',
-  'src/layers/milkyWay/models/field/data/dustTransmitRow.ts',
+  'src/layers/milkyWay/splats/data/dustTransmitRow.ts',
   'src/layers/milkyWay/models/field/data/fieldCalibration.ts',
   'src/layers/milkyWay/models/field/data/fieldTargetIds.ts',
   'src/layers/milkyWay/models/field/data/milkyWayFieldComputeName.ts',

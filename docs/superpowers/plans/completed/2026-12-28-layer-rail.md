@@ -1,6 +1,9 @@
 # Layer rail: first real version
 
-> Part A shipped first, as #1295 to #1297. Where it differs from those PRs, the code is right.
+> **Shipped.** Part A as #1295 to #1297, Part B as #1299. Where this text differs from those PRs, the code is right.
+> Changed while the owner reviewed it live: the arrow stays pointing right and lights up, names linger 300 ms, the wide
+> rail's button says "Hide names", and phone rows are 36 px with their options on a page that slides in from the right.
+> Why each choice was made: [the design session](../../../grill-sessions/layer-rail-2026-12-28.md).
 
 **Goal.** Replace the desktop Navigation and Settings panels with a small icon rail that lists only the
 layers that can draw from where the camera is. The owner reviews and tweaks this version live, so it is a
@@ -9,7 +12,7 @@ base to iterate on, not a finished feature.
 **Architecture.** A rail row IS a layer: icon and name from its `layerRow`, presence and order from its distance
 bands, on/off from its one switch, options from its existing settings section. Nothing about a row is written twice.
 
-**Decisions and open cases:** `.claude/desk/decisions.md`. **Reference look and behaviour:** the mock,
+**Decisions and open cases:** the design session above. **Reference look and behaviour:** the mock,
 `src/dev/mocks/calm.tsx` + `src/dev/mocks/calm/` (gitignored; loose types, do not copy its shortcuts or its row list).
 
 **Constraints**

@@ -257,9 +257,9 @@ folder's `README.md` and `docs/superpowers/specs/2026-06-19-react-store-containe
 for the full rationale; the conventions:
 
 - **Pairing:** `<Name>Container` renders the `<Name>` presentational component (the
-  same name minus `Container`) — `GalaxiesSectionContainer` → `GalaxiesSection`,
+  same name minus `Container`) — `DisplaySectionContainer` → `DisplaySection`,
   keeping the pairing trivially scannable. The presentational half can live in any
-  feature folder (`SettingsPanel/GalaxiesSection.tsx`); the container always lives in
+  feature folder (`ViewSettings/DisplaySection.tsx`); the container always lives in
   `containers/`. Diverge from the 1:1 name only when one reusable presentational
   component is rendered by several different containers.
 - **Split:** the container owns ALL store reach — every `useAppSelector` and every
@@ -357,7 +357,7 @@ A test file is warranted only when the component carries real logic
 the user can observe: a focus trap, an Esc handler, an error-state
 branch, a derived counter, a click-outside dismiss. In other words —
 _behaviour_ the parent's test wouldn't naturally cover. Splash and
-SettingsPanel are examples; AboutPill, AutoRotateToggle, PillButton,
+FoldSection are examples; AboutPill, AutoRotateToggle, PillButton,
 PlayIcon are not.
 
 When in doubt, ask the user — they would rather skip a marginal test

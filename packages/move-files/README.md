@@ -59,6 +59,10 @@ nearest folder holding one governs an importer, and configs sharing a folder poo
 targets. `baseUrl` and `${configDir}` are read. An `extends` that resolves through a
 workspace's own `node_modules` is not; only the root `node_modules` is tried.
 
+A nested `package.json`'s `name` is read as an alias for its folder, so an import or a CSS
+`composes` of `<name>/<path>` follows a move and stays by name while the file stays in that
+package; moved out of it, the specifier becomes relative. An `exports` map is not read.
+
 ## Exit codes
 
 | Code | Meaning                                                                      |

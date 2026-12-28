@@ -7,6 +7,7 @@
  * targets, since a Vite `tsconfig.app.json` holds what `tsconfig.json` only
  * references. `extends` is followed by hand, later parents winning key by key;
  * `paths` resolves against `baseUrl` if set, else the config that declares it.
+ * A nested `package.json` name is an alias for its folder, in every scope.
  */
 
 import { existsSync, readFileSync } from 'node:fs';
@@ -77,6 +78,23 @@ function scopesOf(configs: readonly string[], root: string): AliasScope[] {
   }));
 }
 
+// `<name>/<path>` is the file `<folder>/<path>`, which holds for a package with no `exports` map.
+function packageRulesOf(paths: readonly string[], root: string): AliasRule[] {
+  return paths
+    .filter((p) => posix.basename(p) === 'package.json' && posix.dirname(p) !== root)
+    .flatMap((file) => {
+      const name: unknown = ts.readConfigFile(file, ts.sys.readFile).config?.name;
+      if (typeof name !== 'string') return [];
+      return [{ pattern: `${name}/*`, targets: [`${posix.dirname(file)}/*`] }];
+    });
+}
+
+function withPackages(scopes: AliasScope[], rules: AliasRule[], root: string): AliasScope[] {
+  if (rules.length === 0) return scopes;
+  const all = scopes.some((s) => s.dir === root) ? scopes : [{ dir: root, rules: [] }, ...scopes];
+  return all.map((scope) => ({ dir: scope.dir, rules: [...scope.rules, ...rules] }));
+}
+
 function readConfig(root: string): MoveConfig {
   const file = posix.join(root, 'move-files.config.json');
   if (!existsSync(file)) return { companions: [] };
@@ -85,5 +103,6 @@ function readConfig(root: string): MoveConfig {
 
 export function loadMoveContext(root: string, paths: readonly string[]): MoveContext {
   const configs = paths.filter((p) => CONFIG_FILE.test(posix.basename(p)));
-  return { root, config: readConfig(root), aliasScopes: scopesOf(configs, root) };
+  const aliasScopes = withPackages(scopesOf(configs, root), packageRulesOf(paths, root), root);
+  return { root, config: readConfig(root), aliasScopes };
 }

@@ -19,6 +19,7 @@ import TimeBarContainer from './TimeBarContainer';
 import ScaleBracketContainer from './ScaleBracketContainer';
 import SkyEntryButtonContainer from './SkyEntryButtonContainer';
 import SkyHudContainer from './SkyHudContainer';
+import WelcomeHintContainer from './WelcomeHintContainer';
 import LazyInfoCardContainer from './LazyInfoCardContainer';
 import LazyPhoneLayersContainer from './LazyPhoneLayersContainer';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
@@ -114,6 +115,7 @@ function PhoneHudContainer({ hidden }: PhoneHudContainerProps): ReactNode {
         <>
           <SkyEntryButtonContainer phone />
           <SkyHudContainer phone />
+          <WelcomeHintContainer phone />
         </>
       }
       timeRow={<TimeBarContainer hidden={hidden} row />}

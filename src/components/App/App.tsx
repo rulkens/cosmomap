@@ -20,6 +20,7 @@ import SkyEntryButtonContainer from '../containers/SkyEntryButtonContainer';
 import SkyHudContainer from '../containers/SkyHudContainer';
 import TopBarContainer from '../containers/TopBarContainer';
 import TimeBarContainer from '../containers/TimeBarContainer';
+import WelcomeHintContainer from '../containers/WelcomeHintContainer';
 import PhoneHudContainer from '../containers/PhoneHudContainer';
 import SplashContainer from '../containers/SplashContainer';
 import LazyInfoCardContainer from '../containers/LazyInfoCardContainer';
@@ -107,6 +108,7 @@ export function App(): React.ReactElement {
             <ScaleBarContainer />
             <SkyEntryButtonContainer phone={false} />
             <SkyHudContainer phone={false} />
+            <WelcomeHintContainer phone={false} />
             <TimeBarContainer hidden={paletteOpen || splashVisible} />
             <Suspense>
               <LazyHudRailContainer />

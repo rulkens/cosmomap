@@ -15,7 +15,7 @@
 }
 
 .phone {
-  bottom: calc(var(--bottom-stack-height) + var(--sheet-lift) + var(--scale-clearance));
+  bottom: calc(var(--bottom-stack-height) + var(--sheet-lift) + var(--space-4));
   z-index: var(--z-bottom-stack);
 }
 

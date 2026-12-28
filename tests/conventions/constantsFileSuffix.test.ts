@@ -232,7 +232,6 @@ const ALLOWED: readonly string[] = [
   'src/data/structure/labelCategories.ts',
   'src/data/structure/nebulaKindLabels.ts',
   'src/data/structure/structureIds.ts',
-  'src/data/structure/structureIdsByScale.ts',
   'src/data/structure/structureShotDir.ts',
   'src/data/time/constJ2000.ts',
   'src/data/time/dayMs.ts',

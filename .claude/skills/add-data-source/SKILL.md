@@ -177,7 +177,7 @@ walk you to anything missed.
 | 2   | Registry row       | `src/layers/structure/sources/<x>.ts` (new, a `StructureSourceEntry`) + import and line in `src/layers/structure/sources/structureSourceRows.ts`                                                | `id`, `scale`, the copy fields `detailLabel` / `shortLabel` / `plural`          |
 | 3  | Record arm         | `src/@types/data/structure/StructureInfo.d.ts` (`XRecord` + the union)                                                                              | The category's own fields, if any (`nebulaKind`)                                                   |
 | 4  | Style row          | `src/layers/structure/markers/present/structureMarkerStyles.ts`                                                                                         | Colours, sizes, `labelPlacement`; a `Record<StructureId, …>`, so it fails to compile |
-| 5  | Distance band      | `src/layers/structure/visibility.ts`  | Nothing to edit: the category joins `STRUCTURE_IDS_BY_SCALE` through its registry row's `scale` and takes that scale's band (below) |
+| 5  | Distance band      | `src/layers/structure/visibility.ts`  | Nothing to edit: the category joins `COSMIC_STRUCTURE_IDS` or `MILKY_WAY_STRUCTURE_IDS` through its registry row's `scale` and takes that scale's band (below) |
 | 6  | Build switch       | `src/layers/structure/catalog/load/buildStaticAnchorStructures.ts` (`SeedEntry` fields + `case 'x'`)                                                               | Maps a seed row to the record arm; the switch is exhaustive over `StructureId`                  |
 | 7  | Seed parser        | `tools/parsers/parseStructureSeed.ts`                                                                                                               | Per-category fields: what is required, what is rejected elsewhere                               |
 | 8  | Card row (if any)  | `src/layers/structure/cards/ui/StructureDetailCard/StructureDetailCard.tsx`; copy in `src/data/structure/` (`nebulaKindLabels.ts`, which stays in core)                       | A per-category fact such as a nebula's Type                                                     |
@@ -200,7 +200,7 @@ walk you to anything missed.
 - `scale` — `'cosmic'` for regions of the galaxy distribution (Mpc-scale), `'milkyWay'`
   for structures inside our Galaxy (parsec-scale). `'milkyWay'` draws in the NEAR0 slab (COSMO's near
   plane is 10 kpc, so anything smaller needs NEAR0's adaptive planes), and
-  `STRUCTURE_IDS_BY_SCALE` is read from it, so the two marker passes, the label
+  `COSMIC_STRUCTURE_IDS` and `MILKY_WAY_STRUCTURE_IDS` are read from it, so the two marker passes, the label
   producers and the settings panel partition the categories the same way. A cosmic structure's
   InfoCard counts member galaxies; that count, not focus dimming (which applies to every
   structure), is what `scale` gates.
@@ -209,9 +209,9 @@ walk you to anything missed.
 
 ### Distance band (step 5)
 
-The structure Layer's `structureRing` entry in `src/layers/structure/visibility.ts` carries two
-bands, each limited to one scale's ids via `STRUCTURE_IDS_BY_SCALE`: `cosmic` (the survey's
-deep-zoom band) and `milkyWayPlaces` (full out to two Galaxy radii, gone at the foreground
+The structure Layer has one ring entry per scale in `src/layers/structure/visibility.ts`, each
+over its own id list: `cosmicStructure` takes the `cosmic` band (the survey's deep-zoom band),
+`milkyWayStructure` takes `milkyWayPlaces` (full out to two Galaxy radii, gone at the foreground
 gate). The category's labels follow its ring through the label entry's `of`. A new category needs
 no band edit; only a genuinely new window means a new band on that entry.
 

@@ -4,7 +4,8 @@ import type { StructureRuntime } from './@types/StructureRuntime';
 
 import { COSMO, NEAR0 } from '../../services/engine/frame/slabs';
 import { HDR_TARGET_FORMAT } from '../../data/renderTargetFormats';
-import { STRUCTURE_IDS_BY_SCALE } from '../../data/structure/structureIdsByScale';
+import { COSMIC_STRUCTURE_IDS } from '../../data/structure/cosmicStructureIds.constants';
+import { MILKY_WAY_STRUCTURE_IDS } from '../../data/structure/milkyWayStructureIds.constants';
 import { createStructureStore } from './catalog/load/createStructureStore';
 import { createStructureMarkerBatch } from './markers/utils/createStructureMarkerBatch';
 import { createStructureMarkerRenderer } from './markers/render/structureMarkerRenderer';
@@ -44,8 +45,8 @@ export async function create(deps: LayerCoreDeps<StructureFacts>): Promise<Struc
     store,
     cosmoRenderer,
     nearRenderer,
-    cosmoBatch: createStructureMarkerBatch(STRUCTURE_IDS_BY_SCALE.cosmic),
-    nearBatch: createStructureMarkerBatch(STRUCTURE_IDS_BY_SCALE.milkyWay),
+    cosmoBatch: createStructureMarkerBatch(COSMIC_STRUCTURE_IDS),
+    nearBatch: createStructureMarkerBatch(MILKY_WAY_STRUCTURE_IDS),
     pickCodes,
     slot,
   };

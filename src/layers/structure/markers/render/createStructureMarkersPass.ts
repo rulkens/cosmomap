@@ -4,12 +4,11 @@ import { drawStructureMarkerPick } from './draw/drawStructureMarkerPick';
 import { drawStructureMarkers } from './draw/drawStructureMarkers';
 import type { StructureMarkersPassSpec } from '../@types/StructureMarkersPassSpec';
 import type { StructureShowKey } from '../@types/StructureShowKey';
-import { STRUCTURE_SHOW_KEYS } from '../data/structureShowKeys.constants';
 
 /**
  * createStructureMarkersPass — shared factory behind the cosmic and Milky Way
  * marker passes: halo + ring draws into the hdr layer for one scale's structure
- * categories, plus their ring pick. The slabs differ only in which categories (scale)
+ * categories, plus their ring pick. The slabs differ only in which categories (show key)
  * gate the pass and which renderer handle it drives.
  */
 export function createStructureMarkersPass(
@@ -20,7 +19,7 @@ export function createStructureMarkersPass(
 
   return passDef({
     name: spec.name,
-    fade: STRUCTURE_SHOW_KEYS[spec.scale],
+    fade: spec.fade,
 
     drawRenderers: () => ({ markers: renderer }),
 

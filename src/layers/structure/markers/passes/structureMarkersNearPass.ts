@@ -8,9 +8,9 @@ import { structureMarkersPlanner } from '../../frame';
 export function structureMarkersNearPass(runtime: StructureRuntime): ContentPass<StructureShowKey> {
   return createStructureMarkersPass({
     name: 'structure-markers-near',
-    scale: 'milkyWay',
+    fade: 'milkyWayStructure',
     renderer: runtime.nearRenderer,
     batch: runtime.nearBatch,
-    planner: structureMarkersPlanner(runtime, 'milkyWay'),
+    planner: structureMarkersPlanner(runtime, 'milkyWayStructure'),
   });
 }

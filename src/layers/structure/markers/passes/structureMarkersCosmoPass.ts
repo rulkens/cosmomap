@@ -14,9 +14,9 @@ export function structureMarkersCosmoPass(
 ): ContentPass<StructureShowKey> {
   return createStructureMarkersPass({
     name: 'structure-markers-cosmo',
-    scale: 'cosmic',
+    fade: 'cosmicStructure',
     renderer: runtime.cosmoRenderer,
     batch: runtime.cosmoBatch,
-    planner: structureMarkersPlanner(runtime, 'cosmic'),
+    planner: structureMarkersPlanner(runtime, 'cosmicStructure'),
   });
 }

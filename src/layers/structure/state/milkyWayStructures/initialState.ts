@@ -1,4 +1,4 @@
-import { STRUCTURE_IDS_BY_SCALE } from '../../../../data/structure/structureIdsByScale';
+import { MILKY_WAY_STRUCTURE_IDS } from '../../../../data/structure/milkyWayStructureIds.constants';
 import type { MilkyWayStructureId } from '../../../../@types/data/structure/MilkyWayStructureId';
 import type { StructureItemSettings } from '../../@types/StructureItemSettings';
 import type { MilkyWayStructureSettings } from '../../@types/MilkyWayStructureSettings';
@@ -13,7 +13,7 @@ const OFF_BY_DEFAULT: ReadonlySet<MilkyWayStructureId> = new Set(['nebula']);
 export const initialState: MilkyWayStructureSettings = {
   enabled: true,
   items: Object.fromEntries(
-    STRUCTURE_IDS_BY_SCALE.milkyWay.map((c) => {
+    MILKY_WAY_STRUCTURE_IDS.map((c) => {
       const on = !OFF_BY_DEFAULT.has(c);
       return [c, { enabled: on, labelEnabled: on }];
     }),

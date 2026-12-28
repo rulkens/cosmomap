@@ -9,6 +9,9 @@
 import ClusterIcon from '../../components/icons/ClusterIcon/ClusterIcon';
 import NebulaIcon from '../../components/icons/NebulaIcon/NebulaIcon';
 import { defineLayer } from '../../services/engine/layer/defineLayer';
+import { COSMO, NEAR0 } from '../../services/engine/frame/slabs';
+import { COSMIC_STRUCTURE_IDS } from '../../data/structure/cosmicStructureIds.constants';
+import { MILKY_WAY_STRUCTURE_IDS } from '../../data/structure/milkyWayStructureIds.constants';
 import { structureLayerSettings } from './state/slices';
 import { structureVisibility } from './visibility';
 import { STRUCTURE_SOURCE_ROWS } from './sources/structureSourceRows';
@@ -41,13 +44,13 @@ export const structureLayer = defineLayer({
   assets: (runtime) => structureAssetRows(runtime),
   passes: (runtime) => [structureMarkersCosmoPass(runtime), structureMarkersNearPass(runtime)],
   planners: (runtime) => [
-    structureMarkersPlanner(runtime, 'cosmic'),
-    structureMarkersPlanner(runtime, 'milkyWay'),
+    structureMarkersPlanner(runtime, 'cosmicStructure'),
+    structureMarkersPlanner(runtime, 'milkyWayStructure'),
   ],
   guides: (runtime) => ({
     screenLabels: [
-      structureLabelSource(runtime, 'cosmic'),
-      structureLabelSource(runtime, 'milkyWay'),
+      structureLabelSource(runtime, COSMO, 'cosmicStructure', COSMIC_STRUCTURE_IDS),
+      structureLabelSource(runtime, NEAR0, 'milkyWayStructure', MILKY_WAY_STRUCTURE_IDS),
     ],
   }),
   selection: {

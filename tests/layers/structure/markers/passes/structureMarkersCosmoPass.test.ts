@@ -9,7 +9,7 @@ import { describe, it, expect } from 'vitest';
 
 import { structureMarkersCosmoPass } from '../../../../../src/layers/structure/markers/passes/structureMarkersCosmoPass';
 import { structureMarkersPlanner } from '../../../../../src/layers/structure/frame';
-import { STRUCTURE_IDS_BY_SCALE } from '../../../../../src/data/structure/structureIdsByScale';
+import { COSMIC_STRUCTURE_IDS } from '../../../../../src/data/structure/cosmicStructureIds.constants';
 import type { CosmicStructureId } from '../../../../../src/@types/data/structure/CosmicStructureId';
 import { createFramePlannerResultStore } from '../../../../../src/services/engine/frame/createFramePlannerResultStore';
 import type { FrameView } from '../../../../../src/@types/engine/frame/FrameView';
@@ -19,7 +19,7 @@ import type { StructureRuntime } from '../../../../../src/layers/structure/@type
 import type { StructureMarkerDescriptor } from '../../../../../src/layers/structure/markers/@types/StructureMarkerDescriptor';
 
 const fadeOf = (value: number) =>
-  Object.fromEntries(STRUCTURE_IDS_BY_SCALE.cosmic.map((id) => [id, value])) as Record<
+  Object.fromEntries(COSMIC_STRUCTURE_IDS.map((id) => [id, value])) as Record<
     CosmicStructureId,
     number
   >;
@@ -43,7 +43,7 @@ function passOver(markerCount: number) {
 
 /** Plan `count` markers for `ctx`, the way SCENE's own plan row does. */
 function planMarkers(ctx: FrameView, count: number): FrameView {
-  const planner = structureMarkersPlanner({} as StructureRuntime, 'cosmic');
+  const planner = structureMarkersPlanner({} as StructureRuntime, 'cosmicStructure');
   ctx.snapshot.plans.put(planner, ctx, {
     value: Array.from({ length: count }, () => ({}) as StructureMarkerDescriptor),
     awake: false,

@@ -12,23 +12,20 @@
 import type { FrameContentPlanner } from '../../@types/engine/frame/FrameContentPlanner';
 import type { StructureMarkerDescriptor } from './markers/@types/StructureMarkerDescriptor';
 import type { StructureRuntime } from './@types/StructureRuntime';
-import type { StructureScale } from '../../@types/data/structure/StructureScale';
 import type { StructureShowKey } from './markers/@types/StructureShowKey';
-import { STRUCTURE_SHOW_KEYS } from './markers/data/structureShowKeys.constants';
 import { produceStructureMarkers } from './markers/present/produceStructureMarkers';
 
 export function structureMarkersPlanner(
   runtime: Pick<StructureRuntime, 'store' | 'pickCodes'>,
-  scale: StructureScale,
+  showKey: StructureShowKey,
 ): Extract<
   FrameContentPlanner<readonly StructureMarkerDescriptor[], StructureShowKey>,
   { scope: 'perView' }
 > {
-  const ringKey = STRUCTURE_SHOW_KEYS[scale];
   return {
-    name: `structure-markers-${scale}`,
+    name: `structure-markers-${showKey.replace('Structure', '')}`,
     scope: 'perView',
-    fade: ringKey,
+    fade: showKey,
     plan: (view, state, _prev, fade) => ({
       value: produceStructureMarkers(runtime, state, view, fade),
       awake: false,

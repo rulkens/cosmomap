@@ -74,6 +74,7 @@ import { initialState as thumbnailsInitialState } from '../../../src/layers/gala
 import { initialState as starCatalogsInitialState } from '../../../src/layers/starCatalog/state/starCatalogs/initialState';
 import { initialState as filamentsInitialState } from '../../../src/layers/cosmicWebFilaments/state/cosmicWebFilaments/initialState';
 import { initialState as localBubbleInitialState } from '../../../src/layers/localBubble/state/localBubble/initialState';
+import { initialState as nebulaeInitialState } from '../../../src/layers/nebulae/state/nebulae/initialState';
 import { initialState as interstellarDustInitialState } from '../../../src/layers/interstellarDust/state/interstellarDust/initialState';
 import { initialState as stellarStreamsInitialState } from '../../../src/layers/stellarStreams/state/stellarStreams/initialState';
 import { initialState as probeSpheresInitialState } from '../../../src/layers/probeSpheres/state/probeSpheres/initialState';
@@ -137,6 +138,7 @@ export function makeSettingsFixture(
     blackHoleLensingTuning: { ...blackHoleLensingTuningInitialState },
     cosmicWebFilaments: { ...filamentsInitialState },
     localBubble: { ...localBubbleInitialState },
+    nebulae: { ...nebulaeInitialState },
     interstellarDust: {
       ...interstellarDustInitialState,
       glow: { ...interstellarDustInitialState.glow },

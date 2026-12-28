@@ -8,7 +8,7 @@ import package::lib::volumeRaymarch::intersectAabb;
 
 // The detail region (DetailRegionDraw): boxes in the stored box's local [0,1]³, the texture
 // repeat-sampled at local · texScale. vec3 alignment alone places every member (no pad members).
-// Written through its generated layout by drawVolumeFields and drawDustExtinction.
+// Written through its generated layout by writeVolumeRegionUniforms.
 struct RegionUniforms {
   settledLo: vec3<f32>, voxelMpc: f32,
   settledHi: vec3<f32>, fadeW: f32,
@@ -38,6 +38,19 @@ struct VolumeSample {
 fn regionSpan(origin: vec3<f32>, dir: vec3<f32>, boxLo: vec3<f32>, boxHi: vec3<f32>, tGate: f32) -> vec2<f32> {
   let hit = intersectAabb(origin, dir, boxLo, boxHi);
   return vec2<f32>(hit.x, min(hit.y, tGate));
+}
+
+// Every span of the region along the ray; the unused ones stay empty. regionMode as in sampleVolume.
+fn regionSpans(region: RegionUniforms, regionMode: u32, origin: vec3<f32>, dir: vec3<f32>, tGate: f32) -> RegionSpans {
+  var spans = RegionSpans(vec2<f32>(0.0), vec2<f32>(0.0), vec2<f32>(0.0));
+  if (regionMode != 0u) {
+    spans.settledSpan = regionSpan(origin, dir, region.settledLo, region.settledHi, tGate);
+    if (regionMode == 2u) {
+      spans.intoSpan = regionSpan(origin, dir, region.intoLo, region.intoHi, tGate);
+      spans.outSpan = regionSpan(origin, dir, region.outLo, region.outHi, tGate);
+    }
+  }
+  return spans;
 }
 
 // The camera is the ray origin, so local distance t times mpcPerT (|M·dir|) is world distance and

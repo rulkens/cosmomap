@@ -64,15 +64,14 @@ const SOLAR_NEIGHBOURHOOD_IDS: readonly PositionedId[] = SCENE_ANCHORS.map(
 // MEMBERS; only the max drops them.
 const isUnbound = (driver: PositionDriver): boolean => driver.kind === 'sampled';
 
-// Emptiness is answered BEFORE the anchor is read: a region with no members must
-// not resolve an anchor nothing seeds yet, and `Math.max()` over nothing is
-// −Infinity.
+// A region with no members, or no seeded anchor (a composition without the Sun still
+// holds the core places), has no extent; `Math.max()` over nothing is −Infinity.
 const maxMemberDistanceMpc = (
   anchorId: PositionedId,
   memberIds: readonly PositionedId[],
 ): number => {
   const bounding = memberIds.filter((id) => !isUnbound(positionDriverById(id)));
-  if (bounding.length === 0) return 0;
+  if (bounding.length === 0 || !STATES_J2000.has(anchorId)) return 0;
   const anchorPos = STATES_J2000.get(anchorId)!.positionMpc;
   return Math.max(
     ...bounding.map((id) => distanceMpc(anchorPos, STATES_J2000.get(id)!.positionMpc)),

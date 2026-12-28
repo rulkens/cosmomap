@@ -23,6 +23,7 @@ import { lightTimeLayer } from '../layers/lightTime/layer';
 import { localBubbleLayer } from '../layers/localBubble/layer';
 import { milkyWayLayer } from '../layers/milkyWay/layer';
 import { probeSpheresLayer } from '../layers/probeSpheres/layer';
+import { nebulaeLayer } from '../layers/nebulae/layer';
 import { missionsLayer } from '../layers/missions/layer';
 import { satellitesLayer } from '../layers/satellites/layer';
 import { starCatalogLayer } from '../layers/starCatalog/layer';
@@ -43,6 +44,7 @@ export const APP_COMPOSITION = {
     zoneOfAvoidanceLayer,
     localBubbleLayer,
     interstellarDustLayer,
+    nebulaeLayer,
     stellarStreamsLayer,
     lightTimeLayer,
     cosmicHorizonLayer,
@@ -68,6 +70,7 @@ export const APP_COMPOSITION = {
     typeof zoneOfAvoidanceLayer,
     typeof localBubbleLayer,
     typeof interstellarDustLayer,
+    typeof nebulaeLayer,
     typeof stellarStreamsLayer,
     typeof lightTimeLayer,
     typeof cosmicHorizonLayer,

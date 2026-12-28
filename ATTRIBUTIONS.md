@@ -815,6 +815,30 @@ unclear, and no entry here reads them as a licence.
 
 ## Fields, volumes and structures
 
+### Webb NIRCam image of the Pillars of Creation (weic2216b)
+
+<!-- attribution: id=webb-pillars; keys=nebula.dir,nebula.cache-dir; hosts=esawebb.org -->
+
+- **What:** The press image the Pillars of Creation volume is baked from,
+  8423 x 14589 pixels.
+- **By:** NASA, ESA, CSA, STScI; image processing J. DePasquale, A. Koekemoer,
+  A. Pagan (STScI).
+- **Licence:** CC BY 4.0 (ESA/Webb's terms for its images).
+- **Use:** Free with credit
+- **Attribution:** "NASA, ESA, CSA, STScI; J. DePasquale, A. Koekemoer, A. Pagan
+  (STScI)", in full and unaltered, with a link; a changed image says so after it.
+- **Upstream:** <https://esawebb.org/images/weic2216b/>; the file comes from
+  `cdn.esawebb.org`.
+- **Enters CosmoMap:** `npm run fetch-nebula-images` →
+  `data/raw/nebulae/<id>/image.jpg` → `npm run bake-nebula` →
+  `data/raw/nebulae/cache/<id>/`; the credit is in `src/data/creditGroups.ts`.
+  The thumbnail `public/images/structures/nebula-pillars-of-creation.webp` is a
+  crop of it.
+- **Modified:** Yes. Stars are removed and the picture is made into a 3D volume
+  whose depth is partly modelled.
+- **Checked:** 2026-12-27: <https://esawebb.org/copyright/>,
+  <https://esawebb.org/images/weic2216b/>
+
 ### CF4++ density and velocity grids (Cosmicflows-4)
 
 <!-- attribution: id=cf4pp; keys=cf4.density-mean,cf4.vfield-mean,cf4.vfield-npz,cf4.dir; hosts=projets.ip2i.in2p3.fr -->

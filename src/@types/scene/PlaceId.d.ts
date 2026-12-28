@@ -5,4 +5,4 @@
  * whichever object happens to sit there.
  */
 
-export type PlaceId = 'galactic-centre';
+export type PlaceId = 'galactic-centre' | 'pillars-of-creation';

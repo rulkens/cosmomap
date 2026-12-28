@@ -80,6 +80,9 @@ const DUST_ON_V2 = { hash: 'layers=interstellarDust', actions: [setMilkyWayRende
 const MARS = asSceneBodyId('mars');
 const EARTH = asSceneBodyId('earth');
 
+// The centre of the Pillars of Creation volume's box, 1.7 kpc from the Sun.
+const PILLARS_TARGET: Vec3 = [0.0001349, -0.0016348, -0.000404];
+
 export const PERF_SCENARIOS: readonly PerfScenario[] = [
   {
     name: 'earth-surface',
@@ -258,6 +261,31 @@ export const PERF_SCENARIOS: readonly PerfScenario[] = [
       framed: absoluteArm({ target: EARTH_TARGET, distance: 5e-4, yaw: 3.02933, pitch: 0.36665 }),
     },
     ...DUST_ON_V2,
+  },
+  // The Pillars of Creation from the Sun's side: the whole nebula in view, its level 0 region just
+  // starting. `PILLARS_TARGET` is the volume's centre.
+  {
+    name: 'nebula-pillars-5pc',
+    pose: {
+      framed: absoluteArm({ target: PILLARS_TARGET, distance: 5e-6, yaw: -3.0603, pitch: -0.166 }),
+      clearFocus: true,
+    },
+  },
+  // Beside the pillars at 1 pc: dust across most of the frame, level 0 in the region.
+  {
+    name: 'nebula-pillars-between',
+    pose: {
+      framed: absoluteArm({ target: PILLARS_TARGET, distance: 1e-6, yaw: -2.7, pitch: -0.1 }),
+      clearFocus: true,
+    },
+  },
+  // Camera inside the gas, every ray starting in the box: the most steps through fine voxels.
+  {
+    name: 'nebula-pillars-inside',
+    pose: {
+      framed: absoluteArm({ target: PILLARS_TARGET, distance: 2e-7, yaw: -1.66, pitch: 0.2 }),
+      clearFocus: true,
+    },
   },
   {
     name: 'local-group',

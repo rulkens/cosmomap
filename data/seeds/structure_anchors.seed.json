@@ -1207,6 +1207,20 @@
   "nebulaKind": "emission"
 },
 {
+  "id": "pillars-of-creation",
+  "names": ["Pillars of Creation"],
+  "category": "nebula",
+  "raHours": 18.315328,
+  "decDeg": -13.85175,
+  "distance": { "value": 1690, "unit": "pc" },
+  "physicalRadius": { "value": 2.2, "unit": "pc" },
+  "apparentRadius": { "value": 2.2, "unit": "pc" },
+  "description": "Columns of gas and dust in the Eagle Nebula. The front is Webb's picture, in infrared colours, and the distances between the top three pillars are measured. Their backs, and how far away the dust below them lies, are modelled.",
+  "wikipedia": "Pillars of Creation",
+  "source": "Position: 18h18m55.18s, -13d51m06.3s; distance: Zucker et al. 2020, A&A 633, A51, as for the Eagle Nebula; size: the Webb NIRCam frame, 4.21 x 7.30 arcmin",
+  "nebulaKind": "emission"
+},
+{
   "id": "omega",
   "names": ["Omega Nebula", "M17", "Swan Nebula", "NGC 6618"],
   "category": "nebula",

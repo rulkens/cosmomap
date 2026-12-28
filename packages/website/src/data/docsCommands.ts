@@ -67,6 +67,7 @@ export const DOCS_COMMANDS: readonly DocsCommandGroup[] = [
           'fetch-local-bubble',
           'fetch-milliquas',
           'fetch-mpcorb',
+          'fetch-nebula-images',
           'fetch-sbdb-diameters',
           'fetch-skraafoto',
           'fetch-structures',
@@ -113,6 +114,11 @@ export const DOCS_COMMANDS: readonly DocsCommandGroup[] = [
         scripts: ['build-mcpm-bricks', 'build-2mrs-bricks', 'build-dust-bricks'],
         does: 'Cut the two density fields and the dust at full resolution into the bricks the app streams in close up, from native grids that only the maintainer’s machine holds.',
         manual: DATA,
+      },
+      {
+        scripts: ['bake-nebula', 'build-nebula', 'build-nebula-bricks'],
+        does: 'Make a nebula one can fly into: model its gas and dust in 3D from a telescope image and a recipe, then write the volume the app loads and the bricks it streams in close up. The id of the nebula goes after --.',
+        manual: 'tools/nebulae/README.md',
       },
       {
         scripts: ['build-stellar-streams'],

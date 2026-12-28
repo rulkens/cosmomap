@@ -32,6 +32,15 @@ export const CREDIT_GROUPS = [
     ],
   },
   {
+    label: 'nebula images',
+    sources: [
+      {
+        name: 'NASA, ESA, CSA, STScI; J. DePasquale, A. Koekemoer, A. Pagan (STScI)',
+        url: 'https://esawebb.org/images/weic2216b/',
+      },
+    ],
+  },
+  {
     label: 'orbits',
     sources: [{ name: 'JPL', url: 'https://ssd.jpl.nasa.gov/' }],
   },

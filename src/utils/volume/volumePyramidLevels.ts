@@ -6,7 +6,7 @@ import { levelByteLength } from '../gpu/memory/levelByteLength';
 /** Levels base first (finest). The loader fetches them in reverse, coarse to fine. */
 export function volumePyramidLevels(
   geometry: VolumePyramidGeometry,
-  baseLevel: 1 | 2,
+  baseLevel: 1 | 2 | 3,
   gpuFormat: GPUTextureFormat,
 ): readonly VolumePyramidLevel[] {
   const bytesPerTexel = TEXTURE_BYTES_PER_TEXEL[gpuFormat];

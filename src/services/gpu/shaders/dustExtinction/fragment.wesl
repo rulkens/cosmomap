@@ -13,9 +13,8 @@ import package::lib::fullscreenTri::FullscreenOut;
 import package::lib::sceneDepthRay::sceneRayDir;
 import package::lib::util::raySphere;
 import package::lib::volumeRaymarch::intersectAabb;
-import package::lib::volumeSample::RegionSpans;
 import package::lib::volumeSample::RegionUniforms;
-import package::lib::volumeSample::regionSpan;
+import package::lib::volumeSample::regionSpans;
 import package::lib::volumeSample::sampleVolume;
 import package::lib::volumeSample::volumeLodOffset;
 import package::dustExtinction::io::DustExtinctionUniforms;
@@ -59,15 +58,8 @@ fn fs(in: FullscreenOut) -> @location(0) vec4<u32> {
   let jitter = textureLoad(jitterMask, vec2<u32>(in.pos.xy) % vec2<u32>(maskSize), 0).r;
 
   let lodOffset = volumeLodOffset(1.0, uniforms.pxPerRad, uniforms.baseVoxelMpc);
-  var spans = RegionSpans(vec2<f32>(0.0), vec2<f32>(0.0), vec2<f32>(0.0));
-  if (REGION != 0u) {
-    let tGate = uniforms.pxPerRad * region.voxelMpc;
-    spans.settledSpan = regionSpan(origin, dir, region.settledLo, region.settledHi, tGate);
-    if (REGION == 2u) {
-      spans.intoSpan = regionSpan(origin, dir, region.intoLo, region.intoHi, tGate);
-      spans.outSpan = regionSpan(origin, dir, region.outLo, region.outHi, tGate);
-    }
-  }
+  let tGate = uniforms.pxPerRad * region.voxelMpc;
+  let spans = regionSpans(region, REGION, origin, dir, tGate);
   let maxLod = f32(textureNumLevels(volume) - 1u);
 
   // Steps no longer than a centre-out ray's, radius / steps: a shorter chord takes fewer.

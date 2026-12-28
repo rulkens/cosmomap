@@ -2295,6 +2295,25 @@ export const RAW_DATA = {
     description:
       'Galaxy images (JWST F770W, Legacy Surveys grz, Gaia DR3 stars) per galaxy id, with the extracted column maps under <id>/derived/ and full-disc maps under <id>/full/.',
   },
+
+  // ─── Nebula volumes (tools/nebulae) ───────────────────────────────────
+
+  'nebula.dir': {
+    path: 'data/raw/nebulae',
+    kind: 'directory',
+    source: 'gitignored',
+    description:
+      'Telescope press images the nebula bake reads, `<id>/image.jpg`, from the URL in `data/nebulae/<id>/recipe.json`. The Pillars of Creation: Webb NIRCam weic2216b, 8423x14589 JPG (CC BY 4.0).',
+    upstream: 'https://cdn.esawebb.org/archives/images/large/weic2216b.jpg',
+    fetcher: 'tools/fetch/fetchNebulaImages.ts',
+  },
+  'nebula.cache-dir': {
+    path: 'data/raw/nebulae/cache',
+    kind: 'directory',
+    source: 'gitignored',
+    description:
+      'Nebula bake output per id (`npm run bake-nebula`): the .npy volumes the volume builders read, bake.json and check images.',
+  },
 } as const satisfies Record<string, RawDataEntry>;
 
 export type RawDataKey = keyof typeof RAW_DATA;

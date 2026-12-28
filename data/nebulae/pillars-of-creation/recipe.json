@@ -1,0 +1,77 @@
+{
+  "image": {
+    "file": "image.jpg",
+    "url": "https://cdn.esawebb.org/archives/images/large/weic2216b.jpg",
+    "credit": "NASA, ESA, CSA, STScI; J. DePasquale, A. Koekemoer, A. Pagan (STScI)",
+    "sizePx": [808, 1400],
+    "widthArcmin": 4.21,
+    "rollDeg": 2.6
+  },
+  "stars": [
+    { "x": 384, "y": 201, "r": 26, "spike": 95 },
+    { "x": 652, "y": 30, "r": 18, "spike": 60 },
+    { "x": 640, "y": 152, "r": 12 },
+    { "x": 692, "y": 18, "r": 10 },
+    { "x": 511, "y": 221, "r": 14 },
+    { "x": 536, "y": 436, "r": 14 },
+    { "x": 298, "y": 665, "r": 18 },
+    { "x": 540, "y": 785, "r": 26 },
+    { "x": 217, "y": 1258, "r": 18 },
+    { "x": 750, "y": 1310, "r": 24, "spike": 60 },
+    { "x": 158, "y": 261, "r": 14 },
+    { "x": 92, "y": 367, "r": 14 },
+    { "x": 284, "y": 349, "r": 13 },
+    { "x": 106, "y": 766, "r": 14 },
+    { "x": 312, "y": 1338, "r": 12 },
+    { "x": 312, "y": 895, "r": 20 },
+    { "x": 168, "y": 1218, "r": 18 },
+    { "x": 486, "y": 418, "r": 10 },
+    { "x": 800, "y": 1188, "r": 14 },
+    { "x": 186, "y": 214, "r": 12 },
+    { "x": 26, "y": 338, "r": 12 },
+    { "x": 409, "y": 245, "r": 10 },
+    { "x": 313, "y": 235, "r": 10 }
+  ],
+  "haze": [
+    [[0, 0], [808, 0], [808, 235], [0, 235]],
+    [[0, 0], [215, 0], [215, 645], [0, 645]],
+    [[520, 800], [808, 800], [808, 1165], [520, 1165]]
+  ],
+  "layers": [
+    {
+      "name": "P1a",
+      "basis": "measured",
+      "source": "Karim et al. 2023, section 4.2.1: P1a near the cluster plane. Which side faces us: McLeod et al. 2015.",
+      "points": [[640, 285, -0.1], [560, 310, -0.3], [480, 380, -0.6], [425, 440, -0.78]],
+      "outline": [[380, 440], [445, 452], [545, 392], [700, 350], [720, 230], [540, 225], [400, 400]]
+    },
+    {
+      "name": "P2, Shared Base, Ridge",
+      "basis": "measured",
+      "source": "Karim et al. 2023: P2 and the Shared Base that ties P1b to it, about 1 pc nearer than P1a; signs McLeod et al. 2015; tilts Sofue 2020. The ridge points below the base (left and bottom of the image) are not measured: the papers do not constrain them, so they are placed on the near side.",
+      "points": [
+        [350, 480, 0.75], [420, 570, 0.95], [450, 650, 1.15], [420, 700, 1.25], [490, 490, 0.55],
+        [715, 468, 0.85], [600, 570, 1.2], [500, 660, 1.45], [430, 760, 1.65], [480, 860, 1.55],
+        [228, 655, 0.95], [330, 790, 1.25], [420, 870, 1.35], [440, 1100, 1.25], [440, 1300, 1.25],
+        [100, 850, 1.1], [250, 930, 1.05], [20, 800, 1.0], [560, 1310, 1.4], [750, 1240, 1.4],
+        [300, 1200, 1.15]
+      ]
+    },
+    {
+      "name": "P3",
+      "basis": "measured",
+      "source": "Karim et al. 2023: about 1 pc nearer than P2; signs McLeod et al. 2015.",
+      "points": [[702, 630, 2.05], [640, 690, 1.9], [605, 765, 1.8], [620, 640, 1.85]]
+    },
+    {
+      "name": "P4",
+      "basis": "modelled",
+      "source": "Unconstrained in the papers: placed on the near side.",
+      "points": [[235, 1015, 1.75], [150, 1150, 1.95], [40, 1100, 1.95], [40, 950, 1.8], [80, 1330, 2.1]],
+      "over": "P2, Shared Base, Ridge"
+    }
+  ],
+  "zRangePc": [-1.45, 2.95],
+  "light": { "positionPc": [2.43, 2.72, 0] },
+  "dust": { "peakPerPc": 26, "maxHalfThicknessPc": 0.3, "seed": 1 }
+}

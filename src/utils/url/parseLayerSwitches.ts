@@ -5,7 +5,6 @@ import type { LayerSwitch } from '../../@types/url/LayerSwitch';
 import type { LayerSwitchParse } from '../../@types/url/LayerSwitchParse';
 import { APP_VISIBILITY_REGISTRY } from '../../compositions/appVisibility';
 import { splitVisibilityAddress } from '../visibility/splitVisibilityAddress';
-import { currentLayerSwitchName } from './currentLayerSwitchName';
 import { visibilityAddressOf } from '../visibility/visibilityAddressOf';
 
 const ENTRIES: readonly VisibilityEntry[] = APP_VISIBILITY_REGISTRY;
@@ -19,7 +18,7 @@ export function parseLayerSwitches(value: string): LayerSwitchParse {
   for (const token of value.split(',')) {
     if (token === '') continue;
     const on = !token.startsWith('-');
-    const name = currentLayerSwitchName(on ? token : token.slice(1));
+    const name = on ? token : token.slice(1);
     if (name === 'label') {
       for (const e of ENTRIES) {
         const address = visibilityAddressOf(e);

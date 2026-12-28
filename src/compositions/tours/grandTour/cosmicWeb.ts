@@ -56,8 +56,8 @@ export const cosmicWeb: ClipData = {
   start: 'live',
   timeline: [
     scene(setLabelsFocusedOnly(true)),
-    hide(['structureRing:galaxy-cluster'], 1),
-    show(['structureRing:supercluster'], 2),
+    hide(['cosmicStructure:galaxy-cluster'], 1),
+    show(['cosmicStructure:supercluster'], 2),
     lookAtId(COMA_SC, 3),
     focus(COMA_SC),
     hold(1),

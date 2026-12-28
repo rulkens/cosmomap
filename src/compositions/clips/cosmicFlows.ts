@@ -94,7 +94,7 @@ export const cosmicFlows: Clip = {
       hold(5), // C — hold at cosmic-web scale
 
       fade(
-        ['flow', 'milkyWayDisk', 'structureRing', 'milkyWayStructureRing', 'label:famousGalaxy'],
+        ['flow', 'milkyWayDisk', 'cosmicStructure', 'milkyWayStructure', 'label:famousGalaxy'],
         0,
         3,
       ), // D — fade to black

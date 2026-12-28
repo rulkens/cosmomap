@@ -24,7 +24,7 @@ export function sceneDeclutterActions(hideGalaxyField: boolean): UnknownAction[]
           setGalaxyCatalogVisible({ id, enabled: false }),
         )
       : []),
-    setVisibility({ cluster: 'structures', field: 'enabled', on: false }),
+    setVisibility({ cluster: 'cosmicStructures', field: 'enabled', on: false }),
     setVisibility({ cluster: 'milkyWayStructures', field: 'enabled', on: false }),
     setOrbitTrailsEnabled(false),
   ];

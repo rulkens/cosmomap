@@ -3,8 +3,8 @@ import { passDef } from '../../../../services/engine/frame/passDef';
 import { drawStructureMarkerPick } from './draw/drawStructureMarkerPick';
 import { drawStructureMarkers } from './draw/drawStructureMarkers';
 import type { StructureMarkersPassSpec } from '../@types/StructureMarkersPassSpec';
-import type { StructureRingKey } from '../@types/StructureRingKey';
-import { STRUCTURE_RING_KEYS } from '../data/structureRingKeys.constants';
+import type { StructureShowKey } from '../@types/StructureShowKey';
+import { STRUCTURE_SHOW_KEYS } from '../data/structureShowKeys.constants';
 
 /**
  * createStructureMarkersPass — shared factory behind the cosmic and Milky Way
@@ -14,13 +14,13 @@ import { STRUCTURE_RING_KEYS } from '../data/structureRingKeys.constants';
  */
 export function createStructureMarkersPass(
   spec: StructureMarkersPassSpec,
-): ContentPass<StructureRingKey> {
+): ContentPass<StructureShowKey> {
   const { renderer, planner, batch } = spec;
   const live = (fade: Readonly<Record<string, number>>) => Object.values(fade).some((v) => v !== 0);
 
   return passDef({
     name: spec.name,
-    fade: STRUCTURE_RING_KEYS[spec.scale],
+    fade: STRUCTURE_SHOW_KEYS[spec.scale],
 
     drawRenderers: () => ({ markers: renderer }),
 

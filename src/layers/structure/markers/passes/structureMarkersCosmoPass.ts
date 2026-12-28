@@ -1,5 +1,5 @@
 import type { ContentPass } from '../../../../@types/engine/frame/ContentPass';
-import type { StructureRingKey } from '../@types/StructureRingKey';
+import type { StructureShowKey } from '../@types/StructureShowKey';
 import type { StructureRuntime } from '../../@types/StructureRuntime';
 import { createStructureMarkersPass } from '../render/createStructureMarkersPass';
 import { structureMarkersPlanner } from '../../frame';
@@ -11,7 +11,7 @@ import { structureMarkersPlanner } from '../../frame';
  */
 export function structureMarkersCosmoPass(
   runtime: StructureRuntime,
-): ContentPass<StructureRingKey> {
+): ContentPass<StructureShowKey> {
   return createStructureMarkersPass({
     name: 'structure-markers-cosmo',
     scale: 'cosmic',

@@ -27,7 +27,7 @@ describe('layerSwitchesFrom', () => {
       { address: 'cosmicWebFilaments', on: true },
       { address: 'starCatalog', on: false },
       { address: 'survey:desiWedge', on: true },
-      { address: 'label:structure', on: false },
+      { address: 'label:cosmicStructure', on: false },
     ]);
     const original = layerSwitchesFrom(shared, INITIAL_SETTINGS);
     const link = encodeLayerSwitches(original);

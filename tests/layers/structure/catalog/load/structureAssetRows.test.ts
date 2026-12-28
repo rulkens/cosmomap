@@ -21,7 +21,7 @@ import type { UiState } from '../../../../../src/@types/ui/UiState';
 const ROW = structureAssetRows({} as StructureRuntime)[0]!;
 
 const ALL_OFF = Object.fromEntries(
-  Object.keys(INITIAL_SETTINGS.structures.items).map((id) => [
+  Object.keys(INITIAL_SETTINGS.cosmicStructures.items).map((id) => [
     id,
     { enabled: false, labelEnabled: false },
   ]),
@@ -29,7 +29,10 @@ const ALL_OFF = Object.fromEntries(
 
 function demandWith(on: Partial<Record<StructureId, StructureItemSettings>>) {
   const ctx: DemandCtx = {
-    settings: { ...INITIAL_SETTINGS, structures: { enabled: true, items: { ...ALL_OFF, ...on } } },
+    settings: {
+      ...INITIAL_SETTINGS,
+      cosmicStructures: { enabled: true, items: { ...ALL_OFF, ...on } },
+    },
     ui: { paletteOpen: false } as UiState,
     slotState: () => 'idle',
     cameraPosMpc: [Infinity, Infinity, Infinity],

@@ -43,15 +43,15 @@ describe('tween', () => {
 
 describe('show / hide / fade', () => {
   it('keep bare, scoped and label args in one list, in order', () => {
-    const e = show(['flow', 'survey:milliquas', 'label:structure:void']);
-    expect(e.args).toEqual(['flow', 'survey:milliquas', 'label:structure:void']);
+    const e = show(['flow', 'survey:milliquas', 'label:cosmicStructure:void']);
+    expect(e.args).toEqual(['flow', 'survey:milliquas', 'label:cosmicStructure:void']);
   });
 
   it('reject an address no entry declares, at compile time', () => {
     // @ts-expect-error a misspelled show key
     hide(['flwo']);
     // @ts-expect-error an item the structure label does not have
-    show(['label:structure:bogus']);
+    show(['label:cosmicStructure:bogus']);
     // @ts-expect-error fade has no scoped form
     fade(['survey:bogus'], 0, 1);
   });

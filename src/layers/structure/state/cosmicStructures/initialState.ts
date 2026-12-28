@@ -6,9 +6,9 @@
 import { STRUCTURE_IDS_BY_SCALE } from '../../../../data/structure/structureIdsByScale';
 import type { CosmicStructureId } from '../../../../@types/data/structure/CosmicStructureId';
 import type { StructureItemSettings } from '../../@types/StructureItemSettings';
-import type { StructureSettings } from '../../@types/StructureSettings';
+import type { CosmicStructureSettings } from '../../@types/CosmicStructureSettings';
 
-export const initialState: StructureSettings = {
+export const initialState: CosmicStructureSettings = {
   enabled: true,
   items: Object.fromEntries(
     STRUCTURE_IDS_BY_SCALE.cosmic.map((c) => [c, { enabled: true, labelEnabled: true }]),

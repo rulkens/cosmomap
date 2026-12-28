@@ -32,7 +32,7 @@ import { createElement, type ReactNode } from 'react';
 import { Provider } from 'react-redux';
 import LabelsAndGuidesSectionContainer from '../../../src/components/containers/LabelsAndGuidesSectionContainer';
 import { createTestStore as createAppStore } from '../../support/createTestStore';
-import { selectStructureItems } from '../../../src/layers/structure/state/structures/selectors';
+import { selectCosmicStructureItems } from '../../../src/layers/structure/state/cosmicStructures/selectors';
 import { selectOrbitTrails } from '../../../src/layers/body/state/orbitTrails/selectors';
 import { selectLocalBubble } from '../../../src/layers/localBubble/state/localBubble/selectors';
 import { setVisibility } from '../../../src/state/settings/setVisibilityAction';
@@ -65,7 +65,7 @@ describe('LabelsAndGuidesSectionContainer', () => {
   it('toggling a structure label category flips the structure item labelEnabled in the store', () => {
     const { store } = createAppStore();
     // Confirm initial state: cluster.labelEnabled is true.
-    expect(selectStructureItems(store.getState())['galaxy-cluster'].labelEnabled).toBe(true);
+    expect(selectCosmicStructureItems(store.getState())['galaxy-cluster'].labelEnabled).toBe(true);
 
     const { container } = render(
       createElement(LabelsAndGuidesSectionContainer, { layerRows: [] }),
@@ -85,7 +85,7 @@ describe('LabelsAndGuidesSectionContainer', () => {
     expect(clusterCheckbox).not.toBeNull();
     fireEvent.click(clusterCheckbox);
 
-    expect(selectStructureItems(store.getState())['galaxy-cluster'].labelEnabled).toBe(false);
+    expect(selectCosmicStructureItems(store.getState())['galaxy-cluster'].labelEnabled).toBe(false);
   });
 
   it('toggling the Planet orbits row dispatches setVisibility on its own cluster', () => {

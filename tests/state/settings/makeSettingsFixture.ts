@@ -211,7 +211,7 @@ export function makeSettingsFixture(
         },
       },
     },
-    structures: {
+    cosmicStructures: {
       enabled: true,
       items: Object.fromEntries(
         STRUCTURE_IDS.map((c) => [c, { enabled: true, labelEnabled: true }]),

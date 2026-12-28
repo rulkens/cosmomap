@@ -13,18 +13,18 @@ import type { FrameContentPlanner } from '../../@types/engine/frame/FrameContent
 import type { StructureMarkerDescriptor } from './markers/@types/StructureMarkerDescriptor';
 import type { StructureRuntime } from './@types/StructureRuntime';
 import type { StructureScale } from '../../@types/data/structure/StructureScale';
-import type { StructureRingKey } from './markers/@types/StructureRingKey';
-import { STRUCTURE_RING_KEYS } from './markers/data/structureRingKeys.constants';
+import type { StructureShowKey } from './markers/@types/StructureShowKey';
+import { STRUCTURE_SHOW_KEYS } from './markers/data/structureShowKeys.constants';
 import { produceStructureMarkers } from './markers/present/produceStructureMarkers';
 
 export function structureMarkersPlanner(
   runtime: Pick<StructureRuntime, 'store' | 'pickCodes'>,
   scale: StructureScale,
 ): Extract<
-  FrameContentPlanner<readonly StructureMarkerDescriptor[], StructureRingKey>,
+  FrameContentPlanner<readonly StructureMarkerDescriptor[], StructureShowKey>,
   { scope: 'perView' }
 > {
-  const ringKey = STRUCTURE_RING_KEYS[scale];
+  const ringKey = STRUCTURE_SHOW_KEYS[scale];
   return {
     name: `structure-markers-${scale}`,
     scope: 'perView',

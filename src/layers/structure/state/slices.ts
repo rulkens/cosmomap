@@ -5,6 +5,6 @@
  */
 
 import { milkyWayStructuresSlice } from './milkyWayStructures/slice';
-import { structuresSlice } from './structures/slice';
+import { cosmicStructuresSlice } from './cosmicStructures/slice';
 
-export const structureLayerSettings = [structuresSlice, milkyWayStructuresSlice] as const;
+export const structureLayerSettings = [cosmicStructuresSlice, milkyWayStructuresSlice] as const;

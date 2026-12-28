@@ -48,8 +48,8 @@ describe('settingsReducer', () => {
     expect(() =>
       settingsReducer(
         INITIAL_SETTINGS,
-        setVisibility({ cluster: 'structures', field: 'labelEnabled', on: false }),
+        setVisibility({ cluster: 'cosmicStructures', field: 'labelEnabled', on: false }),
       ),
-    ).toThrow(/structures/);
+    ).toThrow(/cosmicStructures/);
   });
 });

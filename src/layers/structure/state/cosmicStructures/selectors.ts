@@ -1,18 +1,18 @@
 import { createSelector } from '@reduxjs/toolkit';
 
 import { selectSettings } from '../../../../state/settings/selectSettings';
-import type { StructureSettings } from '../../@types/StructureSettings';
+import type { CosmicStructureSettings } from '../../@types/CosmicStructureSettings';
 
 /** The one root hop for this slice, spelled `selectRoute` in every slice. */
 export const selectRoute = createSelector(
   [selectSettings],
-  (settings): StructureSettings => settings.structures,
+  (settings): CosmicStructureSettings => settings.cosmicStructures,
 );
 
 /** The whole cluster, under the slice's own name. */
-export const selectStructures = selectRoute;
+export const selectCosmicStructures = selectRoute;
 
-export const selectStructureItems = createSelector(
+export const selectCosmicStructureItems = createSelector(
   [selectRoute],
-  (route: StructureSettings) => route.items,
+  (route: CosmicStructureSettings) => route.items,
 );

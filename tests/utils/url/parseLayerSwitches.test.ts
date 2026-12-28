@@ -6,14 +6,14 @@ describe('parseLayerSwitches', () => {
   it('parseLayerSwitches reads on, off, scoped and caption tokens in order', () => {
     expect(
       parseLayerSwitches(
-        'flow,-starCatalog,survey:desiWedge,-label:structure,label:blackHole:sgr-a-star',
+        'flow,-starCatalog,survey:desiWedge,-label:cosmicStructure,label:blackHole:sgr-a-star',
       ),
     ).toEqual({
       switches: [
         { address: 'flow', on: true },
         { address: 'starCatalog', on: false },
         { address: 'survey:desiWedge', on: true },
-        { address: 'label:structure', on: false },
+        { address: 'label:cosmicStructure', on: false },
         { address: 'label:blackHole:sgr-a-star', on: true },
       ],
       unknown: [],
@@ -36,20 +36,5 @@ describe('parseLayerSwitches', () => {
     expect(switches.at(-1)).toEqual({ address: 'label:body', on: true });
     expect(unknown).toEqual([]);
     expect(parseLayerSwitches('label:').unknown).toEqual(['label:']);
-  });
-});
-
-describe('parseLayerSwitches, links from before the structure split', () => {
-  it('reads a Milky Way category under its old key, ring and caption alike', () => {
-    expect(
-      parseLayerSwitches('-structureRing:nebula,label:structure:gc-cluster,-structureRing:void'),
-    ).toEqual({
-      switches: [
-        { address: 'milkyWayStructureRing:nebula', on: false },
-        { address: 'label:milkyWayStructure:gc-cluster', on: true },
-        { address: 'structureRing:void', on: false },
-      ],
-      unknown: [],
-    });
   });
 });

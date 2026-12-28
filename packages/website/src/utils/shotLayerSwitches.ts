@@ -13,10 +13,10 @@ export function shotLayerSwitches(settings: SiteShotSettings): readonly LayerSwi
   const switches: LayerSwitch[] = [];
   if (settings.hideOrbitTrails) switches.push(off('orbitTrails'));
   if (settings.hideStructures) {
-    switches.push(off('structureRing'), off('milkyWayStructureRing'));
+    switches.push(off('cosmicStructure'), off('milkyWayStructure'));
   }
   if (settings.hideStructureLabels) {
-    switches.push(off('label:structure'), off('label:milkyWayStructure'));
+    switches.push(off('label:cosmicStructure'), off('label:milkyWayStructure'));
   }
   if (settings.hideGalaxyField) switches.push(off('survey'), on('survey:famousGalaxy'));
   if (settings.hideStars) switches.push(off('starCatalog'));
@@ -31,7 +31,7 @@ export function shotLayerSwitches(settings: SiteShotSettings): readonly LayerSwi
     switches.push(
       off('label:famousGalaxy'),
       off('label:starCatalog'),
-      off('label:structure'),
+      off('label:cosmicStructure'),
       off('label:milkyWayStructure'),
       off('label:milkyWay'),
       off('label:blackHole:sgr-a-star'),

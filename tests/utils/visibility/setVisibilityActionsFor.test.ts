@@ -52,9 +52,9 @@ describe('setVisibilityActionsFor', () => {
   });
 
   it('a scoped address writes its one item, and overMs rides every write', () => {
-    expect(setVisibilityActionsFor('label:structure:void', true, 2000)).toEqual([
+    expect(setVisibilityActionsFor('label:cosmicStructure:void', true, 2000)).toEqual([
       setVisibility({
-        cluster: 'structures',
+        cluster: 'cosmicStructures',
         item: 'void',
         field: 'labelEnabled',
         on: true,

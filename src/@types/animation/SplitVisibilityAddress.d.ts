@@ -1,4 +1,4 @@
-/** A visibility address read into its bare part (`flow`, `label:structure`) and its scoped
+/** A visibility address read into its bare part (`flow`, `label:cosmicStructure`) and its scoped
  * item, `undefined` for a bare address. */
 export type SplitVisibilityAddress = {
   readonly bare: string;

@@ -10,7 +10,7 @@ import type { VisibilityEntry } from '../../../src/@types/engine/layer/Visibilit
 import type { EngineSettingsState } from '../../../src/@types/settings/EngineSettingsState';
 
 const ENTRIES: readonly VisibilityEntry[] = APP_VISIBILITY_REGISTRY;
-const KEYS: readonly string[] = ['survey', 'structureRing', 'milkyWayStructureRing'];
+const KEYS: readonly string[] = ['survey', 'cosmicStructure', 'milkyWayStructure'];
 
 // Entry k is the scene entering beat k; the last is after the final beat.
 const ALL =

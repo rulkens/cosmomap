@@ -23,7 +23,7 @@ import { structureSearch } from './search/present/structureSearch';
 import { structureSelectionRow } from './selection/structureSelectionRow';
 import { structureSelectionKinds } from './selection/kinds';
 import MilkyWayStructuresSectionContainer from './controls/ui/MilkyWayStructuresSectionContainer';
-import StructuresSectionContainer from './controls/ui/StructuresSectionContainer';
+import CosmicStructuresSectionContainer from './controls/ui/CosmicStructuresSectionContainer';
 import StructureDetailCardContainer from './cards/ui/StructureDetailCardContainer';
 import CompactStructureCard from './cards/ui/CompactStructureCard/CompactStructureCard';
 import type { StructureFacts } from './@types/StructureFacts';
@@ -59,16 +59,16 @@ export const structureLayer = defineLayer({
     {
       slot: 'layerRow',
       content: {
-        toggle: 'structureRing',
+        toggle: 'cosmicStructure',
         title: 'Clusters and voids',
         Icon: ClusterIcon,
-        Component: StructuresSectionContainer,
+        Component: CosmicStructuresSectionContainer,
       },
     },
     {
       slot: 'layerRow',
       content: {
-        toggle: 'milkyWayStructureRing',
+        toggle: 'milkyWayStructure',
         title: 'Clusters and nebulae',
         Icon: NebulaIcon,
         Component: MilkyWayStructuresSectionContainer,

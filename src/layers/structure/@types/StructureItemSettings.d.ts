@@ -1,6 +1,6 @@
 /**
  * StructureItemSettings — per-category settings for one structure category
- * (held in `settings.structures.items`, keyed by structure category).
+ * (held in `settings.cosmicStructures.items`, keyed by structure category).
  *
  * A structure category has two independently-toggled pieces of chrome: the
  * ring/marker and the text label. This type un-braids them onto ONE row —

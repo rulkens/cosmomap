@@ -152,7 +152,7 @@ describe('Settings page', () => {
         return found?.plural ?? found?.label;
       }),
     ).toEqual([]);
-    for (const prefix of ['structures.items.', 'milkyWayStructures.items.']) {
+    for (const prefix of ['cosmicStructures.items.', 'milkyWayStructures.items.']) {
       expect(named(prefix, (id) => CATEGORY_DISPLAY_INFO[id as LabelCategory]?.plural)).toEqual([]);
     }
 

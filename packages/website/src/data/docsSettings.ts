@@ -534,7 +534,7 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
         does: 'Shows or hides the markers of the clusters, groups and voids. The four switches under it keep their own setting.',
         values: SWITCH,
         first: ON,
-        state: 'structures.enabled',
+        state: 'cosmicStructures.enabled',
         firstValue: true,
       },
       {
@@ -543,7 +543,7 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
         does: 'Shows the marker of each galaxy cluster. The names have a switch of their own under Labels & Guides.',
         values: SWITCH,
         first: ON,
-        state: 'structures.items.galaxy-cluster.enabled',
+        state: 'cosmicStructures.items.galaxy-cluster.enabled',
         firstValue: true,
       },
       {
@@ -552,7 +552,7 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
         does: 'Shows the marker of each supercluster.',
         values: SWITCH,
         first: ON,
-        state: 'structures.items.supercluster.enabled',
+        state: 'cosmicStructures.items.supercluster.enabled',
         firstValue: true,
       },
       {
@@ -561,7 +561,7 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
         does: 'Shows the ring of each void.',
         values: SWITCH,
         first: ON,
-        state: 'structures.items.void.enabled',
+        state: 'cosmicStructures.items.void.enabled',
         firstValue: true,
       },
       {
@@ -570,7 +570,7 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
         does: 'Shows the marker of each group of galaxies.',
         values: SWITCH,
         first: ON,
-        state: 'structures.items.galaxy-group.enabled',
+        state: 'cosmicStructures.items.galaxy-group.enabled',
         firstValue: true,
       },
     ],
@@ -674,14 +674,18 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
       ),
       label(
         'Galaxy clusters',
-        'structures.items.galaxy-cluster.labelEnabled',
+        'cosmicStructures.items.galaxy-cluster.labelEnabled',
         'the galaxy clusters',
       ),
-      label('Superclusters', 'structures.items.supercluster.labelEnabled', 'the superclusters'),
-      label('Voids', 'structures.items.void.labelEnabled', 'the voids'),
+      label(
+        'Superclusters',
+        'cosmicStructures.items.supercluster.labelEnabled',
+        'the superclusters',
+      ),
+      label('Voids', 'cosmicStructures.items.void.labelEnabled', 'the voids'),
       label(
         'Galaxy groups',
-        'structures.items.galaxy-group.labelEnabled',
+        'cosmicStructures.items.galaxy-group.labelEnabled',
         'the groups of galaxies',
       ),
       label(

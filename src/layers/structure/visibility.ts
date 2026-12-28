@@ -9,22 +9,22 @@ import { STRUCTURE_IDS_BY_SCALE } from '../../data/structure/structureIdsByScale
 // One show and label pair per scale: each is its own layer row, switch and marker pass.
 export const structureVisibility = [
   {
-    key: 'structureRing',
-    cluster: 'structures',
+    key: 'cosmicStructure',
+    cluster: 'cosmicStructures',
     items: STRUCTURE_IDS_BY_SCALE.cosmic,
     recession: 'mild',
     // Cosmic rings yield to the local starfield with the survey.
     bands: { cosmic: SURVEY_DEEP_ZOOM },
   },
   {
-    label: 'structure',
-    cluster: 'structures',
+    label: 'cosmicStructure',
+    cluster: 'cosmicStructures',
     items: STRUCTURE_IDS_BY_SCALE.cosmic,
-    of: 'structureRing',
+    of: 'cosmicStructure',
     recession: 'mild',
   },
   {
-    key: 'milkyWayStructureRing',
+    key: 'milkyWayStructure',
     cluster: 'milkyWayStructures',
     items: STRUCTURE_IDS_BY_SCALE.milkyWay,
     recession: 'mild',
@@ -38,7 +38,7 @@ export const structureVisibility = [
     label: 'milkyWayStructure',
     cluster: 'milkyWayStructures',
     items: STRUCTURE_IDS_BY_SCALE.milkyWay,
-    of: 'milkyWayStructureRing',
+    of: 'milkyWayStructure',
     recession: 'mild',
   },
 ] as const satisfies readonly VisibilityEntry[];

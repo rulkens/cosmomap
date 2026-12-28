@@ -20,7 +20,7 @@ export function structureLabelSource(
   const categories = STRUCTURE_IDS_BY_SCALE[scale];
   return labelSource({
     slab: scale === 'milkyWay' ? NEAR0 : COSMO,
-    toggle: scale === 'milkyWay' ? 'milkyWayStructure' : 'structure',
+    toggle: scale === 'milkyWay' ? 'milkyWayStructure' : 'cosmicStructure',
     style: 'galaxyCluster',
     changes: () => runtime.store.all(),
     items: () =>

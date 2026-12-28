@@ -8,7 +8,7 @@ import type { StructureItemSettings } from '../../@types/StructureItemSettings';
 import type { StructureId } from '../../../../@types/data/structure/StructureId';
 
 type StructureRingsContainerProps = {
-  readonly cluster: 'structures' | 'milkyWayStructures';
+  readonly cluster: 'cosmicStructures' | 'milkyWayStructures';
   readonly selectItems: (
     s: RootState,
   ) => Readonly<Partial<Record<StructureId, StructureItemSettings>>>;

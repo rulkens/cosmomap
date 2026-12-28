@@ -46,7 +46,7 @@ export const emptiness: ClipData = {
   start: 'live',
   timeline: [
     scene(setLabelsFocusedOnly(true)),
-    show(['structureRing:void'], 2),
+    show(['cosmicStructure:void'], 2),
     show(['survey:2mrs', 'survey:sdss', 'survey:glade'], 3),
     hide(['flow'], 3),
     lookAtId(BOOTES, 3),

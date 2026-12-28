@@ -52,7 +52,7 @@ import type { StructureRuntime } from '../../@types/StructureRuntime';
 import { structureVisibility } from '../../visibility';
 
 // Both scales' rings recede alike, so either entry answers `emphasisOf`.
-const RING_ENTRY = visibilityEntryOf(structureVisibility, 'structureRing');
+const RING_ENTRY = visibilityEntryOf(structureVisibility, 'cosmicStructure');
 
 export function produceStructureMarkers(
   runtime: { readonly store: Pick<StructureStore, 'all' | 'categoryIndexOf'> } & Pick<

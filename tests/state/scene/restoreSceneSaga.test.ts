@@ -61,7 +61,7 @@ function makeSnapshot(
   return {
     settings: {
       galaxyCatalogs: { ...f.galaxyCatalogs },
-      structures: { ...f.structures },
+      cosmicStructures: { ...f.cosmicStructures },
       milkyWayStructures: { ...f.milkyWayStructures },
       cosmicWebDensity: { ...f.cosmicWebDensity, enabled: !f.cosmicWebDensity.enabled },
       cosmicWebFilaments: { ...f.cosmicWebFilaments, intensity: 0.42 },

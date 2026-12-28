@@ -3,9 +3,10 @@
  * array below; that array IS the watcher list, so this comment doesn't restate it.
  *
  * Composing before the engine registers the saga context is safe because the
- * two watchers that can run earlier wait on `sagaContextRegistered`:
- * `watchHashSaga`'s read half (a URL arrival dispatched at construction) and
- * `watchWakeSaga` (UI-mount writes to a wake route, e.g. a view cover). See
+ * watchers that can run earlier wait on `sagaContextRegistered`:
+ * `watchHashSaga`'s read half (a URL arrival dispatched at construction),
+ * `watchWakeSaga` (UI-mount writes to a wake route, e.g. a view cover) and
+ * `watchWelcomeBackdropSaga` (it writes settings on its own at boot). See
  * `sagaContextRegistered`'s header for the full argument.
  */
 
@@ -39,6 +40,7 @@ import { watchGoHomeSaga } from '../state/selection/watchGoHomeSaga';
 import { watchFocusSelectedSaga } from '../state/selection/watchFocusSelectedSaga';
 import { watchHashSaga } from '../state/url/watchHashSaga';
 import { arrivalSaga } from '../state/arrival/arrivalSaga';
+import { watchWelcomeBackdropSaga } from '../state/ui/watchWelcomeBackdropSaga';
 
 export function* mainSaga() {
   yield* all([
@@ -70,5 +72,6 @@ export function* mainSaga() {
     watchFocusSelectedSaga(),
     watchHashSaga(),
     arrivalSaga(),
+    watchWelcomeBackdropSaga(),
   ]);
 }

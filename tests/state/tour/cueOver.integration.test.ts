@@ -34,7 +34,6 @@ function makeLive(boot: readonly Action[] = []) {
     get settings() {
       return store.getState().settings;
     },
-    ui: { splash: { visible: false } },
     subsystems: { fades, scheduler: { requestRender: vi.fn<() => void>() } },
     visibilityEntries: [...APP_VISIBILITY_REGISTRY],
     visibilityGates: new Map(),

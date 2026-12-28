@@ -4,7 +4,8 @@ import { fake } from '../../../helpers/fake';
  * not at the home view (the boot freeze), and a dust toggle reloads it in place: the committed
  * model keeps serving until the new one lands.
  */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { evaluateRows } from '../../../../src/services/engine/wiring/reevaluateDemand';
 import { evaluateAssetDemand } from '../../../../src/services/engine/wiring/evaluateAssetDemand';
 import { fieldModelAssetRows } from '../../../../src/layers/milkyWay/field/fieldModelAssetRows';
 import { createFieldModelSlot } from '../../../../src/layers/milkyWay/field/model/utils/createFieldModelSlot';
@@ -14,11 +15,18 @@ import { milkyWayVisibility } from '../../../../src/layers/milkyWay/visibility';
 import { initialState } from '../../../../src/layers/milkyWay/state/milkyWay/initialState';
 import { CONST_J2000 } from '../../../../src/data/time/constJ2000';
 import { sameRequest } from '../../../../src/utils/loading/sameRequest';
+import type { EngineState } from '../../../../src/@types/engine/state/EngineState';
 import type { DemandCtx } from '../../../../src/@types/loading/DemandCtx';
 import type { EngineSettingsState } from '../../../../src/@types/settings/EngineSettingsState';
 import type { MilkyWayRuntime } from '../../../../src/layers/milkyWay/@types/MilkyWayRuntime';
 import type { UiState } from '../../../../src/@types/ui/UiState';
 import type { Vec3 } from '../../../../packages/shared/src/@types/math/Vec3';
+
+// The loop's own snapshot needs a whole engine; the row's demand only reads where the camera is.
+vi.mock('../../../../src/services/engine/wiring/buildDemandCtx', () => ({
+  buildDemandCtx: (state: { settings: EngineSettingsState }) =>
+    demandCtx(state.settings, [0.01, 0, 0]),
+}));
 
 const fieldTuningFor = milkyWayFieldHostTuningFor();
 const slot = createFieldModelSlot(() => {});
@@ -33,9 +41,9 @@ const settingsWith = (dust: boolean, renderer: 'v1' | 'v2' = 'v2') =>
     milkyWay: { ...initialState, renderer, field: { ...initialState.field, dust } },
   });
 
-function verdict(cameraPosMpc: Vec3) {
-  const ctx: DemandCtx = {
-    settings: settingsWith(true),
+function demandCtx(settings: Readonly<EngineSettingsState>, cameraPosMpc: Vec3): DemandCtx {
+  return {
+    settings,
     ui: { paletteOpen: false } as Readonly<UiState>,
     slotState: () => 'idle',
     cameraPosMpc,
@@ -44,7 +52,10 @@ function verdict(cameraPosMpc: Vec3) {
     tier: 'medium',
     selectedKinds: new Set(),
   };
-  return evaluateAssetDemand(ROW!, ctx, milkyWayVisibility);
+}
+
+function verdict(cameraPosMpc: Vec3) {
+  return evaluateAssetDemand(ROW!, demandCtx(settingsWith(true), cameraPosMpc), milkyWayVisibility);
 }
 
 describe('fieldModelAssetRows', () => {
@@ -55,9 +66,9 @@ describe('fieldModelAssetRows', () => {
 
   it('with the v1 renderer selected the field model never loads and the v1 disk fades in without waiting', async () => {
     const v1 = ROW!.req({ tier: 'medium', settings: settingsWith(true, 'v1') });
-    expect(v1).toBeNull();
+    expect(v1).toBe('v1');
     const fresh = createFieldModelSlot(() => {});
-    await fresh.load(v1 as null);
+    await fresh.load(v1 as 'v1');
     // Ready at once with nothing built: the gate on `milkyWayDisk` is open for v1's cloud.
     expect(fresh.state().kind).toBe('ready');
     expect(fresh.current()).toBeNull();
@@ -84,5 +95,29 @@ describe('fieldModelAssetRows', () => {
     // left alone keeps its identity.
     expect(slot.current()?.model.dustHeaderLanes).not.toBe(first?.model.dustHeaderLanes);
     expect(slot.current()?.model.armForcing).toBe(first?.model.armForcing);
+  });
+
+  it('switching to v1 and back loads the field model again', async () => {
+    const live = createFieldModelSlot(() => {});
+    const [row] = fieldModelAssetRows({
+      fieldHost: { modelSlot: live },
+      fieldTuningFor,
+    } as MilkyWayRuntime);
+    const frame = (renderer: 'v1' | 'v2') =>
+      evaluateRows(
+        fake<EngineState>({
+          tier: 'medium',
+          settings: settingsWith(true, renderer),
+          visibilityEntries: milkyWayVisibility,
+          subsystems: { assetQueue: { enqueueMany: () => {}, drop: () => {} } },
+        }),
+        [row!],
+      );
+    await live.load(row!.req({ tier: 'medium', settings: settingsWith(true) }) as never);
+
+    frame('v1');
+    await vi.waitFor(() => expect(live.current()).toBeNull());
+    frame('v2');
+    await vi.waitFor(() => expect(live.current()).not.toBeNull());
   });
 });

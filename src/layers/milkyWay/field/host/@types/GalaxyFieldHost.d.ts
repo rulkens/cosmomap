@@ -8,6 +8,6 @@ import type { FieldModelAsset } from '../../@types/FieldModelAsset';
 export type GalaxyFieldHost = {
   readonly rig: FieldRig;
   readonly field: FieldState;
-  /** Its request and value are null under v1, which has no field to model. */
-  readonly modelSlot: AssetSlot<FieldModelAsset | null, GalaxyFieldMixtureInput | null>;
+  /** Under v1, which has no field to model, its request is 'v1' and its value null. */
+  readonly modelSlot: AssetSlot<FieldModelAsset | null, GalaxyFieldMixtureInput | 'v1'>;
 };

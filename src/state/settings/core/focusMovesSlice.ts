@@ -1,7 +1,7 @@
 /**
  * focusMoves — the focus-move style toggle and both styles' tuning. Absent from
  * `CORE_SNAPSHOT_CLUSTERS`, so a tour never flips the user's style. Nothing is
- * persisted: every reload starts on the default, Eased.
+ * persisted: every reload starts on the default.
  */
 
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';

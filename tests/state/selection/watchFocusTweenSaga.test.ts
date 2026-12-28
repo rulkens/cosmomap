@@ -286,6 +286,7 @@ describe('watchFocusTweenSaga', () => {
   });
 
   it('a geodesic focus on a moving body dispatches a tween; an eased one does not', async () => {
+    store.dispatch(setFocusMoveStyle('eased'));
     // 'earth' resolves statically off SCENE_BODIES (no catalog needed).
     store.dispatch(updateSelectionFocus({ type: 'body', id: asSceneBodyId('earth') }));
     await flush();

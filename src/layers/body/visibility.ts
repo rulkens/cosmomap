@@ -1,8 +1,8 @@
 // Data only: `appVisibility.ts` derives core's address types from this.
 
 import type { VisibilityEntry } from '../../@types/engine/layer/VisibilityEntry';
-import { FOREGROUND_RECEDE } from '../../data/bands/foregroundRecede';
 import { SOLAR_SYSTEM_CAPTION_RECEDE } from '../../data/bands/solarSystemCaptionRecede';
+import { SOLAR_SYSTEM_TRAIL_RECEDE } from '../../data/bands/solarSystemTrailRecede.constants';
 import { SOURCE_ENTRIES } from '../../data/sourceEntries';
 
 // The caption categories, not body ids: Earth, planets and mesh bodies. Rows that draw
@@ -12,7 +12,7 @@ const LABEL_BEARING_BODY_IDS = SOURCE_ENTRIES.filter((e) => e.type === 'body' &&
 );
 
 export const bodyVisibility = [
-  { key: 'orbitTrails', bands: { foreground: FOREGROUND_RECEDE } },
+  { key: 'orbitTrails', bands: { foreground: SOLAR_SYSTEM_TRAIL_RECEDE } },
   {
     label: 'body',
     cluster: 'bodies',

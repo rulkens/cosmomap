@@ -17,7 +17,7 @@ export const DOCS_START_FACTS: readonly Fact[] = [
   {
     id: 'start-welcome',
     about: 'app',
-    text: 'On a first visit the app opens on a welcome screen with two buttons. Explore closes it. Tour starts “The Long Way Out”.',
+    text: 'On a first visit the app opens on a welcome screen with two buttons. Start exploring closes it. Take the tour starts “The Long Way Out”.',
     source: `${REPO_BLOB}/src/components/Splash/Splash.tsx`,
     sourceLabel: `the welcome screen, ${IN_REPO}`,
     checked: CHECKED,
@@ -25,7 +25,7 @@ export const DOCS_START_FACTS: readonly Fact[] = [
   {
     id: 'start-about-button',
     about: 'app',
-    text: 'The About button in the top bar opens the welcome screen again.',
+    text: 'The About button in the top bar opens the About screen: links, keyboard shortcuts and credits.',
     source: `${REPO_BLOB}/src/components/containers/TopBarContainer.tsx`,
     sourceLabel: `the top row’s buttons, ${IN_REPO}`,
     checked: CHECKED,

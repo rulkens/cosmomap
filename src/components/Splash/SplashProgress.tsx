@@ -12,25 +12,31 @@
  */
 
 import type { ReactNode } from 'react';
+import cx from 'classnames';
 import type { LoadProgressState } from '../../@types/loading/LoadProgressState';
 import styles from './SplashProgress.module.css';
 
 export type SplashProgressProps = {
   readonly progress: LoadProgressState | null | undefined;
+  /**
+   * The welcome screen's buttons share a phone's bottom edge: `waiting` stands the text where
+   * they will be, `filled` leaves only the line under them.
+   */
+  readonly buttonRow?: 'waiting' | 'filled';
 };
 
 function formatMB(bytes: number): string {
   return (bytes / 1_048_576).toFixed(1);
 }
 
-function SplashProgress({ progress }: SplashProgressProps): ReactNode {
+function SplashProgress({ progress, buttonRow }: SplashProgressProps): ReactNode {
   if (!progress) return null;
   const indeterminate = progress.totalBytes === 0;
   const fraction = indeterminate ? 0 : Math.min(1, progress.loadedBytes / progress.totalBytes);
   const pct = Math.round(fraction * 100);
   return (
     <div
-      className={styles.root}
+      className={cx(styles.root, buttonRow && styles[buttonRow])}
       role="progressbar"
       aria-label="Loading galaxy data"
       aria-valuemin={0}

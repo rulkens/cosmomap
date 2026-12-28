@@ -1,6 +1,6 @@
 /**
  * Entry of the brand page: one installer or icon picture per load, picked by `?asset=` (and an icon's
- * `?drawing=`), drawn with the website's Wordmark and mark and the control window's star field so the
+ * `?drawing=`), drawn with the shared Wordmark, the website's mark and the control window's star field so the
  * art stays one family with them.
  */
 

@@ -25,6 +25,8 @@ export type UiState = {
     visible: boolean;
     dismissedVersion: number | null;
   };
+  /** The About screen; over the welcome screen when opened from its "Read more". */
+  aboutOpen: boolean;
   /** Gestures this session has already made; never persisted, so a new visit teaches them again. */
   learnedGestures: Record<CameraGesture, boolean>;
 };

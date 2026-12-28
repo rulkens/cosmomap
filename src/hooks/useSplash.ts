@@ -1,6 +1,6 @@
 /**
- * useSplash — orchestrates the splash visibility, the readiness gate,
- * dismiss + reopen, and version-busted re-show.
+ * useSplash — orchestrates the splash visibility, the readiness gate, dismiss,
+ * and version-busted re-show.
  *
  * ### Why a separate hook
  *
@@ -15,9 +15,7 @@
  *
  * `splashVisible` is read from the `ui` Redux slice via `selectSplashVisible`.
  * Dismiss (either CTA) dispatches `dismissSplash(CURRENT_SPLASH_VERSION)`,
- * which atomically writes `visible: false` and records the version.  Reopen
- * dispatches `reopenSplash()`, which sets `visible: true` without touching
- * `dismissedVersion` (reopening is informational, not a first-time event).
+ * which atomically writes `visible: false` and records the version.
  *
  * The first-visit / deep-link / seen-version decision is seeded once into the
  * slice by `buildInitialUiState` at store construction.  localStorage
@@ -40,7 +38,7 @@ import { CURRENT_SPLASH_VERSION } from '../state/ui/splashStorage';
 import { useAppSelector, useAppDispatch } from '../store/hooks';
 import { selectSplashVisible } from '../state/ui/selectors';
 import { selectEngineStatus } from '../state/engine/selectors';
-import { dismissSplash, reopenSplash } from '../state/ui/uiSlice';
+import { dismissSplash } from '../state/ui/uiSlice';
 
 export function useSplash(): UseSplashReturn {
   const status = useAppSelector(selectEngineStatus);
@@ -55,24 +53,15 @@ export function useSplash(): UseSplashReturn {
 
   const blocked = status.kind !== 'loading' && status.kind !== 'ready';
 
-  // ── Dismiss + reopen ─────────────────────────────────────────────────────
+  // ── Dismiss ──────────────────────────────────────────────────────────────
   //
-  // Both dismiss paths dispatch the same action — the version stamp is the
-  // only thing that varies, and both CTAs stamp CURRENT_SPLASH_VERSION.
-  // localStorage persistence is handled by the SPLASH_SEEN_VERSION
-  // persisted-value row, not here.
+  // Both CTAs dismiss the same way; localStorage persistence is handled by the
+  // SPLASH_SEEN_VERSION persisted-value row, not here.
 
   const dismissExplore = useCallback(
     () => dispatch(dismissSplash(CURRENT_SPLASH_VERSION)),
     [dispatch],
   );
-
-  const dismissTour = useCallback(
-    () => dispatch(dismissSplash(CURRENT_SPLASH_VERSION)),
-    [dispatch],
-  );
-
-  const reopen = useCallback(() => dispatch(reopenSplash()), [dispatch]);
 
   // ── Error mapping ────────────────────────────────────────────────────────
   //
@@ -103,7 +92,5 @@ export function useSplash(): UseSplashReturn {
     blocked,
     error,
     dismissExplore,
-    dismissTour,
-    reopen,
   };
 }

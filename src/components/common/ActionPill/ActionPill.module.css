@@ -81,3 +81,33 @@
     height: var(--touch-target);
   }
 }
+
+/* After the phone rule above, so a large pill keeps its own height there. */
+.root.large {
+  justify-content: center;
+  gap: var(--space-4);
+  height: 46px;
+  padding: 0 var(--space-12) 0 var(--space-7);
+  font-size: 14px;
+}
+
+.large .icon {
+  width: var(--space-10);
+  height: var(--space-10);
+}
+
+/* A large pill shares a phone's row with another: it has to fit half of 360 px. */
+@media (max-width: 768px) {
+  .root.large {
+    gap: var(--space-3);
+    padding: 0;
+    font-size: clamp(12px, 3.2vw, 14px);
+    letter-spacing: 0;
+  }
+
+  .large .icon,
+  .large .icon svg {
+    width: var(--space-8);
+    height: var(--space-8);
+  }
+}

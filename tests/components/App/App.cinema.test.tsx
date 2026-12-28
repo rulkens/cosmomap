@@ -88,6 +88,7 @@ function makeStore(): Store {
       debugPanelOpen: false,
       paletteTab: 'highlights',
       splash: { visible: false, dismissedVersion: 1 },
+      aboutOpen: false,
       learnedGestures: { look: false, zoom: false },
     },
   }).store;

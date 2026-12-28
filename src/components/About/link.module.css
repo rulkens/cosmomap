@@ -1,0 +1,10 @@
+/* The underlined link of the About screen's text. */
+.link {
+  color: var(--color-fg-base);
+  text-decoration: underline 1px color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 0.22em;
+}
+
+.link:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}

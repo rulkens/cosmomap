@@ -1,7 +1,6 @@
 /**
  * The data sources, grouped: the public-facing summary of ATTRIBUTIONS.md (the full licence terms
- * live there). The Splash renders them as "<label> (<name>, <name>), <label> (…)", so order is the
- * sentence's; the desktop app's About lists them too.
+ * live there). The desktop app's About lists them.
  */
 export const CREDIT_GROUPS = [
   {

@@ -5,7 +5,7 @@
  */
 import { useId } from 'react';
 
-import { wordmarkRingArc as arc } from '../../../../utils/wordmarkRingArc.ts';
+import { wordmarkRingArc as arc } from '../../utils/wordmarkRingArc.ts';
 import styles from './Wordmark.module.css';
 import {
   FADE,
@@ -16,7 +16,7 @@ import {
   RING_TRANSFORM,
   VIEW_BOX,
   WORD,
-} from '../../../../data/wordmarkDrawing.ts';
+} from '../../data/wordmarkDrawing.ts';
 
 function Wordmark() {
   // An id per drawing: the nav and the footer both hold one.

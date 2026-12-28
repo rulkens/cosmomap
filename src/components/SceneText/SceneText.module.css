@@ -1,0 +1,57 @@
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  --shown: 1;
+}
+
+.root:focus-visible {
+  outline: none;
+}
+
+/* Hidden only once the fade is over. */
+.covered {
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s 200ms;
+  --shown: 0;
+}
+
+/*
+ * `:where`, so a screen's own class sets width, height and gap whatever the
+ * stylesheet order. The padding is room for focus rings inside the scroller,
+ * taken back from the offsets.
+ */
+:where(.column) {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(80px - var(--space-4));
+  height: fit-content;
+  max-height: calc(100% - 2 * var(--space-12));
+  margin-block: auto;
+  padding: var(--space-4);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  color: var(--color-fg);
+  font: 200 20px / 1.45 var(--font-body);
+  letter-spacing: var(--letter-spacing-tight);
+  scrollbar-width: thin;
+}
+
+.column {
+  opacity: var(--shown);
+  transition: opacity 200ms ease;
+}
+
+@media (max-width: 768px) {
+  :where(.column) {
+    top: auto;
+    left: calc(24px - var(--space-4));
+    right: calc(24px - var(--space-4));
+    bottom: calc(56px - var(--space-4));
+    margin-block: 0;
+    font-size: 18px;
+  }
+}

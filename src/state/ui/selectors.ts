@@ -44,12 +44,15 @@ export const selectSplashVisible = (state: RootState): boolean => selectUi(state
 export const selectSplashDismissedVersion = (state: RootState): number | null =>
   selectUi(state).splash.dismissedVersion;
 
+export const selectAboutOpen = (state: RootState): boolean => selectUi(state).aboutOpen;
+
 export const selectLearnedGestures = (state: RootState): Readonly<Record<CameraGesture, boolean>> =>
   selectUi(state).learnedGestures;
 
-/** The HUD stack is faded out: hidden by Tab, under the splash, or yielded to a tour or exhibit. */
+/** The HUD stack is faded out: hidden by Tab, under the splash or About, or yielded to a tour or exhibit. */
 export const selectUiStackHidden = (state: RootState): boolean =>
   selectUiHidden(state) ||
   selectSplashVisible(state) ||
+  selectAboutOpen(state) ||
   selectTourActive(state) ||
   selectTakeoverSource(state)?.kind === 'exhibit';

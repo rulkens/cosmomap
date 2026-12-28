@@ -61,9 +61,9 @@ the orbit-trail bullet).
 - Pipeline: `r32uint`, no blend, `pickDepthFormat(NEAR0)`, depth write on, `resolveDepthCompare('nearer', ...)`.
 - Row: `drawPick` reads `visibleOrbitTrails`, skips trails with `fade < 0.1` (`TRAIL_PICK_MIN_FADE`), and uses
   `orbitTrailView(view, null, ctx, state)`: `slabVp` is the cropped f64 `view.slab.vp`.
-- [ ] Test (`pickDepthBands.order`): the trail's whole band lies above the survey stars' top (1.9 x their eps) and below
+- [x] Test (`pickDepthBands.order`): the trail's whole band lies above the survey stars' top (1.9 x their eps) and below
       the scene stars.
-- [ ] Test (`orbitTrailsPass`): under a 1x1 windowed view the packed reach comes from the canvas, the half width from
+- [x] Test (`orbitTrailsPass`): under a 1x1 windowed view the packed reach comes from the canvas, the half width from
       `dpr`, and each row carries its own body's id; a group at fade 0.05 stamps nothing.
 
 ## Task 3: the hovered trail brightens

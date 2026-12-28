@@ -15,3 +15,8 @@ export const MAX_ORBIT_OCCLUDERS = 16; // MUST equal MAX_OCCLUDERS in lib/trailO
 // is dropped, then ramps in over CULL_PX→FULL_PX so it does not pop.
 export const CULL_PX = 10;
 export const FULL_PX = 20;
+
+/** A trail's hit half width, CSS px either side of the line. */
+export const TRAIL_PICK_HALF_WIDTH_CSS_PX = 6;
+/** A trail group faded below this takes no clicks. */
+export const TRAIL_PICK_MIN_FADE = 0.1;

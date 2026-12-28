@@ -1,11 +1,17 @@
 import { passDef } from '../passDef';
 import { ORBIT_REACH_BY_REGION } from '../../../../data/bodies/orbitReachByRegion';
-import { CULL_PX } from '../../../../data/bodies/orbitTrailConstants';
+import {
+  CULL_PX,
+  TRAIL_PICK_HALF_WIDTH_CSS_PX,
+  TRAIL_PICK_MIN_FADE,
+} from '../../../../data/bodies/orbitTrailConstants';
 import { regionRelativeDistanceMpc } from '../../../../utils/regions/regionRelativeDistanceMpc';
 import { apparentSizePx } from '../../../../utils/math/apparentSizePx';
 import { sceneBodyStates } from '../sceneBodyStates';
 import { drawOrbitConics } from '../drawOrbitConics';
 import { visibleOrbitTrails } from '../visibleOrbitTrails';
+import { drawOrbitTrailPicks } from '../../../gpu/renderers/bodies/render/draw/drawOrbitTrailPicks';
+import type { OrbitTrailPickRenderer } from '../../../gpu/renderers/bodies/@types/OrbitTrailPickRenderer';
 import { orbitImpostorRenderers } from '../orbitImpostorRenderers';
 import type { ShowKey } from '../../../../@types/animation/ShowKey';
 import type { OrbitTrailImpostorRenderer } from '../../../gpu/renderers/bodies/@types/OrbitTrailImpostorRenderer';
@@ -20,7 +26,8 @@ import { orbitTrailView } from '../orbitTrailView';
  */
 export const orbitTrailsPass = passDef<
   ShowKey,
-  { orbits: OrbitTrailRenderer | null; impostor?: OrbitTrailImpostorRenderer }
+  { orbits: OrbitTrailRenderer | null; impostor?: OrbitTrailImpostorRenderer },
+  { picks: OrbitTrailPickRenderer | null }
 >({
   name: 'orbit-trails',
 
@@ -28,6 +35,8 @@ export const orbitTrailsPass = passDef<
     orbits: state.gpu.orbitTrailRenderer,
     ...orbitImpostorRenderers(state, state.gpu.orbitTrailImpostorRenderer),
   }),
+
+  pickRenderers: (state) => ({ picks: state.gpu.orbitTrailPickRenderer }),
 
   enabled({ ctx, state }) {
     if (state.gpu.orbitTrailRenderer === null) return false;
@@ -54,5 +63,17 @@ export const orbitTrailsPass = passDef<
   draw({ pass, view, sampledDepth, ctx, state, renderers: { orbits, impostor } }) {
     const trails = visibleOrbitTrails(state, ctx);
     drawOrbitConics(pass, orbits, trails, orbitTrailView(view, sampledDepth, ctx, state), impostor);
+  },
+
+  drawPick({ pass, view, ctx, state, renderers: { picks } }) {
+    const { width, height } = ctx.canvasSize;
+    drawOrbitTrailPicks(pass, picks, {
+      trails: visibleOrbitTrails(state, ctx).filter((trail) => trail.fade >= TRAIL_PICK_MIN_FADE),
+      at: orbitTrailView(view, null, ctx, state),
+      halfWidthPx: TRAIL_PICK_HALF_WIDTH_CSS_PX * ctx.dpr,
+      // The canvas's, not the view's: a pick's viewport is 1x1, which would shrink the ribbon's
+      // sag and leave a curved stretch outside its own hit area.
+      maxReachPx: 4 * Math.hypot(width, height),
+    });
   },
 });

@@ -19,6 +19,9 @@ import { mat4d } from 'wgpu-matrix';
 import { drawOrbitTrails } from '../../../../../src/services/gpu/renderers/bodies/render/draw/drawOrbitTrails';
 import type { OrbitTrailRenderer } from '../../../../../src/services/gpu/renderers/bodies/@types/OrbitTrailRenderer';
 import { createOrbitTrailRenderer } from '../../../../../src/services/gpu/renderers/bodies/render/orbitTrailRenderer';
+import { createOrbitTrailPickRenderer } from '../../../../../src/services/gpu/renderers/bodies/render/orbitTrailPickRenderer';
+import { columnsFor } from '../../../../../src/services/gpu/resources/columnsFor';
+import { windowedSlabView } from '../../../../../src/services/engine/frame/windowedSlabView';
 import { fakeGpuDevice } from '../../../../helpers/gpu/fakeGpuDevice';
 import { orbitTrailsPass } from '../../../../../src/services/engine/frame/passes/orbitTrailsPass';
 import { gateTrailGroup } from '../../../../../src/services/engine/layer/gateTrailGroup';
@@ -1143,5 +1146,51 @@ describe('orbitTrailsPass.draw', () => {
       sampled: {},
     });
     expect(drawn().mock.calls[0]![2].impostor).toBe(impostor);
+  });
+});
+
+describe('orbitTrailsPass.drawPick', () => {
+  const mercury = BODY_TRAIL_ELEMENTS.find((e) => e.id === 'mercury')!;
+  const venus = BODY_TRAIL_ELEMENTS.find((e) => e.id === 'venus')!;
+  const pickIds = new Map([
+    [mercury.id, 111],
+    [venus.id, 222],
+  ]);
+
+  function stamp(fade: number) {
+    const device = fakeGpuDevice();
+    const picks = createOrbitTrailPickRenderer(device, true);
+    const pass = {
+      setPipeline: vi.fn(),
+      setBindGroup: vi.fn(),
+      setVertexBuffer: vi.fn(),
+      draw: vi.fn(),
+    };
+    const groups = [
+      { show: 'orbitTrails' as const, rows: [mercury, venus], pickIds, fade: () => fade },
+    ];
+    orbitTrailsPass.drawPick!({
+      pass: pass as unknown as GPURenderPassEncoder,
+      view: windowedSlabView(makeNear0View(), { originPx: [10, 20], sizePx: [1, 1] }, [1280, 720]),
+      ctx: { ...makeDrawCtx(), canvasSize: { width: 1280, height: 720 }, dpr: 2 },
+      state: makeState(makeRendererSpy(), { groups }),
+      renderers: { picks } as never,
+    });
+    return { pass, columns: columnsFor(device, picks.resources.columns, 2) };
+  }
+
+  it('reaches from the canvas and the dpr under a 1x1 view, each row with its own body id', () => {
+    const { pass, columns } = stamp(1);
+    expect(pass.draw.mock.calls[0]![1]).toBe(2);
+    expect([...columns.pickId.subarray(0, 2)]).toEqual([111, 222]);
+    for (const row of [0, 1]) {
+      expect(columns.pickPx[row * 2]).toBe(12);
+      expect(columns.pickPx[row * 2 + 1]).toBeCloseTo(4 * Math.hypot(1280, 720), 2);
+      expect([...columns.phase.subarray(row * 4 + 2, row * 4 + 4)]).toEqual([1, 1]);
+    }
+  });
+
+  it('stamps nothing for a group faded below 0.1', () => {
+    expect(stamp(0.05).pass.draw).not.toHaveBeenCalled();
   });
 });

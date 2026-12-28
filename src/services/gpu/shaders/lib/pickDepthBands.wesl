@@ -28,13 +28,14 @@
 //   planet glint band  eps = 4.50e-4  → z/w = 0.00045
 //   moon glint band    eps = 4.00e-4  → z/w = 0.00040
 //   structure-ring band eps = 2.00e-4 → z/w = 0.00020
-//   scene-star band    eps = 1.00e-4  → z/w = 0.00010
+//   scene-star band    eps = 1.50e-4  → z/w = 0.00015
+//   orbit-trail band   eps = 1.00e-4  → z/w = 0.00010 .. 0.000125
 //   survey-star band   eps = 0.50e-4  → z/w = 0.00005
 //   backdrop band      eps = 0.25e-4  → z/w = 0.000025  (lowest, loses)
 //
 // So at any pixel where the classes overlap: the Earth glint beats a planet
 // glint beats a moon glint beats a structure ring beats scene/famous stars
-// beat survey stars beat the Milky Way backdrop — pure importance, independent
+// beat orbit trails beat survey stars beat the Milky Way backdrop — pure importance, independent
 // of true distance. (Classes
 // that keep TRUE depth — resolved spheres, and within-far scene stars — sit in
 // front of every band automatically because their z/w is well above 0.00050 at
@@ -64,20 +65,20 @@
 // depth is shared: rings in the structure-ring band tie with each other and
 // resolve by draw order.
 //
-// ## Why these seven values are safe to distinguish
+// ## Why these eight values are safe to distinguish
 //
-// All seven stay strictly above the 0.0 clear (positive z/w), so a banded fragment
+// All eight stay strictly above the 0.0 clear (positive z/w), so a banded fragment
 // always survives the clip test (the same clip-survival property the visual
 // clamp needs). depth32float resolves far finer than 6e-8 near the 0.0 clear, and
-// the tightest gap here is 0.25e-4 = 2.5e-5 (survey star to backdrop) — a vast number of resolvable steps —
+// the tightest gap here is 5e-6 (survey-star top to orbit trail) — still many resolvable steps —
 // so the bands never collapse into one another through float rounding. The three
 // glint bands sit HIGHEST in the true-depth headroom (0.00040–0.00050), which is
 // deliberate: a resolved sphere must rise above the highest glint band to
 // out-pick a glint, and a foreground sphere's true z/w is far above it (reversed-Z:
 // nearer = larger z), so that boundary lands exactly where a planet's disk grows
-// past its glint stamp. Wider gaps than necessary among the three star/backdrop
-// bands would eat that headroom for no rank gain, so those three still cluster
-// tightly just above the clear.
+// past its glint stamp. Wider gaps than necessary among the star, trail and
+// backdrop bands would eat that headroom for no rank gain, so those still
+// cluster tightly just above the clear.
 //
 // ## The consumers
 //
@@ -97,6 +98,9 @@
 //                                z/w being exactly eps for 'z = w * eps': the
 //                                structure is selected before the stars inside
 //                                its disc, as its label is.
+//   - bodies/orbitTrail/fragmentPick.wesl — writes frag_depth in
+//                                [1, 1.25] x PICK_BAND_ORBIT_TRAIL_EPS, higher
+//                                nearer the line.
 //   - milkyWay/pick/vertex.wesl — FORCES clip.z to PICK_BAND_BACKDROP_EPS (the
 //                                impostor is the ultimate fallback).
 //
@@ -123,11 +127,14 @@ const PICK_BAND_MOON_EPS: f32 = 4.0e-4; // z/w 0.00040
 // still loses a contested pixel to a sub-pixel glint but beats every survey star
 // and the backdrop. The scene pick stage ('bodies/starPointPick.wesl') floors
 // its clip-z to this band.
-const PICK_BAND_SCENE_STAR_EPS: f32 = 1e-4;
+const PICK_BAND_SCENE_STAR_EPS: f32 = 1.5e-4;
+
+// Orbit trails — below the scene stars, above the survey stars' whole band. The
+// pick writes up to 1.25 x this, the closer line higher.
+const PICK_BAND_ORBIT_TRAIL_EPS: f32 = 1.0e-4;
 
 // Gaia survey stars — deeper than the scene band, so a survey star always loses
-// a contested pixel to a scene/famous star, glint, or sphere. Half the scene
-// eps.
+// a contested pixel to a scene/famous star, orbit trail, glint, or sphere.
 const PICK_BAND_SURVEY_STAR_EPS: f32 = 0.5e-4;
 
 // Near structure rings (filled pick discs) — above both star bands, below the
@@ -140,7 +147,7 @@ const PICK_BAND_STRUCTURE_RING_EPS: f32 = 2.0e-4;
 
 // Milky Way impostor backdrop — the deepest band, the ultimate fallback: any
 // resolvable Gaia dot overlapping the galaxy backdrop now wins the click over
-// it. A quarter of the scene eps.
+// it. Half the survey-star eps.
 const PICK_BAND_BACKDROP_EPS: f32 = 0.25e-4;
 
 // The glint priority CLASS integers — the per-instance selector each glint

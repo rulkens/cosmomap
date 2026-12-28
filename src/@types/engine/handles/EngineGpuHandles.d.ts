@@ -17,6 +17,7 @@ import type { LetterboxRenderer } from '../../rendering/LetterboxRenderer';
 import type { BodyPickRenderer } from '../../../services/gpu/renderers/bodies/@types/BodyPickRenderer';
 import type { OrbitTrailImpostorRenderer } from '../../../services/gpu/renderers/bodies/@types/OrbitTrailImpostorRenderer';
 import type { OrbitTrailRenderer } from '../../../services/gpu/renderers/bodies/@types/OrbitTrailRenderer';
+import type { OrbitTrailPickRenderer } from '../../../services/gpu/renderers/bodies/@types/OrbitTrailPickRenderer';
 import type { SampledTrailRenderer } from '../../../services/gpu/renderers/bodies/@types/SampledTrailRenderer';
 import type { FocusUniformBuffer } from '../../rendering/FocusUniformBuffer';
 import type { CompositorRenderer } from '../../rendering/CompositorRenderer';
@@ -171,6 +172,8 @@ export type EngineGpuHandles = {
    * writeBuffer-vs-submit race to clobber.
    */
   orbitTrailRenderer: OrbitTrailRenderer | null;
+  /** The same trails stamped into the pick target, each with its body's id. */
+  orbitTrailPickRenderer: OrbitTrailPickRenderer | null;
   /** The impostor debug overlay over those trails: declared by `orbitTrailsPass` only while it is on. */
   orbitTrailImpostorRenderer: OrbitTrailImpostorRenderer | null;
   /**

@@ -84,12 +84,11 @@ export type SceneTextProps = {
 ### Task 4: no names or rings behind the welcome screen
 
 - [ ] `watchWelcomeBackdropSaga` (`src/state/ui/`): after `sagaContextRegistered`, while the welcome screen is up, every label entry and `cosmicStructure` and `milkyWayStructure` are off; `dismissSplash` puts back the ones that were on.
-- [ ] `watchFadesSaga` also re-syncs on `dismissSplash` and `reopenSplash`.
-- [ ] Tests: with the splash visible a label and a ring target 0 and a plain layer keeps 1; dismissing re-syncs once.
+- [ ] Tests: a welcome screen reopened before the engine registers stops no saga; a switch that was off stays off; a tour started from the welcome screen snapshots the restored switches.
 
 ### Task 5: Earth turns
 
-- [ ] `EXHIBIT_SPIN_RATE` moves to a data file as `SLOW_SPIN_RATE`, used by the exhibits and by `src/hooks/useWelcomeSpin.ts`: `useWelcomeSpin(active: boolean): void`, which sets the turn while active and puts the earlier `autoRotate` back afterwards. Never on a phone or with reduced motion.
+- [x] `EXHIBIT_SPIN_RATE` moves to a data file as `SLOW_SPIN_RATE`, used by the exhibits and by `src/hooks/useWelcomeSpin.ts`: `useWelcomeSpin(active: boolean): void`, which sets the turn while active and puts the earlier `autoRotate` back afterwards. Never on a phone or with reduced motion.
 
 ### Task 6: the hint
 

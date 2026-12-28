@@ -7,7 +7,7 @@
 import { useEffect, useId, useRef } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import type { RelayRoom } from '../../../../../../../src/@types/remote/RelayRoom';
-import Wordmark from '../../../../../../website/src/components/shared/text/Wordmark/Wordmark';
+import Wordmark from '../../../../../../shared/src/components/Wordmark/Wordmark';
 import type { DisplayInfo } from '../../../../@types/DisplayInfo';
 import type { InstallSetup } from '../../../../@types/InstallSetup';
 import type { LanInterface } from '../../../../@types/LanInterface';

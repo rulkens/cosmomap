@@ -6,7 +6,7 @@
 
 import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
-import Wordmark from '../../../../../../website/src/components/shared/text/Wordmark/Wordmark';
+import Wordmark from '../../../../../../shared/src/components/Wordmark/Wordmark';
 import { CREDIT_GROUPS } from '../../../../../../../src/data/creditGroups';
 import type { AboutInfo } from '../../../../@types/AboutInfo';
 import { APP_LICENCE } from '../../data/appLicence';

@@ -1,4 +1,4 @@
-import { createPlacementRenderer } from '../../../src/layers/milkyWay/models/field/placement/render/placementRenderer';
+import { createPlacementRenderer } from '../../../src/layers/milkyWay/field/placement/render/placementRenderer';
 import { ready } from '../../../src/services/gpu/ready';
 import { fakeGpuDevice } from '../gpu/fakeGpuDevice';
 import { fakeComputePass } from '../gpu/fakePass';

@@ -1,6 +1,6 @@
 // records.wesl — the analytic field's per-component record: SSoT for
 // io.wesl's 'comps' storage array, mirrored (not authored) by
-// packSplats and checked by records.parity.test.ts. Each vec3's
+// packFieldComponents and checked by records.parity.test.ts. Each vec3's
 // own 16-byte alignment packs the scalar right after it, so this is exactly
 // four vec4s of bytes, not a relayout.
 

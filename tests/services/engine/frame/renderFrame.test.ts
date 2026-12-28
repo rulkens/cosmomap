@@ -29,13 +29,10 @@ vi.mock('../../../../src/services/gpu/renderers/upsample/render/draw/drawUpsampl
 import { drawUpsample } from '../../../../src/services/gpu/renderers/upsample/render/draw/drawUpsample';
 import { drawLetterbox } from '../../../../src/services/gpu/renderers/letterbox/render/draw/drawLetterbox';
 // The cloud's draws are tested with the renderer; here each forwards to the fixture's logged stub.
-vi.mock(
-  '../../../../src/layers/milkyWay/models/sprites/render/draw/drawMilkyWayCloudStars',
-  () => ({
-    drawMilkyWayCloudStars: (_pass: unknown, cloud: { drawStars(): void }) => cloud.drawStars(),
-  }),
-);
-vi.mock('../../../../src/layers/milkyWay/models/sprites/render/draw/drawMilkyWayCloudDust', () => ({
+vi.mock('../../../../src/layers/milkyWay/cloud/render/draw/drawMilkyWayCloudStars', () => ({
+  drawMilkyWayCloudStars: (_pass: unknown, cloud: { drawStars(): void }) => cloud.drawStars(),
+}));
+vi.mock('../../../../src/layers/milkyWay/cloud/render/draw/drawMilkyWayCloudDust', () => ({
   drawMilkyWayCloudDust: (_pass: unknown, cloud: { drawDust(): void }) => cloud.drawDust(),
 }));
 // The fixture's point renderer is a stub with a logged `draw`; the pass's draw function is a free
@@ -88,13 +85,13 @@ describe('renderFrame', () => {
   });
 
   it("begins the HDR render pass with the target table's hdr view as the colour attachment", () => {
-    // No-timing 'merged' strategy opens four passes: the Milky Way's offscreen encode, the
-    // (hdr, COSMO) clear (the one pinned here), the (hdr, NEAR0) composite, and hdr→swap.
+    // No-timing 'merged' strategy opens four passes: (hdr, COSMO) clear (the one pinned here), the
+    // (mw-aggregate, NEAR0) cloud star pass, the (hdr, NEAR0) dust pass, and the hdr→swap composite.
     renderFrame(fx.input);
     const calls = fx.beginRenderPass.mock.calls;
     expect(calls).toHaveLength(4);
 
-    const desc = calls[1]![0];
+    const desc = calls[0]![0];
     const attachments = Array.from(desc.colorAttachments as any);
     expect(attachments).toHaveLength(1);
     const att = attachments[0] as any;
@@ -247,17 +244,17 @@ describe('renderFrame', () => {
     });
   });
 
-  it('records the full frame in canonical order: createEncoder → Milky Way encode (offscreen) → hdr COSMO pass (points) → hdr NEAR0 pass (Milky Way composite) → composite pass → compositor.draw → finish → submit', () => {
+  it('records the full frame in canonical order: createEncoder → hdr COSMO pass (points) → mw-aggregate pass (cloud stars) → hdr NEAR0 pass (cloud upsample, then dust) → composite pass → compositor.draw → finish → submit', () => {
     // No-timing 'merged' path: the four passes of the first test (the cloud's dust draws in the
     // cloud's own slab since the fixed COSMO near plane clipped its disc mid-descent), then finish + submit.
     renderFrame(fx.input);
     expect(fx.log).toEqual([
       'device.createCommandEncoder',
       'encoder.beginRenderPass',
-      'milkyWayCloudRenderer.drawStars',
+      'galaxyPointRenderer.draw',
       'pass.end',
       'encoder.beginRenderPass',
-      'galaxyPointRenderer.draw',
+      'milkyWayCloudRenderer.drawStars',
       'pass.end',
       'encoder.beginRenderPass',
       'milkyWayUpsample.draw',
@@ -287,7 +284,7 @@ describe('renderFrame', () => {
 
   it('opens the density pass before the hdr pass when the density layer is live', () => {
     // The density render step precedes the hdr step, so with non-null density liveness the density
-    // pass is the first after the Milky Way's encode.
+    // pass is the FIRST beginRenderPass.
     const drawSpy = vi.mocked(drawVolumeFields);
     drawSpy.mockClear();
     loadDensityVolume(fx.densityRuntime, 'mcpm');
@@ -297,8 +294,8 @@ describe('renderFrame', () => {
     renderFrame(fx.input);
 
     const calls = fx.beginRenderPass.mock.calls;
-    expect(calls.length).toBeGreaterThanOrEqual(4); // encode + density + hdr + composite
-    const firstAtt = Array.from(calls[1]![0].colorAttachments as any)[0] as any;
+    expect(calls.length).toBeGreaterThanOrEqual(4); // density + hdr + mw-aggregate + composite
+    const firstAtt = Array.from(calls[0]![0].colorAttachments as any)[0] as any;
     expect(firstAtt.view).toBe(reducedResView);
     expect(firstAtt.loadOp).toBe('clear');
     expect(firstAtt.clearValue).toEqual({ r: 0, g: 0, b: 0, a: 0 });

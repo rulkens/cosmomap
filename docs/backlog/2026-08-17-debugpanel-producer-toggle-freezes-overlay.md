@@ -8,6 +8,7 @@ renderer-toggle list breaks all four the same way:
 - producer `zone-of-avoidance` (target `zoa`) → consumer
   `zoneOfAvoidanceUpsamplePass`
 - producer `star-aggregates` → consumer `starAggregateUpsamplePass`
+- producer `mw-aggregate` → consumer `milkyWayUpsamplePass`
 - producer `cosmic-web-density` (target `cosmic-web-density`) → consumer
   `cosmicWebDensityUpsamplePass`
 

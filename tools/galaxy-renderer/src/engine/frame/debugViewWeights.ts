@@ -5,8 +5,8 @@
  * per-pass gates) speaks kinds and can no longer disagree about which views
  * exist.
  */
-import type { DebugViewKind } from '../../../../../src/layers/milkyWay/splats/header/@types/DebugViewKind';
-import type { DebugViewWeights } from '../../../../../src/layers/milkyWay/splats/header/@types/DebugViewWeights';
+import type { DebugViewKind } from '../../../../../src/layers/milkyWay/field/header/@types/DebugViewKind';
+import type { DebugViewWeights } from '../../../../../src/layers/milkyWay/field/header/@types/DebugViewWeights';
 import type { RenderSettings } from '../../../@types/engine/RenderSettings';
 import { DEBUG_VIEWS, DEBUG_VIEW_KINDS } from '../../data/debugViews';
 

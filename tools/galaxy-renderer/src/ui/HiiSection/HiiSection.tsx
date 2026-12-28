@@ -1,6 +1,6 @@
 /**
  * HiiSection — the analytic field's HII-region tier
- * (`src/layers/milkyWay/models/field/starFormation/utils/buildHiiShellsAndYoungWithSegments.ts`),
+ * (`src/layers/milkyWay/field/starFormation/utils/buildHiiShellsAndYoungWithSegments.ts`),
  * under its own header pill (`fieldTuning.hii.enabled`). SHELLS, DIG and YOUNG
  * STARS nest inside it; texture scale/contrast stay in the outer body because
  * all three share them. A slider's `bag` isn't always the group it sits in
@@ -8,11 +8,11 @@
  * bag, dispatched through the `bag`-keyed tables below.
  */
 import type { ReactNode } from 'react';
-import type { GalaxyHiiDigTuning } from '../../../../../src/layers/milkyWay/models/field/starFormation/@types/GalaxyHiiDigTuning';
-import type { GalaxyHiiShellsTuning } from '../../../../../src/layers/milkyWay/models/field/starFormation/@types/GalaxyHiiShellsTuning';
-import type { GalaxyHiiTuning } from '../../../../../src/layers/milkyWay/models/field/starFormation/@types/GalaxyHiiTuning';
-import type { GalaxyStarFormationParams } from '../../../../../src/layers/milkyWay/models/field/starFormation/@types/GalaxyStarFormationParams';
-import type { GalaxyYoungStarsTuning } from '../../../../../src/layers/milkyWay/models/field/starFormation/@types/GalaxyYoungStarsTuning';
+import type { GalaxyHiiDigTuning } from '../../../../../src/layers/milkyWay/field/starFormation/@types/GalaxyHiiDigTuning';
+import type { GalaxyHiiShellsTuning } from '../../../../../src/layers/milkyWay/field/starFormation/@types/GalaxyHiiShellsTuning';
+import type { GalaxyHiiTuning } from '../../../../../src/layers/milkyWay/field/starFormation/@types/GalaxyHiiTuning';
+import type { GalaxyStarFormationParams } from '../../../../../src/layers/milkyWay/field/starFormation/@types/GalaxyStarFormationParams';
+import type { GalaxyYoungStarsTuning } from '../../../../../src/layers/milkyWay/field/starFormation/@types/GalaxyYoungStarsTuning';
 import type { RenderSettings } from '../../../@types/engine/RenderSettings';
 import { useAppDispatch, useAppSelector } from '../../state/hooks';
 import { fieldTuningPatched } from '../../state/slices/fieldTuningSlice';

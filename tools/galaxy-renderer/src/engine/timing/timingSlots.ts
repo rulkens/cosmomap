@@ -28,7 +28,7 @@ export const TIMING_SLOTS: readonly string[] = [
   // Every HII tier's own splat — its own bind group, target and divisor
   // (`createGalaxyRenderTargets.ts`'s `allocateTier`), so small, bright
   // shells don't collapse under the field's coarser texel into fireflies.
-  // Each slot is consumed whenever the frame's plan encodes that tier (its
+  // Each slot is consumed whenever the host's plan encodes that tier (its
   // span in `hiiSegments` is nonempty), billed on content rather than behind
   // a HUD-gated toggle: every tier owns a private target, so billing it
   // separately costs nothing extra on any frame.

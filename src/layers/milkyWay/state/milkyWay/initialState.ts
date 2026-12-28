@@ -1,5 +1,5 @@
 import { MILKY_WAY_CLOUD_TUNING_DEFAULTS } from '../../../../services/engine/galaxyGenerator/v1/milkyWayCalibration';
-import { MILKY_WAY_FIELD_TUNING_DEFAULTS } from '../../models/field/data/milkyWayFieldTuningDefaults';
+import { MILKY_WAY_FIELD_TUNING_DEFAULTS } from '../../field/data/milkyWayFieldTuningDefaults';
 import type { MilkyWaySettings } from '../../@types/MilkyWaySettings';
 
 /**

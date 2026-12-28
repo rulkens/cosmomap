@@ -17,5 +17,5 @@ export const APP_TASK_REGISTRY = {
   earthMesh: { load: () => import('../layers/body/earth/tasks/earthMesh.task') },
   deflectionLut: { load: () => import('../layers/blackHoles/lensing/tasks/deflectionLut.task') },
   sampledTrails: { load: () => import('../utils/trails/sampledTrails.task') },
-  fieldModel: { load: () => import('../layers/milkyWay/models/field/tasks/fieldModel.task') },
+  fieldModel: { load: () => import('../layers/milkyWay/field/tasks/fieldModel.task') },
 } as const satisfies Record<string, TaskRow>;

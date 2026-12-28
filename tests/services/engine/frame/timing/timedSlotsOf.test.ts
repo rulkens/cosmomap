@@ -25,7 +25,11 @@ const TONE: ToneMap = { exposure: 1.5, curve: 4, hdrKnee: 0, hdrHeadroom: 0, fil
 
 // The Layers' passes join core's registry, as `createLayers` does; expansion
 // matches by `name` and never reaches `draw`, so no runtime is read.
-const MILKY_WAY_STUB_PASSES: readonly ContentPass[] = [fake<ContentPass>({ name: 'milky-way' })];
+const MILKY_WAY_STUB_PASSES: readonly ContentPass[] = [
+  'milky-way-aggregate',
+  'milky-way-upsample',
+  'milky-way',
+].map((name) => fake<ContentPass>({ name }));
 const PASSES = [
   ...CONTENT_PASSES,
   ...bodyLayer.passes({} as BodyRuntime),

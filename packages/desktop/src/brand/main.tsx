@@ -6,7 +6,6 @@
 
 import type { ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource-variable/jost/wght.css';
 import '../../../shared/src/styles/tokens.css';
 import '../control/control.css';
 import './brand.css';

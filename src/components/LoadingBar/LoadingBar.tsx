@@ -1,49 +1,3 @@
-/**
- * LoadingBar — thin glowing progress strip pinned to the top of the viewport.
- *
- * ### What it does
- *
- * Renders a 2 px-tall horizontal bar across the very top of the page that
- * shows network-level download progress for the data tier the engine is
- * loading.  Two visual modes:
- *
- *   - **Determinate** — when the aggregator has a known `totalBytes` (the
- *     sum of all in-flight `Content-Length` headers), the fill grows
- *     left-to-right as bytes arrive.  Smooth `width` transition keeps the
- *     bar from staircasing on per-chunk events.
- *   - **Indeterminate** — when at least one source's `total` is `0`
- *     (server didn't send `Content-Length` — chunked transfer, gzipped
- *     proxies), a 30 %-wide gradient blob slides back and forth across
- *     the track.  Communicates "something's happening" without lying
- *     about the fraction complete.
- *
- * ### Why a top-of-viewport strip
- *
- * The bar must remain visible regardless of which overlay is open —
- * Settings panel, InfoCard, CommandPalette modal — so a fixed-position,
- * z-index 100 strip at the top edge wins over (a) a row inside a
- * collapsible left-stack panel (hidden when the panel is collapsed) and
- * (b) an in-canvas overlay (visually crowds the renderer).  GitHub,
- * YouTube, and many web apps use the same pattern; the affordance is
- * well-learned.
- *
- * ### Why a fade-out rather than instant unmount
- *
- * `progress === null` means "no fetches in flight".  Hiding the bar
- * instantly produces a visual flash if the load completes in <100 ms
- * (small tier on a fast connection); a 200 ms opacity fade gives the
- * eye time to track the bar to full and then smoothly retreat.  The
- * tween is CSS-only — no React state for the fade — so the unmount
- * happens after the parent re-renders with `progress === null` and
- * the CSS transition handles the visual.
- *
- * Actually, since the parent (App.tsx) sets `progress = null` and
- * we want the fade to play before unmount, the cleanest pattern is:
- * keep the bar mounted whenever progress was ever non-null, and
- * track an internal "visible" boolean that lags behind by 200 ms.
- * Implemented below via a useEffect that schedules an unmount.
- */
-
 import { useEffect, useState, type ReactNode } from 'react';
 import cx from 'classnames';
 import type { LoadProgressState } from '../../@types/loading/LoadProgressState';
@@ -58,6 +12,10 @@ export type LoadingBarProps = {
   progress: LoadProgressState | null;
 };
 
+/**
+ * The download-progress strip at the top edge, above every overlay. A `totalBytes` of 0 (no
+ * `Content-Length`) shows a sliding blob instead of a fraction.
+ */
 export function LoadingBar({ progress }: LoadingBarProps): ReactNode {
   // Internal "visible" state lags behind `progress === null` by the CSS
   // fade-out duration so the opacity transition has time to play.  Without

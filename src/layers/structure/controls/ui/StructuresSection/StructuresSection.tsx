@@ -23,7 +23,7 @@ function StructuresSection({ items, onToggle, structureCounts }: StructuresSecti
       {(Object.keys(items) as StructureId[]).map((cat) => {
         const count = structureCounts?.[cat];
         return (
-          <div className={styles.panelRow} key={`marker-${cat}`}>
+          <div className={styles.row} key={`marker-${cat}`}>
             <label htmlFor={`toggle-marker-${cat}`}>
               {CATEGORY_DISPLAY_INFO[cat].plural}
               {count !== undefined && (

@@ -1,38 +1,3 @@
-/**
- * FoldSection — a foldable sub-section inside the SettingsPanel.
- *
- * ### Why this exists
- *
- * The SettingsPanel grew to ~80 controls in seven loose groupings (Galaxy catalogs,
- * Density correction, Tone curve, Visual sliders, Overlays, Input,
- * Orientation).  Without internal folding, the user had to scroll a uniform
- * wall of rows to find any single slider.  Wrapping each grouping in a
- * FoldSection lets the user fold the parts they don't currently
- * care about while keeping the panel a single overlay.
- *
- * ### Family resemblance to the outer Panel
- *
- * The outer Panel (`components/common/Panel`) already collapses the entire
- * SettingsPanel.  FoldSection mirrors that affordance one level
- * inward: same chevron + uppercase title style, just smaller and sitting
- * inside the panel body.  Together they form a clear "panel → sections"
- * hierarchy.
- *
- * ### No localStorage persistence
- *
- * Open/closed state is session-only, defaulting to whatever `defaultOpen`
- * specifies.  An earlier version persisted each section under a per-section
- * `storageKey` so a user's section layout survived reloads, but that wired
- * SSR-safe try/catch helpers into the file and produced occasional
- * surprises (a section closed once, weeks later the user wonders where
- * a setting "moved" to).  A fresh visit always starts from the
- * `defaultOpen` baseline — predictable, no stale persisted state.
- *
- * If section-state persistence ever becomes a real need, restore it as a
- * single `persistKey` prop with one helper, not the previous mix of inline
- * functions across multiple modules.
- */
-
 import { useState, type ReactNode } from 'react';
 import cx from 'classnames';
 import styles from './FoldSection.module.css';
@@ -40,43 +5,22 @@ import styles from './FoldSection.module.css';
 export type FoldSectionProps = {
   /** Header text, rendered uppercase by the stylesheet. */
   readonly title: string;
-  /**
-   * What to show on first mount.  Defaults to `false` (collapsed) so a
-   * fresh visitor sees a tidy panel of section headers rather than an
-   * 80-control wall — they expand only the sections they care about.
-   * Override with `defaultOpen={true}` for sections that should be open
-   * on first paint (e.g. Galaxy catalogs, the panel's primary affordance).
-   */
+  /** Open on first mount; folded otherwise. */
   readonly defaultOpen?: boolean;
   readonly children: ReactNode;
-  /**
-   * Optional master on/off checkbox rendered between the chevron and
-   * the title.  Independent of the collapse: clicking the checkbox does
-   * NOT expand or collapse the section, and clicking elsewhere on the
-   * header toggles the collapse without flipping the checkbox.  Achieved
-   * by `event.stopPropagation()` on the checkbox events so the bubble
-   * doesn't reach the surrounding <button>.
-   *
-   * When `headerToggle` is omitted, the section renders exactly as
-   * before — the checkbox slot is fully absent, no layout shift.
-   * Both the value and the change callback must be provided to render
-   * the checkbox; passing only one is a programming error and ignored.
-   */
+  /** The header switch, drawn only with both of these; it does not fold or unfold the section. */
   readonly headerToggle?: boolean;
   readonly onHeaderToggleChange?: (value: boolean) => void;
-  /**
-   * Marks the header toggle non-interactive without hiding or greying it —
-   * a sighted user still sees the checkbox (so they know the feature exists),
-   * a screen-reader user gets `aria-disabled` instead of silence, and both
-   * get `disabledHint` as the `title` tooltip. Collapse/expand is unaffected:
-   * the knobs underneath stay inspectable even when the master switch can't
-   * be flipped (e.g. HDR sliders on a display that isn't HDR-capable).
-   */
+  /** Refuses the switch but leaves it focusable and the body open to inspection. */
   readonly disabled?: boolean;
   /** Tooltip shown on the header toggle when `disabled`. */
   readonly disabledHint?: string;
 };
 
+/**
+ * A foldable section, optionally with an on/off switch in its header. Open state is per session
+ * and not persisted: a remembered fold made controls "go missing" weeks later.
+ */
 function FoldSection({
   title,
   defaultOpen = false,
@@ -88,10 +32,6 @@ function FoldSection({
 }: FoldSectionProps): ReactNode {
   const [open, setOpen] = useState<boolean>(defaultOpen);
 
-  // Render the master checkbox slot only when both halves of the
-  // controlled-input pair are wired.  This matches the SettingsPanel-wide
-  // convention: an opt-in feature requires *both* value and callback to
-  // avoid half-rendered controls (state-without-handler or vice versa).
   const hasHeaderToggle = headerToggle !== undefined && onHeaderToggleChange !== undefined;
 
   return (
@@ -102,21 +42,10 @@ function FoldSection({
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
       >
-        {/*
-          Chevron is a single ▸ glyph; the `chevronOpen` modifier rotates
-          it 90° via CSS transform when open.  Animating transform is
-          smooth; swapping text characters can't be animated.
-        */}
         <span className={cx(styles.chevron, open && styles.chevronOpen)} aria-hidden>
           ▸
         </span>
-        {/*
-          Optional master toggle.  Sits between the chevron and the title
-          text.  We stop propagation on every pointer event so the
-          surrounding <button>'s onClick (which toggles collapse) does
-          NOT fire when the user clicks the checkbox: collapse and
-          master-toggle are deliberately independent affordances.
-        */}
+        {/* The switch sits inside the fold button, so each of its events stops here. */}
         {hasHeaderToggle && (
           <input
             type="checkbox"
@@ -146,14 +75,7 @@ function FoldSection({
         )}
         <span className={styles.title}>{title}</span>
       </button>
-      {/*
-        The body always renders into the DOM — only its grid track height
-        + opacity change between states.  This is what enables the
-        height-from-0 animation: `display: none` and conditional rendering
-        can't be transitioned, but a child of a CSS Grid whose row-template
-        moves between `0fr` and `1fr` interpolates smoothly.  See the
-        .bodyWrapper rule in the stylesheet for the animation mechanism.
-      */}
+      {/* Always mounted: only a grid row going 0fr to 1fr can animate the height. */}
       <div className={cx(styles.bodyWrapper, open && styles.bodyWrapperOpen)} aria-hidden={!open}>
         <div className={styles.body}>{children}</div>
       </div>

@@ -1,6 +1,6 @@
 /**
  * StellarStreamsTuningSectionContainer — the two looks' DebugPanel knobs and their store
- * boundary in one file; the on/off switch lives in "Labels & guides".
+ * boundary in one file; the on/off switch is the layer's own.
  */
 
 import { memo, type ReactElement } from 'react';

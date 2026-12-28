@@ -110,7 +110,7 @@ export const DEFAULT_BLOOM_CAP = 2.0;
  * Default per-field intensity scale, in [0, 1].  0.5 is a practical
  * starting point: strong enough to see the overlay, dim enough that it
  * doesn't completely wash out the galaxy-point layer underneath.  The
- * SettingsPanel slider lets the user tune per field.
+ * Debug panel tunes it per field.
  */
 export const DEFAULT_VOLUME_FIELD_INTENSITY = 0.5;
 

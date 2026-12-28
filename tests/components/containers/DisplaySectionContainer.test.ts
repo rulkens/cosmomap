@@ -20,7 +20,7 @@
  * Dropdown change: fireEvent.change(select, { target: { value: '...' } }) —
  * the reliable trigger for controlled selects in jsdom.
  *
- * CollapsibleSection note: expand the section before querying the `<select>`.
+ * FoldSection note: expand the section before querying the `<select>`.
  */
 
 import { describe, it, expect } from 'vitest';

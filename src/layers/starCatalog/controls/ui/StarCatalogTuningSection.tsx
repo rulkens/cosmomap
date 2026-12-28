@@ -1,7 +1,7 @@
 /**
  * StarCatalogTuningSection — DebugPanel board for the octree-cut star
  * renderer's engine-tuning knobs and its octree chunk-pool size. Dev-only; the
- * SettingsPanel keeps only the visitor-facing star size and brightness.
+ * layer settings keep only the visitor-facing star size and brightness.
  */
 
 import type { ReactElement } from 'react';

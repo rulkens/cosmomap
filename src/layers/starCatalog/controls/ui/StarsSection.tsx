@@ -1,10 +1,3 @@
-/**
- * StarsSection — the star catalogs' settings: per-catalog visibility checkboxes, one per
- * `STAR_CATALOG_IDS` entry, and a default-closed "Advanced" sub-section with the shared
- * star-size and star-brightness sliders. Star-label visibility lives with Labels, and the
- * engine-tuning sliders in the Debug panel. Props only; `memo`'d.
- */
-
 import { memo } from 'react';
 import { STAR_CATALOG_IDS } from '../../../../data/starCatalog/starCatalogIds';
 import { SOURCE_ENTRIES } from '../../../../data/sourceEntries';
@@ -30,7 +23,6 @@ type StarsSectionProps = {
   sizePx: number;
   /** Current star-brightness trim (shared; 1.0 = identity). */
   brightness: number;
-  /** Called when the user toggles the master gate on or off. */
   /** Called when the user toggles a single star catalog on or off. */
   onToggleCatalog: (id: StarCatalogId, enabled: boolean) => void;
   /** Called when the user moves the star-size slider. */
@@ -42,8 +34,8 @@ type StarsSectionProps = {
 // ── StarsSection ─────────────────────────────────────────────────────────────
 
 /**
- * Renders the star-catalogs group: a master gate toggle on the section header
- * and a default-open "Star catalogs" sub-section of per-catalog checkboxes.
+ * The star catalogs' settings: a switch per catalog and, folded under "Advanced", the shared star
+ * size and brightness. Props only; `memo`'d.
  */
 function StarsSection({
   items,
@@ -68,7 +60,7 @@ function StarsSection({
           const label = entry?.plural ?? entry?.label ?? id;
           const count = counts?.[id];
           return (
-            <div className={styles.panelRow} key={id}>
+            <div className={styles.row} key={id}>
               <label htmlFor={`toggle-star-catalog-${id}`}>
                 {label}
                 {count !== undefined && (
@@ -90,7 +82,7 @@ function StarsSection({
       <FoldSection title="Advanced">
         {/* Star size — shared star-billboard knob, twin of the Galaxies
             section's point-size slider (same 1–8 px range). */}
-        <div className={styles.panelRow}>
+        <div className={styles.row}>
           <Slider
             label="Star size"
             value={sizePx}
@@ -107,7 +99,7 @@ function StarsSection({
             flux-glow shader's calibrated STAR_FLUX_EXPOSURE baseline unchanged.
             A scale-dependent exposure ramp handles the big cross-scale swing,
             so this stays a trim rather than a wide-range knob. */}
-        <div className={styles.panelRow}>
+        <div className={styles.row}>
           <Slider
             label="Star brightness"
             value={brightness}

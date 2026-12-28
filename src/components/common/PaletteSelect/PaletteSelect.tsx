@@ -1,22 +1,4 @@
-/**
- * PaletteSelect — a small `<select>` wrapper for picking one of the
- * scalar-field palette ids defined in `data/volume/scalarFieldPalettes.ts`.
- *
- * Lives in `components/common/` because more than one surface needs to
- * pick a palette: today the per-field row in the SettingsPanel's
- * Volumes section, tomorrow potentially a future LoadingDevPanel
- * preview or a DebugPanel per-cube tuning control.  Centralising the option
- * source (`PALETTE_IDS`), the value/onChange contract, and the
- * styling (so the select doesn't get squeezed inside flex rows — see
- * `.paletteSelect`'s `flex-shrink: 0`) means each call site is a
- * one-liner.
- *
- * Why a dedicated component rather than reusing a generic `<Select>`:
- * we don't have a generic Select primitive yet, and the option set is
- * fixed (palette ids) so there's no list-prop overhead to design for.
- * If a generic Select lands later, this component becomes a thin
- * specialisation of it.
- */
+/** A `<select>` over the scalar-field palette ids of `data/volume/scalarFieldPalettes.ts`. */
 import type { ReactNode } from 'react';
 import type { ScalarFieldPaletteId } from '../../../../packages/shared/src/@types/data/volume/ScalarFieldPaletteId';
 import { PALETTE_IDS } from '../../../../packages/shared/src/data/volume/scalarFieldPalettes';

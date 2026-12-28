@@ -12,8 +12,8 @@
 /*
  * Outer track — full-viewport-width strip pinned to the top edge.  Sits
  * above every other overlay (z-index 100) because it must remain visible
- * even when the user has the InfoCard pinned, the Settings panel
- * expanded, or the CommandPalette modal open.
+ * even when the user has the InfoCard pinned, a rail panel
+ * open, or the CommandPalette modal open.
  *
  * Background is a faint blue tint — the eye reads it as a "channel" the
  * fill flows along, even when fill width is 0.  Without this the bar

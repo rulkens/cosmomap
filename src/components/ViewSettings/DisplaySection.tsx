@@ -1,34 +1,3 @@
-/**
- * DisplaySection — presentational component for the Display settings section
- * inside the SettingsPanel.
- *
- * Owns the Display thematic group UI: the orientation and tone-mapping curve
- * dropdowns, the exposure slider, the field-of-view slider, and two nested
- * CollapsibleSections — "Bloom"
- * and "HDR" (both use the same master-enable header-toggle idiom `FlowSection`
- * uses; HDR's toggle is additionally `disabled` when `hdrCapable` is false, so
- * a user on an SDR display sees why it can't be flipped rather than a toggle
- * that silently does nothing). Isolating this into its own
- * component ensures a change here re-renders ONLY this section rather than
- * the entire HUD.
- *
- * ### Props-driven, no internal state
- *
- * Imports nothing from `store/` or `state/`: this is a pure function of props
- * and the transient FoldSection open/closed state. Tests supply plain
- * props with no Provider.
- *
- * Why `memo`: when `DisplaySectionContainer`'s parent re-renders for an
- * unrelated reason, `memo` bails on the prop-compare step so the section does
- * not re-render. The `useCallback`-wrapped handler the container passes in has
- * stable identity (dispatch is invariant), making the bail effective.
- *
- * The `parseInt(value, 10) as ToneMapCurveT` parse in the `onChange` handler
- * is necessary because `<select>` value attributes are always strings — the
- * numeric curve codes stored in the const object and required by the GPU
- * contract must be explicitly reconstructed from the string the browser returns.
- */
-
 import { memo } from 'react';
 import type { ToneMapCurve as ToneMapCurveT } from '../../@types/data/ToneMapCurve';
 import type { OrientationFrameId } from '../../@types/camera/orientation/OrientationFrameId';
@@ -131,11 +100,7 @@ export type DisplaySectionProps = {
 
 // ── DisplaySection ─────────────────────────────────────────────────────────────
 
-/**
- * Renders the Display thematic group: a single tone-curve dropdown in a
- * power-user disclosure (default closed — explorer never sees tone-curve
- * jargon; tweaker opens one disclosure to find it).
- */
+/** The view's look: orientation, tone curve, exposure, lens, bloom, film look and HDR. */
 function DisplaySection({
   orientation,
   onOrientationChange,
@@ -163,7 +128,7 @@ function DisplaySection({
 }: DisplaySectionProps) {
   return (
     <FoldSection title="Display">
-      <div className={styles.panelRow}>
+      <div className={styles.row}>
         <label htmlFor="orientation-frame">Orientation</label>
         <select
           id="orientation-frame"
@@ -179,7 +144,7 @@ function DisplaySection({
         </select>
       </div>
 
-      <div className={styles.panelRow}>
+      <div className={styles.row}>
         <label htmlFor="tonemap-curve">Tone curve</label>
         <select
           id="tonemap-curve"
@@ -195,7 +160,7 @@ function DisplaySection({
         </select>
       </div>
 
-      <div className={styles.panelRow}>
+      <div className={styles.row}>
         {/* Shown in stops, stored as the linear gain the tone-map wants: equal
             steps in linear exposure are wildly unequal perceptually, so the
             slider would crawl at the dim end and jump at the bright one. */}
@@ -210,7 +175,7 @@ function DisplaySection({
         />
       </div>
 
-      <div className={styles.panelRow}>
+      <div className={styles.row}>
         <Slider
           label="Field of view"
           value={lensStopsAt(fovDeg)}
@@ -228,7 +193,7 @@ function DisplaySection({
         headerToggle={bloomEnabled}
         onHeaderToggleChange={onBloomEnabledChange}
       >
-        <div className={styles.panelRow}>
+        <div className={styles.row}>
           <Slider
             label="Strength"
             value={bloomStrength}
@@ -239,7 +204,7 @@ function DisplaySection({
             format={(v) => v.toFixed(2)}
           />
         </div>
-        <div className={styles.panelRow}>
+        <div className={styles.row}>
           {/* Ceiling is the resolved-star emissive: above it the threshold would
               exclude the Sun's own disc and kill its bloom. See the ordering
               invariant in data/starRenderConstants.ts. */}
@@ -255,9 +220,8 @@ function DisplaySection({
         </div>
       </FoldSection>
 
-      {/* A switch with nothing to unfold: the Bloom/HDR header shape (toggle, then
-          the uppercase title) minus the chevron, which stays as a blank so the
-          toggles line up down the column. */}
+      {/* A switch with nothing to unfold: a section header with its chevron left blank, so the
+          switches line up down the column. */}
       <div className={styles.switchHeader}>
         <span className={styles.switchHeaderChevron} aria-hidden>
           ▸
@@ -274,7 +238,7 @@ function DisplaySection({
         </label>
       </div>
 
-      {/* Master toggle drives settings.hdr.enabled, which the swap-chain saga
+      {/* This switch drives settings.hdr.enabled, which the swap-chain saga
           watches to reconfigure the surface at runtime. Disabled + hinted
           when hdrCapable is false so an SDR display never shows a switch
           that would silently do nothing if flipped. */}
@@ -285,7 +249,7 @@ function DisplaySection({
         disabled={!hdrCapable}
         disabledHint="Needs a display with HDR range"
       >
-        <div className={styles.panelRow}>
+        <div className={styles.row}>
           {/* The default sits at the Reinhard whitepoint, where the curve
               saturates — below it the spill lifts midtones the curve still had
               range for, above it highlights clip flat before the spill starts. */}
@@ -299,7 +263,7 @@ function DisplaySection({
             format={(v) => v.toFixed(1)}
           />
         </div>
-        <div className={styles.panelRow}>
+        <div className={styles.row}>
           <Slider
             label="Headroom"
             value={hdrHeadroom}

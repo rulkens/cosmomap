@@ -19,7 +19,7 @@ function CosmicWebDensitySection({ items, onRowEnabledChange }: CosmicWebDensity
   return (
     <>
       {COSMIC_WEB_DENSITY_SOURCE_ROWS.map((entry) => (
-        <div className={styles.panelRow} key={entry.id}>
+        <div className={styles.row} key={entry.id}>
           <label htmlFor={`toggle-cosmic-web-density-${entry.id}`}>{entry.label}</label>
           <input
             id={`toggle-cosmic-web-density-${entry.id}`}

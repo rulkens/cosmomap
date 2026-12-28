@@ -1,34 +1,3 @@
-/**
- * FlowRow — the explorer-facing controls for the CF4++ peculiar-velocity
- * flow-field overlay, living in the body of the SettingsPanel's "Flow"
- * section.
- *
- * Layout (a single labelled-slider row, mirroring the Cosmic web body):
- *
- *   [Intensity ━━━━━━━●━━━━━━━━━━━━━ 0.70]
- *
- * The enable toggle is NOT here — it lives on the section header as the
- * `CollapsibleSection`'s `headerToggle`, exactly like the Galaxies / Cosmic
- * web / Structures / Labels masters, so every section's on/off sits on the
- * same line. This row renders only the look controls and greys them out when
- * the layer is off (`enabled === false`).
- *
- * What each control does:
- *   - The intensity slider is the pre-blend ribbon brightness multiplier in
- *     [0, 1]. It does NOT change motion — only how strongly the layer reads
- *     against the galaxy points underneath.
- *
- * The slider is disabled when the layer is off: tuning a hidden overlay has
- * no visible effect and the greyed-out control signals "enable first"
- * without hiding the knob entirely.
- *
- * The remaining flow knobs (mode / count / trail / speed / density bias /
- * wander) are power-user tunables and live in the DebugPanel, not here — the
- * explorer surface stays to the one control that changes the look at a
- * glance. (Integration mode — 'advect' drifting ribbons vs 'streamline'
- * static curves with a travelling pulse — defaults to 'advect' and is only
- * reachable via the DebugPanel, state, or URL/tour, not this panel.)
- */
 import type { ReactNode } from 'react';
 import type { FlowSettings } from '../../@types/FlowSettings';
 import type { FlowFieldDefaults } from '../../@types/FlowFieldDefaults';
@@ -44,6 +13,10 @@ export type FlowRowProps = {
 /** The slider knobs that surface in the explorer panel (just intensity today). */
 const PANEL_SLIDERS = FLOW_SLIDER_FIELDS.filter((f) => f.surface === 'panel');
 
+/**
+ * The flow overlay's settings outside the Debug panel: its intensity slider, disabled while the
+ * layer is off. The motion knobs are `FlowTuningSection`'s.
+ */
 function FlowRow({ flow, onChange }: FlowRowProps): ReactNode {
   const { enabled } = flow;
   return (

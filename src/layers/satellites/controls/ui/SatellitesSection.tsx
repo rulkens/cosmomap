@@ -1,9 +1,3 @@
-/**
- * SatellitesSection — the Settings panel's satellites group: the master switch on the header and
- * one switch per class. A pure function of props, like `StarsSection`; the master shows
- * "mixed" while it is on and some class is off.
- */
-
 import { memo } from 'react';
 import styles from '../../../../components/common/controlRow.module.css';
 import { SATELLITE_CLASSES } from '../../../../data/satellites/satelliteClasses';
@@ -16,11 +10,12 @@ type SatellitesSectionProps = {
   onToggleClass: (cls: SatelliteClass, enabled: boolean) => void;
 };
 
+/** The satellites' settings: one switch per class. Props only. */
 function SatellitesSection({ items, onToggleClass }: SatellitesSectionProps) {
   return (
     <>
       {SATELLITE_CLASSES.map((cls) => (
-        <div className={styles.panelRow} key={cls}>
+        <div className={styles.row} key={cls}>
           <label htmlFor={`toggle-satellite-class-${cls}`}>{SATELLITE_CLASS_LABELS[cls]}</label>
           <input
             id={`toggle-satellite-class-${cls}`}

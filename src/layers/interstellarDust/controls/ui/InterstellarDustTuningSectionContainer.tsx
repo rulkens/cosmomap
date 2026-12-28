@@ -68,7 +68,7 @@ function InterstellarDustTuningSectionContainer(): React.ReactElement {
 /**
  * InterstellarDustTuningSectionContainer — the dust's DebugPanel knobs and their store boundary in
  * one file, as the Local Bubble's: the shared `DebugTuningSection`, led by the view select (the
- * SettingsPanel's twin, fixed because it picks the rows). The rows are data: each slider and select
+ * layer settings' twin, fixed because it picks the rows). The rows are data: each slider and select
  * carries its own `read` and `write`, so this file knows no key. The reddening law is core's
  * (`settings.extinction`), since the star consumers read it; this section is only its knobs.
  */

@@ -11,11 +11,11 @@
  *  - Changing the dropdown calls `onToneMapCurveChange` with the parsed numeric
  *    curve value (parseInt(value, 10) as ToneMapCurveT).
  *
- * CollapsibleSection note: the body is always in the DOM but is aria-hidden
+ * FoldSection note: the body is always in the DOM but is aria-hidden
  * when collapsed (default closed). To query controls inside the body (like the
  * tone-curve `<select>`), first expand the section with
  * `fireEvent.click(getByRole('button', { name: /display/i }))`. Bloom is a
- * further-nested CollapsibleSection with its own header toggle (the master
+ * further-nested FoldSection with its own header toggle (the master
  * enable, mirroring FlowSection's header-toggle idiom) — the toggle itself
  * lives in the header button and is reachable once Display is open, but the
  * strength/threshold sliders live in Bloom's own body and need Bloom expanded
@@ -183,7 +183,7 @@ describe('DisplaySection', () => {
   describe('bloom controls', () => {
     // Controlled checkbox: fireEvent.click (not .change) flips it and fires the
     // handler with the toggled boolean — testing.md controlled-checkbox gotcha.
-    // The toggle is now Bloom's CollapsibleSection header toggle (aria-label
+    // The toggle is now Bloom's FoldSection header toggle (aria-label
     // "Toggle Bloom"), reachable once Display is open — no need to also expand
     // Bloom's own body, since the header lives outside its aria-hidden wrapper.
     it('toggles bloomEnabled off via click when currently on', () => {
@@ -230,7 +230,7 @@ describe('DisplaySection', () => {
 
   describe('HDR controls', () => {
     // Same controlled-checkbox gotcha as bloom above: fireEvent.click, not
-    // .change. The toggle is HDR's CollapsibleSection header toggle
+    // .change. The toggle is HDR's FoldSection header toggle
     // (aria-label "Toggle HDR"), reachable once Display is open.
     it('toggles hdrEnabled via the HDR header toggle', () => {
       const onHdrEnabledChange = vi.fn<(next: boolean) => void>();

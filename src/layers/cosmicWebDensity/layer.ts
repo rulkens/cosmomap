@@ -4,7 +4,7 @@
  * additive upsample, the accumulation and detail-region planners, both passes, the retained
  * `cosmic-web-density` render target, one
  * slot and asset row per source row, its one show entry, and
- * both its SettingsPanel and DebugPanel sections.
+ * both its settings and DebugPanel sections.
  */
 
 import CosmicWebIcon from '../../components/icons/CosmicWebIcon/CosmicWebIcon';

@@ -1,5 +1,5 @@
 /**
- * CosmicWebFilamentsSection — presentational SettingsPanel section for the
+ * CosmicWebFilamentsSection — presentational settings section for the
  * DisPerSE cosmic-web skeleton overlay: an intensity slider shown while the layer is on.
  *
  * Props-driven, no internal state: imports nothing from `store/` or
@@ -27,7 +27,7 @@ function CosmicWebFilamentsSection({
       {/* Shown only while the layer is on — the slider would have no
           visible effect otherwise. */}
       {enabled && (
-        <div className={styles.panelRow}>
+        <div className={styles.row}>
           <Slider
             label="Intensity"
             value={intensity}

@@ -3,10 +3,10 @@
  *
  * The CF4++ flow overlay has nine user-facing leaves (`FlowSettings`). Seven of
  * them are plain numeric sliders; the other two are special controls (the
- * `enabled` master toggle on the section header, the `mode` segmented switch).
+ * `enabled` layer switch, the `mode` segmented switch).
  * This module is the single home for the seven sliders' UI metadata — label,
  * which panel they surface in, range, granularity, value formatting — so the
- * SettingsPanel ("panel" surface) and the DebugPanel ("debug" surface) both
+ * layer settings ("panel" surface) and the DebugPanel ("debug" surface) both
  * *iterate* this list instead of re-spelling each knob's range by hand.
  *
  * Why a registry: without it the field list would leak across many sites (both

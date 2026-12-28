@@ -2,7 +2,7 @@
  * MilkyWayTuningSection — DebugPanel subsections for the Milky Way: the
  * renderer switch first, then the v1 cloud rows when the cloud draws, then the
  * field rows and dust toggle when the field draws. Dev-only; the
- * explorer-facing SettingsPanel surfaces only the visibility toggle. The copy
+ * layer rail surfaces only the switch. The copy
  * button promotes a tuned cloud session to code via `formatMilkyWayCloudTuningDefaults`.
  */
 

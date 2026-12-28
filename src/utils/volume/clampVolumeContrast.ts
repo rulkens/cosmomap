@@ -12,7 +12,7 @@
  * ### Why a ceiling of 16
  *
  * 16× contrast already maps a tightly-packed dynamic range into a nearly
- * binary on/off ramp.  The slider exposed in SettingsPanel caps at a tighter
+ * binary on/off ramp.  The Debug panel's slider caps at a tighter
  * visual range (~4–8×); this setter API stays permissive so programmatic
  * callers (demo presets, automated tests) can explore the full physical range
  * without the UI ceiling blocking them.

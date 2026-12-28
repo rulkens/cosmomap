@@ -17,7 +17,7 @@ export type InterstellarDustSectionProps = {
 function InterstellarDustSection({ view, onViewChange }: InterstellarDustSectionProps) {
   return (
     <>
-      <div className={styles.panelRow}>
+      <div className={styles.row}>
         <label htmlFor="interstellar-dust-view">View</label>
         <select
           id="interstellar-dust-view"

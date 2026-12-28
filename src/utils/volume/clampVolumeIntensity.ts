@@ -11,7 +11,7 @@
  * the background colour — invisible to the user but technically invalid for
  * an opacity weight.
  *
- * The SettingsPanel slider is also bounded to [0, 1], so this clamp is
+ * The Debug panel's slider is also bounded to [0, 1], so this clamp is
  * primarily a defensive boundary for programmatic callers.
  *
  * No `Number.isFinite` guard is intentional: the original `setIntensity`

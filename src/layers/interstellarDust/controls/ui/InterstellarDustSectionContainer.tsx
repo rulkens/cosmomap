@@ -17,5 +17,5 @@ function InterstellarDustSectionContainer(): React.ReactElement {
   return <InterstellarDustSection view={view} onViewChange={onViewChange} />;
 }
 
-/** InterstellarDustSectionContainer — store boundary for the SettingsPanel's "Interstellar dust". */
+/** InterstellarDustSectionContainer — store boundary for the "Interstellar dust" settings. */
 export default memo(InterstellarDustSectionContainer);

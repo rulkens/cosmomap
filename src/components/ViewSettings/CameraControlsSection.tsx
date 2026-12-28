@@ -1,9 +1,3 @@
-/**
- * CameraControlsSection — the control-scheme select and, for the OpenSpace
- * scheme only, its friction dials. Props only; `CameraControlsSectionContainer`
- * owns the store reach.
- */
-
 import { memo } from 'react';
 import type { ReactNode } from 'react';
 import type { FocusMoveStyle } from '../../@types/camera/focusMotion/FocusMoveStyle';
@@ -34,6 +28,7 @@ export type CameraControlsSectionProps = {
   readonly onFrictionOnChange: (group: FrictionGroup, on: boolean) => void;
 };
 
+/** The control-scheme and focus-move selects and, for the OpenSpace scheme only, friction dials. */
 function CameraControlsSection({
   controls,
   focusMoveStyle,
@@ -44,7 +39,7 @@ function CameraControlsSection({
 }: CameraControlsSectionProps): ReactNode {
   return (
     <FoldSection title="Camera controls">
-      <div className={styles.panelRow}>
+      <div className={styles.row}>
         <label htmlFor="control-scheme">Scheme (Shift+C)</label>
         <select
           id="control-scheme"
@@ -57,7 +52,7 @@ function CameraControlsSection({
         </select>
       </div>
 
-      <div className={styles.panelRow}>
+      <div className={styles.row}>
         <label htmlFor="focus-move-style">Focus moves</label>
         <select
           id="focus-move-style"
@@ -81,7 +76,7 @@ function CameraControlsSection({
       {controls.scheme === 'openspace' && (
         <>
           {FRICTION_TOGGLES.map(({ group, label }) => (
-            <div className={styles.panelRow} key={group}>
+            <div className={styles.row} key={group}>
               <label htmlFor={`friction-${group}`}>{label} friction</label>
               <input
                 id={`friction-${group}`}
@@ -92,7 +87,7 @@ function CameraControlsSection({
               />
             </div>
           ))}
-          <div className={styles.panelRow}>
+          <div className={styles.row}>
             <Slider
               label="Friction"
               value={controls.friction}

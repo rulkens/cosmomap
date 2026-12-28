@@ -4,7 +4,7 @@
  * in the tool transfers. `render`'s debug lanes are neutral: inert in the app,
  * the starting point the tool overrides from its own knobs.
  */
-import type { FieldHostTuning } from '../host/@types/FieldHostTuning';
+import type { FieldModelTuning } from '../@types/FieldModelTuning';
 import type { SplatTargetId } from '../../../splats/@types/SplatTargetId';
 
 export const FIELD_CALIBRATION = {
@@ -67,5 +67,5 @@ export const FIELD_CALIBRATION = {
       dustWeight: 1,
     },
     ismMapSeeding: { weight: 0, cap: 0, globalMean: 0 },
-  } satisfies FieldHostTuning['render'],
+  } satisfies FieldModelTuning['render'],
 };

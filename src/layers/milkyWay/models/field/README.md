@@ -54,19 +54,19 @@ The field is five renderers (ADR 0018), each a value with free functions over it
 
 The ISM textures, the scan buffers and the noise volumes are `keyed` resources, allocated on
 the field's on edge and released on its off edge (`releaseKeyed`); what is resident is a GPU
-fact, never a flag. `create.ts` allocates nothing large and compiles nothing.
+fact, never a flag. `createFieldModel.ts` allocates nothing large and compiles nothing.
 
-`data/galaxyFieldStages.ts` is the effect table. `stages/utils/syncField.ts` runs it once a
-frame from the planner: it asks each renderer for `ready()` (so pipelines compile in
+`data/galaxyFieldStages.constants.ts` is the effect table. `stages/utils/syncField.ts` runs it
+once a frame from the model's `sync`: it asks each renderer for `ready()` (so pipelines compile in
 parallel), and runs the rows through `models/build/`'s `runStages` only once the ISM and placement
 renderers are compiled. No row records a key before that, so a row skipped while unready runs
-exactly once when ready. `FieldState` (on the Milky Way runtime) holds the ledger, the bake's
+exactly once when ready. `FieldState` (inside the model) holds the ledger, the bake's
 progress and the CPU copy of the ISM map (an asset slot, read by `youngStars.invMeanNorm`).
-`utils/encodeField.ts` is the one encode the app's compute row and the tool share; the tool
-also builds the overlay. Bind groups come from
+`createFieldModel.ts` is the model the app's Layer and the tool both drive; the tool also
+builds the overlay. Bind groups come from
 `bindGroup` at each call site. `plan` takes the eye: near the disc the app shows its
 own stars, so `splats/utils/youngDiscFade.ts` fades the young tier out there and the plan drops
-its pass. The app draws it by default; the `renderer` debug setting switches to v1.
+its pass. The app draws it by default; the `renderer` debug setting switches to the sprites.
 
 ## Per-frame passes
 
@@ -74,7 +74,7 @@ One view's `encode`, in order: the dust column map (one quad per dust
 component, stopped at the carve edge), the dust transmit pass (the map's four
 slices turned into RGB attenuations once per pixel), then the planned emission
 splats (field, shells, young, DIG), each into its own target and sampling that
-transmittance. The app then adds the emission targets into `hdr`. Every quad
+transmittance. The composite then adds the emission targets into `hdr`. Every quad
 bounds its component's cut ellipsoid exactly
 (`src/services/gpu/shaders/lib/splatSilhouette.wesl`), and an emission
 component's cut ends where its column falls under `render.cutFloor`, a floor

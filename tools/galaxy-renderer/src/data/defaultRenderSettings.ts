@@ -65,7 +65,7 @@ export const DEFAULT_RENDER_SETTINGS: RenderSettings = {
   dustViewIntensity: 0,
   ismMapViewIntensity: 0,
   // Also the pass-chain gate: it only (re-)dispatches while this is above 0
-  // (the field host's `orientationViewWanted`).
+  // (the field's `orientationViewWanted`).
   orientationViewIntensity: 0,
   // All four at 1, the identity.
   ismMapGasWeight: 1,

@@ -1,5 +1,5 @@
 import type { YoungStarsLanes } from '../../../splats/header/@types/YoungStarsLanes';
-import type { FieldHostTuning } from '../host/@types/FieldHostTuning';
+import type { FieldModelTuning } from '../@types/FieldModelTuning';
 import type { FieldState } from '../stages/@types/FieldState';
 import { areaWeightedMeanIsmMapChannel } from '../ismMap/utils/areaWeightedMeanIsmMapChannel';
 
@@ -9,7 +9,7 @@ import { areaWeightedMeanIsmMapChannel } from '../ismMap/utils/areaWeightedMeanI
  * youngFragment.wesl only reaches behind a component's `starsWeight > 0`. Memoised on (map
  * identity, gamma) because gamma is a live knob that moves between landings.
  */
-export function youngStarsFor(state: FieldState, tuning: FieldHostTuning): YoungStarsLanes {
+export function youngStarsFor(state: FieldState, tuning: FieldModelTuning): YoungStarsLanes {
   // `?? 1`: a preset saved before `youngStars.contrast` existed has no such key; 1 is gamma's identity.
   const gamma = tuning.field.hii.youngStars?.contrast ?? 1;
   const map = state.ismCopy.current();

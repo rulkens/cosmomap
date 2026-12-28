@@ -1,8 +1,8 @@
-import type { FieldHostTuning } from '../../host/@types/FieldHostTuning';
+import type { FieldModelTuning } from '../../@types/FieldModelTuning';
 import type { GalaxyFieldMixtureInput } from '../../mixture/@types/GalaxyFieldMixtureInput';
 
 /** The model's input, read off the host tuning: the one place the two shapes meet. */
-export function fieldMixtureInputOf(tuning: FieldHostTuning): GalaxyFieldMixtureInput {
+export function fieldMixtureInputOf(tuning: FieldModelTuning): GalaxyFieldMixtureInput {
   return {
     geometry: tuning.geometry,
     fieldTuning: tuning.field,

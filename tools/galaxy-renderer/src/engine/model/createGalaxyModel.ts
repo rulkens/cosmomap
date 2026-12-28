@@ -2,7 +2,7 @@
  * createGalaxyModel — what a galaxy IS, as opposed to how a frame draws it:
  * the central galaxy's sprite buffers, the background extras and the ISM
  * readbacks' diagnostics. The analytic field
- * belongs to the field host; this file exposes what the engine puts into its
+ * belongs to the field model; this file exposes what the engine puts into its
  * `FieldHostTuning` (`geometry`, `fieldExtras`, `fieldTuning`, `seed`).
  * `setParams` / `setFieldTuning` / `setExtras` are the only writers; a tuning
  * slider is a CPU rebuild rather than a regenerate.
@@ -71,7 +71,7 @@ export type GalaxyModel = {
   setParams(params: GalaxyParams): Promise<void>;
   setFieldTuning(patch: Partial<GalaxyFieldTuning>): void;
   setExtras(specs: readonly ExtraGalaxySpec[]): Promise<void>;
-  /** The field host's two hooks: the ISM readback landed; the orientation field was rebuilt. */
+  /** The field model's two hooks: the ISM readback landed; the orientation field was rebuilt. */
   noteIsmMapLanded(): void;
   noteOrientationRebuilt(grid: GalaxyIsmMapGridRadius): void;
 
@@ -160,7 +160,7 @@ export async function createGalaxyModel(deps: GalaxyModelDeps): Promise<GalaxyMo
 
   /**
    * setParams — regenerate the central galaxy; the engine hands the new
-   * geometry to the field host on its next frame.
+   * geometry to the field model on its next frame.
    *
    * Exactly one `writeBuffer`, one encoder and one `submit`, for a buffer
    * nothing else touches concurrently — so queue submission order alone makes

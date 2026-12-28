@@ -4,7 +4,7 @@ import type { FieldState } from '../@types/FieldState';
 import type { FieldSyncResult } from '../@types/FieldSyncResult';
 import type { FieldRebuilt } from '../@types/FieldRebuilt';
 import { GALAXY_FIELD_STAGES } from '../../data/galaxyFieldStages.constants';
-import type { FieldHostTuning } from '../../host/@types/FieldHostTuning';
+import type { FieldModelTuning } from '../../@types/FieldModelTuning';
 import { ensureIsmMapResources } from '../../ismMap/resident/utils/ensureIsmMapResources';
 import { ismMapGridRadiusOrDefault } from '../../ismMap/utils/ismMapGridRadiusOrDefault';
 import type { AssetSlot } from '../../../../../../../packages/shared/src/@types/loading/AssetSlot';
@@ -29,7 +29,7 @@ const NOTHING: FieldSyncResult = { pending: false, rebuilt: {} };
 export function syncField(
   rig: FieldRig,
   state: FieldState,
-  tuning: FieldHostTuning,
+  tuning: FieldModelTuning,
   modelSlot: AssetSlot<FieldModelAsset | null, unknown>,
   requestRender: () => void,
 ): FieldSyncResult {

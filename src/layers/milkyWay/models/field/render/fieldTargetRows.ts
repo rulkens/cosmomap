@@ -6,8 +6,7 @@ import {
   DUST_TRANSMIT_LAYER_COUNT,
   DUST_TRANSMIT_ROW_ID,
 } from '../../../splats/data/dustTransmitRow';
-import { DUST_MAP_FORMAT } from '../host/data/dustMapFormat';
-import { selectMilkyWayParts } from '../../../state/milkyWay/selectors';
+import { DUST_MAP_FORMAT } from '../data/dustMapFormat.constants';
 import { fieldTargetRowId } from '../utils/fieldTargetRowId';
 
 const row = (
@@ -21,14 +20,12 @@ const row = (
   depth: null,
   scale: (s) => s.settings.milkyWay.field.divisors[divisor],
   clearValue: { r: 0, g: 0, b: 0, a: 0 },
-  allocateWhen: (s) => selectMilkyWayParts(s.settings.milkyWay).field,
   ...(layers === undefined ? {} : { layers }),
 });
 
 /**
  * one `mw-field-*` render-target row per app field target,
- * sized by the live divisor and held only while the field part draws, so the
- * `'v1'` renderer allocates nothing for the field. The field passes
+ * sized by the live divisor. The field passes
  * clear these themselves: a compute's writes are invisible to `touched`. The
  * dust transmit row rides the dust map's divisor, so the two stay one size.
  */

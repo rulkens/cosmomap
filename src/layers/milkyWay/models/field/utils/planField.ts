@@ -2,13 +2,13 @@ import type { Vec3 } from '../../../../../../packages/shared/src/@types/math/Vec
 import type { SplatFramePlan } from '../../../splats/@types/SplatFramePlan';
 import type { FieldState } from '../stages/@types/FieldState';
 import type { SplatTargetId } from '../../../splats/@types/SplatTargetId';
-import type { FieldHostTuning } from '../host/@types/FieldHostTuning';
+import type { FieldModelTuning } from '../@types/FieldModelTuning';
 import { planSplatFrame } from '../../../splats/utils/planSplatFrame';
 
 /** The frame's one plan, at the anchor view's eye, over the packed HII segments the stage rows uploaded. */
 export function planField(
   state: FieldState,
-  tuning: FieldHostTuning,
+  tuning: FieldModelTuning,
   targetIds: readonly SplatTargetId[],
   eye: Readonly<Vec3>,
 ): SplatFramePlan {

@@ -1,28 +1,23 @@
 /**
- * The milkyWay Layer: the v1 sprite Milky Way — the generated point cloud,
- * its two-pass renderer, the `mw-aggregate` target and its upsample, the
- * star-count reconcile, the three draw/pick passes, its show and label entries, the
- * "You are here" COSMO label, the selection row, the source entry, the
- * DebugPanel tuning section, the InfoCard detail cards and the tier re-seed —
- * and, behind the `renderer` switch, the v2 field's targets, its `mw-field`
- * compute and its `milky-way-field` composite.
+ * The milkyWay Layer: one disk drawn by the active galaxy model (`models/README.md`; the
+ * `renderer` setting picks it), with one planner, one encode compute and one composite and pick
+ * pass, plus its show and label entries, the "You are here" label, the selection row, the source
+ * entry, the DebugPanel tuning section, the InfoCard detail cards and the tier re-seed.
  */
 
+import type { MilkyWayAssetKey } from './@types/MilkyWayAssetKey';
 import { defineLayer } from '../../services/engine/layer/defineLayer';
 import { milkyWayLayerSettings } from './state/slices';
 import { milkyWayVisibility } from './visibility';
 import { MILKY_WAY_SOURCE_ROWS } from './sources/milkyWaySourceRows';
 import { create } from './create';
 import { destroy } from './destroy';
-import { fieldModelAssetRows } from './models/field/fieldModelAssetRows';
 import { milkyWayPlanner } from './frame';
 import { MILKY_WAY_AGGREGATE_TARGET } from './models/sprites/render/milkyWayAggregateTarget';
 import { FIELD_TARGET_ROWS } from './models/field/render/fieldTargetRows';
-import { milkyWayFieldCompute } from './models/field/computes/milkyWayFieldCompute';
-import { milkyWayFieldPass } from './models/field/passes/milkyWayFieldPass';
-import { milkyWayAggregatePass } from './models/sprites/passes/milkyWayAggregatePass';
-import { milkyWayUpsamplePass } from './models/sprites/passes/milkyWayUpsamplePass';
-import { milkyWayPass } from './models/sprites/passes/milkyWayPass';
+import { milkyWayEncodeCompute } from './models/computes/milkyWayEncodeCompute';
+import { milkyWayPass } from './models/passes/milkyWayPass';
+import { rowsWhileModel } from './models/utils/rowsWhileModel';
 import { milkyWayLabelSource } from './card/present/milkyWayLabelSource';
 import { milkyWaySelectionRow } from './selection/milkyWaySelectionRow';
 import { milkyWaySelectionKinds } from './selection/kinds';
@@ -37,20 +32,31 @@ export const milkyWayLayer = defineLayer({
   settings: milkyWayLayerSettings,
   visibility: milkyWayVisibility,
   sources: MILKY_WAY_SOURCE_ROWS,
-  targets: [MILKY_WAY_AGGREGATE_TARGET, ...FIELD_TARGET_ROWS],
+  targets: [
+    ...rowsWhileModel('sprites', [MILKY_WAY_AGGREGATE_TARGET]),
+    ...rowsWhileModel('field', FIELD_TARGET_ROWS),
+  ],
   create,
   destroy,
-  assets: fieldModelAssetRows,
+  // The one row: it loads once the camera is far enough from the Sun for the disk to start fading
+  // in, so a sky that never leaves the Solar System never builds a model; `gates` holds the disk
+  // at fade 0 until the slot commits.
+  assets: (runtime) => [
+    {
+      key: 'milkyWayFieldModel' satisfies MilkyWayAssetKey,
+      ...runtime.modelAsset,
+      demand: { near: { band: 'approachSun', edge: 'in', lead: 1.5, release: 2.5 } },
+      priority: 92, // late: after the galaxy catalog (90); 88 is the black-hole LUT, 89 the dust mask
+      gates: 'milkyWayDisk',
+    },
+  ],
   planners: (runtime) => [milkyWayPlanner(runtime)],
   // A second `milkyWayPlanner(runtime)` (here and in `passes`) is only a typed
   // handle: the result store keys by planner name, so it reads the one above's value.
-  computes: (runtime) => [milkyWayFieldCompute(runtime, milkyWayPlanner(runtime))],
-  passes: (runtime) => [
-    milkyWayAggregatePass(runtime),
-    milkyWayUpsamplePass(runtime),
-    milkyWayFieldPass(runtime, milkyWayPlanner(runtime)),
-    milkyWayPass(runtime),
-  ],
+  // A second `milkyWayPlanner(runtime)` (here and in `passes`) is only a typed handle: the result
+  // store keys by planner name, so both read the one `planners` value.
+  computes: (runtime) => [milkyWayEncodeCompute(runtime, milkyWayPlanner(runtime))],
+  passes: (runtime) => [milkyWayPass(runtime, milkyWayPlanner(runtime))],
   guides: (runtime) => ({
     screenLabels: [milkyWayLabelSource(runtime.pickCode)],
   }),

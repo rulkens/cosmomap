@@ -1,7 +1,7 @@
 import type { JobFn } from '../../../../../../../@types/rendering/JobFn';
 import type { GalaxyIsmMap } from '../../../../../../../@types/galaxy/GalaxyIsmMap';
 import { readbackThroughStaging } from '../../../../../../../services/gpu/resources/readbackThroughStaging';
-import { decodeIsmMapTexels } from '../../../host/utils/decodeIsmMapTexels';
+import { decodeIsmMapTexels } from '../../utils/decodeIsmMapTexels';
 import type { GalaxyIsmMapGridRadius } from '../../@types/GalaxyIsmMapGridRadius';
 import type { IsmMapDef } from '../../@types/IsmMapDef';
 import { ISM_MAP_AZ } from '../../data/ismMapAz';

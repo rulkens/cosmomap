@@ -32,8 +32,6 @@ const ROOT_ALLOWLIST: ReadonlySet<string> = new Set([
   'src/layers/blackHoles/lensing/render/skyCubemapTarget.ts',
   'src/layers/galaxyCatalog/pointSprites/render/buildPointInterleavedBuffer.ts',
   'src/layers/milkyWay/models/sprites/render/milkyWayAggregateTarget.ts',
-  'src/layers/milkyWay/models/sprites/render/milkyWayCamPosModel.ts',
-  'src/layers/milkyWay/models/field/host/render/encodeFieldComposites.ts',
   'src/layers/milkyWay/models/field/render/fieldTargetRows.ts',
   'src/layers/starCatalog/octreeCut/render/starCatalogVisible.ts',
   'src/layers/starCatalog/octreeCut/render/starCutInputs.ts',

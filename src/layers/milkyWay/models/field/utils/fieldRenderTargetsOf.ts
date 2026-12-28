@@ -9,12 +9,15 @@ import {
 import { fieldTargetRowId } from './fieldTargetRowId';
 
 /**
- * The field's targets as the host reads them, from the `mw-field-*` rows. No
- * `dustView` or `extras`: the JWST debug view and the extras are the tool's. Throws while the rows are
- * released, so a caller gates on the field part as the rows' `allocateWhen` does.
+ * The field's targets by their `mw-field-*` row ids. `extras` is there when the caller allocates
+ * it, the JWST `dustView` when its view is on; the app has neither.
  */
-export function fieldRenderTargetsOf(targets: RenderTargets): SplatRenderTargets {
-  const target = (id: SplatTargetId): SplatTarget => ({
+export function fieldRenderTargetsOf(
+  targets: Pick<RenderTargets, 'viewOf' | 'sizeOf' | 'layerViewOf'>,
+  targetIds: readonly SplatTargetId[],
+  dustViewWanted: boolean,
+): SplatRenderTargets {
+  const target = (id: SplatTargetId | 'dustView'): SplatTarget => ({
     view: targets.viewOf(fieldTargetRowId(id)),
     sizePx: targets.sizeOf(fieldTargetRowId(id)),
   });
@@ -30,5 +33,7 @@ export function fieldRenderTargetsOf(targets: RenderTargets): SplatRenderTargets
     shells: target('shells'),
     young: target('young'),
     dig: target('dig'),
+    extras: targetIds.includes('extras') ? target('extras') : undefined,
+    dustView: dustViewWanted ? target('dustView') : undefined,
   };
 }

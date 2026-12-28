@@ -86,36 +86,31 @@ describe('renderFrame — timing service hookup', () => {
     expect(beginFrame).toHaveBeenCalledTimes(1);
 
     // 'perLayerTimed' strategy: descriptorFor fires once per enabled layer plus once for the hdr→swap
-    // composite. Enabled here: point-sprites and the cloud's three rows (milky-way-aggregate in its
-    // reduced-res offscreen, milky-way in HDR), which share one liveness gate;
+    // composite. Enabled here: point-sprites and the Milky Way's two rows (its encode compute into an
+    // offscreen, its composite in HDR), which share one gate;
     // MW_ALIVE_DIST_MPC is the close framing that lights the cloud.
     const slotsCalled = descriptorFor.mock.calls.map((c) => c[0]);
     expect(slotsCalled).toContain('point-sprites');
-    expect(slotsCalled).toContain('milky-way-aggregate');
-    expect(slotsCalled).toContain('milky-way-upsample');
+    expect(slotsCalled).toContain('milky-way-encode-compute');
     expect(slotsCalled).toContain('milky-way');
     expect(slotsCalled).toContain('hdr→swap');
     expect(slotsCalled).not.toContain('ui-overlay');
     expect(slotsCalled).not.toContain('tone-map');
-    expect(descriptorFor).toHaveBeenCalledTimes(5);
+    expect(descriptorFor).toHaveBeenCalledTimes(4);
 
     // Every opened pass carries its slot's timestampWrites (the first HDR pass carries the clear AND
-    // its own descriptor), so all five begins are tagged; the composite's pass is opened by the
+    // its own descriptor), so all four begins are tagged; the composite's pass is opened by the
     // executor against the swap view.
-    expect(beginRenderPass.mock.calls).toHaveLength(5);
+    expect(beginRenderPass.mock.calls).toHaveLength(4);
     const stubSlots = beginRenderPass.mock.calls.map(([desc]) => {
       const tw = (desc as TimedDescriptor).timestampWrites;
       expect(tw).toBeDefined();
       return (tw!.querySet as unknown as { _stub: TimingSlotName })._stub;
     });
-    // The cloud's aggregate row draws into its own offscreen between the COSMO
-    // hdr layer and the two hdr NEAR0 rows it feeds; within the hdr NEAR0 step
-    // the upsample precedes the dust so the dust extincts the cloud's own
-    // starlight.
+    // The Milky Way's encode runs ahead of the view's render steps.
     expect(stubSlots).toEqual([
+      'milky-way-encode-compute',
       'point-sprites',
-      'milky-way-aggregate',
-      'milky-way-upsample',
       'milky-way',
       'hdr→swap',
     ]);
@@ -156,9 +151,9 @@ describe('renderFrame — timing service hookup', () => {
 
     const slots = descriptorFor.mock.calls.map((c) => c[0]);
     expect(slots).toContain('cosmic-web-density');
-    // The density render step precedes the hdr step, so the density pass is the FIRST
-    // beginRenderPass (index 0).
-    const preDesc = beginRenderPass.mock.calls[0]![0] as TimedDescriptor;
+    // The density render step precedes the hdr step, so the density pass is the first
+    // beginRenderPass after the Milky Way's encode (index 1).
+    const preDesc = beginRenderPass.mock.calls[1]![0] as TimedDescriptor;
     expect(preDesc.timestampWrites).toBeDefined();
     const tag = (preDesc.timestampWrites!.querySet as unknown as { _stub: string })._stub;
     expect(tag).toBe('cosmic-web-density');

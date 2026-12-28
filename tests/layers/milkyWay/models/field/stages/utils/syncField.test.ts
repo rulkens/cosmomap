@@ -41,7 +41,7 @@ vi.mock(
 
 import type { FieldRig } from '../../../../../../../src/layers/milkyWay/models/field/stages/@types/FieldRig';
 import type { FieldState } from '../../../../../../../src/layers/milkyWay/models/field/stages/@types/FieldState';
-import type { FieldHostTuning } from '../../../../../../../src/layers/milkyWay/models/field/host/@types/FieldHostTuning';
+import type { FieldModelTuning } from '../../../../../../../src/layers/milkyWay/models/field/@types/FieldModelTuning';
 import type { AssetSlot } from '../../../../../../../packages/shared/src/@types/loading/AssetSlot';
 import type { FieldModelAsset } from '../../../../../../../src/layers/milkyWay/models/field/@types/FieldModelAsset';
 import { syncField } from '../../../../../../../src/layers/milkyWay/models/field/stages/utils/syncField';
@@ -67,7 +67,7 @@ const fieldState = (): FieldState =>
     ismCopy: { current: () => null, release: () => {}, load: () => Promise.resolve() },
     youngMean: null,
   });
-const tuning = fake<FieldHostTuning>({ field: { hii: { shells: {} } } });
+const tuning = fake<FieldModelTuning>({ field: { hii: { shells: {} } } });
 const COMMITTED = fake<FieldModelAsset>({ input: { geometry: null }, model: {}, seq: 1 });
 
 const modelSlot = (committed: FieldModelAsset | null, kind: 'idle' | 'loading' | 'ready') =>

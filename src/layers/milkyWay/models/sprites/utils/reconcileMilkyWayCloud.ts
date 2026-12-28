@@ -20,17 +20,16 @@ export function reconcileMilkyWayCloud(
   generation.inFlight = true;
   generateMilkyWayCloud(cloud, wantedCount).then(
     (buffers) => {
-      const old = generation.buffers;
-      old?.starBuf.destroy();
-      old?.dustBuf?.destroy();
+      generation.inFlight = false;
       if (generation.released) {
         buffers.starBuf.destroy();
         buffers.dustBuf?.destroy();
         return;
       }
+      generation.buffers?.starBuf.destroy();
+      generation.buffers?.dustBuf?.destroy();
       generation.buffers = buffers;
       generation.starCount = wantedCount;
-      generation.inFlight = false;
     },
     // A failed compile was logged once by `compilePipeline`; staying in flight keeps the old
     // behaviour (loading, no retry loop) rather than recompiling every frame.

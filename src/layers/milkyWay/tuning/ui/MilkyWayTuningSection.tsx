@@ -16,7 +16,7 @@ import {
   milkyWayCloudSliderPatch,
 } from '../data/milkyWayCloudSliderFields';
 import { MILKY_WAY_FIELD_SLIDER_FIELDS } from '../data/milkyWayFieldSliderFields';
-import { selectMilkyWayParts } from '../../state/milkyWay/selectors';
+import { selectGalaxyModelName } from '../../state/milkyWay/selectors';
 import { MILKY_WAY_CLOUD_TUNING_DEFAULTS } from '../../../../services/engine/galaxyGenerator/v1/milkyWayCalibration';
 import { formatMilkyWayCloudTuningDefaults } from '../utils/formatMilkyWayCloudTuningDefaults';
 import CopyButton from '../../../../components/common/CopyButton/CopyButton';
@@ -44,7 +44,7 @@ export function MilkyWayTuningSection({
   onFieldChange,
   onRendererChange,
 }: MilkyWayTuningSectionProps): ReactElement {
-  const parts = selectMilkyWayParts(milkyWay);
+  const model = selectGalaxyModelName(milkyWay);
   return (
     <>
       <DebugSection title="Milky Way renderer">
@@ -56,7 +56,7 @@ export function MilkyWayTuningSection({
           onChange={onRendererChange}
         />
       </DebugSection>
-      {parts.cloud && (
+      {model === 'sprites' && (
         <DebugTuningSection
           title="Milky Way tuning"
           fields={MILKY_WAY_CLOUD_SLIDER_FIELDS}
@@ -73,7 +73,7 @@ export function MilkyWayTuningSection({
           />
         </DebugTuningSection>
       )}
-      {parts.field && (
+      {model === 'field' && (
         <DebugTuningSection
           title="Milky Way field tuning"
           fields={MILKY_WAY_FIELD_SLIDER_FIELDS}

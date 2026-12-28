@@ -17,7 +17,11 @@ import type { Vec2 } from '../../../../../packages/shared/src/@types/math/Vec2';
 
 import { BLOOM_LEVELS, bloomScale } from '../../../../../src/data/bloomConstants';
 import { mapHiiTiers } from '../../../../../src/layers/milkyWay/splats/data/hiiTiers';
-import { DUST_TRANSMIT_LAYER_COUNT } from '../../../../../src/layers/milkyWay/splats/data/dustTransmitRow';
+import {
+  DUST_TRANSMIT_LAYER_COUNT,
+  DUST_TRANSMIT_ROW_ID,
+} from '../../../../../src/layers/milkyWay/splats/data/dustTransmitRow';
+import { fieldTargetRowId } from '../../../../../src/layers/milkyWay/models/field/utils/fieldTargetRowId';
 import { FIELD_TARGET_IDS } from '../../../../../src/layers/milkyWay/models/field/data/fieldTargetIds';
 import { reducedTargetSize } from '../../../../../src/utils/gpu/reducedTargetSize';
 import type { TargetDivisors } from '../../../@types/engine/TargetDivisors';
@@ -44,6 +48,9 @@ export function createGalaxyRenderTargets(
   const fieldRows = new Map<FieldRowKey, FieldRow>();
   // Non-null: every reader runs after `rebuildAll` has allocated every row.
   const row = (key: FieldRowKey) => fieldRows.get(key)!;
+  // The field model asks for its targets by the app's row ids.
+  const rowByRowId = (id: string): FieldRow =>
+    row([...fieldRows.keys()].find((key) => fieldTargetRowId(key) === id)!);
   let dustTransmitTex: GPUTexture | undefined;
   let dustTransmit: DustTransmitTarget;
   let bloomMips: GPUTexture[] = [];
@@ -236,6 +243,12 @@ export function createGalaxyRenderTargets(
         ...mapHiiTiers((kind) => row(kind).target),
         dustView: row('dustView').target,
       };
+    },
+    fieldRows: {
+      viewOf: (id) =>
+        id === DUST_TRANSMIT_ROW_ID ? dustTransmit.view : rowByRowId(id).target.view,
+      sizeOf: (id) => rowByRowId(id).target.sizePx,
+      layerViewOf: (_id, layer) => dustTransmit.layers[layer]!,
     },
     get bloomMips(): readonly GPUTexture[] {
       return bloomMips;

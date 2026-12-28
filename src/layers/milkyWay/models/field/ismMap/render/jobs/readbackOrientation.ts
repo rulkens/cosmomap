@@ -1,6 +1,6 @@
 import type { JobFn } from '../../../../../../../@types/rendering/JobFn';
 import { readbackThroughStaging } from '../../../../../../../services/gpu/resources/readbackThroughStaging';
-import { decodeOrientationTexels } from '../../../host/utils/decodeOrientationTexels';
+import { decodeOrientationTexels } from '../../utils/decodeOrientationTexels';
 import type { GalaxyIsmMapGridRadius } from '../../@types/GalaxyIsmMapGridRadius';
 import type { GalaxyIsmMapOrientation } from '../../@types/GalaxyIsmMapOrientation';
 import type { IsmMapDef } from '../../@types/IsmMapDef';

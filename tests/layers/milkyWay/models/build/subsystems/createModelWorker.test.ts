@@ -2,12 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { createModelWorker } from '../../../../../../src/layers/milkyWay/models/build/subsystems/createModelWorker';
 import { createGalaxyFieldModel } from '../../../../../../src/layers/milkyWay/models/field/subsystems/createGalaxyFieldModel';
 import { fieldMixtureInputOf } from '../../../../../../src/layers/milkyWay/models/field/stages/utils/fieldMixtureInputOf';
-import { milkyWayFieldHostTuningFor } from '../../../../../../src/layers/milkyWay/models/field/host/utils/milkyWayFieldHostTuningFor';
+import { milkyWayFieldTuningFor } from '../../../../../../src/layers/milkyWay/models/field/utils/milkyWayFieldTuningFor';
 import { transferablesOf } from '../../../../../../src/services/taskPool/transferablesOf';
 import type { GalaxyFieldMixtureInput } from '../../../../../../src/layers/milkyWay/models/field/mixture/@types/GalaxyFieldMixtureInput';
 
 const input = (): GalaxyFieldMixtureInput =>
-  structuredClone(fieldMixtureInputOf(milkyWayFieldHostTuningFor()(true)));
+  structuredClone(fieldMixtureInputOf(milkyWayFieldTuningFor()(true, 1)));
 
 /** Only the arms moved, the way a drag on `arms.widthScale` sends it: a fresh clone of the rest. */
 const armsMoved = (): GalaxyFieldMixtureInput => {

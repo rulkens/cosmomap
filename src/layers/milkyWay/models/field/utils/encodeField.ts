@@ -14,10 +14,9 @@ import { splatTargetOf } from '../../../splats/utils/splatTargetOf';
 import { youngStarsFor } from './youngStarsFor';
 
 /**
- * One view's field: the derived lanes and headers, the frame's bind groups, then the passes. The
- * app's compute row and the tool's frame both call it, so they draw the same picture. Reads the
- * model the last `syncField` settled on; the caller has checked
- * `fieldDrawable`, so the three volumes are baked.
+ * One view's field: the derived lanes and headers, the frame's bind groups, then the passes. Reads
+ * the model the last `syncField` settled on; the caller has checked `fieldDrawable`, so the three
+ * volumes are baked.
  */
 export function encodeField(
   encoder: GPUCommandEncoder,
@@ -39,7 +38,7 @@ export function encodeField(
     camera,
     frame: deriveSplatFrameLanes({
       camera,
-      exposure: args.exposure,
+      exposure: tuning.exposure,
       fade: args.fade,
       dustReachR: dustHeaderLanes.reachR,
       youngDiscFade: plan.youngDiscFade,

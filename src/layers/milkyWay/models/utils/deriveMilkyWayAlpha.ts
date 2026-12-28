@@ -1,6 +1,6 @@
 /**
- * deriveMilkyWayAlpha — the point cloud's opacity this frame, or null when
- * it is not drawn: `isMilkyWayCloudLive` gates on it, the passes draw with it.
+ * deriveMilkyWayAlpha — the disk's opacity this frame, or null when
+ * it is not drawn: `milkyWayDrawn` gates on it, the encode and the composite draw with it.
  * The handed value carries the toggle, its fade-out tail and core's distance
  * bands; this adds the apparent-size band and the focus emphasis, keyed on
  * the disk's own pick word, with the focus sphere's dim at the Galactic

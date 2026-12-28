@@ -13,18 +13,18 @@ say which is which:
 
 ```
 createGalaxyEngine.ts   device, the v1 and post pipelines, the per-frame encode;
-                        the field draws through the shared field host
+                        the field draws through the shared field model
 createRafLoop.ts        the rAF driver
 
 sprites/   encodeStarPass, encodeTransmittanceDust, packCloudUniforms,
            toMilkyWayCloudTuning, generateGalaxy
 ismMap/    orientationCoherenceStats; the generator and its placement/orientation
            chain are in src/layers/milkyWay/models/field/ismMap/, its readbacks and
-           decoders in src/layers/milkyWay/models/field/host/
+           decoders in the same folder
 
 model/     createGalaxyModel — what a galaxy IS: the v1 sprites and
-           readback diagnostics, plus what the field host is tuned from
-frame/     deriveFrameView, fieldHostRender + the pure per-frame arithmetic
+           readback diagnostics, plus what the field model is tuned from
+frame/     deriveFrameView, fieldRenderLanes + the pure per-frame arithmetic
 post/      toBloomPassInputs (feeds the app's encodeBloom), packGradeUniforms, gradeIsActive
 gpu/       createGalaxyRenderTargets — the field/ISM render targets stay HERE,
            tool-owned
@@ -33,8 +33,8 @@ timing/    the frame median + the per-pass GPU spans (`timingSlots.ts`)
 probe/     the headless readback paths the matcher drives
 ```
 
-The v2 field/ISM orchestration — the field host the app shares
-(`field/host/`: tuning, plan, encode, readbacks, composite loop), pipelines,
+The v2 field/ISM orchestration — the field model the app shares
+(`field/createFieldModel.ts`: tuning, plan, encode, composite), pipelines,
 packers, encode passes, and `createKeyedRebuild` — lives in
 [`src/layers/milkyWay/models/field/`](../../../../src/layers/milkyWay/models/field/)
 and [`src/services/gpu/lib/`](../../../../src/services/gpu/lib/); this
@@ -47,7 +47,7 @@ not in it:
 
 - **`sprites/generateGalaxy.ts` also produces v2's geometry.** Its return
   carries `geometry: describeGalaxy(params)`, and `createGalaxyModel` hands
-  that value to the field host as `FieldHostTuning.geometry`. This is the tool's copy of the
+  that value to the field model as `FieldModelTuning.geometry`. This is the tool's copy of the
   coupling [`docs/superpowers/plans/2026-08-04-unbraid-analytic-field-from-sprite-tier.md`](../../../../docs/superpowers/plans/2026-08-04-unbraid-analytic-field-from-sprite-tier.md)
   exists to remove; the file sits under `sprites/` so the edge is visible in the
   import graph rather than hidden behind a neutral folder name.

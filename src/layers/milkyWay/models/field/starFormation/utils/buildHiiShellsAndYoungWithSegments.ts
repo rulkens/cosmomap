@@ -202,7 +202,7 @@ function fluidEventCenter(
  * site. This is sound ONLY because `createIsmMapFluidRunner.ts`'s `rebuild`
  * and this module's callers (`subsystems/createGalaxyFieldModel.ts`'s
  * `centralHii`, and `buildHiiRegions` for extras) are handed the SAME seed
- * bits: the runner gets `FieldHostTuning.seed` (the tool's
+ * bits: the runner gets `FieldModelTuning.seed` (the tool's
  * `normalizeGenerationSeed`, signed int32), this gets `geometry.seed` (the SAME value `>>> 0`-reinterpreted at
  * `describeGalaxy.ts`'s pack site) — both collapse to the identical int32
  * once XORed against `buildGalaxyIsmMapFluidEvents`' own salt, so the two

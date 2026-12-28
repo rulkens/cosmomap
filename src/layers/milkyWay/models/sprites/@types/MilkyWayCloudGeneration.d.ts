@@ -11,6 +11,6 @@ export type MilkyWayCloudGeneration = {
   starCount: number;
   /** A generation job is running (compile included); the planner votes `loading`. Stays set if the compile failed, as the old wait did. */
   inFlight: boolean;
-  /** Released: a job landing now frees its buffers instead of installing them. */
+  /** Released and not asked for since: a job landing now frees its buffers instead of installing them. */
   released: boolean;
 };

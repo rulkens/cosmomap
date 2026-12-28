@@ -79,12 +79,12 @@ Shaders stay under `src/services/gpu/shaders/milkyWay/` and are not moved here (
 
 ### Phase 2: the shape
 
-- [ ] **3. Types** as above, `review: yes`.
-- [ ] **4. `createFieldModel`** in place of the host and row; the workbench's engine uses it too. What only the
+- [x] **3. Types** as above, `review: yes`.
+- [x] **4. `createFieldModel`** in place of the host and row; the workbench's engine uses it too. What only the
   workbench reads (seeding view, orientation readback) stays reachable on Field's own object, not on `GalaxyModel`.
-- [ ] **5. `createSpritesModel`.** `encode`: the stars into `mw-aggregate`. `composite`: `add` that target, then the
+- [x] **5. `createSpritesModel`.** `encode`: the stars into `mw-aggregate`. `composite`: `add` that target, then the
   dust, at full size. `sync`: today's reconcile. `release` frees the buffers, new for Sprites: they regenerate on return.
-- [ ] **6. The Layer calls the active model.** One planner (sync the active one, release the others; its value is the
+- [x] **6. The Layer calls the active model.** One planner (sync the active one, release the others; its value is the
   frame), one compute `milky-way-encode`, one pass `milky-way` (composite, plus the pick it has today).
   `FRAME_ORDER` loses `mw-aggregate`, `milky-way-upsample` and `milky-way-field`; the composite keeps the place of
   `milky-way-upsample` and samples the extinction row. Each model states its own target rows, allocated while it is on.
@@ -94,7 +94,7 @@ Shaders stay under `src/services/gpu/shaders/milkyWay/` and are not moved here (
   on it opens at once, without a request that says "nothing". Switching Field, Sprites, Field loads Field again (the
   test from the first version of #1300 stays, on the new shape). No change to the Layer contract; if this cannot be done
   without one, stop and report.
-- [ ] **8. Docs.** `docs/RENDERER.md`, `layer.ts` header, `models/README.md` (max 40 lines: the shape, how to add a
+- [x] **8. Docs.** `docs/RENDERER.md`, `layer.ts` header, `models/README.md` (max 40 lines: the shape, how to add a
   model), a short ADR: one Layer with models inside, why not a Layer per model (the workbench runs no Layers; one Milky
   Way; a Layer is made once at boot, a model can be made per galaxy), and that shared passes for many galaxies are a
   later change inside a model.

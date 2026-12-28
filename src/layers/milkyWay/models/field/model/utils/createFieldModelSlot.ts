@@ -11,16 +11,16 @@ import type { GalaxyFieldMixtureInput } from '../../mixture/@types/GalaxyFieldMi
  * `seq` is the base, and lays it over that model so unmoved outputs keep their identity; the old
  * model serves until the new one lands, and the landing asks for a frame. A superseded request
  * whose result is dropped needs no undo: the next base no longer matches the worker's last reply,
- * so it is answered in full. A 'v1' request (v1 is selected) commits null at once without touching
- * the worker, so the gate it holds opens.
+ * so it is answered in full. An 'off' request commits null at once without touching
+ * the worker, so a gate the slot holds opens.
  */
 export function createFieldModelSlot(
   requestRender: () => void,
-): AssetSlot<FieldModelAsset | null, GalaxyFieldMixtureInput | 'v1'> {
-  const slot: AssetSlot<FieldModelAsset | null, GalaxyFieldMixtureInput | 'v1'> = createAssetSlot({
+): AssetSlot<FieldModelAsset | null, GalaxyFieldMixtureInput | 'off'> {
+  const slot: AssetSlot<FieldModelAsset | null, GalaxyFieldMixtureInput | 'off'> = createAssetSlot({
     name: 'milkyWay:fieldModel',
     fetch: async (input) => {
-      if (input === 'v1') return null;
+      if (input === 'off') return null;
       const held = slot.current();
       const reply = await runTask('fieldModel', input, held?.seq ?? -1);
       const model = { ...held?.model, ...reply.changed } as GalaxyFieldModel;

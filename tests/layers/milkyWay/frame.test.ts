@@ -1,128 +1,64 @@
 import { fake } from '../../helpers/fake';
 /**
- * milkyWayPlanner — reconciles the cloud against the live `starCount` every
- * plan while v1 is the renderer, not gated on `settings.milkyWay.enabled`, so
- * re-enabling or switching to v1 never draws a stale cloud; carries the
- * field's one plan.
+ * milkyWayPlanner: syncs the active model, releases the others, and carries its one frame. It is
+ * not gated on `settings.milkyWay.enabled`, so re-enabling or switching never draws a stale model.
  */
 import { describe, it, expect, vi } from 'vitest';
-import { reconcileMilkyWayCloud } from '../../../src/layers/milkyWay/models/sprites/utils/reconcileMilkyWayCloud';
 import { milkyWayPlanner } from '../../../src/layers/milkyWay/frame';
 import type { MilkyWayRuntime } from '../../../src/layers/milkyWay/@types/MilkyWayRuntime';
 import type { MilkyWayRenderer } from '../../../src/layers/milkyWay/@types/MilkyWayRenderer';
-import type { SplatFramePlan } from '../../../src/layers/milkyWay/splats/@types/SplatFramePlan';
+import type { GalaxyFrame } from '../../../src/layers/milkyWay/models/@types/GalaxyFrame';
 import type { PassState } from '../../../src/@types/engine/frame/PassState';
 import type { ReadyFrameContext } from '../../../src/@types/engine/frame/ReadyFrameContext';
 import type { FrameView } from '../../../src/@types/engine/frame/FrameView';
-import { fieldDrawable } from '../../../src/layers/milkyWay/models/field/stages/utils/fieldDrawable';
-import { planField } from '../../../src/layers/milkyWay/models/field/utils/planField';
-import { syncField } from '../../../src/layers/milkyWay/models/field/stages/utils/syncField';
-import type { FieldHostTuning } from '../../../src/layers/milkyWay/models/field/host/@types/FieldHostTuning';
+import type { Vec3 } from '../../../packages/shared/src/@types/math/Vec3';
 
-const PLAN: SplatFramePlan = {
-  encodes: ['dustMap', 'field'],
-  composites: ['field'],
-  youngDiscFade: 1,
-};
+const FRAME = fake<GalaxyFrame>({});
 
-const TUNING = {} as FieldHostTuning;
-const SLOT = { current: () => COMMITTED };
-const COMMITTED = { input: { seed: 1 }, model: {}, seq: 1 };
-
-vi.mock('../../../src/layers/milkyWay/models/field/stages/utils/syncField', () => ({
-  syncField: vi.fn(() => ({ pending: false, rebuilt: {} })),
-}));
-vi.mock('../../../src/layers/milkyWay/models/field/stages/utils/fieldDrawable', () => ({
-  fieldDrawable: vi.fn(() => true),
-}));
-vi.mock('../../../src/layers/milkyWay/models/field/utils/planField', () => ({
-  planField: vi.fn(() => PLAN),
-}));
-
-function makeRuntime(cloudPending = false) {
-  return fake<MilkyWayRuntime>({
-    cloud: { inFlight: cloudPending },
-    fieldHost: { rig: {}, field: { active: false, committed: COMMITTED }, modelSlot: SLOT },
-    fieldTuningFor: () => TUNING,
-    requestRender: () => {},
-  });
+function makeModel(pending = false) {
+  return {
+    sync: vi.fn((_settings: unknown, _eye: Readonly<Vec3>) => ({ pending, frame: FRAME })),
+    release: vi.fn(),
+    destroy: vi.fn(),
+  };
 }
 
-function stateStub(enabled: boolean, starCount: number, renderer: MilkyWayRenderer = 'v1') {
-  return fake<PassState>({
-    settings: { milkyWay: { enabled, renderer, cloud: { starCount }, field: { dust: true } } },
-  });
+function setup(renderer: MilkyWayRenderer, pending = false) {
+  const sprites = makeModel(pending);
+  const field = makeModel(pending);
+  const planner = milkyWayPlanner(fake<MilkyWayRuntime>({ models: { sprites, field } }));
+  const settings = { enabled: false, renderer };
+  const result = planner.plan(
+    {} as ReadyFrameContext,
+    // The world origin is the Sun.
+    [fake<FrameView>({ drawCamPos: [0, 0, 0] })],
+    fake<PassState>({ settings: { milkyWay: settings } }),
+    1,
+  );
+  return { sprites, field, result, settings };
 }
-
-const snapshotStub = {} as ReadyFrameContext;
-// The world origin is the Sun.
-const viewsStub = [fake<FrameView>({ drawCamPos: [0, 0, 0] })];
-
-vi.mock('../../../src/layers/milkyWay/models/sprites/utils/reconcileMilkyWayCloud', () => ({
-  reconcileMilkyWayCloud: vi.fn(),
-}));
-const reconcile = vi.mocked(reconcileMilkyWayCloud);
-// The count is the third argument; the renderer and record are the runtime's own.
-const countsAsked = () => reconcile.mock.calls.map((c) => c[2]);
 
 describe('milkyWay frame planner', () => {
-  it('generates the v1 cloud only while v1 is the renderer', () => {
-    reconcile.mockClear();
-    const runtime = makeRuntime();
-    const planner = milkyWayPlanner(runtime);
-    planner.plan(snapshotStub, viewsStub, stateStub(true, 1, 'v2'), 1);
-    expect(reconcile).not.toHaveBeenCalled();
-    planner.plan(snapshotStub, viewsStub, stateStub(true, 7, 'v1'), 1);
-    expect(countsAsked()).toEqual([7]);
+  it('syncs the active model and releases the other, even while the Milky Way is disabled', () => {
+    const v1 = setup('v1');
+    expect(v1.sprites.sync).toHaveBeenCalledWith(v1.settings, expect.anything());
+    expect(v1.sprites.release).not.toHaveBeenCalled();
+    expect(v1.field.release).toHaveBeenCalledTimes(1);
+    expect(v1.field.sync).not.toHaveBeenCalled();
+
+    const v2 = setup('v2');
+    expect(v2.field.sync).toHaveBeenCalledTimes(1);
+    expect(v2.sprites.release).toHaveBeenCalledTimes(1);
+    expect(v2.sprites.sync).not.toHaveBeenCalled();
   });
 
-  it('votes loading while the cloud waits on its generation pipelines', () => {
-    const runtime = makeRuntime(true);
-    const result = milkyWayPlanner(runtime).plan(
-      snapshotStub,
-      viewsStub,
-      stateStub(true, 1, 'v1'),
-      1,
-    );
-    expect(result.loading).toBe(true);
+  it('carries the active model’s frame and votes loading while it is pending', () => {
+    expect(setup('v2').result).toMatchObject({ value: FRAME, loading: false });
+    expect(setup('v2', true).result.loading).toBe(true);
   });
 
-  it('reconciles even while the Milky Way is disabled', () => {
-    reconcile.mockClear();
-    const runtime = makeRuntime();
-    const state = stateStub(false, 100000);
-    milkyWayPlanner(runtime).plan(snapshotStub, viewsStub, state, 1);
-    expect(countsAsked()).toEqual([100000]);
-  });
-
-  it('the planner value carries the tuning and plan only while the field part is on and drawable', () => {
-    const planner = milkyWayPlanner(makeRuntime());
-    vi.mocked(syncField).mockClear();
-    expect(planner.plan(snapshotStub, viewsStub, stateStub(true, 1, 'v1'), 1).value).toBeNull();
-    expect(syncField).not.toHaveBeenCalled();
-    expect(planner.plan(snapshotStub, viewsStub, stateStub(true, 1, 'v2'), 1).value).toEqual({
-      tuning: TUNING,
-      plan: PLAN,
-    });
-    vi.mocked(fieldDrawable).mockReturnValueOnce(false);
-    expect(planner.plan(snapshotStub, viewsStub, stateStub(true, 1, 'v2'), 1).value).toBeNull();
-  });
-
-  it('votes loading while the field compiles or bakes', () => {
-    vi.mocked(syncField).mockReturnValueOnce({ pending: true, rebuilt: {} });
-    const result = milkyWayPlanner(makeRuntime()).plan(
-      snapshotStub,
-      viewsStub,
-      stateStub(true, 1, 'v2'),
-      1,
-    );
-    expect(result.loading).toBe(true);
-  });
-
-  it('plans with the eye in the galaxy frame: the Sun sits in the disc plane', () => {
-    vi.mocked(planField).mockClear();
-    milkyWayPlanner(makeRuntime()).plan(snapshotStub, viewsStub, stateStub(true, 1, 'v2'), 1);
-    const eye = vi.mocked(planField).mock.calls[0]![3];
+  it('syncs with the eye in the galaxy frame: the Sun sits in the disc plane', () => {
+    const eye = setup('v2').field.sync.mock.calls[0]![1];
     // 8.178 kpc of the disc's 17.5, in model units of a 10.5 outer radius.
     expect(Math.hypot(eye[0], eye[2])).toBeCloseTo(4.907, 2);
     expect(Math.abs(eye[1])).toBeLessThan(0.05);

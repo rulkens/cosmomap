@@ -11,10 +11,12 @@ import { uploadLabelRecords } from '../../gpu/renderers/labels/utils/uploadLabel
 import { createLabelRecords } from '../../../utils/labels/createLabelRecords';
 import type { LabelAddress } from '../../../@types/animation/LabelAddress';
 import { encodeLabelSource } from '../../../utils/labels/encodeLabelSource';
+import { projectWorldPx } from '../../../utils/labels/projectWorldPx';
 import { outputProjectionOf } from '../../../utils/labels/outputProjectionOf';
 import { encodeSelectionPick } from '../../../utils/selection/encodeSelectionPick';
 import { visibilityEntryOf } from '../../../utils/visibility/visibilityEntryOf';
 import { createLabelFrame } from '../labels/createLabelFrame';
+import { selectedRingOf } from '../helpers/selectedRingOf';
 import { emphasisOf } from '../presentation/emphasisOf';
 import { resolveViewFadeValue } from '../presentation/resolveViewFadeValue';
 import { sceneBodyStates } from './sceneBodyStates';
@@ -89,7 +91,17 @@ export function runLabelDirector(state: EngineState, ctx: FrameView, slab: numbe
   if (renderer) uploadLabelRecords(renderer, records, fontAtlases);
   // A renderer built later uploads everything, so the range is spent either way.
   records.dirtyFrom = records.dirtyTo;
-  director.view = { projection, hoveredPick, selectedPick };
+  // The dome draws no selection ring (`DOME_OVERLAYS`), so its leaders have none to meet.
+  const ring = projection.kind === 'pinhole' ? selectedRingOf(state, ctx) : null;
+  const ringCentrePx = ring && projectWorldPx(ring.worldPos, projection);
+  director.view = {
+    projection,
+    hoveredPick,
+    selectedPick,
+    selectedRingCentrePx: ringCentrePx ?? [0, 0],
+    selectedRingPx: ringCentrePx ? ring.ringRadiusPx : 0,
+    selectedStrokePx: ring?.strokePx ?? 0,
+  };
   director.idle = off && !frame.ramping;
   return frame.ramping;
 }

@@ -29,6 +29,10 @@ struct RecordUniforms {
   emRetune: f32,
   hoveredWhiten: f32,
   selectedWhiten: f32,
+  // The selected subject's ring on the output image, px (CPU: 'selectedRingOf'); radius 0 = none.
+  selectedRingPx: f32,
+  selectedStrokePx: f32,
+  selectedRingCentrePx: vec2<f32>,
 };
 
 // One LABEL_STYLES row; word offsets in 'LABEL_STYLE_GPU'

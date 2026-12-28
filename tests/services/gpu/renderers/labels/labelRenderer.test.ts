@@ -111,6 +111,12 @@ describe('LabelRenderer set', () => {
   });
 });
 
+const NO_RING = {
+  selectedRingCentrePx: [0, 0] as const,
+  selectedRingPx: 0,
+  selectedStrokePx: 0,
+};
+
 describe('LabelRenderer draw', () => {
   it.each([1, 2, 3])("clamps the drawn text to the CPU rect's px range at dpr %i", async (dpr) => {
     const records = stageRecords([{ text: 'A', position: [0, 0, -1] }]);
@@ -118,7 +124,12 @@ describe('LabelRenderer draw', () => {
     uploadLabelRecords(renderer, records, FIXTURE_ATLASES);
     const pass = device.createCommandEncoder().beginRenderPass({} as GPURenderPassDescriptor);
     const projection = { ...STAGE_CAMERA.output, pxScale: dpr };
-    drawLabels(pass, view, records, { projection, hoveredPick: null, selectedPick: null });
+    drawLabels(pass, view, records, {
+      projection,
+      hoveredPick: null,
+      selectedPick: null,
+      ...NO_RING,
+    });
     const sent = uniforms.at(-1)!;
     expect(sent[FIELDS.minTextPx!.offset / 4]).toBe(LABEL_TEXT_PX.min * dpr);
     expect(sent[FIELDS.maxTextPx!.offset / 4]).toBe(LABEL_TEXT_PX.max * dpr);
@@ -137,6 +148,7 @@ describe('LabelRenderer font atlas', () => {
         projection: STAGE_CAMERA.output,
         hoveredPick: null,
         selectedPick: null,
+        ...NO_RING,
       });
       return device.calls.passes.at(-1)!.commands.filter((c) => c.method === 'draw').length;
     };
@@ -167,7 +179,12 @@ describe('LabelRenderer occlusion variant', () => {
     const ready_ = view;
     const leadersOf = (scene?: OverlaySceneOcclusion): string => {
       const pass = device.createCommandEncoder().beginRenderPass({} as GPURenderPassDescriptor);
-      const viewArg = { projection: STAGE_CAMERA.output, hoveredPick: null, selectedPick: null };
+      const viewArg = {
+        projection: STAGE_CAMERA.output,
+        hoveredPick: null,
+        selectedPick: null,
+        ...NO_RING,
+      };
       drawLabels(pass, ready_, records, viewArg, scene);
       const setPipeline = device.calls.passes
         .at(-1)!

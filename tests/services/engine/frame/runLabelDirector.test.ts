@@ -59,6 +59,7 @@ function harness(descriptions: readonly LabelDescription[]) {
     viewRig: 'mono',
     selectionKindRows: [{ type: 'body', encodePick: () => JUPITER_PICK }],
     selection: { focus: null, hover: null, select: null },
+    selectionRows: { select: null },
     settings: { labels: { focusedOnly: false } },
     visibilityEntries: APP_VISIBILITY_REGISTRY,
   });

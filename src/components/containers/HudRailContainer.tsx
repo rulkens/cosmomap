@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import HudRail from '../HudRail/HudRail';
 import RailRow from '../HudRail/RailRow/RailRow';
-import ViewSettingsSections from '../SettingsPanel/ViewSettingsSections';
+import ViewSettings from '../ViewSettings/ViewSettings';
 import LayerRowsContainer from './LayerRowsContainer';
 import LabelsRowContainer from './LabelsRowContainer';
 import { useAppSelector } from '../../store/hooks';
@@ -17,7 +17,7 @@ function HudRailContainer(): React.ReactElement | null {
     <HudRail
       layers={<LayerRowsContainer Row={RailRow} />}
       labels={<LabelsRowContainer Row={RailRow} />}
-      viewSettings={<ViewSettingsSections />}
+      viewSettings={<ViewSettings />}
     />
   );
 }

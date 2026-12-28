@@ -2,7 +2,7 @@
 
 import { memo, useCallback } from 'react';
 import type { ReactNode } from 'react';
-import CameraControlsSection from '../SettingsPanel/CameraControlsSection';
+import CameraControlsSection from '../ViewSettings/CameraControlsSection';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { selectCameraControls, selectFocusMoveStyle } from '../../state/settings/selectors';
 import {

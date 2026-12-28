@@ -30,7 +30,7 @@ vi.mock('../../../src/state/selection/goHome', () => ({
 vi.mock('../../../src/components/containers/LazyInfoCardContainer', () => ({
   default: () => <div>card</div>,
 }));
-vi.mock('../../../src/components/containers/LazyPhoneSettingsContainer', () => ({
+vi.mock('../../../src/components/containers/LazyPhoneLayersContainer', () => ({
   default: () => <div>layers content</div>,
 }));
 vi.mock('../../../src/components/containers/TimeBarContainer', () => ({

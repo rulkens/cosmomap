@@ -3,12 +3,12 @@ import type { DocsSettingGroup } from '../@types/DocsSettingGroup';
 const ON = 'On';
 const OFF = 'Off';
 const SWITCH = 'On or off';
-const PANEL = 'src/components/SettingsPanel';
+const VIEW_SETTINGS = 'src/components/ViewSettings';
 const GALAXIES = 'src/layers/galaxyCatalog/controls/ui/GalaxiesSection.tsx';
 const STARS = 'src/layers/starCatalog/controls/ui/StarsSection.tsx';
 const STRUCTURES = 'src/layers/structure/controls/ui/StructuresSection/StructuresSection.tsx';
 const RAIL = 'src/components/HudRail/HudRail.tsx';
-const DISPLAY = `${PANEL}/DisplaySection.tsx`;
+const DISPLAY = `${VIEW_SETTINGS}/DisplaySection.tsx`;
 
 /**
  * Every control of the app's Settings panel, in the panel's order and under
@@ -24,7 +24,7 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
   {
     id: 'data-size',
     title: 'Settings',
-    file: `${PANEL}/TierChip.tsx`,
+    file: `${VIEW_SETTINGS}/TierChip.tsx`,
     rows: [
       {
         name: 'Tier',
@@ -836,7 +836,7 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
   {
     id: 'camera-controls',
     title: 'Camera controls',
-    file: `${PANEL}/CameraControlsSection.tsx`,
+    file: `${VIEW_SETTINGS}/CameraControlsSection.tsx`,
     rows: [
       {
         name: 'Scheme',

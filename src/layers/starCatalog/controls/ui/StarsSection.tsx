@@ -8,9 +8,9 @@
 import { memo } from 'react';
 import { STAR_CATALOG_IDS } from '../../../../data/starCatalog/starCatalogIds';
 import { SOURCE_ENTRIES } from '../../../../data/sourceEntries';
-import CollapsibleSection from '../../../../components/SettingsPanel/CollapsibleSection';
+import FoldSection from '../../../../components/common/FoldSection/FoldSection';
 import Slider from '../../../../../packages/shared/src/components/common/Slider/Slider';
-import styles from '../../../../components/SettingsPanel/SettingsPanel.module.css';
+import styles from '../../../../components/common/controlRow.module.css';
 import type { StarCatalogId } from '../../@types/StarCatalogId';
 import type { StarCatalogItemSettings } from '../../@types/StarCatalogItemSettings';
 import type { SourceEntryBase } from '../../../../@types/data/SourceEntryBase';
@@ -56,7 +56,7 @@ function StarsSection({
 }: StarsSectionProps) {
   return (
     <>
-      <CollapsibleSection title="Star catalogs" defaultOpen>
+      <FoldSection title="Star catalogs" defaultOpen>
         {STAR_CATALOG_IDS.map((id) => {
           // `plural` (not the singular `label`, which stays reserved for the
           // InfoCard source badge) — this row is a toggle-header list entry,
@@ -85,9 +85,9 @@ function StarsSection({
             </div>
           );
         })}
-      </CollapsibleSection>
+      </FoldSection>
 
-      <CollapsibleSection title="Advanced">
+      <FoldSection title="Advanced">
         {/* Star size — shared star-billboard knob, twin of the Galaxies
             section's point-size slider (same 1–8 px range). */}
         <div className={styles.panelRow}>
@@ -118,7 +118,7 @@ function StarsSection({
             format={(v) => `${v.toFixed(1)}×`}
           />
         </div>
-      </CollapsibleSection>
+      </FoldSection>
     </>
   );
 }

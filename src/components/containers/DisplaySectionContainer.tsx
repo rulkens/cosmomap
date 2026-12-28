@@ -16,7 +16,7 @@
  */
 
 import { memo, useCallback } from 'react';
-import DisplaySection from '../SettingsPanel/DisplaySection';
+import DisplaySection from '../ViewSettings/DisplaySection';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import {
   selectOrientation,

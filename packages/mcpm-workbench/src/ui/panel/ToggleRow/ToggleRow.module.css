@@ -7,7 +7,7 @@
 }
 
 .toggle {
-  composes: pillToggle from '../../../../../shared/src/components/SettingsPanel/pillToggle.module.css';
+  composes: pillToggle from '../../../../../shared/src/components/common/pillToggle.module.css';
   margin: 0;
 }
 

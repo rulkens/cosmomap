@@ -6,7 +6,7 @@
 
 import { memo } from 'react';
 import Slider from '../../../../../packages/shared/src/components/common/Slider/Slider';
-import styles from '../../../../components/SettingsPanel/SettingsPanel.module.css';
+import styles from '../../../../components/common/controlRow.module.css';
 import { ASTEROID_CLASSES } from '../../../../data/asteroids/asteroidClasses';
 import { ASTEROID_CLASS_LABELS } from '../data/asteroidClassLabels';
 import type { AsteroidClass } from '../../../../@types/asteroids/AsteroidClass';

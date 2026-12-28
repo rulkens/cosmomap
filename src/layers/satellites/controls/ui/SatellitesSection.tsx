@@ -5,7 +5,7 @@
  */
 
 import { memo } from 'react';
-import styles from '../../../../components/SettingsPanel/SettingsPanel.module.css';
+import styles from '../../../../components/common/controlRow.module.css';
 import { SATELLITE_CLASSES } from '../../../../data/satellites/satelliteClasses';
 import { SATELLITE_CLASS_LABELS } from '../data/satelliteClassLabels';
 import type { SatelliteClass } from '../../../../@types/satellites/SatelliteClass';

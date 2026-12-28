@@ -297,7 +297,7 @@ export const DOC_ABOVE_DECLARATION_DEBT: ReadonlySet<string> = new Set([
   'src/components/RemotePage/useRedLight.ts',
   'src/components/RemotePage/useRemoteLink.ts',
   'src/components/ScaleBar/ScaleBar.tsx',
-  'src/components/SettingsPanel/TierChip.tsx',
+  'src/components/ViewSettings/TierChip.tsx',
   'src/components/StatusBar/StatusBar.tsx',
   'src/components/containers/ArrivalVeilContainer.tsx',
   'src/components/containers/AutoRotateToggleContainer.tsx',

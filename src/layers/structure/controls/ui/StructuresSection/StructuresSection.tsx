@@ -5,7 +5,7 @@
 
 import { memo } from 'react';
 import { CATEGORY_DISPLAY_INFO } from '../../../../../data/structure/categoryDisplayInfo';
-import styles from '../../../../../components/SettingsPanel/SettingsPanel.module.css';
+import styles from '../../../../../components/common/controlRow.module.css';
 import type { StructureId } from '../../../../../@types/data/structure/StructureId';
 import type { StructureItemSettings } from '../../../@types/StructureItemSettings';
 

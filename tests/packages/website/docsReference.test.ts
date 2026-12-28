@@ -170,7 +170,7 @@ describe('Settings page', () => {
     const options = (file: string, pattern: RegExp) =>
       [...read(file).matchAll(pattern)].map((match) => match[1]).join(', ');
     expect(values('Tier')).toBe(
-      options('src/components/SettingsPanel/TierChip.tsx', /label: '(\w+)'/g),
+      options('src/components/ViewSettings/TierChip.tsx', /label: '(\w+)'/g),
     );
     expect(values('Density correction')).toBe(
       options(
@@ -194,11 +194,11 @@ describe('Settings page', () => {
       const groups = DOCS_SETTINGS.filter((group) => group.file === file);
       const text = read(file).replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '');
       const sliders = [...text.matchAll(/<Slider\s+label="([^"]+)"/g)].map((match) => match[1]!);
-      const headings = [...text.matchAll(/<CollapsibleSection\s+title="([^"]+)"/g)].map(
+      const headings = [...text.matchAll(/<FoldSection\s+title="([^"]+)"/g)].map(
         (match) => match[1]!,
       );
       // The two patterns want the name as the tag's first prop: a tag written another way must fail here, not go unread.
-      expect(text.match(/<(Slider|CollapsibleSection)\b/g) ?? [], file).toHaveLength(
+      expect(text.match(/<(Slider|FoldSection)\b/g) ?? [], file).toHaveLength(
         sliders.length + headings.length,
       );
       const titles = [...rowTitlesOf(file), ...headings];

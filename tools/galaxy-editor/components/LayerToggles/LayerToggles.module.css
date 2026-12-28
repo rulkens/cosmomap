@@ -24,6 +24,6 @@
 }
 
 .switch {
-  composes: pillToggle from '../../../../packages/shared/src/components/SettingsPanel/pillToggle.module.css';
+  composes: pillToggle from '../../../../packages/shared/src/components/common/pillToggle.module.css';
   margin: 0;
 }

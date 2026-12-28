@@ -9,7 +9,7 @@
 
 import { memo } from 'react';
 import Slider from '../../../../../packages/shared/src/components/common/Slider/Slider';
-import styles from '../../../../components/SettingsPanel/SettingsPanel.module.css';
+import styles from '../../../../components/common/controlRow.module.css';
 
 export type CosmicWebFilamentsSectionProps = {
   enabled: boolean;

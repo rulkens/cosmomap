@@ -3,9 +3,9 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createElement } from 'react';
-import CollapsibleSection from '../../../src/components/SettingsPanel/CollapsibleSection';
+import FoldSection from '../../../../src/components/common/FoldSection/FoldSection';
 
-describe('CollapsibleSection', () => {
+describe('FoldSection', () => {
   it('toggles aria-expanded on the header button when clicked', async () => {
     // Why aria-expanded rather than visibility?  The body is a CSS-Grid
     // child whose `grid-template-rows` animates from 0fr to 1fr — the
@@ -15,7 +15,7 @@ describe('CollapsibleSection', () => {
     // contract: assistive tech reads it; we should test it.
     const user = userEvent.setup();
     render(
-      createElement(CollapsibleSection, {
+      createElement(FoldSection, {
         title: 'Display',
         defaultOpen: false,
         children: createElement('p', null, 'body content'),
@@ -33,7 +33,7 @@ describe('CollapsibleSection', () => {
     const onChange = vi.fn();
     const user = userEvent.setup();
     render(
-      createElement(CollapsibleSection, {
+      createElement(FoldSection, {
         title: 'Display',
         defaultOpen: true,
         headerToggle: false,
@@ -52,7 +52,7 @@ describe('CollapsibleSection', () => {
     // and toggle the section open/closed.
     const user = userEvent.setup();
     render(
-      createElement(CollapsibleSection, {
+      createElement(FoldSection, {
         title: 'Display',
         defaultOpen: true,
         headerToggle: false,
@@ -67,12 +67,12 @@ describe('CollapsibleSection', () => {
     expect(header).toHaveAttribute('aria-expanded', 'true');
   });
 
-  it('a disabled CollapsibleSection does not fire its header toggle on click', () => {
+  it('a disabled FoldSection does not fire its header toggle on click', () => {
     // Controlled checkbox: use fireEvent.click, the click's default action is
     // what we're asserting gets blocked (see the component's onClick guard).
     const onChange = vi.fn();
     render(
-      createElement(CollapsibleSection, {
+      createElement(FoldSection, {
         title: 'HDR',
         defaultOpen: true,
         headerToggle: false,

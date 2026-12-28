@@ -367,7 +367,7 @@ export const DOCS_REFERENCE_FACTS: readonly Fact[] = [
     id: 'ref-settings-masters',
     about: 'app',
     text: 'Most headings carry a switch of their own. On Labels & Guides it sets every switch under the heading: all on when all were off, and all off otherwise. It shows a dash while the switches under it differ. On every other heading it is a setting in itself, and the ones under it keep their values while it is off.',
-    source: `${REPO_BLOB}/src/components/SettingsPanel/CollapsibleSection.tsx`,
+    source: `${REPO_BLOB}/src/components/common/FoldSection/FoldSection.tsx`,
     sourceLabel: `the panel’s headings, ${IN_REPO}`,
     checked: CHECKED,
   },

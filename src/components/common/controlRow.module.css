@@ -160,7 +160,7 @@
  * is a real composed class the build resolves, not a copy of the pill CSS.
  */
 .toggle {
-  composes: pillToggle from '../../../packages/shared/src/components/SettingsPanel/pillToggle.module.css';
+  composes: pillToggle from '../../../packages/shared/src/components/common/pillToggle.module.css';
   margin: 0;
 }
 
@@ -172,16 +172,16 @@
 }
 
 .switchHeaderChevron {
-  composes: chevron from './CollapsibleSection.module.css';
+  composes: chevron from './FoldSection/FoldSection.module.css';
   visibility: hidden;
 }
 
 .switchHeaderToggle {
-  composes: headerToggle from './CollapsibleSection.module.css';
+  composes: headerToggle from './FoldSection/FoldSection.module.css';
 }
 
 .switchHeaderTitle {
-  composes: title from './CollapsibleSection.module.css';
+  composes: title from './FoldSection/FoldSection.module.css';
   cursor: pointer;
 }
 

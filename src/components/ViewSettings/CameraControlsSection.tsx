@@ -10,9 +10,9 @@ import type { FocusMoveStyle } from '../../@types/camera/focusMotion/FocusMoveSt
 import type { ControlSchemeId } from '../../@types/engine/camera/ControlSchemeId';
 import type { FrictionGroup } from '../../@types/camera/input/FrictionGroup';
 import type { CameraControlsSettings } from '../../@types/settings/CameraControlsSettings';
-import CollapsibleSection from './CollapsibleSection';
+import FoldSection from '../common/FoldSection/FoldSection';
 import Slider from '../../../packages/shared/src/components/common/Slider/Slider';
-import styles from './SettingsPanel.module.css';
+import styles from '../common/controlRow.module.css';
 
 const FRICTION_TOGGLES: readonly { group: FrictionGroup; label: string }[] = [
   { group: 'rotational', label: 'Orbit' },
@@ -43,7 +43,7 @@ function CameraControlsSection({
   onFrictionOnChange,
 }: CameraControlsSectionProps): ReactNode {
   return (
-    <CollapsibleSection title="Camera controls">
+    <FoldSection title="Camera controls">
       <div className={styles.panelRow}>
         <label htmlFor="control-scheme">Scheme (Shift+C)</label>
         <select
@@ -104,7 +104,7 @@ function CameraControlsSection({
           </div>
         </>
       )}
-    </CollapsibleSection>
+    </FoldSection>
   );
 }
 

@@ -1,5 +1,5 @@
 /**
- * CollapsibleSection — a foldable sub-section inside the SettingsPanel.
+ * FoldSection — a foldable sub-section inside the SettingsPanel.
  *
  * ### Why this exists
  *
@@ -7,13 +7,13 @@
  * Density correction, Tone curve, Visual sliders, Overlays, Input,
  * Orientation).  Without internal folding, the user had to scroll a uniform
  * wall of rows to find any single slider.  Wrapping each grouping in a
- * CollapsibleSection lets the user fold the parts they don't currently
+ * FoldSection lets the user fold the parts they don't currently
  * care about while keeping the panel a single overlay.
  *
  * ### Family resemblance to the outer Panel
  *
  * The outer Panel (`components/common/Panel`) already collapses the entire
- * SettingsPanel.  CollapsibleSection mirrors that affordance one level
+ * SettingsPanel.  FoldSection mirrors that affordance one level
  * inward: same chevron + uppercase title style, just smaller and sitting
  * inside the panel body.  Together they form a clear "panel → sections"
  * hierarchy.
@@ -35,9 +35,9 @@
 
 import { useState, type ReactNode } from 'react';
 import cx from 'classnames';
-import styles from './CollapsibleSection.module.css';
+import styles from './FoldSection.module.css';
 
-export type CollapsibleSectionProps = {
+export type FoldSectionProps = {
   /** Header text, rendered uppercase by the stylesheet. */
   readonly title: string;
   /**
@@ -77,7 +77,7 @@ export type CollapsibleSectionProps = {
   readonly disabledHint?: string;
 };
 
-function CollapsibleSection({
+function FoldSection({
   title,
   defaultOpen = false,
   children,
@@ -85,7 +85,7 @@ function CollapsibleSection({
   onHeaderToggleChange,
   disabled,
   disabledHint,
-}: CollapsibleSectionProps): ReactNode {
+}: FoldSectionProps): ReactNode {
   const [open, setOpen] = useState<boolean>(defaultOpen);
 
   // Render the master checkbox slot only when both halves of the
@@ -161,4 +161,4 @@ function CollapsibleSection({
   );
 }
 
-export default CollapsibleSection;
+export default FoldSection;

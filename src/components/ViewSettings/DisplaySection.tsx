@@ -15,7 +15,7 @@
  * ### Props-driven, no internal state
  *
  * Imports nothing from `store/` or `state/`: this is a pure function of props
- * and the transient CollapsibleSection open/closed state. Tests supply plain
+ * and the transient FoldSection open/closed state. Tests supply plain
  * props with no Provider.
  *
  * Why `memo`: when `DisplaySectionContainer`'s parent re-renders for an
@@ -42,9 +42,9 @@ import { evToExposure } from '../../utils/tonemap/evToExposure';
 import { LENS_MIN_DEG } from '../../data/camera/lensMinDeg';
 import { LENS_MAX_DEG } from '../../data/camera/lensMaxDeg';
 import { formatLensDeg } from '../../utils/format/formatLensDeg';
-import CollapsibleSection from './CollapsibleSection';
+import FoldSection from '../common/FoldSection/FoldSection';
 import Slider from '../../../packages/shared/src/components/common/Slider/Slider';
-import styles from './SettingsPanel.module.css';
+import styles from '../common/controlRow.module.css';
 
 // ── Module-level constants ─────────────────────────────────────────────────────
 
@@ -162,7 +162,7 @@ function DisplaySection({
   onFilmEnabledChange,
 }: DisplaySectionProps) {
   return (
-    <CollapsibleSection title="Display">
+    <FoldSection title="Display">
       <div className={styles.panelRow}>
         <label htmlFor="orientation-frame">Orientation</label>
         <select
@@ -223,7 +223,7 @@ function DisplaySection({
         />
       </div>
 
-      <CollapsibleSection
+      <FoldSection
         title="Bloom"
         headerToggle={bloomEnabled}
         onHeaderToggleChange={onBloomEnabledChange}
@@ -253,7 +253,7 @@ function DisplaySection({
             format={(v) => v.toFixed(1)}
           />
         </div>
-      </CollapsibleSection>
+      </FoldSection>
 
       {/* A switch with nothing to unfold: the Bloom/HDR header shape (toggle, then
           the uppercase title) minus the chevron, which stays as a blank so the
@@ -278,7 +278,7 @@ function DisplaySection({
           watches to reconfigure the surface at runtime. Disabled + hinted
           when hdrCapable is false so an SDR display never shows a switch
           that would silently do nothing if flipped. */}
-      <CollapsibleSection
+      <FoldSection
         title="HDR"
         headerToggle={hdrEnabled}
         onHeaderToggleChange={onHdrEnabledChange}
@@ -310,8 +310,8 @@ function DisplaySection({
             format={(v) => v.toFixed(2)}
           />
         </div>
-      </CollapsibleSection>
-    </CollapsibleSection>
+      </FoldSection>
+    </FoldSection>
   );
 }
 

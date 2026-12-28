@@ -30,8 +30,8 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, fireEvent, within } from '@testing-library/react';
 import { createElement } from 'react';
-import DisplaySection from '../../../src/components/SettingsPanel/DisplaySection';
-import type { DisplaySectionProps } from '../../../src/components/SettingsPanel/DisplaySection';
+import DisplaySection from '../../../src/components/ViewSettings/DisplaySection';
+import type { DisplaySectionProps } from '../../../src/components/ViewSettings/DisplaySection';
 import type { ToneMapCurve as ToneMapCurveT } from '../../../src/@types/data/ToneMapCurve';
 import type { OrientationFrameId } from '../../../src/@types/camera/orientation/OrientationFrameId';
 import { ToneMapCurve } from '../../../src/data/toneMapCurve';

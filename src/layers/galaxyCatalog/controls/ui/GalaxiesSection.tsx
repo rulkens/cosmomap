@@ -11,9 +11,9 @@ import { GALAXY_CATALOG_SOURCE_RECORD } from '../../sources/galaxyCatalogSourceR
 import { BiasMode } from '../../../../data/galaxyCatalog/biasMode';
 import type { BiasMode as BiasModeT } from '../../@types/BiasMode';
 import type { GalaxyCatalogId } from '../../@types/GalaxyCatalogId';
-import CollapsibleSection from '../../../../components/SettingsPanel/CollapsibleSection';
+import FoldSection from '../../../../components/common/FoldSection/FoldSection';
 import Slider from '../../../../../packages/shared/src/components/common/Slider/Slider';
-import styles from '../../../../components/SettingsPanel/SettingsPanel.module.css';
+import styles from '../../../../components/common/controlRow.module.css';
 
 // ── Module-level constants ─────────────────────────────────────────────────────
 
@@ -109,7 +109,7 @@ function GalaxiesSection({
           "Which catalog am I looking at" is the most common reason to drill into
           Galaxies, so it sits in front and is one fewer click away than the
           power-user knobs below. */}
-      <CollapsibleSection title="Galaxy catalogs" defaultOpen>
+      <FoldSection title="Galaxy catalogs" defaultOpen>
         {TOGGLEABLE_SOURCES.map((s) => {
           const count = sourceCounts?.[s];
           return (
@@ -130,9 +130,9 @@ function GalaxiesSection({
             </div>
           );
         })}
-      </CollapsibleSection>
+      </FoldSection>
 
-      <CollapsibleSection title="Advanced">
+      <FoldSection title="Advanced">
         {/* Point size — galaxy-only tunable.  First in-panel trial of the
             compact Slider (label + value folded into one pill) in place of the
             house label-row + range-row + value-span triple. */}
@@ -225,7 +225,7 @@ function GalaxiesSection({
             />
           </div>
         )}
-      </CollapsibleSection>
+      </FoldSection>
     </>
   );
 }

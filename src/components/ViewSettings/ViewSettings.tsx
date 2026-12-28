@@ -3,8 +3,8 @@ import TierChipContainer from '../containers/TierChipContainer';
 import DisplaySectionContainer from '../containers/DisplaySectionContainer';
 import CameraControlsSectionContainer from '../containers/CameraControlsSectionContainer';
 
-/** ViewSettingsSections: the settings of the view itself, shared by the rail and the phone sheet. */
-function ViewSettingsSections(): ReactNode {
+/** ViewSettings: the settings of the view itself, shared by the rail and the phone sheet. */
+function ViewSettings(): ReactNode {
   return (
     <>
       <TierChipContainer />
@@ -14,4 +14,4 @@ function ViewSettingsSections(): ReactNode {
   );
 }
 
-export default ViewSettingsSections;
+export default ViewSettings;

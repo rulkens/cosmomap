@@ -1,12 +1,13 @@
 ---
 title: All settings
-description: Every setting of CosmoMap’s Settings panel, in the panel’s order and under its headings, each with what it does, the values it takes and where it starts.
+description: Every setting of CosmoMap’s layer rail and View settings, each with what it does, the values it takes and where it starts.
 job: "What does this setting do, and where does it start?"
 facts:
   [
-    ref-settings-panel,
+    ref-settings-parts,
     privacy-app-storage,
     ref-settings-labels,
+    ref-settings-masters,
     ref-settings-earth,
     hide-interface,
     auto-rotate,
@@ -40,7 +41,7 @@ export const settings = (id) => {
   };
 };
 
-The [Settings](/docs/guide/settings/) page of the Guide goes through the same panel by what you want to change.
+The [Settings](/docs/guide/settings/) page of the Guide goes through the same settings by what you want to change.
 
 {/* Below 700 px the figure shows the manifest row 'ref-settings-phone', which it finds by name. */}
 
@@ -49,6 +50,8 @@ The [Settings](/docs/guide/settings/) page of the Guide goes through the same pa
 ## Where the settings are
 
 <Fact id="ref-settings-place" />
+
+<Fact id="ref-settings-parts" />
 
 <Fact id="ref-settings-kinds" />
 
@@ -65,6 +68,7 @@ The [Settings](/docs/guide/settings/) page of the Guide goes through the same pa
   head={['What', 'Where it is kept', 'How long']}
   rows={[
     ['Orientation, when it is not Ecliptic', { text: 'In the address', code: 'orientation=' }, 'As long as the link'],
+    ['Camera control scheme and friction', 'In the browser’s storage', 'Until the browser’s data for the site is cleared'],
     ['Every other setting on this page', 'Nowhere', 'Until the page is reloaded or closed'],
     ['That you have closed the welcome screen', 'In the browser’s storage', 'Until the browser’s data for the site is cleared'],
   ]}
@@ -74,7 +78,7 @@ The [Settings](/docs/guide/settings/) page of the Guide goes through the same pa
 
 ## Data size
 
-The control marked Tier, in the panel’s title.
+The list marked Tier, in View settings.
 
 <Table {...settings('data-size')} />
 
@@ -105,7 +109,7 @@ Each catalogue is described under [The sources](/science/#sources) of The scienc
 
 ### Advanced
 
-The second heading under Galaxies, folded at first.
+The second heading in the options of Galaxies, folded at first.
 
 <Table {...settings('galaxies-advanced')} />
 
@@ -121,7 +125,7 @@ Which correction to choose, and when to say so, is under [Even out the surveys](
 
 ### Advanced
 
-The second heading under Stars, folded at first.
+The second heading in the options of Stars, folded at first.
 
 <Table {...settings('stars-advanced')} />
 
@@ -139,6 +143,18 @@ The second heading under Stars, folded at first.
 
 How the [density field](/docs/reference/glossary/#density-field), the filaments and the flow are made: [The science behind CosmoMap](/science/#bins).
 
+## Satellites
+
+<Table {...settings('satellites')} />
+
+## Asteroids
+
+<Table {...settings('asteroids')} />
+
+## Interstellar dust
+
+<Table {...settings('interstellar-dust')} />
+
 ## Clusters and voids
 
 <Table {...settings('clusters-and-voids')} />
@@ -147,13 +163,19 @@ How the [density field](/docs/reference/glossary/#density-field), the filaments 
 
 <Table {...settings('clusters-and-nebulae')} />
 
-## Labels and guides
+## Labels and single-switch layers
 
-<Table {...settings('labels-and-guides')} />
+These rows of the rail have no options: a click switches them.
 
-The first switch shows and hides names only: the objects stay in the scene. The others show and hide a drawing. The markers of the structures have switches of their own, under Clusters and voids and Clusters and nebulae. See [Finding things](/docs/guide/finding/#names-in-the-scene) for what a click on a name does.
+<Table {...settings('single-switch-layers')} />
+
+<Fact id="ref-settings-labels" />
+
+See [Finding things](/docs/guide/finding/#names-in-the-scene) for what a click on a name does.
 
 ## Display
+
+Under View settings.
 
 <Table {...settings('display')} />
 
@@ -171,20 +193,20 @@ The first switch shows and hides names only: the objects stay in the scene. The 
 
 <Table {...settings('camera-controls')} />
 
-The switches and the slider show only while the scheme is OpenSpace. These settings are kept over a reload.
+Under View settings. The friction switches and the slider show only while the scheme is OpenSpace. The scheme and the friction settings are kept over a reload; Focus moves is not.
 
-## Outside the Settings panel
+## Outside the rail
 
-These are not in the panel, and none of them is kept over a reload either.
+These are not in the rail or View settings, and none of them is kept over a reload.
 
 | What | Where | Values | At first |
 | --- | --- | --- | --- |
-| Each panel, folded or open | A click on the panel’s title: Settings or Navigation | Open or folded | Open; folded on a screen narrower than 768 pixels |
+| Names beside the rail’s icons | The double arrow under the layers, on a computer | Shown or hidden | Hidden |
 | The interface, shown or hidden | [The Tab key](/docs/reference/controls/#interface) | Shown or hidden | Shown |
 | [Auto-rotate](/docs/guide/moving/#look-around-an-object) | The Auto-rotate button in the top bar | On or off | Off |
 | The clock: its speed, and running or paused | The clock at the lower right; see [Time](/docs/guide/time/) | 15 speeds; running or paused | Running on the present at 1 s/s |
 | [Dome mode](/docs/guide/dome-setup/) | `?dome` in the address | On or off | Off |
 
-## What the panel does not hold
+## Settings for developers
 
 <Fact id="ref-settings-debug" />

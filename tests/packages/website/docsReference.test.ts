@@ -83,7 +83,7 @@ describe('Settings page', () => {
   const app = leaves({ ...INITIAL_SETTINGS, tier: initialTierFromViewport(1200) });
   const read = (file: string) => readFileSync(join(ROOT, file), 'utf8');
 
-  // Values the app's settings hold that no control of the Settings panel
+  // Values the app's settings hold that no control of the rail or View settings
   // changes: the debug panel's, a tour's or an exhibit's, or nobody's.
   const NOT_IN_PANEL = [
     /^debug\./,
@@ -152,7 +152,7 @@ describe('Settings page', () => {
       expect(named(prefix, (id) => CATEGORY_DISPLAY_INFO[id as LabelCategory]?.plural)).toEqual([]);
     }
 
-    const guides = DOCS_SETTINGS.find((group) => group.id === 'labels-and-guides')!.rows;
+    const guides = DOCS_SETTINGS.find((group) => group.id === 'single-switch-layers')!.rows;
     expect(guides.map((row) => row.name)).toEqual([
       'Labels',
       ...APP_GUIDE_ROWS.map((row) => row.title),

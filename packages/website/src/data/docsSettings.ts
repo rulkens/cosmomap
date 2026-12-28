@@ -11,11 +11,11 @@ const RAIL = 'src/components/HudRail/HudRail.tsx';
 const DISPLAY = `${VIEW_SETTINGS}/DisplaySection.tsx`;
 
 /**
- * Every control of the app's Settings panel, in the panel's order and under
- * its headings: what the Settings page (content/docs/reference/settings.mdx)
+ * Every control of the app's layer rail, its options panels and View
+ * settings: what the Settings page (content/docs/reference/settings.mdx)
  * prints. tests/packages/website/docsReference.test.ts holds the rows to the
  * app: each `state` and `firstValue` to the app's starting settings, every
- * value the app's settings hold to a row here or to a list of what the panel
+ * value the app's settings hold to a row here or to a list of what the app
  * does not show, and the names of sliders, lists and headings to the text of
  * the components that draw them. Each row was changed in the running app on
  * the check date of data/docsReferenceFacts.ts.
@@ -23,7 +23,7 @@ const DISPLAY = `${VIEW_SETTINGS}/DisplaySection.tsx`;
 export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
   {
     id: 'data-size',
-    title: 'Settings',
+    title: 'View settings',
     file: `${VIEW_SETTINGS}/TierChip.tsx`,
     rows: [
       {
@@ -45,7 +45,7 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
       {
         name: 'Galaxies',
         control: 'switch',
-        does: 'Shows or hides every galaxy. The eight switches under it keep their own setting.',
+        does: 'Shows or hides every galaxy. The switches in its options keep their own setting.',
         values: SWITCH,
         first: ON,
         state: 'galaxyCatalogs.enabled',
@@ -196,7 +196,7 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
       {
         name: 'M_lim',
         control: 'slider',
-        does: 'The absolute magnitude a galaxy must be brighter than to be drawn. The slider is in the panel only while Density correction is on Volume-limited.',
+        does: 'The absolute magnitude a galaxy must be brighter than to be drawn. The slider shows only while Density correction is on Volume-limited.',
         values: '−24.0 to −15.0, in steps of 0.1',
         first: '−19.0',
         state: 'bias.absMagLimit',
@@ -212,8 +212,8 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
       {
         name: 'Stars',
         control: 'switch',
-        does: 'Shows or hides every star. The four switches under it keep their own setting.',
-        values: 'On, off, or a dash while it is on and one of the four is off',
+        does: 'Shows or hides every star. The switches in its options keep their own setting.',
+        values: SWITCH,
         first: ON,
         state: 'starCatalogs.enabled',
         firstValue: true,
@@ -298,7 +298,7 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
       {
         name: 'Cosmic web density',
         control: 'switch',
-        does: 'Shows or hides the glow of the cosmic web. The switches under it keep their own setting.',
+        does: 'Shows or hides the glow of the cosmic web. The switches in its options keep their own setting.',
         values: SWITCH,
         first: ON,
         state: 'cosmicWebDensity.enabled',
@@ -350,7 +350,7 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
       {
         name: 'Intensity',
         control: 'slider',
-        does: 'Sets how bright the lines are. The slider is in the panel only while the filaments are on.',
+        does: 'Sets how bright the lines are. The slider shows only while the filaments are on.',
         values: '0 to 1, in steps of 0.05',
         first: '1.00',
         state: 'cosmicWebFilaments.intensity',
@@ -520,7 +520,7 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
       {
         name: 'Clusters and voids',
         control: 'switch',
-        does: 'Shows or hides the markers of the clusters, groups and voids. The four switches under it keep their own setting.',
+        does: 'Shows or hides the markers of the clusters, groups and voids. The switches in its options keep their own setting.',
         values: SWITCH,
         first: ON,
         state: 'cosmicStructures.enabled',
@@ -529,7 +529,7 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
       {
         name: 'Galaxy clusters',
         control: 'switch',
-        does: 'Shows the marker of each galaxy cluster. The names have a switch of their own under Labels & Guides.',
+        does: 'Shows the marker of each galaxy cluster. The Labels switch in the rail hides the names and leaves the markers.',
         values: SWITCH,
         first: ON,
         state: 'cosmicStructures.items.galaxy-cluster.enabled',
@@ -572,7 +572,7 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
       {
         name: 'Clusters and nebulae',
         control: 'switch',
-        does: 'Shows or hides the markers inside the Milky Way. The four switches under it keep their own setting.',
+        does: 'Shows or hides the markers inside the Milky Way. The switches in its options keep their own setting.',
         values: SWITCH,
         first: ON,
         state: 'milkyWayStructures.enabled',
@@ -617,8 +617,8 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
     ],
   },
   {
-    id: 'labels-and-guides',
-    title: 'Labels and guides',
+    id: 'single-switch-layers',
+    title: 'Labels and single-switch layers',
     file: RAIL,
     rows: [
       {

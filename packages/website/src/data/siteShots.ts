@@ -77,9 +77,17 @@ const INFO_CARD: SiteShotSettings = {
   element: '[role="status"][aria-live="polite"]',
   settleMs: 6000,
 };
-const SETTINGS_PANEL: SiteShotSettings = {
+const LAYER_RAIL: SiteShotSettings = {
   ui: true,
-  element: '[aria-label="Renderer settings"]',
+  open: ['Show names'],
+  element: '[aria-label="Layers"]',
+  settleMs: 6000,
+};
+// A layer's options panel alone: the rail's popover, open beside its row.
+const GALAXY_OPTIONS: SiteShotSettings = {
+  ui: true,
+  open: ['Galaxies options'],
+  element: ':popover-open',
   settleMs: 6000,
 };
 const PIECE_WIDTHS = [800, 400];
@@ -1267,7 +1275,7 @@ export const SITE_SHOTS: readonly SiteShot[] = [
     caption: 'Earth is selected, so its card is open on the right.',
     drawn:
       'The white ring is the app’s selection marker. Earth is lit as it is at the moment the link is opened.',
-    alt: 'Earth inside a white ring among labelled stars, with a search box above, two panels on the left, a card headed Earth on the right, and a scale bar and a clock at the lower right.',
+    alt: 'Earth inside a white ring among labelled stars, with a search box above, a column of icons at the lower left, a card headed Earth on the right, and a scale bar and a clock at the lower right.',
     credit: 'Earth: NASA Blue Marble',
   },
   {
@@ -1401,11 +1409,11 @@ export const SITE_SHOTS: readonly SiteShot[] = [
     settings: { ui: true, settleMs: 4000, crop: { left: 0, top: 0, width: 820, height: 470 } },
     size: FEATURE,
     widths: FEATURE_WIDTHS,
-    title: 'The top bar and the Navigation panel',
+    title: 'The top bar',
     caption:
       'From the left, the bar holds the search box and the Home, Auto-rotate and About buttons.',
     drawn: 'The white ring marks the selected object, here Earth.',
-    alt: 'A search box and three round buttons above Earth, and on the left a panel headed Navigation that lists drag, wheel, H, F, Esc and the search keys.',
+    alt: 'A search box and three round buttons above Earth, which wears a white ring.',
     credit: 'Earth: NASA Blue Marble',
   },
   {
@@ -1430,7 +1438,7 @@ export const SITE_SHOTS: readonly SiteShot[] = [
     caption: 'The scale bar at the lower right reads 10 gigaparsecs.',
     drawn:
       'The bright patch is every galaxy in the catalogues. The sphere around it is drawn where a model puts the edge of the observable universe.',
-    alt: 'A small bright patch in two fans inside a faint blue sphere on black, with the app’s panels around it and a scale bar reading 10.0 Gpc.',
+    alt: 'A small bright patch in two fans inside a faint blue sphere on black, with the app’s buttons around it and a scale bar reading 10.0 Gpc.',
   },
   {
     id: 'guide-search-typed',
@@ -1564,37 +1572,32 @@ export const SITE_SHOTS: readonly SiteShot[] = [
     drawn: 'Distance and radius are those of the sphere drawn for the cluster.',
     alt: 'A card headed Virgo (M87) and tagged Galaxy Cluster, with rows for distance, radius and galaxies above a paragraph of text.',
   },
-  // The Settings page. The density pair and the size pair each share a camera, so the frames differ by the one setting.
+  // The Settings guide. The density pair and the size pair each share a camera, so the frames differ by the one setting.
   {
     id: 'guide-settings-panel',
     link: `${NEAR_WEB_POSE}&${NOON}`,
     settings: {
       ui: true,
-      open: ['Galaxies'],
+      open: ['Galaxies options'],
       settleMs: 4000,
       crop: { left: 0, top: 0, width: 860, height: 750 },
     },
     size: FEATURE,
     widths: [1720, 960],
-    title: 'The Settings panel with Galaxies opened',
+    title: 'The layer rail with the options of Galaxies open',
     caption: 'The number beside a catalogue is how many of its galaxies are loaded.',
     drawn:
       'The points are catalogued galaxies; the rings and names mark clusters, superclusters and voids.',
-    alt: 'Two panels at the left of the app’s window, Navigation and under it Settings. Under the heading Galaxies are eight catalogues, each with a switch: Famous, 2MRS, SDSS, GLADE and Milliquas on, the three DESI regions off.',
+    alt: 'A column of layer icons at the lower left of the app’s window, with the options of Galaxies open beside it: eight catalogues, each with a switch: Famous, 2MRS, SDSS, GLADE and Milliquas on, the three DESI regions off.',
   },
   {
     id: 'guide-settings-panel-phone',
     link: `${NEAR_WEB_POSE}&${NOON}`,
-    settings: {
-      ui: true,
-      open: ['Galaxies'],
-      settleMs: 4000,
-      crop: { left: 0, top: 212, width: 400, height: 538 },
-    },
-    size: FEATURE,
+    settings: { ui: true, open: ['Layers', 'Galaxies options'], settleMs: 4000 },
+    size: PHONE,
     widths: PHONE_WIDTHS,
-    title: 'The Settings panel with Galaxies opened',
-    alt: 'A panel headed Settings. Under the heading Galaxies are eight catalogues, each with a switch.',
+    title: 'The Layers sheet with the options of Galaxies',
+    alt: 'A sheet at the foot of a phone’s screen, headed Galaxies, with a switch for each galaxy catalogue.',
   },
   {
     id: 'guide-density-corrected',
@@ -1641,18 +1644,18 @@ export const SITE_SHOTS: readonly SiteShot[] = [
     drawn: 'Every point is a catalogued galaxy or quasar.',
     alt: 'The same cloud of points, several times as wide and so dense at the centre that it runs to white.',
   },
-  // The Screens page. `guide-phone` has no focus: on a phone a pinned card hides both panels.
+  // The Screens page. `guide-phone` has no focus, so no card sits under the sheet.
   {
     id: 'guide-phone',
     link: `${NEAR_WEB_POSE}&${NOON}`,
-    settings: { ui: true, open: ['Settings'], settleMs: 4000 },
+    settings: { ui: true, open: ['Layers'], settleMs: 4000 },
     size: { width: 390, height: 760 },
     widths: [780],
-    title: 'The app in a window the size of a phone, with the Settings panel opened',
-    caption: 'The data size reads Small.',
+    title: 'The app in a window the size of a phone, with the Layers sheet open',
+    caption: 'The sheet has the rail’s rows, with their names.',
     drawn:
       'The points are catalogued galaxies; the rings and names mark clusters, superclusters and voids.',
-    alt: 'A field of galaxies in an upright window. A search box and three round buttons are at the top; at the foot a folded Navigation panel and an open Settings panel with eight headings cover the lower half.',
+    alt: 'A field of galaxies in an upright window. A search box and round buttons are at the top; a sheet headed Layers covers the lower part, one row for each layer with its icon and name, above a dock of five buttons.',
   },
   {
     id: 'guide-dome-window',
@@ -1663,9 +1666,9 @@ export const SITE_SHOTS: readonly SiteShot[] = [
     widths: DOCS_WIDTHS,
     title: 'Dome mode in an ordinary window',
     caption:
-      'The disc is as wide as the window is high. Tab has shown the panels and the card, flat over the disc.',
+      'The disc is as wide as the window is high. Tab has shown the buttons and the card, flat over the disc.',
     drawn: 'Saturn’s position and ring tilt are computed for 15 October 2017.',
-    alt: 'A round all-sky picture in the middle of a black window, Saturn low in it, with the app’s panels at the left and Saturn’s card at the right.',
+    alt: 'A round all-sky picture in the middle of a black window, Saturn low in it, with the layer rail at the lower left and Saturn’s card at the right.',
     credit: 'Saturn: Solar System Scope',
   },
   {
@@ -1699,20 +1702,19 @@ export const SITE_SHOTS: readonly SiteShot[] = [
     settings: { ui: true, settleMs: 4000 },
     size: FEATURE,
     widths: DOCS_WIDTHS,
-    title: 'The Settings panel',
-    caption: 'At the lower left, as the app opens it, with every heading folded.',
+    title: 'The layer rail',
+    caption: 'At the lower left, as the app opens it.',
     drawn: 'The galaxies are catalogue positions. The glow is a density map computed from them.',
-    alt: 'The app’s window with two panels at the left, Navigation and under it Settings. Beside the title is a list marked Tier, set to Medium, and under it eight headings, most with a switch: Galaxies, Stars, Cosmic web density, Cosmic web filaments, Flow, Structures, Labels & Guides and Display.',
+    alt: 'The app’s window with a slim column of layer icons at the lower left, and under it a second box with the Labels and View settings icons.',
   },
   {
     id: 'ref-settings-phone',
     link: `pose=a,0,0,0,2.1,0.35,260,0&${NOON}`,
-    settings: { ui: true, settleMs: 4000, crop: { left: 0, top: 450, width: 400, height: 300 } },
-    size: FEATURE,
+    settings: { ui: true, open: ['Layers'], settleMs: 4000 },
+    size: PHONE,
     widths: PHONE_WIDTHS,
-    title: 'The Settings panel',
-    caption: 'Cut from a wider window.',
-    alt: 'A panel headed Settings with a list marked Tier and eight headings, most with a switch.',
+    title: 'The Layers sheet',
+    alt: 'A sheet headed Layers, one row for each layer with its icon and name, then Labels and View settings.',
   },
   // The docs' Rendering pages.
   {
@@ -1977,12 +1979,12 @@ export const SITE_SHOTS: readonly SiteShot[] = [
   {
     id: 'ui-settings-flow',
     link: 'pose=a,0,-0.01,0,-1.7455,-0.3589,250,0',
-    settings: { ...SETTINGS_PANEL, flow: true, hideGalaxyField: true, hideCosmicWeb: true },
+    settings: { ...LAYER_RAIL, flow: true, hideGalaxyField: true, hideCosmicWeb: true },
     size: FEATURE,
     widths: PIECE_WIDTHS,
-    title: 'The app’s layer switches',
-    drawn: 'The switches are the app’s own, set as they were for the flow picture.',
-    alt: 'The app’s Settings panel: a column of switches for galaxies, stars, the cosmic web, flow, satellites, structures and labels, with Flow switched on.',
+    title: 'The app’s layer rail',
+    drawn: 'The rows are the app’s own, set as they were for the flow picture.',
+    alt: 'The app’s layer rail: a column of layer icons and names, with Galaxy flows switched on.',
   },
   {
     id: 'features-andromeda',
@@ -2024,12 +2026,12 @@ export const SITE_SHOTS: readonly SiteShot[] = [
   {
     id: 'ui-navigation',
     link: 'focus=m31&pose=a,0.57651,0.10877,0.51485,-1.0847,-0.5820,0.16,0',
-    settings: { ui: true, element: '[aria-label="Navigation cheatsheet"]', settleMs: 4000 },
+    settings: { ...LAYER_RAIL, settleMs: 4000 },
     size: FEATURE,
     widths: [800, 400],
-    title: 'The app’s Navigation panel',
-    drawn: 'The keys and mouse moves are the app’s own.',
-    alt: 'A panel headed Navigation: drag to orbit the camera, wheel to zoom, H for the home view, F to focus, Esc to clear the selection and the search keys.',
+    title: 'The app’s layer rail',
+    drawn: 'The icons and names are the app’s own.',
+    alt: 'The layer rail: a column of icons, each beside the name of a layer, with a double arrow at its foot.',
   },
   // Deep linking: one link taken apart. The view with the stars and labels off, and the card and the clock it opens with.
   {
@@ -2251,7 +2253,13 @@ export const SITE_SHOTS: readonly SiteShot[] = [
   {
     id: 'class-tier-small',
     link: `focus=body-moon&${NOON}`,
-    settings: { ui: true, dataSize: 'small', element: '[aria-label="Data tier"]', settleMs: 6000 },
+    settings: {
+      ui: true,
+      dataSize: 'small',
+      open: ['View settings'],
+      element: '[aria-label="Data tier"]',
+      settleMs: 6000,
+    },
     size: FEATURE,
     dpr: 3,
     widths: [400],
@@ -2566,7 +2574,7 @@ export const SITE_SHOTS: readonly SiteShot[] = [
     drawn: 'The distance and radius are catalogue values.',
     alt: 'The app’s card for the Pleiades, an open cluster: a photograph, its distance and radius and a few lines about its hot blue stars.',
   },
-  // The cosmic web: each layer with the Settings panel as it was set for the picture.
+  // The cosmic web: each layer with the layer rail as it was set for the picture.
   {
     id: 'features-web-density',
     link: WEB_POSE,
@@ -2580,18 +2588,18 @@ export const SITE_SHOTS: readonly SiteShot[] = [
   {
     id: 'ui-settings-density',
     link: WEB_POSE,
-    settings: { ...SETTINGS_PANEL, hideLabels: true, hideStructures: true, hideGalaxyField: true },
+    settings: { ...LAYER_RAIL, hideLabels: true, hideStructures: true, hideGalaxyField: true },
     size: FEATURE,
     widths: PIECE_WIDTHS,
-    title: 'The app’s layer switches',
-    drawn: 'The switches are the app’s own, set as they were for the density picture.',
-    alt: 'The app’s Settings panel, a column of switches, with Stars and Cosmic web density switched on.',
+    title: 'The app’s layer rail',
+    drawn: 'The rows are the app’s own, set as they were for the density picture.',
+    alt: 'The app’s layer rail: a column of layer icons and names, with Cosmic web density switched on.',
   },
   {
     id: 'ui-settings-filaments',
     link: 'pose=a,0,0,0,2.1,0.35,260,0',
     settings: {
-      ...SETTINGS_PANEL,
+      ...LAYER_RAIL,
       hideLabels: true,
       hideStructures: true,
       hideCosmicWeb: true,
@@ -2599,44 +2607,42 @@ export const SITE_SHOTS: readonly SiteShot[] = [
     },
     size: FEATURE,
     widths: PIECE_WIDTHS,
-    title: 'The app’s layer switches',
-    drawn: 'The switches are the app’s own, set as they were for the filaments picture.',
-    alt: 'The app’s Settings panel, a column of switches, with Galaxies, Stars and Cosmic web filaments switched on.',
+    title: 'The app’s layer rail',
+    drawn: 'The rows are the app’s own, set as they were for the filaments picture.',
+    alt: 'The app’s layer rail: a column of layer icons and names, with Cosmic web filaments switched on.',
   },
   {
     id: 'ui-settings-galaxies',
     link: 'pose=a,0,0,0,0.9,0.55,1500,0',
     settings: {
-      ...SETTINGS_PANEL,
+      ...GALAXY_OPTIONS,
       hideLabels: true,
       hideStructures: true,
       hideCosmicWeb: true,
-      open: ['Galaxies'],
     },
     size: FEATURE,
     widths: PIECE_WIDTHS,
     title: 'The app’s galaxy catalogues',
     drawn:
       'The switches and counts are the app’s own, set as they were for the picture of every galaxy.',
-    alt: 'The app’s Settings panel with Galaxies open: a switch and a count for each catalogue, with 2MRS, SDSS, GLADE and Milliquas switched on.',
+    alt: 'The options of Galaxies: a switch and a count for each catalogue, with 2MRS, SDSS, GLADE and Milliquas switched on.',
   },
   {
     id: 'ui-settings-desi',
     link: 'pose=a,-1479.2,-2321.8,1631.3,2.7856,0.6666,6000,1.3',
     settings: {
-      ...SETTINGS_PANEL,
+      ...GALAXY_OPTIONS,
       hideLabels: true,
       hideStructures: true,
       hideCosmicWeb: true,
       hideZoneOfAvoidance: true,
       hideGalaxyField: true,
       desiWedge: true,
-      open: ['Galaxies'],
     },
     size: FEATURE,
     widths: PIECE_WIDTHS,
     title: 'The app’s galaxy catalogues',
     drawn: 'The switches and counts are the app’s own, set as they were for the DESI picture.',
-    alt: 'The app’s Settings panel with Galaxies open: a switch and a count for each catalogue, with the DESI Wedge switched on.',
+    alt: 'The options of Galaxies: a switch and a count for each catalogue, with the DESI Wedge switched on.',
   },
 ];

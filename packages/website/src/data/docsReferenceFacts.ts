@@ -2,14 +2,15 @@ import type { Fact } from '../@types/Fact';
 import { REPO_BLOB } from './siteIdentity';
 
 const CHECKED = '2026-10-07';
+const RAIL_CHECKED = '2026-12-28';
 const IN_REPO = 'in the CosmoMap repository';
 const SHORTCUTS = `${REPO_BLOB}/src/state/input/keyboardShortcuts.ts`;
 const SHORTCUTS_LABEL = `the keyboard shortcuts, ${IN_REPO}`;
 const POINTER = `${REPO_BLOB}/src/services/input/createDeviceChannel.ts`;
 const HASH = `${REPO_BLOB}/src/state/url/hashParamSources.ts`;
 const HASH_LABEL = `the address parameters, ${IN_REPO}`;
-const SETTINGS_PANEL = `${REPO_BLOB}/src/components/HudRail/HudRail.tsx`;
-const SETTINGS_PANEL_LABEL = `the Settings panel, ${IN_REPO}`;
+const RAIL = `${REPO_BLOB}/src/components/HudRail/HudRail.tsx`;
+const RAIL_LABEL = `the layer rail, ${IN_REPO}`;
 const NASA_GLOSSARY = 'https://science.nasa.gov/universe/glossary/';
 const NASA_GLOSSARY_LABEL = 'NASA Science, Universe glossary';
 
@@ -162,10 +163,10 @@ export const DOCS_REFERENCE_FACTS: readonly Fact[] = [
   {
     id: 'ref-keys-under-welcome',
     about: 'app',
-    text: 'Tab hides the interface while the welcome screen is up as well. If the panels are missing, press Tab.',
+    text: 'Tab hides the interface while the welcome screen is up as well. If the buttons are missing, press Tab.',
     source: `${REPO_BLOB}/src/components/App/App.tsx`,
     sourceLabel: `where the interface is hidden, ${IN_REPO}`,
-    checked: CHECKED,
+    checked: RAIL_CHECKED,
   },
 
   // URL parameters
@@ -340,20 +341,20 @@ export const DOCS_REFERENCE_FACTS: readonly Fact[] = [
 
   // Settings
   {
-    id: 'ref-settings-panel',
+    id: 'ref-settings-parts',
     about: 'app',
-    text: 'The Settings panel has 74 controls: the data size in its title strip, then Galaxies, Stars, Cosmic web density, Cosmic web filaments, Galaxy flows, Clusters and voids, Clusters and nebulae, Labels & Guides and Display. Two of the 74 are in the panel only while another setting calls for them.',
-    source: SETTINGS_PANEL,
-    sourceLabel: SETTINGS_PANEL_LABEL,
-    checked: CHECKED,
+    text: 'The settings are in three places: the rows of the rail, one for each layer; the options a layer’s arrow opens; and View settings, which holds the data size, Display and Camera controls.',
+    source: RAIL,
+    sourceLabel: RAIL_LABEL,
+    checked: RAIL_CHECKED,
   },
   {
     id: 'ref-settings-place',
     about: 'app',
-    text: 'The settings are in a column of icons at the lower left of the app, one for each layer that can be seen from where the camera is, with Labels and View settings under them. The arrow beside a layer opens its settings. On a screen narrower than 768 pixels they are in the Layers sheet.',
-    source: SETTINGS_PANEL,
-    sourceLabel: SETTINGS_PANEL_LABEL,
-    checked: CHECKED,
+    text: 'The layer rail is a column of icons at the lower left of the app, one for each layer that can be seen from where the camera is, with Labels and View settings in a second box under it. On a screen 768 pixels wide or less, the same rows are in the Layers sheet, which the Layers button at the foot of the screen opens.',
+    source: RAIL,
+    sourceLabel: RAIL_LABEL,
+    checked: RAIL_CHECKED,
   },
   {
     id: 'ref-settings-kinds',
@@ -366,10 +367,10 @@ export const DOCS_REFERENCE_FACTS: readonly Fact[] = [
   {
     id: 'ref-settings-masters',
     about: 'app',
-    text: 'Most headings carry a switch of their own. On Labels & Guides it sets every switch under the heading: all on when all were off, and all off otherwise. It shows a dash while the switches under it differ. On every other heading it is a setting in itself, and the ones under it keep their values while it is off.',
-    source: `${REPO_BLOB}/src/components/common/FoldSection/FoldSection.tsx`,
-    sourceLabel: `the panel’s headings, ${IN_REPO}`,
-    checked: CHECKED,
+    text: 'Each layer’s row is the switch for the whole layer. The settings in its options keep their values while the layer is off.',
+    source: `${REPO_BLOB}/src/components/containers/LayerRowContainer.tsx`,
+    sourceLabel: `a layer’s row, ${IN_REPO}`,
+    checked: RAIL_CHECKED,
   },
   {
     id: 'ref-settings-counts',
@@ -382,10 +383,10 @@ export const DOCS_REFERENCE_FACTS: readonly Fact[] = [
   {
     id: 'ref-settings-kept',
     about: 'app',
-    text: 'The app keeps no settings. A reload, or a new visit, starts every setting where the tables of All settings say, with one exception: the orientation is written into the address, so a reload, a bookmark or a shared link keeps it. The data size is not in the address and goes back to the one the screen’s width chooses.',
+    text: 'A reload, or a new visit, starts the settings where the tables of All settings say, with two exceptions. The camera control scheme and its friction settings are kept in the browser. The orientation is written into the address, so a reload, a bookmark or a shared link keeps it. The data size goes back to the one the screen’s width chooses.',
     source: `${REPO_BLOB}/src/state/persistedValues.ts`,
     sourceLabel: `the values the app keeps over a reload, ${IN_REPO}`,
-    checked: CHECKED,
+    checked: RAIL_CHECKED,
   },
   {
     id: 'ref-settings-takeover',
@@ -406,18 +407,18 @@ export const DOCS_REFERENCE_FACTS: readonly Fact[] = [
   {
     id: 'ref-settings-sizes',
     about: 'app',
-    text: 'The counts are as the Settings panel showed them at each data size on 7 October 2026.',
+    text: 'The counts are as the app showed them beside each catalogue at each data size on 7 October 2026.',
     source: 'https://data.cosmomap.org/data/manifest.json',
     sourceLabel: 'the published data manifest',
-    checked: CHECKED,
+    checked: RAIL_CHECKED,
   },
   {
     id: 'ref-settings-labels',
     about: 'app',
-    text: 'The Labels switch shows and hides names only: the object stays in the scene. The switches beside it show and hide a drawing, such as the orbit lines or the band of the Zone of Avoidance. The markers of clusters, superclusters, voids and groups are under Clusters and voids, apart from their names.',
+    text: 'The Labels switch shows and hides names only: the objects stay in the scene. The rows of the rail that have no options show and hide a drawing, such as the orbit lines or the band of the Zone of Avoidance. The markers of clusters and voids are switched in the options of Clusters and voids, apart from their names.',
     source: `${REPO_BLOB}/src/components/containers/LabelsRowContainer.tsx`,
     sourceLabel: `the Labels switch, ${IN_REPO}`,
-    checked: CHECKED,
+    checked: RAIL_CHECKED,
   },
   {
     id: 'ref-settings-orientation',
@@ -438,10 +439,10 @@ export const DOCS_REFERENCE_FACTS: readonly Fact[] = [
   {
     id: 'ref-settings-debug',
     about: 'app',
-    text: 'The app’s settings hold more values than the Settings panel shows, among them the colours and contrast of the cosmic web, the shape of the Zone of Avoidance band, the Milky Way model and the disc round Sagittarius A*. They are changed in the debug panel, which the D key opens and which is made for the people who build the app. They are not kept over a reload either.',
+    text: 'The app’s settings hold more values than the rail and View settings show, among them the colours and contrast of the cosmic web, the shape of the Zone of Avoidance band, the Milky Way model and the disc round Sagittarius A*. They are changed in the debug panel, which the D key opens and which is made for the people who build the app. They are not kept over a reload either.',
     source: `${REPO_BLOB}/src/state/settings/initialSettings.ts`,
     sourceLabel: `the app’s starting settings, ${IN_REPO}`,
-    checked: CHECKED,
+    checked: RAIL_CHECKED,
   },
 
   // Glossary: science rows, each from a source opened on the check date
@@ -611,9 +612,9 @@ export const DOCS_REFERENCE_FACTS: readonly Fact[] = [
   {
     id: 'gloss-layer',
     about: 'app',
-    text: 'The app draws the scene in layers, among them the galaxy catalogues, the stars, the cosmic web density, the filaments, the flow, the Zone of Avoidance, the Local Bubble, the constellations and the Milky Way. Most have a switch in the Settings panel.',
+    text: 'The app draws the scene in layers, among them the galaxy catalogues, the stars, the cosmic web density, the filaments, the flow, the Zone of Avoidance, the Local Bubble, the constellations and the Milky Way. Most have a row in the layer rail, which switches them.',
     source: `${REPO_BLOB}/src/compositions/app.ts`,
     sourceLabel: `the app’s layers, ${IN_REPO}`,
-    checked: CHECKED,
+    checked: RAIL_CHECKED,
   },
 ];

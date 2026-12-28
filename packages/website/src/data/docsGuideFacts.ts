@@ -2,6 +2,7 @@ import type { Fact } from '../@types/Fact';
 import { REPO_BLOB } from './siteIdentity';
 
 const CHECKED = '2026-10-07';
+const RAIL_CHECKED = '2026-12-28';
 const REMOTE_CHECKED = '2026-11-03';
 const IN_REPO = 'in the CosmoMap repository';
 
@@ -118,10 +119,10 @@ export const DOCS_GUIDE_FACTS: readonly Fact[] = [
   {
     id: 'orientation-setting',
     about: 'app',
-    text: 'Orientation, under Display in the Settings panel, chooses which way is up. Ecliptic keeps the plane of Earth’s orbit level, Equatorial Earth’s equator, Galactic the plane of the Milky Way and Supergalactic the plane of the nearby superclusters.',
+    text: 'Orientation, in View settings under Display, chooses which way is up. Ecliptic keeps the plane of Earth’s orbit level, Equatorial Earth’s equator, Galactic the plane of the Milky Way and Supergalactic the plane of the nearby superclusters.',
     source: `${REPO_BLOB}/src/data/orientation/orientationFrameLabel.ts`,
     sourceLabel: `the four orientations, ${IN_REPO}`,
-    checked: CHECKED,
+    checked: RAIL_CHECKED,
   },
   {
     id: 'touch-gestures',
@@ -230,10 +231,18 @@ export const DOCS_GUIDE_FACTS: readonly Fact[] = [
   {
     id: 'label-switches',
     about: 'app',
-    text: 'One Labels switch shows and hides every name. The orbits, the Zone of Avoidance, the Local Bubble and the constellations have switches of their own. The last two are off at first.',
+    text: 'One Labels switch in the rail shows and hides every name. Orbits, the Zone of Avoidance band, the Local Bubble, the constellations and the other drawings have rows of their own.',
     source: `${REPO_BLOB}/src/components/containers/LabelsRowContainer.tsx`,
     sourceLabel: `the Labels switch, ${IN_REPO}`,
-    checked: CHECKED,
+    checked: RAIL_CHECKED,
+  },
+  {
+    id: 'settings-names-by-kind',
+    about: 'app',
+    text: 'The app has no switch for one kind of name. A link can still leave one kind out: layers=-label:cosmicStructure drops the names of clusters and voids and keeps their markers. In dome mode, the Labels list on a phone remote has a switch for each kind.',
+    source: `${REPO_BLOB}/src/utils/url/parseLayerSwitches.ts`,
+    sourceLabel: `how a link’s layer switches are read, ${IN_REPO}`,
+    checked: RAIL_CHECKED,
   },
   {
     id: 'scale-bar',
@@ -615,10 +624,10 @@ export const DOCS_GUIDE_FACTS: readonly Fact[] = [
   {
     id: 'share-orientation',
     about: 'app',
-    text: 'When Orientation in the Settings panel is on anything but its first choice, the plane of the solar system, the address says so: orientation=equatorial, orientation=galactic or orientation=supergalactic.',
+    text: 'When Orientation in View settings is on anything but its first choice, the plane of the solar system, the address says so: orientation=equatorial, orientation=galactic or orientation=supergalactic.',
     source: `${REPO_BLOB}/src/state/url/hashParamSources.ts`,
     sourceLabel: `the address parameters, ${IN_REPO}`,
-    checked: CHECKED,
+    checked: RAIL_CHECKED,
   },
   {
     id: 'share-camera-link',
@@ -647,10 +656,10 @@ export const DOCS_GUIDE_FACTS: readonly Fact[] = [
   {
     id: 'share-settings',
     about: 'app',
-    text: 'Apart from the orientation, a link carries no settings: the data size, the catalogues, names and guides that are switched on, brightness, bloom, field of view and a hidden interface all stay behind. The app keeps no settings between visits either, so a link opens with every one of them as it is at first.',
+    text: 'Apart from the orientation, a link the app writes carries no settings: the data size, the layers and names that are switched on, brightness, bloom, field of view and a hidden interface all stay behind. Of these settings the app keeps only the camera control scheme and its friction settings between visits, so a link opens with the rest as they are at first.',
     source: `${REPO_BLOB}/src/state/url/hashParamSources.ts`,
     sourceLabel: `the address parameters, ${IN_REPO}`,
-    checked: CHECKED,
+    checked: RAIL_CHECKED,
   },
   {
     id: 'share-data-size',
@@ -878,28 +887,36 @@ export const DOCS_GUIDE_FACTS: readonly Fact[] = [
     checked: CHECKED,
   },
   {
-    id: 'settings-panel-grows',
+    id: 'settings-rail-rows',
     about: 'app',
-    text: 'The panel grows upwards as its headings are opened. In a low window, keep only one heading open.',
-    source: `${REPO_BLOB}/src/components/App/App.module.css`,
-    sourceLabel: `where the two panels stand, ${IN_REPO}`,
-    checked: CHECKED,
+    text: 'The rail lists only the layers that can show something from where the camera is, nearest first, so rows come and go as you travel. A layer stays switched on or off while its row is away.',
+    source: `${REPO_BLOB}/src/services/engine/frame/readouts/showKeysInBandReadoutRow.ts`,
+    sourceLabel: `which layers the rail lists, ${IN_REPO}`,
+    checked: RAIL_CHECKED,
+  },
+  {
+    id: 'settings-rail-use',
+    about: 'app',
+    text: 'A click on an icon switches its layer on or off, and the icon is lit while the layer is on. Pointing at an icon shows its name, and the double arrow under the layers shows every name or hides them again. Where a layer has options, an arrow beside its name opens them in a panel to the right.',
+    source: `${REPO_BLOB}/src/components/HudRail/HudRail.tsx`,
+    sourceLabel: `the layer rail, ${IN_REPO}`,
+    checked: RAIL_CHECKED,
   },
   {
     id: 'settings-phone',
     about: 'app',
-    text: 'On a phone the foot of the screen is a dock of five buttons: Home, Search, Time, Layers and About. About reopens the welcome screen. Layers opens the settings headings as a sheet above the dock, and the cross at its top right, or Layers again, closes it. Time opens the clock’s row above the dock; off real time, or while the clock is paused, its button shows the date. There is no Navigation panel. An open card sits above the dock too: drag it up by the bar at its top to read the rest, and tap the cross in its header to close it. While Layers is open it covers the card, and choosing another object brings the card back.',
+    text: 'On a phone the foot of the screen is a dock of five buttons: Home, Search, Time, Layers and About. About reopens the welcome screen. Layers opens the Layers sheet above the dock: the same rows as the rail on a computer, with their names always shown. A tap on a row switches its layer. The arrow on a row slides its options in from the right, and the row at the top of that page goes back. The cross at the sheet’s top right, or Layers again, closes it. Time opens the clock’s row above the dock; off real time, or while the clock is paused, its button shows the date. An open card sits above the dock too: drag it up by the bar at its top to read the rest, and tap the cross in its header to close it. While the Layers sheet is open it covers the card, and choosing another object brings the card back.',
     source: `${REPO_BLOB}/src/components/containers/PhoneHudContainer.tsx`,
     sourceLabel: `the phone layout, ${IN_REPO}`,
-    checked: CHECKED,
+    checked: RAIL_CHECKED,
   },
   {
     id: 'settings-structures-names',
     about: 'app',
-    text: 'Switching a kind of structure off under Clusters and voids or Clusters and nebulae takes away its markers and its names together. Switching its name off under Labels & Guides leaves the marker.',
+    text: 'Switching off a kind of structure in the options of Clusters and voids or Clusters and nebulae takes away its markers and its names together. The Labels switch takes away the names and leaves the markers.',
     source: `${REPO_BLOB}/src/layers/structure/controls/ui/StructuresSection/StructuresSection.tsx`,
     sourceLabel: `the Structures section, ${IN_REPO}`,
-    checked: CHECKED,
+    checked: RAIL_CHECKED,
   },
   {
     id: 'settings-fetched-on-switch',
@@ -912,10 +929,10 @@ export const DOCS_GUIDE_FACTS: readonly Fact[] = [
   {
     id: 'settings-exposure',
     about: 'app',
-    text: 'Exposure, under Display, brightens or darkens the whole picture. It is counted in EV: one more doubles the light and one less halves it. It starts at +1.6 EV and runs from −4 to +4.',
+    text: 'Exposure, in View settings under Display, brightens or darkens the whole picture. It is counted in EV: one more doubles the light and one less halves it. It starts at +1.6 EV and runs from −4 to +4.',
     source: `${REPO_BLOB}/src/components/ViewSettings/DisplaySection.tsx`,
     sourceLabel: `the Display section, ${IN_REPO}`,
-    checked: CHECKED,
+    checked: RAIL_CHECKED,
   },
   {
     id: 'settings-tone-curve',
@@ -928,10 +945,10 @@ export const DOCS_GUIDE_FACTS: readonly Fact[] = [
   {
     id: 'settings-bloom',
     about: 'app',
-    text: 'Bloom is the soft glow round bright things. The switch on its heading takes the glow away; Strength sets how much there is and Threshold how bright a thing must be before it glows.',
+    text: 'Bloom is the soft glow round bright things. The switch beside its name, under Display, takes the glow away; Strength sets how much there is and Threshold how bright a thing must be before it glows.',
     source: `${REPO_BLOB}/src/components/ViewSettings/DisplaySection.tsx`,
     sourceLabel: `the Display section, ${IN_REPO}`,
-    checked: CHECKED,
+    checked: RAIL_CHECKED,
   },
   {
     id: 'settings-hdr',
@@ -947,12 +964,12 @@ export const DOCS_GUIDE_FACTS: readonly Fact[] = [
     text: 'One click on the Labels switch turns every name off, and a second click turns every name on. The markers of clusters and voids and the white ring round the selected object stay.',
     source: `${REPO_BLOB}/src/components/containers/LabelsRowContainer.tsx`,
     sourceLabel: `the Labels switch, ${IN_REPO}`,
-    checked: CHECKED,
+    checked: RAIL_CHECKED,
   },
   {
     id: 'settings-size-totals',
     about: 'app',
-    text: 'Counted in the Settings panel on 7 October 2026, the small data size holds about 360,000 galaxies and quasars and 1.7 million stars, the medium one about 800,000 and 5.1 million, and the large one about 3.1 million and 12.9 million. The named galaxies and stars, the structures and everything in the solar system are the same at all three.',
+    text: 'As the app counted them on 7 October 2026, the small data size holds about 360,000 galaxies and quasars and 1.7 million stars, the medium one about 800,000 and 5.1 million, and the large one about 3.1 million and 12.9 million. The named galaxies and stars, the structures and everything in the solar system are the same at all three.',
     source: `${REPO_BLOB}/packages/shared/src/data/tierLadder.ts`,
     sourceLabel: `the three data sizes, ${IN_REPO}`,
     checked: CHECKED,
@@ -976,10 +993,10 @@ export const DOCS_GUIDE_FACTS: readonly Fact[] = [
   {
     id: 'settings-density-how',
     about: 'app',
-    text: 'Density correction, under Galaxies and then Advanced, starts on Angular re-weight. When the catalogue files are built, each catalogue counts its galaxies in each direction and at each distance; a galaxy in a direction that holds more than is usual at its distance is stored with a dimming weight, one in a direction that holds fewer with a small brightening, and the app reads the weight with the galaxy.',
+    text: 'Density correction, under Advanced in the options of Galaxies, starts on Angular re-weight. When the catalogue files are built, each catalogue counts its galaxies in each direction and at each distance; a galaxy in a direction that holds more than is usual at its distance is stored with a dimming weight, one in a direction that holds fewer with a small brightening, and the app reads the weight with the galaxy.',
     source: `${REPO_BLOB}/tools/catalog/bias/computeAngularWeights.ts`,
     sourceLabel: `how the weights are computed, ${IN_REPO}`,
-    checked: CHECKED,
+    checked: RAIL_CHECKED,
   },
   {
     id: 'settings-density-why',
@@ -1008,18 +1025,18 @@ export const DOCS_GUIDE_FACTS: readonly Fact[] = [
   {
     id: 'settings-fov',
     about: 'app',
-    text: 'Field of view, under Display, is the angle the picture spans from top to bottom. It starts at 60 degrees and runs from 0.5, a long telephoto lens, to 100, a wide one.',
+    text: 'Field of view, under Display, is the angle the picture spans from top to bottom. It starts at 60 degrees and runs from 0.5, a long telephoto lens, to 120, a wide one.',
     source: `${REPO_BLOB}/src/components/ViewSettings/DisplaySection.tsx`,
     sourceLabel: `the Display section, ${IN_REPO}`,
-    checked: CHECKED,
+    checked: RAIL_CHECKED,
   },
   {
     id: 'screens-tablet',
     about: 'app',
-    text: 'A tablet held upright that is wider than 768 pixels gets what a computer gets: the medium data size, both panels open and the card at the right. One that is exactly 768 pixels wide, as many older iPads are, gets the medium data size with the phone’s layout. Touch works as on a phone.',
+    text: 'A tablet held upright that is wider than 768 pixels gets what a computer gets: the medium data size, the layer rail at the lower left and the card at the right. One that is exactly 768 pixels wide, as many older iPads are, gets the medium data size with the phone’s layout. Touch works as on a phone.',
     source: `${REPO_BLOB}/src/hooks/useIsMobile.ts`,
     sourceLabel: `the width at which the layout changes, ${IN_REPO}`,
-    checked: CHECKED,
+    checked: RAIL_CHECKED,
   },
   {
     id: 'screens-size-once',
@@ -1088,10 +1105,10 @@ export const DOCS_GUIDE_FACTS: readonly Fact[] = [
   {
     id: 'screens-dome-interface',
     about: 'app',
-    text: 'The panels, the card, the clock, a tour’s captions and an exhibit’s notes are drawn flat over the window, as on any screen.',
+    text: 'The rail, the card, the clock, a tour’s captions and an exhibit’s notes are drawn flat over the window, as on any screen.',
     source: `${REPO_BLOB}/src/components/App/App.tsx`,
     sourceLabel: `how the app lays out its interface, ${IN_REPO}`,
-    checked: CHECKED,
+    checked: RAIL_CHECKED,
   },
   {
     id: 'screens-dome-pointer',

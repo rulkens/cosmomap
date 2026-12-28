@@ -1,6 +1,7 @@
 /**
- * createCosmicWebDensityFetcher — a pyramid gets the gain of the base level it loads; an scfd request fetches `<binBaseName>.scfd` and uploads the
- * decoded cube into one 3D texture. fetchWithProgress is stubbed, so no network call is made.
+ * createCosmicWebDensityFetcher — a pyramid gets the gain of the base level it loads; an scfd
+ * request fetches `<binBaseName>.scfd` and uploads the decoded cube into one 3D texture.
+ * fetchWithProgress is stubbed, so no network call is made.
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 

@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import type { VolumePyramidSidecar } from '../../../src/@types/data/volume/VolumePyramidSidecar';
+import type { VolumePyramidGeometry } from '../../../src/@types/data/volume/VolumePyramidGeometry';
 import { volumePyramidLevels } from '../../../src/utils/volume/volumePyramidLevels';
 
-const MCPM: VolumePyramidSidecar = {
+const MCPM: VolumePyramidGeometry = {
   gridDims: [712, 1200, 728],
   unit: 'Mpc',
   voxelSize: 0.78131,
@@ -10,9 +10,6 @@ const MCPM: VolumePyramidSidecar = {
   frame: 'equatorial-cartesian',
   rotation: [0, 0, 0, 1],
   dataBox: { originVox: [40, 40, 40], dims: [672, 1152, 648] },
-  levelMax: [134143.296875, 81543.546875, 40429.76953125, 12616.5263671875],
-  codeCurve: 'log1p',
-  codeTop: 134143.296875,
 };
 
 const bytes = (format: GPUTextureFormat) =>

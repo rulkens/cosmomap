@@ -13,7 +13,6 @@ vi.mock('../../../../../src/services/loading/volume/loadVolumePyramid', () => ({
 }));
 vi.mock('../../../../../src/services/loading/volume/fetchVolumePyramidSidecar', () => ({
   fetchVolumePyramidSidecar: async () => ({
-    levelMax: [8, 3, 2, 1],
     codeTop: 4,
     codeCurve: sidecar.codeCurve,
   }),

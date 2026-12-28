@@ -1,11 +1,11 @@
 import { describe, it, expect } from 'vitest';
 import { vec3 } from 'wgpu-matrix';
 import { buildCubeModelMatrix } from '../../../src/utils/math/buildCubeModelMatrix';
-import type { VolumePyramidSidecar } from '../../../src/@types/data/volume/VolumePyramidSidecar';
+import type { VolumePyramidGeometry } from '../../../src/@types/data/volume/VolumePyramidGeometry';
 import type { Vec3 } from '../../../packages/shared/src/@types/math/Vec3';
 import { volumePyramidPlacement } from '../../../src/utils/volume/volumePyramidPlacement';
 
-const MCPM: VolumePyramidSidecar = {
+const MCPM: VolumePyramidGeometry = {
   gridDims: [712, 1200, 728],
   unit: 'Mpc',
   voxelSize: 0.78131,
@@ -13,9 +13,6 @@ const MCPM: VolumePyramidSidecar = {
   frame: 'equatorial-cartesian',
   rotation: [0, 0, 0, 1],
   dataBox: { originVox: [40, 40, 40], dims: [672, 1152, 648] },
-  levelMax: [134143.296875, 81543.546875, 40429.76953125, 12616.5263671875],
-  codeCurve: 'log1p',
-  codeTop: 134143.296875,
 };
 
 describe('volumePyramidPlacement', () => {
@@ -33,7 +30,7 @@ describe('volumePyramidPlacement', () => {
   });
 
   it('places a pc sidecar where the equivalent Mpc sidecar sits', () => {
-    const inPc: VolumePyramidSidecar = {
+    const inPc: VolumePyramidGeometry = {
       ...MCPM,
       unit: 'pc',
       voxelSize: MCPM.voxelSize * 1e6,

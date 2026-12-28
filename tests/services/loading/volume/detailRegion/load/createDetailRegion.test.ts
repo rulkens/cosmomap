@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import type { VolumePyramidSidecar } from '../../../../../../src/@types/data/volume/VolumePyramidSidecar';
+import type { VolumePyramidGeometry } from '../../../../../../src/@types/data/volume/VolumePyramidGeometry';
 import { ARCHIVE_FETCH_DEADLINE_MS } from '../../../../../../src/data/archive/archiveFetchDeadlineMs';
 import { VOLUME_PYRAMID_FORMATS } from '../../../../../../src/data/volume/volumePyramidFormats';
 import { DETAIL_REGION_FADE_MS } from '../../../../../../src/data/volume/detailRegionFadeMs';
@@ -17,7 +17,7 @@ vi.mock(
 import { createDetailRegion } from '../../../../../../src/services/loading/volume/detailRegion/load/createDetailRegion';
 
 // 96³ voxels, world box [0, 96]³ Mpc: a 2 × 2 × 2 grid of bricks, all empty.
-const SIDECAR: VolumePyramidSidecar = {
+const SIDECAR: VolumePyramidGeometry = {
   gridDims: [96, 96, 96],
   unit: 'Mpc',
   voxelSize: 1,
@@ -25,9 +25,6 @@ const SIDECAR: VolumePyramidSidecar = {
   frame: 'equatorial-cartesian',
   rotation: [0, 0, 0, 1],
   dataBox: { originVox: [0, 0, 0], dims: [96, 96, 96] },
-  levelMax: [1, 1, 1, 1],
-  codeCurve: 'log1p',
-  codeTop: 1,
 };
 const ASTC = VOLUME_PYRAMID_FORMATS.r[0]!;
 const emptyIndex = (count: number) =>
@@ -163,7 +160,7 @@ describe('createDetailRegion', () => {
   // still drawn in the box fading out, and the entering brick overwrites its slot.
   it('a brick in the box fading out keeps its slot against a wanted brick of the same residue', async () => {
     // 144 × 48 × 48 voxels: a row of three bricks, K = 2, so bricks 0 and 2 share slot 0.
-    const row: VolumePyramidSidecar = {
+    const row: VolumePyramidGeometry = {
       ...SIDECAR,
       gridDims: [144, 48, 48],
       dataBox: { originVox: [0, 0, 0], dims: [144, 48, 48] },
@@ -181,7 +178,7 @@ describe('createDetailRegion', () => {
 
   // Bug caught: the region reading the sidecar's raw voxel size, in its unit, as Mpc.
   it('a pc sidecar gives the region the voxelMpc of the equivalent Mpc sidecar', async () => {
-    const voxelMpcOf = async (sidecar: VolumePyramidSidecar) => {
+    const voxelMpcOf = async (sidecar: VolumePyramidGeometry) => {
       const { region, landed } = setup(fetch, emptyIndex(8), sidecar);
       await landed;
       region.frame([48, 48, 48], 1000, 1, 0);

@@ -2635,10 +2635,9 @@ project declares a Reserved Font Name in its `OFL.txt`.
 - **Attribution:** The copyright notice and the licence with each copy of the
   font; `public/fonts/OFL-Jost.txt` holds them.
 - **Upstream:** <https://github.com/indestructible-type/Jost>
-- **Enters CosmoMap:** the npm package `@fontsource-variable/jost`
-  (`package.json`, `packages/website/package.json`,
-  `packages/desktop/package.json`), bundled by each build.
-- **Modified:** No.
+- **Enters CosmoMap:** `public/fonts/Jost-Variable.woff2`, the variable Latin
+  subset as packaged by Fontsource (`@fontsource-variable/jost` 5.3.0).
+- **Modified:** Yes. Subsetted to Latin and packed as WOFF2.
 - **Checked:** 2026-10-07: <https://raw.githubusercontent.com/indestructible-type/Jost/master/OFL.txt>
 
 ## Code and methods
@@ -3304,8 +3303,7 @@ and where they come from".
   `electron-store`, `selfsigned`. The bundles also hold what those pull in
   (`immer`, `redux`, `reselect`, `scheduler`, and others); the build lists
   every one in `third-party-licenses.md`. Build-time tools are listed in
-  `package.json`. The Jost font package has its own entry (see entry:
-  font-jost).
+  `package.json`.
 - **By:** Their authors.
 - **Licence:** MIT, each of the nineteen named, as its own `package.json`
   states. Of the 74 packages the app's bundle held on 2026-10-07, the build

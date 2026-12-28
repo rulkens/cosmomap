@@ -24,6 +24,7 @@ import { createFieldModelSlot } from '../../../../src/layers/milkyWay/field/mode
 import { fieldMixtureInputOf } from '../../../../src/layers/milkyWay/field/stages/utils/fieldMixtureInputOf';
 import { sameRequest } from '../../../../src/utils/loading/sameRequest';
 import { syncField } from '../../../../src/layers/milkyWay/field/stages/utils/syncField';
+import { createFieldOverlayRenderer } from '../../../../src/layers/milkyWay/field/overlay/render/fieldOverlayRenderer';
 import { drawFieldOverlay } from '../../../../src/layers/milkyWay/field/overlay/render/draw/drawFieldOverlay';
 import { readbackOrientation } from '../../../../src/layers/milkyWay/field/ismMap/render/jobs/readbackOrientation';
 import { ismTexture } from '../../../../src/layers/milkyWay/field/ismMap/resident/utils/ismTexture';
@@ -165,15 +166,15 @@ export async function createGalaxyEngine(
   const rig = createFieldRig(device, {
     hdrFormat: HDR,
     dustMapFormat: DUST_MAP_FORMAT,
-    overlays: true,
   });
+  const overlay = createFieldOverlayRenderer(device, HDR);
   // The ISM copy's landing is the seeding view's cue; `model` is in scope by the time it fires.
   const fieldState = createFieldState(rig.ism, () => model.noteIsmMapLanded());
   // The tool's field model, built by the worker pool from the same slot the app uses. The tool
   // draws every frame, so a landing needs no render request.
   const fieldModelSlot = createFieldModelSlot(() => {});
   // The tool has no frame executor to gate on declarations: land every field pipeline at setup.
-  await Promise.all([rig.field, rig.ism, rig.placement, rig.overlay!].map(compileAllSpecs));
+  await Promise.all([rig.field, rig.ism, rig.placement, overlay].map(compileAllSpecs));
 
   // Tool-only grade trailer — see `packGradeUniforms` for the lanes. The bloom
   // and compositor uniforms are owned by their shared factories below.
@@ -484,7 +485,7 @@ export async function createGalaxyEngine(
     if (rebuilt.orientationGrid) model.noteOrientationRebuilt(rebuilt.orientationGrid);
     const fieldReady = ready(device, rig.field);
     const ismReady = ready(device, rig.ism);
-    const overlayReady = ready(device, rig.overlay!);
+    const overlayReady = ready(device, overlay);
     // Untuned or still compiling and baking, the field plans and encodes nothing; this gate is
     // for the tool's dust view and overlays below, which the plan does not cover.
     const fieldLive =
@@ -653,6 +654,7 @@ export async function createGalaxyEngine(
       destroyRenderer(aggregateUpsampleRenderer);
       fieldModelSlot.cancel();
       destroyField(rig, fieldState);
+      destroyRenderer(overlay);
       // The size-dependent targets outlive every other resource here — the
       // only ones reallocated on resize, so an engine torn down and rebuilt
       // (an HMR remount hands the new engine the same canvas) must destroy

@@ -27,7 +27,7 @@ const BINS: u32 = 96u;
 const MOST_GAIN: f32 = 3.0;
 // A g-r the colour is stored about: the bytes start at -0.2, and decoding takes the mean out.
 const COLOUR_LIFT: f32 = 0.6;
-// lightGuide's PREDICTED_LINE_POWERS of young light.
+// Line light goes as young light to this power.
 const LINE_POWER: f32 = 0.69;
 
 @group(0) @binding(0) var<uniform> params: MapsParams;

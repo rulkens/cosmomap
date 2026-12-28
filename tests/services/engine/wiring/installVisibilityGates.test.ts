@@ -58,6 +58,7 @@ function makeState(
   const fadeTo = vi.spyOn(fades, 'fadeTo');
   const state = fake<EngineState>({
     settings: writes.reduce((s, p) => settingsReducer(s, setVisibility(p)), INITIAL_SETTINGS),
+    ui: { splash: { visible: false } },
     subsystems: { fades },
     visibilityEntries: APP_VISIBILITY_REGISTRY,
     assetRows: Object.entries(gated).map(([key, gates]) => ({ key, gates, slot: slots[key] })),

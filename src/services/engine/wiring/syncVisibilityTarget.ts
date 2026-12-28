@@ -12,7 +12,10 @@ import { visibilityEntryOf } from '../../../utils/visibility/visibilityEntryOf';
 import { applyVisibilityTarget } from './applyVisibilityTarget';
 
 export function syncVisibilityTarget(
-  state: Pick<EngineState, 'settings' | 'subsystems' | 'visibilityEntries' | 'visibilityGates'>,
+  state: Pick<
+    EngineState,
+    'settings' | 'ui' | 'subsystems' | 'visibilityEntries' | 'visibilityGates'
+  >,
   id: FadeIdentity,
 ): void {
   const entries = state.visibilityEntries;

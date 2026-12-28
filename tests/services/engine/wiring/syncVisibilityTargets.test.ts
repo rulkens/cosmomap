@@ -19,7 +19,7 @@ import type { FadeIdentity } from '../../../../src/@types/animation/FadeIdentity
 import type { EngineState } from '../../../../src/@types/engine/state/EngineState';
 import type { SetVisibilityPayload } from '../../../../src/@types/settings/SetVisibilityPayload';
 
-function makeState(...writes: SetVisibilityPayload[]) {
+function makeState(writes: SetVisibilityPayload[] = [], splashVisible = false) {
   const fadeTo = vi.fn<(id: FadeIdentity, target: number, dur?: number) => Promise<void>>(() =>
     Promise.resolve(),
   );
@@ -29,6 +29,7 @@ function makeState(...writes: SetVisibilityPayload[]) {
   const requestRender = vi.fn<() => void>();
   const state = fake<EngineState>({
     settings: writes.reduce((s, p) => settingsReducer(s, setVisibility(p)), INITIAL_SETTINGS),
+    ui: { splash: { visible: splashVisible } },
     subsystems: { fades: { fadeTo, setImmediate, targetOf }, scheduler: { requestRender } },
     visibilityEntries: APP_VISIBILITY_REGISTRY,
     visibilityGates: new Map(),
@@ -40,14 +41,14 @@ const flowOff = { cluster: 'flow', field: 'enabled', on: false } as const;
 
 describe('syncVisibilityTargets', () => {
   it('does not re-issue a target already held', () => {
-    const { state, fadeTo, targetOf } = makeState(flowOff);
+    const { state, fadeTo, targetOf } = makeState([flowOff]);
     targetOf.mockReturnValue(0);
     syncVisibilityTargets(state);
     expect(fadeTo.mock.calls.map(([id]) => id.address)).not.toContain('flow');
   });
 
   it('retargets an in-flight fade whose switch flipped', () => {
-    const { state, fadeTo, targetOf } = makeState(flowOff);
+    const { state, fadeTo, targetOf } = makeState([flowOff]);
     targetOf.mockReturnValue(1);
     syncVisibilityTargets(state);
     expect(fadeTo).toHaveBeenCalledWith({ address: 'flow' }, 0, FADE_OUT_DURATION_MS);
@@ -59,6 +60,22 @@ describe('syncVisibilityTargets', () => {
     expect(fadeTo.mock.calls.length).toBeGreaterThan(0);
     expect(fadeTo.mock.calls.filter(([, , dur]) => dur !== 750)).toEqual([]);
     expect(750).not.toBe(FADE_IN_DURATION_MS);
+  });
+
+  it('the welcome screen holds names and rings at 0 and leaves a plain layer up', () => {
+    const { state, fadeTo } = makeState(
+      [
+        { cluster: 'flow', field: 'enabled', on: true },
+        { cluster: 'constellations', field: 'enabled', on: true },
+      ],
+      true,
+    );
+    syncVisibilityTargets(state);
+    const targetFor = (address: string) =>
+      fadeTo.mock.calls.find(([id]) => id.address === address)?.[1];
+    expect(targetFor('label:constellations')).toBe(0);
+    expect(targetFor('cosmicStructure')).toBe(0);
+    expect(targetFor('flow')).toBe(1);
   });
 
   it('a snap batch wakes once, an animated one never', () => {

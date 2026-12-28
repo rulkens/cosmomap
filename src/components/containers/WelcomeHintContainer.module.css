@@ -1,0 +1,26 @@
+/*
+ * Places the gesture hint where SkyEntryButton sits. It fades in on the chip itself: opacity on a
+ * parent would cut its `backdrop-filter` off from the scene.
+ */
+
+.root {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--corner-offset) + var(--time-toolbar-height) + var(--space-3));
+  z-index: 10;
+  width: fit-content;
+  margin-inline: auto;
+  animation: welcomeHintIn var(--duration-base) var(--ease-standard) 400ms backwards;
+}
+
+.phone {
+  bottom: calc(var(--bottom-stack-height) + var(--sheet-lift) + var(--scale-clearance));
+  z-index: var(--z-bottom-stack);
+}
+
+@keyframes welcomeHintIn {
+  from {
+    opacity: 0;
+  }
+}

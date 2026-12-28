@@ -8,23 +8,20 @@
 import type { FadeIdentity } from '../../../@types/animation/FadeIdentity';
 import type { VisibilityEntry } from '../../../@types/engine/layer/VisibilityEntry';
 import type { EngineState } from '../../../@types/engine/state/EngineState';
-import { visibilityTargetOf } from '../../../utils/visibility/visibilityTargetOf';
 import { FADE_IN_DURATION_MS, FADE_OUT_DURATION_MS } from '../../animation/fadeController';
+import { fadeTargetOf } from './fadeTargetOf';
 
 export function applyVisibilityTarget(
-  state: Pick<EngineState, 'settings' | 'subsystems' | 'visibilityEntries' | 'visibilityGates'>,
+  state: Pick<
+    EngineState,
+    'settings' | 'ui' | 'subsystems' | 'visibilityEntries' | 'visibilityGates'
+  >,
   entry: VisibilityEntry,
   id: FadeIdentity,
   overMs?: number,
 ): void {
   const { fades } = state.subsystems;
-  const target = visibilityTargetOf(
-    state.settings,
-    state.visibilityEntries,
-    entry,
-    id.item,
-    state.visibilityGates,
-  );
+  const target = fadeTargetOf(state, entry, id.item);
   if (fades.targetOf(id) === target) return;
   if (overMs === 0) {
     fades.setImmediate(id, target);

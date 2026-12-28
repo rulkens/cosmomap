@@ -75,6 +75,7 @@ function makeSnapshot(
       probeSpheres: { ...f.probeSpheres, enabled: !f.probeSpheres.enabled },
       constellations: { ...f.constellations, enabled: !f.constellations.enabled },
       orbitTrails: { ...f.orbitTrails, enabled: !f.orbitTrails.enabled },
+      poleAxes: { ...f.poleAxes, enabled: !f.poleAxes.enabled },
       surfaceTileDebug: f.surfaceTileDebug,
       terrainPickMarker: f.terrainPickMarker,
       missions: { ...f.missions },

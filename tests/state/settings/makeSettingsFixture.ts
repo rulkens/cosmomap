@@ -58,6 +58,7 @@ import { initialState as missionsInitialState } from '../../../src/layers/missio
 import { initialState as sStarTrailsInitialState } from '../../../src/layers/starCatalog/state/sStarTrails/initialState';
 import { initialState as missionTrailsInitialState } from '../../../src/layers/missions/state/missionTrails/initialState';
 import { initialState as orbitTrailsInitialState } from '../../../src/layers/body/state/orbitTrails/initialState';
+import { initialState as poleAxesInitialState } from '../../../src/layers/body/state/poleAxes/initialState';
 import { initialState as surfaceTileDebugInitialState } from '../../../src/layers/body/state/surfaceTileDebug/initialState';
 import { initialState as terrainPickMarkerInitialState } from '../../../src/layers/body/state/terrainPickMarker/initialState';
 import { initialState as earthInitialState } from '../../../src/layers/body/state/earth/initialState';
@@ -155,6 +156,7 @@ export function makeSettingsFixture(
     },
     constellations: { ...constellationsInitialState },
     orbitTrails: { ...orbitTrailsInitialState },
+    poleAxes: { ...poleAxesInitialState },
     surfaceTileDebug: { overlays: { ...surfaceTileDebugInitialState.overlays } },
     terrainPickMarker: { ...terrainPickMarkerInitialState },
     missions: { ...missionsInitialState },

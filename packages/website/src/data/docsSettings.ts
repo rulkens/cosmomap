@@ -709,6 +709,15 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
         state: 'orbitTrails.enabled',
         firstValue: true,
       },
+      {
+        name: 'Planet axes',
+        control: 'switch',
+        does: 'Shows the line through the north and south pole of each planet, moon and small body, so you can see how far it is tilted. It fades out on both sides.',
+        values: SWITCH,
+        first: OFF,
+        state: 'poleAxes.enabled',
+        firstValue: false,
+      },
     ],
   },
   {

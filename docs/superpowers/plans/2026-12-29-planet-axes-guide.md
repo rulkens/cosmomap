@@ -49,8 +49,8 @@ None needed, because the Layer contract already takes a new pass, show entry, se
 - Docs row after "Planet orbits": `Shows the line through the north and south pole of each planet, moon and
   small body, so you can see how far it is tilted. It fades out on both sides.`, first `OFF`, state `poleAxes.enabled`.
 
-- [ ] Implement; no new test (existing registry tests cover it).
-- [ ] `npm test -- appLayerRows docsReference slices` green; commit.
+- [x] Implement; no new test (existing registry tests cover it).
+- [x] `npm test -- appLayerRows docsReference slices` green; commit.
 
 ### Task 2: The records
 

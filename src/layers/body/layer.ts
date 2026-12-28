@@ -1,6 +1,6 @@
 /**
- * The body Layer: owns the body settings clusters (`bodies`, `earth`, `orbitTrails`),
- * their visibility entries, the Orbit trails toggle row, the Earth, planet and moon
+ * The body Layer: owns the body settings clusters (`bodies`, `earth`, `orbitTrails`, `poleAxes`),
+ * their visibility entries, the Planet orbits and Planet axes rows, the Earth, planet and moon
  * body rows with their source rows, the `body` selection kind and card, palette rows,
  * name captions, orbit trails, the Solar
  * System exhibit and the Earth and planet slab rows. It draws Earth, the planets, moons
@@ -10,6 +10,7 @@
  * mesh handle, from its own mesh rows.
  */
 
+import PlanetAxisIcon from '../../components/icons/PlanetAxisIcon/PlanetAxisIcon';
 import PlanetOrbitIcon from '../../components/icons/PlanetOrbitIcon/PlanetOrbitIcon';
 import { defineLayer } from '../../services/engine/layer/defineLayer';
 import { BODY_SLAB_ROWS } from './slabs/present/bodySlabRows';
@@ -111,6 +112,10 @@ export const bodyLayer = defineLayer({
     {
       slot: 'layerRow',
       content: { toggle: 'orbitTrails', title: 'Planet orbits', Icon: PlanetOrbitIcon },
+    },
+    {
+      slot: 'layerRow',
+      content: { toggle: 'poleAxes', title: 'Planet axes', Icon: PlanetAxisIcon },
     },
     { slot: 'debug', content: SurfaceTileAtlasSectionContainer },
     { slot: 'debug', content: TerrainPickMarkerTuningSectionContainer },

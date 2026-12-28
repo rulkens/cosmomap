@@ -6,6 +6,7 @@
 import { bodiesSlice } from './bodies/slice';
 import { earthSlice } from './earth/slice';
 import { orbitTrailsSlice } from './orbitTrails/slice';
+import { poleAxesSlice } from './poleAxes/slice';
 import { surfaceTileDebugSlice } from './surfaceTileDebug/slice';
 import { terrainPickMarkerSlice } from './terrainPickMarker/slice';
 
@@ -13,6 +14,7 @@ export const bodyLayerSettings = [
   bodiesSlice,
   earthSlice,
   orbitTrailsSlice,
+  poleAxesSlice,
   surfaceTileDebugSlice,
   terrainPickMarkerSlice,
 ] as const;

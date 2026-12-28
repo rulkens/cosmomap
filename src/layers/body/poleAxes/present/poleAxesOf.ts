@@ -7,16 +7,20 @@ import { POLE_AXIS_REACH_RADII } from '../data/poleAxisReachRadii.constants';
 import { POLE_AXIS_ROWS } from '../data/poleAxisRows.constants';
 import { POLE_AXIS_SIZE_FADE_PX } from '../data/poleAxisSizeFadePx.constants';
 import type { PoleAxis } from '../@types/PoleAxis';
+import type { PoleAxisFades } from '../@types/PoleAxisFades';
 
-/** The axes big enough to show from `eyeMpc`, ready to draw. */
+/** The axes that are faded in and big enough to show from `eyeMpc`, ready to draw. */
 export function poleAxesOf(input: {
   readonly states: ReadonlyMap<string, BodyState>;
   readonly eyeMpc: Readonly<Vec3>;
   readonly pxPerRad: number;
+  readonly fades: PoleAxisFades;
 }): readonly PoleAxis[] {
-  const { states, eyeMpc, pxPerRad } = input;
+  const { states, eyeMpc, pxPerRad, fades } = input;
   const axes: PoleAxis[] = [];
   for (const { id, radiusM, color } of POLE_AXIS_ROWS) {
+    const fade = fades.get(id);
+    if (!fade) continue;
     const { positionMpc, orientation } = states.get(id)!;
     const diameterPx = bodyApparentDiameterPx({
       positionMpc,
@@ -24,7 +28,7 @@ export function poleAxesOf(input: {
       camPosMpc: eyeMpc,
       pxPerRad,
     });
-    const opacity = fadeBand(POLE_AXIS_SIZE_FADE_PX, diameterPx);
+    const opacity = fade * fadeBand(POLE_AXIS_SIZE_FADE_PX, diameterPx);
     if (opacity === 0) continue;
     const reachMpc = POLE_AXIS_REACH_RADII * radiusM * SCALE_UNITS.M_TO_MPC;
     const southRelEyeMpc: Vec3 = [0, 0, 0];

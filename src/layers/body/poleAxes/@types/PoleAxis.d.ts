@@ -5,5 +5,5 @@ export type PoleAxis = {
   readonly southRelEyeMpc: Vec3;
   readonly northRelEyeMpc: Vec3;
   readonly color: Vec3;
-  readonly opacity: number; // the size fade only
+  readonly opacity: number; // hover fade × size fade
 };

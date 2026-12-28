@@ -10,16 +10,21 @@ import { near0OverlayVpF32 } from '../../../../services/engine/frame/near0Overla
 import { rebaseViewProj } from '../../../../utils/camera/projection/rebaseViewProj';
 import { drawPoleAxes } from '../render/draw/drawPoleAxes';
 import { poleAxesOf } from '../present/poleAxesOf';
+import type { poleAxisFadePlanner } from '../subsystems/poleAxisFadePlanner';
 
 /**
  * The planet axes, additive into HDR beside the orbit trails (same NEAR0 step, same occlusion).
  */
-export function poleAxesPass(runtime: BodyRuntime): ContentPass<'poleAxes'> {
+export function poleAxesPass(
+  runtime: BodyRuntime,
+  planner: ReturnType<typeof poleAxisFadePlanner>,
+): ContentPass<'poleAxes'> {
   const axesIn = ({ state, ctx, view }: PassGateProps<'poleAxes'>) =>
     poleAxesOf({
       states: sceneBodyStates(state, ctx),
       eyeMpc: view.camPos,
       pxPerRad: ctx.drawPxPerRad,
+      fades: ctx.snapshot.plans.get(planner),
     });
 
   return passDef({

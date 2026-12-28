@@ -25,6 +25,7 @@ function axisSeenFrom(id: string, offsetMpc: number) {
     states: deriveBodyStates(CONST_J2000),
     eyeMpc,
     pxPerRad: PX_PER_RAD,
+    fades: new Map([[asSceneBodyId(id), 1]]),
   });
   return axes.find((axis) => {
     const mid = [0, 1, 2].map(

@@ -21,6 +21,7 @@ import { destroy } from './destroy';
 import { earthPass } from './earth/passes/earthPass';
 import { surfaceTilesPass } from './surfaceTiles/patch/passes/surfaceTilesPass';
 import { poleAxesPass } from './poleAxes/passes/poleAxesPass';
+import { poleAxisFadePlanner } from './poleAxes/subsystems/poleAxisFadePlanner';
 import { terrainPickMarkerPass } from './terrainPick/passes/terrainPickMarkerPass';
 import { cloudShellPass } from './clouds/passes/cloudShellPass';
 import { planetsPass } from './spheres/passes/planetsPass';
@@ -90,14 +91,19 @@ export const bodyLayer = defineLayer({
     ringsPass(runtime),
     bodyGlintsPass(runtime),
     bodyMeshesPass(runtime),
-    poleAxesPass(runtime),
+    // A typed handle: the result store keys by planner name.
+    poleAxesPass(runtime, poleAxisFadePlanner()),
   ],
   computes: (runtime) => [skyViewCompute(runtime), aerialPerspectiveCompute(runtime)],
   assets: (runtime) => [
     ...bodyAssetRows(runtime),
     ...meshPresentationsOf(BODY_BODY_ROWS).map((p) => meshAssetRow(runtime.meshBodies, p)),
   ],
-  planners: (runtime) => [surfaceTilePlanner(runtime), atmosphereRosterPlanner],
+  planners: (runtime) => [
+    surfaceTilePlanner(runtime),
+    atmosphereRosterPlanner,
+    poleAxisFadePlanner(),
+  ],
   sagas: [watchDebugPanelWakeSaga],
   terrain,
   guides: (runtime) => ({

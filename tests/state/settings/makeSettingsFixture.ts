@@ -23,6 +23,7 @@
  * fixture and assert on the result of the transition.
  */
 
+import { INITIAL_SETTINGS } from '../../../src/state/settings/initialSettings';
 import { GALAXY_CATALOG_IDS } from '../../../src/data/galaxyCatalog/galaxyCatalogIds';
 import { STAR_CATALOG_IDS } from '../../../src/data/starCatalog/starCatalogIds';
 import { BODY_SOURCE_IDS } from '../../../src/data/bodies/bodySourceIds';
@@ -96,7 +97,7 @@ import type { StarCatalogItemSettings } from '../../../src/layers/starCatalog/@t
 import type { BodySourceId } from '../../../src/@types/data/body/BodySourceId';
 import type { BodyItemSettings } from '../../../src/layers/body/@types/BodyItemSettings';
 import type { StructureId } from '../../../src/@types/data/structure/StructureId';
-import type { StructureItemSettings } from '../../../src/@types/settings/StructureItemSettings';
+import type { StructureItemSettings } from '../../../src/layers/structure/@types/StructureItemSettings';
 
 export function makeSettingsFixture(
   overrides: Partial<EngineSettingsState> = {},
@@ -211,10 +212,12 @@ export function makeSettingsFixture(
       },
     },
     structures: {
+      enabled: true,
       items: Object.fromEntries(
         STRUCTURE_IDS.map((c) => [c, { enabled: true, labelEnabled: true }]),
       ) as Record<StructureId, StructureItemSettings>,
     },
+    milkyWayStructures: INITIAL_SETTINGS.milkyWayStructures,
     ...overrides,
   };
 }

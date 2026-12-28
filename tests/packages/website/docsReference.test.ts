@@ -23,6 +23,7 @@ import {
 } from '../../../packages/website/src/data/docsUrlParams';
 import type { OrientationFrameId } from '../../../src/@types/camera/orientation/OrientationFrameId';
 import type { LabelCategory } from '../../../src/@types/engine/data/LabelCategory';
+import { APP_GUIDE_ROWS } from '../../../src/compositions/appLayerRows';
 import { APP_COMPOSITION } from '../../../src/compositions/app';
 import { APP_TOUR_REGISTRY } from '../../../src/compositions/appTours';
 import { APP_EXHIBIT_REGISTRY } from '../../../src/compositions/appExhibits';
@@ -151,14 +152,14 @@ describe('Settings page', () => {
         return found?.plural ?? found?.label;
       }),
     ).toEqual([]);
-    expect(
-      named('structures.items.', (id) => CATEGORY_DISPLAY_INFO[id as LabelCategory]?.plural),
-    ).toEqual([]);
+    for (const prefix of ['structures.items.', 'milkyWayStructures.items.']) {
+      expect(named(prefix, (id) => CATEGORY_DISPLAY_INFO[id as LabelCategory]?.plural)).toEqual([]);
+    }
 
     const guides = DOCS_SETTINGS.find((group) => group.id === 'labels-and-guides')!.rows.slice(1);
     expect(guides.map((row) => row.name)).toEqual([
       ...LABEL_CATEGORIES.map((category) => CATEGORY_DISPLAY_INFO[category].plural),
-      ...layerUiContents(APP_COMPOSITION.layers, 'labelsAndGuides').map((row) => row.label),
+      ...APP_GUIDE_ROWS.map((row) => row.title),
     ]);
   });
 
@@ -183,27 +184,28 @@ describe('Settings page', () => {
     );
   });
 
-  // Sliders and headings are written inline in each section's component, but a Layer's own
-  // heading, `title={title}`, comes from its `main` ui entry.
-  const mainTitleOf = (file: string): string => {
+  // Sliders and inner headings are written inline in each section's component; a Layer's own
+  // heading comes from its row.
+  const rowTitlesOf = (file: string): string[] => {
     const name = file.match(/^src\/layers\/(\w+)\//)?.[1];
     const layer = APP_COMPOSITION.layers.find((candidate) => candidate.name === name);
-    const entry = layer?.ui?.find((candidate) => candidate.slot === 'main');
-    if (entry?.slot !== 'main') throw new Error(`${file}: no main ui entry`);
-    return entry.title;
+    return layer
+      ? layerUiContents([layer], 'layerRow').flatMap((row) => (row.Settings ? [row.title] : []))
+      : [];
   };
   it('names every slider and heading its component draws, and no other', () => {
     for (const file of new Set(DOCS_SETTINGS.map((group) => group.file))) {
       const groups = DOCS_SETTINGS.filter((group) => group.file === file);
       const text = read(file).replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '');
       const sliders = [...text.matchAll(/<Slider\s+label="([^"]+)"/g)].map((match) => match[1]!);
-      const titles = [...text.matchAll(/<CollapsibleSection\s+title=(?:"([^"]+)"|\{title\})/g)].map(
-        (m) => m[1] ?? mainTitleOf(file),
+      const headings = [...text.matchAll(/<CollapsibleSection\s+title="([^"]+)"/g)].map(
+        (match) => match[1]!,
       );
       // The two patterns want the name as the tag's first prop: a tag written another way must fail here, not go unread.
       expect(text.match(/<(Slider|CollapsibleSection)\b/g) ?? [], file).toHaveLength(
-        sliders.length + titles.length,
+        sliders.length + headings.length,
       );
+      const titles = [...rowTitlesOf(file), ...headings];
       const flow = file.includes('/flow/')
         ? FLOW_SLIDER_FIELDS.filter((field) => field.surface === 'panel').map(
             (field) => field.label,
@@ -231,11 +233,9 @@ describe('Settings page', () => {
   });
 
   it('covers every section the panel draws', () => {
-    const drawn = [
-      ...APP_COMPOSITION.layers.flatMap((layer) =>
-        (layer.ui ?? []).filter((slot) => slot.slot === 'main'),
-      ),
-    ].length;
+    const drawn = APP_COMPOSITION.layers.filter((layer) =>
+      layerUiContents([layer], 'layerRow').some((row) => row.Settings),
+    ).length;
     const layerFiles = new Set(
       DOCS_SETTINGS.filter((group) => group.file.startsWith('src/layers/')).map((g) => g.file),
     );

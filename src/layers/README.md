@@ -40,7 +40,7 @@ The contract is `Layer` (`src/@types/engine/layer/Layer.d.ts`), built with
 | `passes/`     | One `ContentPass` factory per file                                                                                                                                              |
 | `load/`       | Fetchers, `AssetSlot`s and the `assets` / `sourceCounts` declarations, beside their slots                                                                                       |
 | `present/`    | `guides`, `search`, `slabs` rows (`search` is an async iterable; each yield replaces the Layer's previous snapshot; `slabs` is a static `readonly SlabRow[]`, data not closure) |
-| `ui/`         | SettingsPanel/DebugPanel sections, a `labelsAndGuides` row, a `detailCard` InfoCard arm — hand-written; store-reaching components live here                                     |
+| `ui/`         | a `layerRow` with its options, a DebugPanel section, a `detailCard` InfoCard arm — hand-written; store-reaching components live here                                            |
 | `sagas/`      | One saga per file; store-reaching, so the store-boundary sweep exempts it                                                                                                       |
 | `@types/`     | The module's own types, one per file                                                                                                                                            |
 | `utils/`      | The module's helpers, one function per file; a helper with a second Layer or core user stays in `src/utils/`                                                                    |

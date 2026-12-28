@@ -1,4 +1,5 @@
 import { defineLayer } from '../../services/engine/layer/defineLayer';
+import DustIcon from '../../components/icons/DustIcon/DustIcon';
 import { interstellarDustLayerSettings } from './state/slices';
 import { interstellarDustVisibility } from './visibility';
 import { INTERSTELLAR_DUST_SOURCE_ROWS } from './sources/interstellarDustSourceRows';
@@ -67,7 +68,15 @@ export const interstellarDustLayer = defineLayer({
   ],
   assets: interstellarDustAssetRows,
   ui: [
-    { slot: 'main', content: InterstellarDustSectionContainer, title: 'Interstellar dust' },
+    {
+      slot: 'layerRow',
+      content: {
+        toggle: 'interstellarDust',
+        title: 'Interstellar dust',
+        Icon: DustIcon,
+        Settings: InterstellarDustSectionContainer,
+      },
+    },
     { slot: 'debug', content: InterstellarDustTuningSectionContainer },
   ],
 });

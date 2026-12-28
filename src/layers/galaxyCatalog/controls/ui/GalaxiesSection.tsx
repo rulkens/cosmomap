@@ -1,6 +1,6 @@
 /**
  * GalaxiesSection — presentational Galaxies thematic group for SettingsPanel:
- * per-catalog toggles, tri-state master, sliders, depth-fade and
+ * per-catalog toggles, sliders, depth-fade and
  * density-correction controls. Pure props, no `store`/`state` import (tests
  * supply plain props, no Provider); `memo`'d so an unrelated parent
  * re-render bails on the prop-compare instead of re-rendering this section.
@@ -37,7 +37,6 @@ const TOGGLEABLE_SOURCES: readonly GalaxyCatalogId[] = [
 // ── Props ──────────────────────────────────────────────────────────────────────
 
 type GalaxiesSectionProps = {
-  title: string;
   /** Ids of the currently-visible galaxy catalogs. */
   visibleCatalogs: ReadonlySet<GalaxyCatalogId>;
   /** Called when the user toggles a single catalog on or off. */
@@ -80,13 +79,11 @@ type GalaxiesSectionProps = {
 // ── GalaxiesSection ────────────────────────────────────────────────────────────
 
 /**
- * Renders the full Galaxies thematic group: a master tri-state toggle on the
- * section header, a default-open "Galaxy catalogs" sub-section with per-catalog
+ * Renders the Galaxies settings: a default-open "Galaxy catalogs" sub-section with per-catalog
  * checkboxes, and a default-closed "Advanced" sub-section with the point-size
  * slider, depth-fade toggle, and density-correction controls.
  */
 function GalaxiesSection({
-  title,
   visibleCatalogs,
   onToggleSource,
   sourceCounts,
@@ -105,35 +102,9 @@ function GalaxiesSection({
   falloffStrength,
   onFalloffStrengthChange,
 }: GalaxiesSectionProps) {
-  // ── Master tri-state derivation ──────────────────────────────────────────────
-  // Tri-state master = how many TOGGLEABLE_SOURCES are currently enabled.
-  // Tri-state click convention (Windows Explorer / Finder / GitHub file-tree):
-  //   "none" → set all on; "all" or "mixed" → clear everything.
-  const enabledCount = TOGGLEABLE_SOURCES.reduce<number>(
-    (n, s) => (visibleCatalogs.has(s) ? n + 1 : n),
-    0,
-  );
-  const allOn = enabledCount === TOGGLEABLE_SOURCES.length;
-  const noneOn = enabledCount === 0;
-  const galaxiesMaster = {
-    allOn,
-    indeterminate: !allOn && !noneOn,
-    onToggle: () => {
-      const targetEnabled = noneOn;
-      for (const s of TOGGLEABLE_SOURCES) {
-        onToggleSource(s, targetEnabled);
-      }
-    },
-  };
-
   // ── Render ──────────────────────────────────────────────────────────────────
   return (
-    <CollapsibleSection
-      title={title}
-      headerToggle={galaxiesMaster.allOn}
-      headerToggleIndeterminate={galaxiesMaster.indeterminate}
-      onHeaderToggleChange={galaxiesMaster.onToggle}
-    >
+    <>
       {/* Galaxy catalogs — per-catalog toggles in a default-open sub-section.
           "Which catalog am I looking at" is the most common reason to drill into
           Galaxies, so it sits in front and is one fewer click away than the
@@ -255,7 +226,7 @@ function GalaxiesSection({
           </div>
         )}
       </CollapsibleSection>
-    </CollapsibleSection>
+    </>
   );
 }
 

@@ -4,6 +4,7 @@
  * reason `galaxyCatalogLayerSettings`'s header spells out.
  */
 
+import { milkyWayStructuresSlice } from './milkyWayStructures/slice';
 import { structuresSlice } from './structures/slice';
 
-export const structureLayerSettings = [structuresSlice] as const;
+export const structureLayerSettings = [structuresSlice, milkyWayStructuresSlice] as const;

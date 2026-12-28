@@ -6,6 +6,8 @@
  * section and the InfoCard detail cards.
  */
 
+import ClusterIcon from '../../components/icons/ClusterIcon/ClusterIcon';
+import NebulaIcon from '../../components/icons/NebulaIcon/NebulaIcon';
 import { defineLayer } from '../../services/engine/layer/defineLayer';
 import { structureLayerSettings } from './state/slices';
 import { structureVisibility } from './visibility';
@@ -20,6 +22,7 @@ import { structureLabelSource } from './markers/present/structureLabelSource';
 import { structureSearch } from './search/present/structureSearch';
 import { structureSelectionRow } from './selection/structureSelectionRow';
 import { structureSelectionKinds } from './selection/kinds';
+import MilkyWayStructuresSectionContainer from './controls/ui/MilkyWayStructuresSectionContainer';
 import StructuresSectionContainer from './controls/ui/StructuresSectionContainer';
 import StructureDetailCardContainer from './cards/ui/StructureDetailCardContainer';
 import CompactStructureCard from './cards/ui/CompactStructureCard/CompactStructureCard';
@@ -37,7 +40,10 @@ export const structureLayer = defineLayer({
   // become `defineLayer`'s inferred Runtime.
   assets: (runtime) => structureAssetRows(runtime),
   passes: (runtime) => [structureMarkersCosmoPass(runtime), structureMarkersNearPass(runtime)],
-  planners: (runtime) => [structureMarkersPlanner(runtime)],
+  planners: (runtime) => [
+    structureMarkersPlanner(runtime, 'cosmic'),
+    structureMarkersPlanner(runtime, 'milkyWay'),
+  ],
   guides: (runtime) => ({
     screenLabels: [
       structureLabelSource(runtime, 'cosmic'),
@@ -50,7 +56,24 @@ export const structureLayer = defineLayer({
   },
   search: structureSearch,
   ui: [
-    { slot: 'main', content: StructuresSectionContainer, title: 'Structures' },
+    {
+      slot: 'layerRow',
+      content: {
+        toggle: 'structureRing',
+        title: 'Clusters and voids',
+        Icon: ClusterIcon,
+        Settings: StructuresSectionContainer,
+      },
+    },
+    {
+      slot: 'layerRow',
+      content: {
+        toggle: 'milkyWayStructureRing',
+        title: 'Clusters and nebulae',
+        Icon: NebulaIcon,
+        Settings: MilkyWayStructuresSectionContainer,
+      },
+    },
     {
       slot: 'detailCard',
       content: {

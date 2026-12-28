@@ -48,8 +48,8 @@ describe('settingsReducer', () => {
     expect(() =>
       settingsReducer(
         INITIAL_SETTINGS,
-        setVisibility({ cluster: 'galaxyCatalogs', field: 'enabled', on: false }),
+        setVisibility({ cluster: 'structures', field: 'labelEnabled', on: false }),
       ),
-    ).toThrow(/galaxyCatalogs/);
+    ).toThrow(/structures/);
   });
 });

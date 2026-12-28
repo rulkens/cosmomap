@@ -38,3 +38,18 @@ describe('parseLayerSwitches', () => {
     expect(parseLayerSwitches('label:').unknown).toEqual(['label:']);
   });
 });
+
+describe('parseLayerSwitches, links from before the structure split', () => {
+  it('reads a Milky Way category under its old key, ring and caption alike', () => {
+    expect(
+      parseLayerSwitches('-structureRing:nebula,label:structure:gc-cluster,-structureRing:void'),
+    ).toEqual({
+      switches: [
+        { address: 'milkyWayStructureRing:nebula', on: false },
+        { address: 'label:milkyWayStructure:gc-cluster', on: true },
+        { address: 'structureRing:void', on: false },
+      ],
+      unknown: [],
+    });
+  });
+});

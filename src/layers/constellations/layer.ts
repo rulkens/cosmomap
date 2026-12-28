@@ -4,6 +4,7 @@
  * slot, one source, and the figure-name captions, a show and a label entry.
  */
 
+import ConstellationIcon from '../../components/icons/ConstellationIcon/ConstellationIcon';
 import { defineLayer } from '../../services/engine/layer/defineLayer';
 import { constellationsLayerSettings } from './state/slices';
 import { constellationsVisibility } from './visibility';
@@ -26,5 +27,10 @@ export const constellationsLayer = defineLayer({
   guides: (runtime) => ({
     screenLabels: [constellationLabelSource(runtime)],
   }),
-  ui: [{ slot: 'labelsAndGuides', content: { toggle: 'constellations', label: 'Constellations' } }],
+  ui: [
+    {
+      slot: 'layerRow',
+      content: { toggle: 'constellations', title: 'Constellations', Icon: ConstellationIcon },
+    },
+  ],
 });

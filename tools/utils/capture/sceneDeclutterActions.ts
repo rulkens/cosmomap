@@ -8,9 +8,8 @@
 
 import type { UnknownAction } from '@reduxjs/toolkit';
 import { GALAXY_CATALOG_IDS } from '../../../src/data/galaxyCatalog/galaxyCatalogIds';
-import { STRUCTURE_IDS } from '../../../src/data/structure/structureIds';
 import { setGalaxyCatalogVisible } from '../../../src/layers/galaxyCatalog/state/galaxyCatalogs/slice';
-import { setStructureItemEnabled } from '../../../src/layers/structure/state/structures/slice';
+import { setVisibility } from '../../../src/state/settings/setVisibilityAction';
 import { setOrbitTrailsEnabled } from '../../../src/layers/body/state/orbitTrails/slice';
 import type { GalaxyCatalogId } from '../../../src/layers/galaxyCatalog/@types/GalaxyCatalogId';
 
@@ -25,7 +24,8 @@ export function sceneDeclutterActions(hideGalaxyField: boolean): UnknownAction[]
           setGalaxyCatalogVisible({ id, enabled: false }),
         )
       : []),
-    ...STRUCTURE_IDS.map((id) => setStructureItemEnabled({ id, enabled: false })),
+    setVisibility({ cluster: 'structures', field: 'enabled', on: false }),
+    setVisibility({ cluster: 'milkyWayStructures', field: 'enabled', on: false }),
     setOrbitTrailsEnabled(false),
   ];
 }

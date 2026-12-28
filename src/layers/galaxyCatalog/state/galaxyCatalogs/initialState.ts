@@ -2,6 +2,7 @@ import { DEFAULT_GALAXY_PROVENANCE } from '../defaults';
 import type { GalaxyCatalogSettings } from '../../@types/GalaxyCatalogSettings';
 
 export const initialState: GalaxyCatalogSettings = {
+  enabled: true,
   // 2.5 px: a visible Gaussian disc on mid-DPI displays without ~3 M overlapping
   // galaxies painting the sky white. User range 1–8 px.
   sizePx: 2.5,

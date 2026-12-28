@@ -6,6 +6,7 @@
  * `targets`.
  */
 
+import SpiralIcon from '../../components/icons/SpiralIcon/SpiralIcon';
 import { defineLayer } from '../../services/engine/layer/defineLayer';
 import { galaxyCatalogLayerSettings } from './state/slices';
 import { galaxyCatalogVisibility } from './visibility';
@@ -60,7 +61,15 @@ export const galaxyCatalogLayer = defineLayer({
   },
   planners: (runtime) => [galaxyCatalogPlanner(runtime), galaxyDisksPlanner(runtime)],
   ui: [
-    { slot: 'main', content: GalaxiesSectionContainer, title: 'Galaxies' },
+    {
+      slot: 'layerRow',
+      content: {
+        toggle: 'survey',
+        title: 'Galaxies',
+        Icon: SpiralIcon,
+        Settings: GalaxiesSectionContainer,
+      },
+    },
     { slot: 'debug', content: GalaxyProvenanceSectionContainer },
     {
       slot: 'detailCard',

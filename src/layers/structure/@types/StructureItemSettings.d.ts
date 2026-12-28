@@ -19,7 +19,7 @@
  * registries differ.
  */
 
-import type { DataItemSettings } from './DataItemSettings';
+import type { DataItemSettings } from '../../../@types/settings/DataItemSettings';
 
 export type StructureItemSettings = DataItemSettings & {
   /** Whether this category's text label is shown (ring visibility is the base `enabled`). */

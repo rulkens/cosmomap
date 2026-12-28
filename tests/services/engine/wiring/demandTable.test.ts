@@ -174,8 +174,8 @@ function makeState(opts: MakeStateOptions = {}): EngineState {
     tier: 'medium',
     settings: fake<EngineSettingsState>({
       ...(settings as unknown as EngineSettingsState),
-      galaxyCatalogs: { items: galaxyCatalogItems },
-      cosmicWebDensity: { items: volumeFields },
+      galaxyCatalogs: { enabled: true, items: galaxyCatalogItems },
+      cosmicWebDensity: { enabled: true, items: volumeFields },
     }),
     ui: { paletteOpen } as import('../../../../src/@types/ui/UiState').UiState,
     // Far from Earth — buildDemandCtx assembles the eye from pose + projection,

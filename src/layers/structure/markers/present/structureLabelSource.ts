@@ -20,10 +20,13 @@ export function structureLabelSource(
   const categories = STRUCTURE_IDS_BY_SCALE[scale];
   return labelSource({
     slab: scale === 'milkyWay' ? NEAR0 : COSMO,
-    toggle: 'structure',
+    toggle: scale === 'milkyWay' ? 'milkyWayStructure' : 'structure',
     style: 'galaxyCluster',
     changes: () => runtime.store.all(),
-    items: () => runtime.store.all().filter((p) => p.featured && categories.includes(p.category)),
+    items: () =>
+      runtime.store
+        .all()
+        .filter((p) => p.featured && (categories as readonly string[]).includes(p.category)),
     describe: (p) => ({
       // The store keeps the unwrapped name for the palette and the InfoCard.
       text: wrapLabelName(p.name),

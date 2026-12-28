@@ -13,7 +13,7 @@ import { CONST_J2000 } from '../../../../../src/data/time/constJ2000';
 import { INITIAL_SETTINGS } from '../../../../../src/state/settings/initialSettings';
 import type { DemandCtx } from '../../../../../src/@types/loading/DemandCtx';
 import type { StructureId } from '../../../../../src/@types/data/structure/StructureId';
-import type { StructureItemSettings } from '../../../../../src/@types/settings/StructureItemSettings';
+import type { StructureItemSettings } from '../../../../../src/layers/structure/@types/StructureItemSettings';
 import type { StructureRuntime } from '../../../../../src/layers/structure/@types/StructureRuntime';
 import type { UiState } from '../../../../../src/@types/ui/UiState';
 
@@ -29,7 +29,7 @@ const ALL_OFF = Object.fromEntries(
 
 function demandWith(on: Partial<Record<StructureId, StructureItemSettings>>) {
   const ctx: DemandCtx = {
-    settings: { ...INITIAL_SETTINGS, structures: { items: { ...ALL_OFF, ...on } } },
+    settings: { ...INITIAL_SETTINGS, structures: { enabled: true, items: { ...ALL_OFF, ...on } } },
     ui: { paletteOpen: false } as UiState,
     slotState: () => 'idle',
     cameraPosMpc: [Infinity, Infinity, Infinity],

@@ -4,6 +4,7 @@
  * renderer, and the selected satellites' orbit rings from an orbit-trail renderer.
  */
 
+import SatelliteIcon from '../../components/icons/SatelliteIcon/SatelliteIcon';
 import { defineLayer } from '../../services/engine/layer/defineLayer';
 import { satellitesLayerSettings } from './state/slices';
 import { satellitesVisibility } from './visibility';
@@ -40,7 +41,15 @@ export const satellitesLayer = defineLayer({
   },
   search: (runtime) => satellitesSearch(runtime),
   ui: [
-    { slot: 'main', content: SatellitesSectionContainer, title: 'Satellites' },
+    {
+      slot: 'layerRow',
+      content: {
+        toggle: 'satellites',
+        title: 'Satellites',
+        Icon: SatelliteIcon,
+        Settings: SatellitesSectionContainer,
+      },
+    },
     { slot: 'debug', content: SatelliteTuningSectionContainer },
     {
       slot: 'detailCard',

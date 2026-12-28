@@ -1,12 +1,12 @@
 /**
- * StructureSettings — per-category structure overlays: one `items` row per
- * `StructureId`, ring/marker and caption axes co-located. No cluster master
- * gate — nothing turns a "hide all structures" knob. All categories default on.
+ * StructureSettings — the cosmic structure overlays (the `structures` cluster): the row's section
+ * switch, and one `items` row per category with ring and caption axes.
  */
 
-import type { StructureId } from '../../../@types/data/structure/StructureId';
-import type { StructureItemSettings } from '../../../@types/settings/StructureItemSettings';
+import type { CosmicStructureId } from '../../../@types/data/structure/CosmicStructureId';
+import type { StructureItemSettings } from './StructureItemSettings';
 
 export type StructureSettings = {
-  items: Record<StructureId, StructureItemSettings>;
+  enabled: boolean;
+  items: Record<CosmicStructureId, StructureItemSettings>;
 };

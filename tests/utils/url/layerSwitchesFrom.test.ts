@@ -12,7 +12,7 @@ import type { LayerSwitch } from '../../../src/@types/url/LayerSwitch';
 const applied = (from: EngineSettingsState, switches: readonly LayerSwitch[]) =>
   switches.reduce(
     (settings, { address, on }) =>
-      setVisibilityActionsFor(settings, address, on).reduce(settingsReducer, settings),
+      setVisibilityActionsFor(address, on).reduce(settingsReducer, settings),
     from,
   );
 
@@ -34,5 +34,18 @@ describe('layerSwitchesFrom', () => {
 
     expect(original).not.toEqual([]);
     expect(layerSwitchesFrom(opened, INITIAL_SETTINGS)).toEqual(original);
+  });
+
+  it('a section switched off with an item turned on inside it comes back switched off', () => {
+    // The item first: replaying its "on" switches the section on.
+    const shared = applied(INITIAL_SETTINGS, [
+      { address: 'survey:desiDeep', on: true },
+      { address: 'survey', on: false },
+    ]);
+    const link = encodeLayerSwitches(layerSwitchesFrom(shared, INITIAL_SETTINGS));
+    const opened = applied(INITIAL_SETTINGS, parseLayerSwitches(link).switches);
+
+    expect(link).toBe('survey:desiDeep,-survey');
+    expect(opened.galaxyCatalogs).toEqual(shared.galaxyCatalogs);
   });
 });

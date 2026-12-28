@@ -1,23 +1,16 @@
 /**
- * Structure overlay: one item row per category, ring + label default-on
- * except the categories in `OFF_BY_DEFAULT`. Keys are DERIVED from
- * `STRUCTURE_IDS` so the rows can't drift from the structure-id set (famous
- * galaxies bear no ring and so have no row here).
+ * Cosmic structure overlay: the section on, and every category's ring and name on. Keys are
+ * DERIVED from the scale's ids so the rows can't drift from the registry.
  */
 
-import { STRUCTURE_IDS } from '../../../../data/structure/structureIds';
-import type { StructureId } from '../../../../@types/data/structure/StructureId';
-import type { StructureItemSettings } from '../../../../@types/settings/StructureItemSettings';
+import { STRUCTURE_IDS_BY_SCALE } from '../../../../data/structure/structureIdsByScale';
+import type { CosmicStructureId } from '../../../../@types/data/structure/CosmicStructureId';
+import type { StructureItemSettings } from '../../@types/StructureItemSettings';
 import type { StructureSettings } from '../../@types/StructureSettings';
 
-// Nebulae have no rendering of their own yet, so a ring would circle empty sky.
-const OFF_BY_DEFAULT: ReadonlySet<StructureId> = new Set(['nebula']);
-
 export const initialState: StructureSettings = {
+  enabled: true,
   items: Object.fromEntries(
-    STRUCTURE_IDS.map((c) => {
-      const on = !OFF_BY_DEFAULT.has(c);
-      return [c, { enabled: on, labelEnabled: on }];
-    }),
-  ) as Record<StructureId, StructureItemSettings>,
+    STRUCTURE_IDS_BY_SCALE.cosmic.map((c) => [c, { enabled: true, labelEnabled: true }]),
+  ) as Record<CosmicStructureId, StructureItemSettings>,
 };

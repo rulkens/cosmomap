@@ -12,8 +12,12 @@ const off = (address: LayerSwitch['address']): LayerSwitch => ({ address, on: fa
 export function shotLayerSwitches(settings: SiteShotSettings): readonly LayerSwitch[] {
   const switches: LayerSwitch[] = [];
   if (settings.hideOrbitTrails) switches.push(off('orbitTrails'));
-  if (settings.hideStructures) switches.push(off('structureRing'));
-  if (settings.hideStructureLabels) switches.push(off('label:structure'));
+  if (settings.hideStructures) {
+    switches.push(off('structureRing'), off('milkyWayStructureRing'));
+  }
+  if (settings.hideStructureLabels) {
+    switches.push(off('label:structure'), off('label:milkyWayStructure'));
+  }
   if (settings.hideGalaxyField) switches.push(off('survey'), on('survey:famousGalaxy'));
   if (settings.hideStars) switches.push(off('starCatalog'));
   if (settings.hideCosmicWeb) switches.push(off('cosmicWebDensity'));
@@ -28,6 +32,7 @@ export function shotLayerSwitches(settings: SiteShotSettings): readonly LayerSwi
       off('label:famousGalaxy'),
       off('label:starCatalog'),
       off('label:structure'),
+      off('label:milkyWayStructure'),
       off('label:milkyWay'),
       off('label:blackHole:sgr-a-star'),
     );

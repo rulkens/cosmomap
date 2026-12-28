@@ -108,7 +108,8 @@ export const SCENE: FrameSection = {
     // Plan rows first (`checkFrameOrder`'s boot rule): this view's markers, sized and
     // culled from its own eye, and its volume-mean steps, before its first GPU step
     // (`runPlanSteps`).
-    { kind: 'plan', name: 'structure-markers' },
+    { kind: 'plan', name: 'structure-markers-cosmic' },
+    { kind: 'plan', name: 'structure-markers-milkyWay' },
     { kind: 'plan', name: 'cosmic-web-density-accumulation' },
     { kind: 'plan', name: 'interstellar-dust-glow-accumulation' },
     // Bakes the froxel volume its apply row (below) reads, once PER VIEW: each view is

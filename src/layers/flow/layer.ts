@@ -4,6 +4,7 @@
  * both its Settings and Debug panel sections.
  */
 
+import FlowIcon from '../../components/icons/FlowIcon/FlowIcon';
 import { defineLayer } from '../../services/engine/layer/defineLayer';
 import { flowLayerSettings } from './state/slices';
 import { flowVisibility } from './visibility';
@@ -29,7 +30,15 @@ export const flowLayer = defineLayer({
   assets: flowAssetRows,
   planners: (runtime) => [flowPlanner(runtime)],
   ui: [
-    { slot: 'main', content: FlowSectionContainer, title: 'Flow' },
+    {
+      slot: 'layerRow',
+      content: {
+        toggle: 'flow',
+        title: 'Galaxy flows',
+        Icon: FlowIcon,
+        Settings: FlowSectionContainer,
+      },
+    },
     { slot: 'debug', content: FlowTuningSectionContainer },
   ],
 });

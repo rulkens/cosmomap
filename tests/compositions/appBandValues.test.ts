@@ -47,9 +47,9 @@ describe('band items scoping', () => {
   it('structure rings: cosmic yields at deep zoom, Milky Way places recede to the foreground gate', () => {
     expect(valueAt('structureRing', 0.002, 'galaxy-cluster')).toBe(0);
     expect(valueAt('structureRing', 0.5, 'galaxy-cluster')).toBe(1);
-    expect(valueAt('structureRing', 0.002, 'nebula')).toBe(1);
-    expect(valueAt('structureRing', MILKY_WAY_RADIUS_MPC * 2, 'nebula')).toBe(1);
-    expect(valueAt('structureRing', FOREGROUND_MAX_DISTANCE_MPC, 'nebula')).toBe(0);
+    expect(valueAt('milkyWayStructureRing', 0.002, 'nebula')).toBe(1);
+    expect(valueAt('milkyWayStructureRing', MILKY_WAY_RADIUS_MPC * 2, 'nebula')).toBe(1);
+    expect(valueAt('milkyWayStructureRing', FOREGROUND_MAX_DISTANCE_MPC, 'nebula')).toBe(0);
     expect(valueAt('structureRing', FOREGROUND_MAX_DISTANCE_MPC, 'galaxy-cluster')).toBe(1);
   });
 });

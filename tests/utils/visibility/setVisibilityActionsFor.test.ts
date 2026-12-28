@@ -1,29 +1,35 @@
 /**
- * The one cue write path. A bare per-item show address flips the section switch where the
- * cluster has one and every item where it has none: the tour's `hide(['survey'])` then
- * one-at-a-time reveals rely on the second, `hide(['cosmicWebDensity'])` on the first.
+ * The one cue write path. A bare show address writes the section switch, so every show
+ * entry's cluster needs one; a scoped "on" writes the section too.
  */
 
 import { describe, it, expect } from 'vitest';
 import { setVisibilityActionsFor } from '../../../src/utils/visibility/setVisibilityActionsFor';
 import { setVisibility } from '../../../src/state/settings/setVisibilityAction';
+import { APP_VISIBILITY_REGISTRY } from '../../../src/compositions/appVisibility';
+import { settingsClusterOf } from '../../../src/utils/visibility/settingsClusterOf';
+import { visibilityClusterOf } from '../../../src/utils/visibility/visibilityClusterOf';
 import { INITIAL_SETTINGS } from '../../../src/state/settings/initialSettings';
-import { GALAXY_CATALOG_IDS } from '../../../src/data/galaxyCatalog/galaxyCatalogIds';
-import { STRUCTURE_IDS } from '../../../src/data/structure/structureIds';
 
-const payloadsOf = (arg: Parameters<typeof setVisibilityActionsFor>[1]) =>
-  setVisibilityActionsFor(INITIAL_SETTINGS, arg, false).map((a) => a.payload);
+const payloadsOf = (arg: Parameters<typeof setVisibilityActionsFor>[0]) =>
+  setVisibilityActionsFor(arg, false).map((a) => a.payload);
 
 describe('setVisibilityActionsFor', () => {
-  it('a bare per-item show address writes the section switch where the cluster has one', () => {
-    expect(payloadsOf('cosmicWebDensity')).toEqual([
-      { cluster: 'cosmicWebDensity', field: 'enabled', on: false },
+  it('a bare show address writes the section switch', () => {
+    expect(payloadsOf('survey')).toEqual([
+      { cluster: 'galaxyCatalogs', field: 'enabled', on: false },
     ]);
     expect(payloadsOf('starCatalog')).toEqual([
       { cluster: 'starCatalogs', field: 'enabled', on: false },
     ]);
-    expect(payloadsOf('survey').map((p) => p.item)).toEqual([...GALAXY_CATALOG_IDS]);
-    expect(payloadsOf('structureRing').map((p) => p.item)).toEqual([...STRUCTURE_IDS]);
+  });
+
+  it('every show entry has a section switch to write', () => {
+    for (const entry of APP_VISIBILITY_REGISTRY) {
+      if (!('key' in entry)) continue;
+      const cluster = settingsClusterOf(INITIAL_SETTINGS, visibilityClusterOf(entry));
+      expect(typeof cluster.enabled, entry.key).toBe('boolean');
+    }
   });
 
   it('a label address writes labelEnabled only, per item or on the cluster', () => {
@@ -36,7 +42,7 @@ describe('setVisibilityActionsFor', () => {
   });
 
   it('a scoped address writes its one item, and overMs rides every write', () => {
-    expect(setVisibilityActionsFor(INITIAL_SETTINGS, 'label:structure:void', true, 2000)).toEqual([
+    expect(setVisibilityActionsFor('label:structure:void', true, 2000)).toEqual([
       setVisibility({
         cluster: 'structures',
         item: 'void',
@@ -45,5 +51,19 @@ describe('setVisibilityActionsFor', () => {
         overMs: 2000,
       }),
     ]);
+  });
+});
+
+describe('setVisibilityActionsFor on one item', () => {
+  it('turning one item on switches the section on too, so the item shows', () => {
+    expect(setVisibilityActionsFor('survey:sdss', true).map((a) => a.payload)).toEqual([
+      { cluster: 'galaxyCatalogs', field: 'enabled', on: true },
+      { cluster: 'galaxyCatalogs', item: 'sdss', field: 'enabled', on: true },
+    ]);
+  });
+
+  it('turning an item off, or writing a caption, leaves the section alone', () => {
+    expect(setVisibilityActionsFor('survey:sdss', false)).toHaveLength(1);
+    expect(setVisibilityActionsFor('label:famousGalaxy:famousGalaxy', true)).toHaveLength(1);
   });
 });

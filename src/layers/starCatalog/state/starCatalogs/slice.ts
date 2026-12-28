@@ -14,12 +14,6 @@ export const starCatalogsSlice = createSlice({
   reducerPath: 'starCatalogs',
   initialState,
   reducers: {
-    // Master gate + per-catalog items, mirroring the galaxy-catalog cluster:
-    // `setStarCatalogEnabled` writes the coarse "hide all star catalogs" gate,
-    // and the two per-item reducers write one row's visibility / label axis.
-    setStarCatalogEnabled: (starCatalogs, action: PayloadAction<boolean>) => {
-      starCatalogs.enabled = action.payload;
-    },
     // Shared star-billboard size knob, twin of `setGalaxyCatalogSize`.
     setStarCatalogSize: (starCatalogs, action: PayloadAction<number>) => {
       starCatalogs.sizePx = action.payload;
@@ -77,7 +71,6 @@ export const starCatalogsSlice = createSlice({
 });
 
 export const {
-  setStarCatalogEnabled,
   setStarCatalogSize,
   setStarCatalogBrightness,
   setStarCatalogRefineThreshold,

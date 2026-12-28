@@ -125,13 +125,14 @@ describe('applySceneEffect — show / hide', () => {
   it('writes each arg through setVisibility, scoped args to their one item', () => {
     expect(run(show(['flow', 'survey:milliquas']))).toEqual([
       setVisibility({ cluster: 'flow', field: 'enabled', on: true }),
+      setVisibility({ cluster: 'galaxyCatalogs', field: 'enabled', on: true }),
       setVisibility({ cluster: 'galaxyCatalogs', item: 'milliquas', field: 'enabled', on: true }),
     ]);
   });
 
   it('converts `over` seconds to `overMs` on every write', () => {
     // Forwarding seconds unconverted once made a 9-second reveal a 9-millisecond pop.
-    const actions = run(hide(['survey'], 9)) as ReturnType<typeof setVisibility>[];
+    const actions = run(hide(['survey', 'flow'], 9)) as ReturnType<typeof setVisibility>[];
     expect(actions.length).toBeGreaterThan(1);
     for (const a of actions) expect(a.payload).toMatchObject({ on: false, overMs: 9000 });
   });

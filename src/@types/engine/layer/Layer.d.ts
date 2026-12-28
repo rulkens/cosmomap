@@ -63,9 +63,8 @@ export type Layer<
   readonly skyCaptures?: Readonly<Record<string, SkyCapture>>;
   /** Seeded into `state.engine[name]` by `createLayers`; const-inferred, read back via `FactsOf`. */
   readonly facts?: Facts;
-  /** Contributions to the `LayerUiSlots`: whole sections (`main` in SettingsPanel,
-   * `debug` in DebugPanel), a detail card, or a `labelsAndGuides` toggle row, which
-   * `selectToggleRows` appends after the label-category rows in composition order. */
+  /** Contributions to the `LayerUiSlots`: its row in the layer panels, a DebugPanel section or a
+   * detail card. `selectToggleRows` also reads the rows, for the dome remote. */
   readonly ui?: readonly LayerUiEntry[];
   /** What this Layer can show and label. The address types derive from `APP_VISIBILITY_REGISTRY`,
    * which imports the same tuple from the Layer's `visibility.ts`, never from here. */

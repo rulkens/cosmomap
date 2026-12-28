@@ -398,7 +398,6 @@ const ALLOWED: readonly string[] = [
   'src/layers/starCatalog/seededStars/data/seededStarCatalogsBySource.ts',
   'src/layers/starCatalog/seededStars/data/starBackdropDissolve.ts',
   'src/layers/stellarStreams/streaks/data/stellarStreamsLooks.ts',
-  'src/layers/structure/controls/data/structureScaleTitles.ts',
   'src/layers/structure/markers/data/markerRadiusRetune.ts',
   'src/layers/structure/markers/data/structureLabelStyles.ts',
   'src/layers/zoneOfAvoidance/lettering/data/zoneOfAvoidanceLabelText.ts',

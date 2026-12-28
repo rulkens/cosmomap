@@ -30,7 +30,7 @@ export function applySceneEffect(
       const on = effect.kind === 'show';
       const overMs = effect.over === undefined ? undefined : effect.over * 1000;
       for (const arg of effect.args) {
-        for (const action of setVisibilityActionsFor(state.settings, arg, on, overMs)) {
+        for (const action of setVisibilityActionsFor(arg, on, overMs)) {
           store.dispatch(action);
         }
       }

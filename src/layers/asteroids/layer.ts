@@ -3,6 +3,7 @@
  * two-body Kepler, and the selected one's orbit ring (docs/superpowers/specs/completed/2026-11-12-asteroids-layer-design.md).
  */
 
+import AsteroidIcon from '../../components/icons/AsteroidIcon/AsteroidIcon';
 import { defineLayer } from '../../services/engine/layer/defineLayer';
 import { asteroidsLayerSettings } from './state/slices';
 import { asteroidsVisibility } from './visibility';
@@ -37,7 +38,15 @@ export const asteroidsLayer = defineLayer({
   },
   search: (runtime) => asteroidsSearch(runtime),
   ui: [
-    { slot: 'main', content: AsteroidsSectionContainer, title: 'Asteroids' },
+    {
+      slot: 'layerRow',
+      content: {
+        toggle: 'asteroids',
+        title: 'Asteroids',
+        Icon: AsteroidIcon,
+        Settings: AsteroidsSectionContainer,
+      },
+    },
     { slot: 'debug', content: AsteroidTuningSectionContainer },
     {
       slot: 'detailCard',

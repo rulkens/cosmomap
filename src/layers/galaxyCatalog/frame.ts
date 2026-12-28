@@ -51,7 +51,7 @@ export function galaxyCatalogPlanner(
           // `structure` arm of a cosmic category (one with galaxy members) is countable.
           structureMemberCount:
             isKind<StructureSelectionRow>(selectRow, 'structure') &&
-            STRUCTURE_IDS_BY_SCALE.cosmic.includes(selectRow.category)
+            (STRUCTURE_IDS_BY_SCALE.cosmic as readonly string[]).includes(selectRow.category)
               ? structureMemberCount(selectRow, runtime.records, visibleCatalogs)
               : null,
         });

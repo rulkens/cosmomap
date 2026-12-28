@@ -5,8 +5,7 @@
  *
  * Checkbox toggle: fireEvent.click — the reliable trigger for controlled
  * checkboxes in jsdom; fireEvent.change does not update e.target.checked for
- * React-controlled inputs. Checkbox order in the rendered DOM: [0] the
- * section's own header master, then one per `COSMIC_WEB_DENSITY_SOURCE_ROWS`
+ * React-controlled inputs. Checkbox order in the rendered DOM: one per `COSMIC_WEB_DENSITY_SOURCE_ROWS`
  * entry — mcpm, mcpm-2mrs, mcpm-workbench.
  */
 
@@ -28,19 +27,19 @@ describe('CosmicWebDensitySectionContainer', () => {
     const { store } = createTestStore();
     expect(selectCosmicWebDensityFieldItems(store.getState())['mcpm-2mrs'].enabled).toBe(false);
 
-    const { container } = render(<CosmicWebDensitySectionContainer title="Cosmic web density" />, {
+    const { container } = render(<CosmicWebDensitySectionContainer />, {
       wrapper: makeWrapper(store),
     });
     const checkboxes = container.querySelectorAll<HTMLInputElement>('input[type=checkbox]');
-    // [0] header master; [1] mcpm; [2] mcpm-2mrs; [3] mcpm-workbench.
-    fireEvent.click(checkboxes[2]!);
+    // [0] mcpm; [1] mcpm-2mrs; [2] mcpm-workbench.
+    fireEvent.click(checkboxes[1]!);
 
     expect(selectCosmicWebDensityFieldItems(store.getState())['mcpm-2mrs'].enabled).toBe(true);
   });
 
   it('lists every source row, the workbench included', () => {
     const { store } = createTestStore();
-    const { getByText } = render(<CosmicWebDensitySectionContainer title="Cosmic web density" />, {
+    const { getByText } = render(<CosmicWebDensitySectionContainer />, {
       wrapper: makeWrapper(store),
     });
 

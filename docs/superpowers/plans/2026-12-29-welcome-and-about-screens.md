@@ -36,11 +36,11 @@
 
 ### Task 1: the logo in shared
 
-- [ ] Move `Wordmark/`, `data/wordmarkDrawing.ts` and `utils/wordmarkRingArc.ts` from `packages/website/src` to `packages/shared/src` (`components/Wordmark/`, `data/`, `utils/`). Website, desktop, `tools/site` and tests follow. `.word` reads `var(--weight-display, 600)`.
+- [x] Move `Wordmark/`, `data/wordmarkDrawing.ts` and `utils/wordmarkRingArc.ts` from `packages/website/src` to `packages/shared/src` (`components/Wordmark/`, `data/`, `utils/`). Website, desktop, `tools/site` and tests follow. `.word` reads `var(--weight-display, 600)`.
 
 ### Task 2: `SceneText` and the welcome screen
 
-- [ ] `src/components/SceneText/SceneText.tsx`:
+- [x] `src/components/SceneText/SceneText.tsx`:
 
 ```ts
 export type SceneTextProps = {
@@ -63,28 +63,28 @@ export type SceneTextProps = {
 
   It owns the dialog role, the focus trap and Esc (from `Splash.tsx`), the blur, the column and the cover (`left` on a desktop, `bottom` on a phone). Focus lands on the dialog itself, not on a link. The column scrolls when the window is shorter than it.
   The fade sits on the text and on each blur layer, never on their parent: opacity on a parent cuts `backdrop-filter` off from the scene.
-- [ ] `Splash` becomes contents for it. The column box is 460 px high on a desktop and at least 468 px (text plus button row), 24 px from the bottom, on a phone: the same box as `#boot .boot-column`. Logo and title have no entrance, the rest one 300 ms fade. The error branch keeps its copy and its Reload. `data-splash-primary` stays on the main button (`loadMarksScript.ts` reads it).
-- [ ] `ActionPill` gets `size?: 'default' | 'large'`: large is 46 px high with 14 px text and a 20 px icon.
-- [ ] `SplashProgress` text in `--font-body`, 16 px.
-- [ ] `app/index.html`: the new loading screen (patch supplied). Its logo and title must land within half a pixel of the welcome screen's at 1728×1000 and 400×850.
-- [ ] `CoverId` gets `'welcome' | 'about'`.
+- [x] `Splash` becomes contents for it. The column box is 460 px high on a desktop and the text's own height plus the button row (`330px + 8.7 * clamp(16px, 4.5vw, 18px)`), 24 px from the bottom, on a phone: the same box as `#boot .boot-column`. Logo and title have no entrance, the rest one 300 ms fade. The error branch keeps its copy and its Reload. `data-splash-primary` stays on the main button (`loadMarksScript.ts` reads it).
+- [x] `ActionPill` gets `size?: 'default' | 'large'`: large is 46 px high with 14 px text and a 20 px icon.
+- [x] `SplashProgress` text in `--font-body`, 16 px.
+- [x] `app/index.html`: the new loading screen (patch supplied). Its logo and title must land within half a pixel of the welcome screen's at 1728×1000 and 400×850.
+- [x] `CoverId` gets `'welcome' | 'about'`.
 
 ### Task 3: About
 
-- [ ] `ui.aboutOpen: boolean`, `setAboutOpen`, `selectAboutOpen`; `selectUiStackHidden` includes it. Test: opening About hides the stack and leaves `splash` alone.
-- [ ] `src/components/About/` (`About.tsx`, `AboutLinks.tsx`, `AboutKeys.tsx`) and `AboutContainer`. The version comes from the root `package.json`. The key rows are data; a test checks every key on the list is in `SHORTCUTS_BY_KEY`.
-- [ ] `AboutIcon`, `GlobeIcon`, `GitHubIcon` in `src/components/icons/`. `InfoIcon` stays for `ParamSlider`.
-- [ ] `AboutPill` moves to its own folder; pill and dock open About. `reopenSplash` stays for the version alert. `useSplash` loses `reopen` and `dismissTour`, which nothing needs.
-- [ ] Global shortcuts must not act underneath: with About open, Esc closes About and nothing else.
-- [ ] Credit line: "EOxCloudless" (linked to https://cloudless.eox.at) "by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2025)".
-- [ ] `ATTRIBUTIONS.md` and the website docs and facts that describe the welcome screen's buttons, credits or the About button say what is true now.
+- [x] `ui.aboutOpen: boolean`, `setAboutOpen`, `selectAboutOpen`; `selectUiStackHidden` includes it. Test: opening About hides the stack and leaves `splash` alone.
+- [x] `src/components/About/` (`About.tsx`, `AboutLinks.tsx`, `AboutKeys.tsx`) and `AboutContainer`. The version comes from the root `package.json`. The key rows are data; a test checks every key on the list is in `SHORTCUTS_BY_KEY`.
+- [x] `AboutIcon`, `GlobeIcon`, `GitHubIcon` in `src/components/icons/`. `InfoIcon` stays for `ParamSlider`.
+- [x] `AboutPill` moves to its own folder; pill and dock open About. `reopenSplash` stays for the version alert. `useSplash` loses `reopen` and `dismissTour`, which nothing needs.
+- [x] Global shortcuts must not act underneath: with About open, Esc closes About and nothing else.
+- [x] Credit line: "EOxCloudless" (linked to https://cloudless.eox.at) "by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2025)".
+- [x] `ATTRIBUTIONS.md` and the website docs and facts that describe the welcome screen's buttons, credits or the About button say what is true now.
 
 ## Lane B: the scene behind
 
 ### Task 4: no names or rings behind the welcome screen
 
-- [ ] `watchWelcomeBackdropSaga` (`src/state/ui/`): after `sagaContextRegistered`, while the welcome screen is up, every label entry and `cosmicStructure` and `milkyWayStructure` are off; `dismissSplash` puts back the ones that were on.
-- [ ] Tests: a welcome screen reopened before the engine registers stops no saga; a switch that was off stays off; a tour started from the welcome screen snapshots the restored switches.
+- [x] `watchWelcomeBackdropSaga` (`src/state/ui/`): after `sagaContextRegistered`, while the welcome screen is up, every label entry and `cosmicStructure` and `milkyWayStructure` are off; `dismissSplash` puts back the ones that were on.
+- [x] Tests: a welcome screen reopened before the engine registers stops no saga; a switch that was off stays off; a tour started from the welcome screen snapshots the restored switches.
 
 ### Task 5: Earth turns
 
@@ -96,6 +96,6 @@ export type SceneTextProps = {
 
 ## Joining
 
-- [ ] `SplashContainer` calls `useWelcomeSpin(splashVisible && error === null)`; `App` mounts `AboutContainer` and `WelcomeHintContainer`.
-- [ ] Click through at 1728 and 400: Start exploring, tour, Read more and back, About button, Esc, click beside, hint.
+- [x] `SplashContainer` calls `useWelcomeSpin(splashVisible && error === null)`; `App` mounts `AboutContainer` and `WelcomeHintContainer`.
+- [x] Click through at 1728 and 400: Start exploring, tour, Read more and back, About button, Esc, click beside, hint.
 - [ ] Measure the welcome screen on the owner's phone: four blur layers while the data loads.

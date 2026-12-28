@@ -268,7 +268,8 @@
       @media (max-width: 768px) {
         #boot .boot-column {
           inset: auto 24px 24px;
-          height: 468px;
+          /* The welcome text's own height: six lines in its fluid size, and the rest. */
+          height: calc(330px + 8.7 * clamp(16px, 4.5vw, 18px));
           margin-block: 0;
         }
         #boot {

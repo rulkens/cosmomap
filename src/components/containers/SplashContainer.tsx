@@ -17,6 +17,7 @@ import { useCallback } from 'react';
 import type { ReactNode } from 'react';
 import Splash from '../Splash/Splash';
 import { useSplash } from '../../hooks/useSplash';
+import { useWelcomeSpin } from '../../hooks/useWelcomeSpin';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { selectLoadProgress } from '../../state/engine/selectors';
 import { viewCoverSet } from '../../state/viewCover/viewCoverSlice';
@@ -29,6 +30,7 @@ function SplashContainer(): ReactNode {
   const splash = useSplash();
   const loadProgress = useAppSelector(selectLoadProgress);
   const dispatch = useAppDispatch();
+  useWelcomeSpin(splash.splashVisible && splash.error === null);
 
   const onCover = useCallback(
     (cover: ViewCover | null) => dispatch(viewCoverSet({ id: 'welcome', cover })),

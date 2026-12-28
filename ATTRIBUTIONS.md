@@ -1523,7 +1523,9 @@ paying a fee."
   PI Adamo); PHANGS-MUSE (Emsellem et al. 2022, A&A 659, A191) and its nebula
   catalogue (Groves et al. 2023, MNRAS 520, 4902); the DESI Legacy Imaging
   Surveys, D. Lang (Perimeter Institute); SINGS (Kennicutt et al. 2003, PASP
-  115, 928); ESA/Gaia/DPAC.
+  115, 928); ESA/Gaia/DPAC. Published bulge and bar sizes from S4G (Salo et
+  al. 2015, ApJS 219, 4; Herrera-Endoqui et al. 2015, A&A 582, A86;
+  Díaz-García et al. 2019, A&A 631, A94).
 - **Licence:** Per source. PHANGS-JWST (13 training galaxies; dust of NGC 628,
   1365, 3351, 4254, 4321, 4535) and PHANGS-MUSE (H-alpha, to take heating by
   young stars out of that dust): CC BY 4.0. JWST programme 3707 (18 training
@@ -1533,13 +1535,15 @@ paying a fee."
   network): CC BY 4.0. SINGS Spitzer IRAC mosaics (in the dust correction of
   the light of five galaxies): public IRSA release, acknowledgement requested,
   no formal licence. Gaia DR3 star positions (only to mask foreground stars):
-  CC BY-NC 3.0 IGO.
+  CC BY-NC 3.0 IGO. S4G bulge and bar sizes (in the split of bulge and bar from
+  the disc light): no stated licence; published measurements, under the CDS
+  terms.
 - **Use:** Per item
 - **Attribution:** "PHANGS-JWST (Lee+2023; Williams+2024), MAST HLSP
   doi:10.17909/ew88-jt15"; "PHANGS-MUSE (Emsellem+2022)"; "NASA/ESA/CSA JWST,
   programmes 3707 (PI Leroy) and 1783 (FEAST, PI Adamo), via MAST"; "Legacy
   Surveys / D. Lang (Perimeter Institute)"; "SINGS, NASA/JPL-Caltech, via
-  IRSA"; "ESA/Gaia/DPAC, Gaia DR3".
+  IRSA"; "ESA/Gaia/DPAC, Gaia DR3"; cite the three S4G papers.
 - **Upstream:** <https://archive.stsci.edu/hlsp/phangs/phangs-jwst>,
   <https://archive.stsci.edu/>, <https://www.legacysurvey.org/viewer>,
   <https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/>,

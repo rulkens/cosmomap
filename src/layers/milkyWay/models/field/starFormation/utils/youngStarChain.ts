@@ -13,7 +13,7 @@ import { inverseCovarianceFromFrame } from '../../../../splats/utils/inverseCova
 import { pcToUnits } from '../../mixture/utils/pcToUnits';
 import type { GalaxyDescription } from '../../../../../../@types/galaxy/GalaxyDescription';
 import type { GalaxyFieldArmRecord } from '../../../../../../@types/galaxy/GalaxyFieldArmRecord';
-import type { GalaxyFieldComponent } from '../../../../splats/@types/GalaxyFieldComponent';
+import type { Splat } from '../../../../splats/@types/Splat';
 import type { GalaxyFieldTuning } from '../../mixture/@types/GalaxyFieldTuning';
 import { TAU_ROOT3 } from '../../../../splats/data/tauRoot3';
 
@@ -96,7 +96,7 @@ export function buildYoungStarChain(
   geometry: GalaxyDescription,
   tuning: GalaxyFieldTuning,
   seed: number,
-): readonly GalaxyFieldComponent[] {
+): readonly Splat[] {
   const young = tuning.hii.youngStars;
   if (!young.enabled || !(young.brightness > 0)) return [];
 
@@ -128,10 +128,10 @@ export function buildYoungStarChain(
   const totalFlux = young.brightness * geometry.luminosity * YOUNG_FLUX_REF;
   const width = young.width ?? 1;
   const poleSigma = pcToUnits(YOUNG_SCALE_HEIGHT_PC);
-  const textureWeight = -(young.texture ?? 0.6); // sign contract: GalaxyFieldComponent.textureWeight
+  const textureWeight = -(young.texture ?? 0.6); // sign contract: Splat.textureWeight
   const starsWeight = young.mapDepth ?? 0.8;
 
-  const out: GalaxyFieldComponent[] = [];
+  const out: Splat[] = [];
   for (let recordIndex = 0; recordIndex < perRecordNodes.length; recordIndex++) {
     const nodes = perRecordNodes[recordIndex]!;
     const weights = weightsByRecord[recordIndex]!;

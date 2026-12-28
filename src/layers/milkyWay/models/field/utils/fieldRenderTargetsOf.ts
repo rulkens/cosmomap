@@ -1,6 +1,6 @@
-import type { FieldTarget } from '../../../splats/@types/FieldTarget';
-import type { FieldTargetId } from '../../../splats/@types/FieldTargetId';
-import type { GalaxyFieldRenderTargets } from '../../../splats/@types/GalaxyFieldRenderTargets';
+import type { SplatTarget } from '../../../splats/@types/SplatTarget';
+import type { SplatTargetId } from '../../../splats/@types/SplatTargetId';
+import type { SplatRenderTargets } from '../../../splats/@types/SplatRenderTargets';
 import type { RenderTargets } from '../../../../../@types/rendering/RenderTargets';
 import {
   DUST_TRANSMIT_LAYER_COUNT,
@@ -13,8 +13,8 @@ import { fieldTargetRowId } from './fieldTargetRowId';
  * `dustView` or `extras`: the JWST debug view and the extras are the tool's. Throws while the rows are
  * released, so a caller gates on the field part as the rows' `allocateWhen` does.
  */
-export function fieldRenderTargetsOf(targets: RenderTargets): GalaxyFieldRenderTargets {
-  const target = (id: FieldTargetId): FieldTarget => ({
+export function fieldRenderTargetsOf(targets: RenderTargets): SplatRenderTargets {
+  const target = (id: SplatTargetId): SplatTarget => ({
     view: targets.viewOf(fieldTargetRowId(id)),
     sizePx: targets.sizeOf(fieldTargetRowId(id)),
   });

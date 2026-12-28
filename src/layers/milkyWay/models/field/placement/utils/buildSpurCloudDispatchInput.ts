@@ -18,6 +18,6 @@ export function buildSpurCloudDispatchInput(
     spurArms: reservation.spurArms,
     geometry: geo,
     tuning: ctx.input.fieldTuning,
-    fieldCompsBuffer: ensureBufferBytes(ctx.device, ctx.field.resources.fieldComps, 0),
+    fieldCompsBuffer: ensureBufferBytes(ctx.device, ctx.field.resources.splatComps, 0),
   };
 }

@@ -1,19 +1,19 @@
 import type { Vec3 } from '../../../../../../packages/shared/src/@types/math/Vec3';
-import type { FieldFramePlan } from '../../../splats/@types/FieldFramePlan';
+import type { SplatFramePlan } from '../../../splats/@types/SplatFramePlan';
 import type { FieldState } from '../stages/@types/FieldState';
-import type { FieldTargetId } from '../../../splats/@types/FieldTargetId';
+import type { SplatTargetId } from '../../../splats/@types/SplatTargetId';
 import type { FieldHostTuning } from '../host/@types/FieldHostTuning';
-import { planFieldFrame } from '../../../splats/utils/planFieldFrame';
+import { planSplatFrame } from '../../../splats/utils/planSplatFrame';
 
 /** The frame's one plan, at the anchor view's eye, over the packed HII segments the stage rows uploaded. */
 export function planField(
   state: FieldState,
   tuning: FieldHostTuning,
-  targetIds: readonly FieldTargetId[],
+  targetIds: readonly SplatTargetId[],
   eye: Readonly<Vec3>,
-): FieldFramePlan {
+): SplatFramePlan {
   if (!state.committed) throw new Error('planField: the field has not synced yet');
-  return planFieldFrame(
+  return planSplatFrame(
     state.committed.model.hiiPack.segments,
     targetIds,
     eye,

@@ -21,6 +21,6 @@ export function buildArmCloudDispatchInput(
     // A dead pass-through — `placeArmCloud.wesl` binds it and never samples
     // it, which is why `place:arm` declares no edge to `orientation:tex`.
     orientationTexture: ismTexture(ctx.ism, 'orientation'),
-    fieldCompsBuffer: ensureBufferBytes(ctx.device, ctx.field.resources.fieldComps, 0),
+    fieldCompsBuffer: ensureBufferBytes(ctx.device, ctx.field.resources.splatComps, 0),
   };
 }

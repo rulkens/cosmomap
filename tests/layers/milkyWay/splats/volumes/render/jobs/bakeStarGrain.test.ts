@@ -4,7 +4,7 @@
  * bake must leave no trace, or a stale one could resurrect what the field's off edge freed.
  */
 import { describe, expect, it, vi } from 'vitest';
-import { createFieldVolumesRenderer } from '../../../../../../../src/layers/milkyWay/splats/volumes/render/fieldVolumesRenderer';
+import { createNoiseVolumesRenderer } from '../../../../../../../src/layers/milkyWay/splats/volumes/render/noiseVolumesRenderer';
 import { bakeStarGrain } from '../../../../../../../src/layers/milkyWay/splats/volumes/render/jobs/bakeStarGrain';
 import { STAR_GRAIN_KEY } from '../../../../../../../src/layers/milkyWay/splats/volumes/data/starGrainVolume.constants';
 import { starGrainTexture } from '../../../../../../../src/layers/milkyWay/splats/volumes/utils/starGrainTexture';
@@ -14,7 +14,7 @@ import { fakeGpuDevice } from '../../../../../../helpers/gpu/fakeGpuDevice';
 describe('bakeStarGrain', () => {
   it('destroys the scratch after the submit, keeps the texture, and a re-bake makes fresh scratch', async () => {
     const device = fakeGpuDevice();
-    const volumes = createFieldVolumesRenderer(device);
+    const volumes = createNoiseVolumesRenderer(device);
 
     const order: string[] = [];
     const scratch = resourcesFor(device, volumes.resources.starGrainScratch, STAR_GRAIN_KEY);
@@ -43,7 +43,7 @@ describe('bakeStarGrain', () => {
 
   it('allocates and submits nothing when aborted while the pipelines compiled', async () => {
     const device = fakeGpuDevice();
-    const volumes = createFieldVolumesRenderer(device);
+    const volumes = createNoiseVolumesRenderer(device);
     const submit = vi.spyOn(device.queue, 'submit');
     const off = new AbortController();
     const baking = bakeStarGrain(volumes, 1, off.signal);

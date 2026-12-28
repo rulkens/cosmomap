@@ -10,7 +10,7 @@ import { reconcileMilkyWayCloud } from '../../../src/layers/milkyWay/models/spri
 import { milkyWayPlanner } from '../../../src/layers/milkyWay/frame';
 import type { MilkyWayRuntime } from '../../../src/layers/milkyWay/@types/MilkyWayRuntime';
 import type { MilkyWayRenderer } from '../../../src/layers/milkyWay/@types/MilkyWayRenderer';
-import type { FieldFramePlan } from '../../../src/layers/milkyWay/splats/@types/FieldFramePlan';
+import type { SplatFramePlan } from '../../../src/layers/milkyWay/splats/@types/SplatFramePlan';
 import type { PassState } from '../../../src/@types/engine/frame/PassState';
 import type { ReadyFrameContext } from '../../../src/@types/engine/frame/ReadyFrameContext';
 import type { FrameView } from '../../../src/@types/engine/frame/FrameView';
@@ -19,7 +19,7 @@ import { planField } from '../../../src/layers/milkyWay/models/field/utils/planF
 import { syncField } from '../../../src/layers/milkyWay/models/field/stages/utils/syncField';
 import type { FieldHostTuning } from '../../../src/layers/milkyWay/models/field/host/@types/FieldHostTuning';
 
-const PLAN: FieldFramePlan = {
+const PLAN: SplatFramePlan = {
   encodes: ['dustMap', 'field'],
   composites: ['field'],
   youngDiscFade: 1,

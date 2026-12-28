@@ -8,13 +8,13 @@
  * leaves brightness untouched, while the mixture's own flux (volume
  * integral) scales as `s^3` — matching needs `amplitude' = A*s^2/s^3 = A/s`.
  */
-import type { GalaxyFieldComponent } from '../../../../splats/@types/GalaxyFieldComponent';
+import type { Splat } from '../../../../splats/@types/Splat';
 import type { ExtraGalaxySpec } from '../../../../../../@types/galaxy/ExtraGalaxySpec';
 
 export function transformGalaxyFieldComponent(
-  component: GalaxyFieldComponent,
+  component: Splat,
   transform: Pick<ExtraGalaxySpec, 'pos' | 'scale' | 'rotY' | 'tiltX'>,
-): GalaxyFieldComponent {
+): Splat {
   const { pos, scale: s, rotY, tiltX } = transform;
   const cy = Math.cos(rotY);
   const sy = Math.sin(rotY);
@@ -42,7 +42,7 @@ export function transformGalaxyFieldComponent(
   ];
 
   // M' = (1/s^2) * R * M * R^T. Expanded as a full 3x3 congruence (R has no
-  // zero structure to shortcut, unlike galaxyFieldInverseCovariance's
+  // zero structure to shortcut, unlike splatInverseCovariance's
   // tilt-plus-shear form) via an explicit RM then RM*R^T.
   const [m00, m11, m22] = component.invCovDiagonal;
   const [m01, m02, m12] = component.invCovOffDiagonal;

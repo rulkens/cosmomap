@@ -1,6 +1,6 @@
 import type { FieldRig } from '../@types/FieldRig';
 import type { FieldState } from '../@types/FieldState';
-import { bakeFieldNoiseVolumes } from '../../../../splats/volumes/render/jobs/bakeFieldNoiseVolumes';
+import { bakeNoiseVolumes } from '../../../../splats/volumes/render/jobs/bakeNoiseVolumes';
 
 /**
  * Starts the noise bake on the field's on edge. A failed bake stays failed until the field goes
@@ -15,7 +15,7 @@ export function startFieldVolumeBake(
   const abort = new AbortController();
   const bake = { running: true, failed: false, abort };
   state.bake = bake;
-  bakeFieldNoiseVolumes(rig.volumes, abort.signal)
+  bakeNoiseVolumes(rig.volumes, abort.signal)
     .catch((error: unknown) => {
       if (abort.signal.aborted) return;
       bake.failed = true;

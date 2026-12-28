@@ -1,7 +1,7 @@
 import { ismMapResident } from '../../ismMap/resident/utils/ismMapResident';
 import type { FieldRig } from '../@types/FieldRig';
 import type { FieldState } from '../@types/FieldState';
-import { fieldVolumesBaked } from '../../../../splats/volumes/utils/fieldVolumesBaked';
+import { noiseVolumesBaked } from '../../../../splats/volumes/utils/noiseVolumesBaked';
 
 /**
  * True when the field has what it samples: its model committed, the noise volumes and star grain baked and the
@@ -12,7 +12,7 @@ import { fieldVolumesBaked } from '../../../../splats/volumes/utils/fieldVolumes
 export function fieldDrawable(rig: FieldRig, state: FieldState): boolean {
   return (
     state.committed !== null &&
-    fieldVolumesBaked(rig.volumes) &&
+    noiseVolumesBaked(rig.volumes) &&
     ismMapResident(rig.ism) &&
     state.ismMap.committed() !== null
   );

@@ -12,7 +12,7 @@ import type { PassState } from '../../../../../@types/engine/frame/PassState';
 import type { MilkyWayRuntime } from '../../../@types/MilkyWayRuntime';
 import type { FieldPlannerValue } from '../host/@types/FieldPlannerValue';
 import { computeTimingSlotName } from '../../../../../services/engine/frame/timing/computeTimingSlotName';
-import { deriveMilkyWayCloudAlpha } from '../../utils/deriveMilkyWayCloudAlpha';
+import { deriveMilkyWayAlpha } from '../../utils/deriveMilkyWayAlpha';
 import { MILKY_WAY_FIELD_COMPUTE_NAME } from '../data/milkyWayFieldComputeName';
 
 export function milkyWayFieldAlpha(
@@ -25,5 +25,5 @@ export function milkyWayFieldAlpha(
   if (ctx.snapshot.plans.get(planner, ctx) === null) return null;
   const toggle = computeTimingSlotName(MILKY_WAY_FIELD_COMPUTE_NAME, ctx.id);
   if (state.settings.debug.disabledPasses[toggle] === true) return null;
-  return deriveMilkyWayCloudAlpha(ctx, fade, runtime.pickCode);
+  return deriveMilkyWayAlpha(ctx, fade, runtime.pickCode);
 }

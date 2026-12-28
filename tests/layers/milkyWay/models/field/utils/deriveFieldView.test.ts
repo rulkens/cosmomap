@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { mat4, vec3n, vec4 } from 'wgpu-matrix';
 import type { FrameView } from '../../../../../../src/@types/engine/frame/FrameView';
 import type { Vec3 } from '../../../../../../packages/shared/src/@types/math/Vec3';
-import type { FieldView } from '../../../../../../src/layers/milkyWay/splats/@types/FieldView';
+import type { GalaxyCamera } from '../../../../../../src/layers/milkyWay/splats/@types/GalaxyCamera';
 import { deriveFieldView } from '../../../../../../src/layers/milkyWay/models/field/utils/deriveFieldView';
 import { milkyWayCamPosModel } from '../../../../../../src/layers/milkyWay/models/sprites/render/milkyWayCamPosModel';
 import { milkyWayInverseModelCached } from '../../../../../../src/layers/milkyWay/models/utils/milkyWayInverseModelCached';
@@ -45,7 +45,7 @@ function frameFixture(): FrameView {
 }
 
 /** The ray direction through `ndc`, built the way the field shaders build it. */
-function rayDir(view: FieldView, [x, y]: readonly [number, number]): Vec3 {
+function rayDir(view: GalaxyCamera, [x, y]: readonly [number, number]): Vec3 {
   const { tanLeft, tanRight, tanDown, tanUp } = view.frustum;
   const tx = (tanLeft + tanRight) / 2 + (x * (tanRight - tanLeft)) / 2;
   const ty = (tanDown + tanUp) / 2 + (y * (tanUp - tanDown)) / 2;
@@ -53,7 +53,7 @@ function rayDir(view: FieldView, [x, y]: readonly [number, number]): Vec3 {
   return [0, 1, 2].map((i) => fwd[i]! + right[i]! * tx + up[i]! * ty) as Vec3;
 }
 
-function expectRaysLandOnNdc(view: FieldView, vp: FrameView['vp']): void {
+function expectRaysLandOnNdc(view: GalaxyCamera, vp: FrameView['vp']): void {
   for (const ndc of NDCS) {
     const d = rayDir(view, ndc);
     const p = [0, 1, 2].map((i) => view.eye[i]! + 0.005 * d[i]!);
@@ -64,7 +64,7 @@ function expectRaysLandOnNdc(view: FieldView, vp: FrameView['vp']): void {
 }
 
 describe('deriveFieldView', () => {
-  it('with the identity, rays built from the FieldView land on their own NDC under frame.vp', () => {
+  it('with the identity, rays built from the GalaxyCamera land on their own NDC under frame.vp', () => {
     const frame = frameFixture();
     const view = deriveFieldView(frame, mat4.identity());
 
@@ -73,7 +73,7 @@ describe('deriveFieldView', () => {
     expectRaysLandOnNdc(view, frame.vp);
   });
 
-  it("a dome face's FieldView carries that face's basis and frustum, not the main view's", () => {
+  it("a dome face's GalaxyCamera carries that face's basis and frustum, not the main view's", () => {
     // Each rig view is its own submit, so the field follows the view it is handed.
     const [canvas] = frameViewsAt({
       eyeMpc: [0.01, -0.004, 0.02],

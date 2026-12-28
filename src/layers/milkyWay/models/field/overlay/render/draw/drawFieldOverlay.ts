@@ -20,14 +20,14 @@ export const drawFieldOverlay: DrawFn<
   [field: Renderer<GalaxyFieldDef>, ism: Renderer<IsmMapDef>, overlays: GalaxyFieldOverlays]
 > = (pass, overlay, field, ism, overlays) => {
   const { device, pipelines } = overlay;
-  const { fieldUniforms } = field.resources;
+  const { splatUniforms } = field.resources;
   const { mapGrid, mapSampler, ringMeans } = ism.resources;
   if (overlays.ismMap) {
     pass.setPipeline(pipelines.ismMapPresent);
     pass.setBindGroup(
       0,
       bindGroup(device, ISM_MAP_PRESENT_LAYOUT, {
-        uniforms: fieldUniforms,
+        uniforms: splatUniforms,
         ismMapTex: ismTexture(ism, 'map'),
         ismMapSmp: mapSampler,
         grid: mapGrid,
@@ -41,7 +41,7 @@ export const drawFieldOverlay: DrawFn<
     pass.setBindGroup(
       0,
       bindGroup(device, ORIENTATION_PRESENT_LAYOUT, {
-        uniforms: fieldUniforms,
+        uniforms: splatUniforms,
         orientationTex: ismTexture(ism, 'orientation'),
         orientationSmp: mapSampler,
         grid: mapGrid,

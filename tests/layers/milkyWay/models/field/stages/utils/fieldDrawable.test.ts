@@ -10,8 +10,8 @@ import type { FieldModelAsset } from '../../../../../../../src/layers/milkyWay/m
 import type { FieldRig } from '../../../../../../../src/layers/milkyWay/models/field/stages/@types/FieldRig';
 import type { FieldState } from '../../../../../../../src/layers/milkyWay/models/field/stages/@types/FieldState';
 
-vi.mock('../../../../../../../src/layers/milkyWay/splats/volumes/utils/fieldVolumesBaked', () => ({
-  fieldVolumesBaked: () => true,
+vi.mock('../../../../../../../src/layers/milkyWay/splats/volumes/utils/noiseVolumesBaked', () => ({
+  noiseVolumesBaked: () => true,
 }));
 vi.mock(
   '../../../../../../../src/layers/milkyWay/models/field/ismMap/resident/utils/ismMapResident',

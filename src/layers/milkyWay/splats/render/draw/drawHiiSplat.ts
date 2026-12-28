@@ -6,8 +6,8 @@ import { sampler } from '../../../../../services/gpu/resources/sampler';
 import type { HiiDrawDef } from '../@types/HiiDrawDef';
 import { HII_TARGET_PIPELINE } from '../../data/hiiTierDraw.constants';
 import type { SplatIsmDef } from '../../@types/SplatIsmDef';
-import { FIELD_VOLUME_SAMPLER } from '../../volumes/render/samplers/fieldVolumeSampler';
-import type { FieldFrameTextures } from '../@types/FieldFrameTextures';
+import { NOISE_VOLUME_SAMPLER } from '../../volumes/render/samplers/noiseVolumeSampler';
+import type { SplatTextures } from '../@types/SplatTextures';
 import type { HiiSplatDraw } from '../@types/HiiSplatDraw';
 import { HII_EROSION_LAYOUT } from '../layouts/hiiErosionLayout';
 import { HII_EXTRAS_LAYOUT } from '../layouts/hiiExtrasLayout';
@@ -20,10 +20,10 @@ import { HII_YOUNG_LAYOUT } from '../layouts/hiiYoungLayout';
  */
 export const drawHiiSplat: DrawFn<
   HiiDrawDef,
-  [ism: Resourced<SplatIsmDef>, textures: FieldFrameTextures, draw: HiiSplatDraw]
+  [ism: Resourced<SplatIsmDef>, textures: SplatTextures, draw: HiiSplatDraw]
 > = (pass, renderer, ism, textures, { id, first, count }) => {
   const { device, resources } = renderer;
-  const volumeSampler = sampler(device, FIELD_VOLUME_SAMPLER);
+  const volumeSampler = sampler(device, NOISE_VOLUME_SAMPLER);
   const { mapGrid } = ism.resources;
   const { dustMapSampler } = resources;
   const hii = ensureBufferBytes(device, resources.hiiComps, 0);

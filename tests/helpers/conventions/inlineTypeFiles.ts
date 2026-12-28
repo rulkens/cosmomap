@@ -49,7 +49,7 @@ export const INLINE_TYPE_FILES: ReadonlySet<string> = new Set([
   'src/services/engine/gpuHandles/gpuHandleRegistry.ts',
   'src/services/engine/subsystems/clipPlayer.ts',
   'packages/shared/src/services/gpu/device.ts',
-  'src/layers/milkyWay/splats/header/utils/buildFieldHeaderInputs.ts',
+  'src/layers/milkyWay/splats/header/utils/buildSplatHeaderInputs.ts',
   'src/layers/galaxyCatalog/hiResFamous/load/hiResFamousTexture.ts',
   'src/state/camera/flyToLonLatActions.ts',
   'src/state/tour/pausableDwellSaga.ts',

@@ -1,7 +1,7 @@
 import type { DustHeaderLanes } from '../../../splats/dust/@types/DustHeaderLanes';
 import type { ExtraGalaxySpec } from '../../../../../@types/galaxy/ExtraGalaxySpec';
-import type { FieldSliceCounts } from '../../../splats/@types/FieldSliceCounts';
-import type { GalaxyFieldComponent } from '../../../splats/@types/GalaxyFieldComponent';
+import type { SplatSliceCounts } from '../../../splats/@types/SplatSliceCounts';
+import type { Splat } from '../../../splats/@types/Splat';
 import type { GalaxyFieldExtra } from '../mixture/@types/GalaxyFieldExtra';
 import type { GalaxyFieldMixtureInput } from '../mixture/@types/GalaxyFieldMixtureInput';
 import type { GalaxyFieldMixtureResult } from '../mixture/@types/GalaxyFieldMixtureResult';
@@ -17,7 +17,7 @@ import { buildHiiShellsAndYoungWithSegments } from '../starFormation/utils/build
 import type { HiiShellsAndYoungResult } from '../../../splats/@types/HiiShellsAndYoungResult';
 import { createDerived } from '../../../../../utils/cache/createDerived';
 import { deriveDustHeaderLanes } from '../dust/utils/deriveDustHeaderLanes';
-import { packFieldSlices } from '../../../splats/utils/packFieldSlices';
+import { packSplatSlices } from '../../../splats/utils/packSplatSlices';
 import { packHiiSlices } from '../../../splats/utils/packHiiSlices';
 import { computeDigVeilBudget } from '../placement/utils/computeDigVeilBudget';
 import type { DigVeilBudget } from '../placement/@types/DigVeilBudget';
@@ -38,16 +38,16 @@ const NO_EVENTS: IsmMapFluidEvents = [];
 export function createGalaxyFieldModel(): (input: GalaxyFieldMixtureInput) => GalaxyFieldModel {
   /** Into world space — extras only; the central galaxy stays in its own frame. */
   function place(
-    components: readonly GalaxyFieldComponent[],
+    components: readonly Splat[],
     transform: Pick<ExtraGalaxySpec, 'pos' | 'scale' | 'rotY' | 'tiltX'>,
-  ): readonly GalaxyFieldComponent[] {
+  ): readonly Splat[] {
     return components.map((c) => transformGalaxyFieldComponent(c, transform));
   }
 
   function extraFieldMixture(
     extra: GalaxyFieldExtra,
     input: GalaxyFieldMixtureInput,
-  ): readonly GalaxyFieldComponent[] {
+  ): readonly Splat[] {
     return place(
       buildGalaxyFieldMixture(extra.geometry, input.fieldTuning).components,
       extra.transform,
@@ -63,7 +63,7 @@ export function createGalaxyFieldModel(): (input: GalaxyFieldMixtureInput) => Ga
   function extraHiiMixture(
     extra: GalaxyFieldExtra,
     input: GalaxyFieldMixtureInput,
-  ): readonly GalaxyFieldComponent[] {
+  ): readonly Splat[] {
     return place(
       buildHiiRegions(
         extra.geometry,
@@ -118,18 +118,12 @@ export function createGalaxyFieldModel(): (input: GalaxyFieldMixtureInput) => Ga
    * `input.extras`. Two nodes rather than one pair: the tiers answer to
    * different tuning sections, so a move rebuilds only the half that moved.
    */
-  const extraFieldMixtures = createDerived<
-    readonly (readonly GalaxyFieldComponent[])[],
-    GalaxyFieldMixtureInput
-  >({
+  const extraFieldMixtures = createDerived<readonly (readonly Splat[])[], GalaxyFieldMixtureInput>({
     key: (input) => [input.extras, input.fieldTuning.disc, input.fieldTuning.arms],
     compute: (input) => input.extras.map((extra) => extraFieldMixture(extra, input)),
   });
 
-  const extraHiiMixtures = createDerived<
-    readonly (readonly GalaxyFieldComponent[])[],
-    GalaxyFieldMixtureInput
-  >({
+  const extraHiiMixtures = createDerived<readonly (readonly Splat[])[], GalaxyFieldMixtureInput>({
     key: (input) => [
       input.extras,
       input.fieldTuning.hii,
@@ -179,12 +173,12 @@ export function createGalaxyFieldModel(): (input: GalaxyFieldMixtureInput) => Ga
   });
 
   const fieldPack = createDerived<
-    { packed: Float32Array; counts: FieldSliceCounts },
+    { packed: Float32Array; counts: SplatSliceCounts },
     GalaxyFieldMixtureInput
   >({
     key: (input) => [centralField.get(input), extraFieldMixtures.get(input), dustBudget.get(input)],
     compute: (input) =>
-      packFieldSlices(
+      packSplatSlices(
         centralField.get(input).components,
         extraFieldMixtures.get(input),
         dustBudget.get(input)?.count ?? 0,

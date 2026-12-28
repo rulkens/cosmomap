@@ -1,6 +1,6 @@
 # `models/field/` — the analytic v2 field engine
 
-Builds flat arrays of `GalaxyFieldComponent` — anisotropic 3D Gaussians, each
+Builds flat arrays of `Splat` — anisotropic 3D Gaussians, each
 carrying an inverse covariance, a centre, an amplitude and a colour. A ray
 through one integrates to `erf`/`erfc` in closed form
 (`src/services/gpu/shaders/lib/gaussianIntegral.wesl`), so the emission of a whole mixture is
@@ -44,13 +44,13 @@ prevent.
 
 The field is five renderers (ADR 0018), each a value with free functions over it:
 
-| renderer               | holds                                                           | functions                                                        |
-| ---------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------- |
-| `render/` (field draw) | the splat, HII and dust pipelines, the five header uniforms     | `splats/render/draw/`, `splats/render/encode/`                   |
-| `ismMap/`              | the fluid, blur, tensor and ring-mean kernels; the ISM textures | `render/dispatch/`, `render/jobs/` readbacks                     |
-| `placement/`           | the CDF scans and the four placement kernels                    | `render/dispatch/`, `render/jobs/` readbacks                     |
-| `splats/volumes/`      | the noise volumes and the mipped star grain                     | `render/jobs/bakeFieldNoiseVolumes`, `render/jobs/bakeStarGrain` |
-| `overlay/` (tool only) | the ISM and orientation debug views                             | `render/draw/drawFieldOverlay`                                   |
+| renderer               | holds                                                           | functions                                                   |
+| ---------------------- | --------------------------------------------------------------- | ----------------------------------------------------------- |
+| `render/` (field draw) | the splat, HII and dust pipelines, the five header uniforms     | `splats/render/draw/`, `splats/render/encode/`              |
+| `ismMap/`              | the fluid, blur, tensor and ring-mean kernels; the ISM textures | `render/dispatch/`, `render/jobs/` readbacks                |
+| `placement/`           | the CDF scans and the four placement kernels                    | `render/dispatch/`, `render/jobs/` readbacks                |
+| `splats/volumes/`      | the noise volumes and the mipped star grain                     | `render/jobs/bakeNoiseVolumes`, `render/jobs/bakeStarGrain` |
+| `overlay/` (tool only) | the ISM and orientation debug views                             | `render/draw/drawFieldOverlay`                              |
 
 The ISM textures, the scan buffers and the noise volumes are `keyed` resources, allocated on
 the field's on edge and released on its off edge (`releaseKeyed`); what is resident is a GPU

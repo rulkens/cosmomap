@@ -6,10 +6,10 @@ import type { UniformBufferSpec } from '../../../../../@types/rendering/resource
 
 /** What the emission splat reads of its renderer. */
 export type SplatDrawDef = RendererDef<
-  Record<'fieldSplat', RenderPipelineSpec>,
+  Record<'splat', RenderPipelineSpec>,
   {
-    fieldUniforms: UniformBufferSpec;
-    fieldComps: ResizableBufferSpec;
+    splatUniforms: UniformBufferSpec;
+    splatComps: ResizableBufferSpec;
     dustMapSampler: SamplerSpec;
   }
 >;

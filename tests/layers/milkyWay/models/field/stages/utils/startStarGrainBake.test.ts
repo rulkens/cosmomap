@@ -32,9 +32,9 @@ vi.mock(
   }),
 );
 vi.mock(
-  '../../../../../../../src/layers/milkyWay/splats/volumes/utils/releaseFieldVolumes',
+  '../../../../../../../src/layers/milkyWay/splats/volumes/utils/releaseNoiseVolumes',
   () => ({
-    releaseFieldVolumes: () => {},
+    releaseNoiseVolumes: () => {},
   }),
 );
 vi.mock('../../../../../../../src/services/gpu/resources/clearBuffer', () => ({

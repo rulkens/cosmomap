@@ -1,4 +1,4 @@
-import type { GalaxyFieldComponent } from '../../../../splats/@types/GalaxyFieldComponent';
+import type { Splat } from '../../../../splats/@types/Splat';
 import type { GalaxyDescription } from '../../../../../../@types/galaxy/GalaxyDescription';
 import type { GalaxyFieldTuning } from '../../mixture/@types/GalaxyFieldTuning';
 import type { GalaxyIsmMap } from '../../../../../../@types/galaxy/GalaxyIsmMap';
@@ -16,6 +16,6 @@ export function buildHiiRegions(
   starFormation: GalaxyStarFormationParams,
   seed: number,
   ismMap: GalaxyIsmMap | null,
-): readonly GalaxyFieldComponent[] {
+): readonly Splat[] {
   return buildHiiRegionsWithSegments(geometry, tuning, starFormation, seed, ismMap).components;
 }

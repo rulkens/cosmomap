@@ -1,6 +1,6 @@
 /**
  * findHiiSegment — a tier's span in the packed `hiiSegments` (`first`/`count`
- * in RECORDS), or `undefined` when it has none or an empty one. `planFieldFrame`
+ * in RECORDS), or `undefined` when it has none or an empty one. `planSplatFrame`
  * uses it to decide which tiers encode; the renderer uses it only for the
  * instance range.
  */

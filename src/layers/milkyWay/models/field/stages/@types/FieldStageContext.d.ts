@@ -1,7 +1,7 @@
 import type { Ready } from '../../../../../../@types/rendering/Ready';
 import type { IsmMapDef } from '../../ismMap/@types/IsmMapDef';
 import type { GalaxyFieldMixtureInput } from '../../mixture/@types/GalaxyFieldMixtureInput';
-import type { FieldVolumesDef } from '../../../../splats/volumes/@types/FieldVolumesDef';
+import type { NoiseVolumesDef } from '../../../../splats/volumes/@types/NoiseVolumesDef';
 import type { PlacementDef } from '../../placement/@types/PlacementDef';
 import type { AssetSlot } from '../../../../../../../packages/shared/src/@types/loading/AssetSlot';
 import type { IsmMapFluidRequest } from '../../ismMap/render/@types/IsmMapFluidRequest';
@@ -17,7 +17,7 @@ export type FieldStageContext = {
   readonly input: GalaxyFieldMixtureInput;
   readonly model: GalaxyFieldModel;
   readonly field: GalaxyFieldRenderer;
-  readonly volumes: Ready<FieldVolumesDef>;
+  readonly volumes: Ready<NoiseVolumesDef>;
   readonly ism: Ready<IsmMapDef>;
   readonly placement: Ready<PlacementDef>;
   /** The fluid rebuild, which outlives the frame the row ran in. */

@@ -37,7 +37,7 @@ const VIEW_STUB = fake<SlabView>({});
 const PASS = milkyWayPass(fake<MilkyWayRuntime>({}));
 
 // Fully faded in (the handed value is 1), so both gates reduce to camera distance.
-// The value is a MULTIPLIER in `deriveMilkyWayCloudAlpha`: 0 makes every case vacuously
+// The value is a MULTIPLIER in `deriveMilkyWayAlpha`: 0 makes every case vacuously
 // unpickable.
 const stateFor = (renderer: MilkyWayRenderer): EngineState =>
   fake<EngineState>({ settings: { milkyWay: { enabled: true, renderer } } });

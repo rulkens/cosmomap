@@ -3,7 +3,7 @@
  * from an ARBITRARY orthonormal frame plus one sigma per axis:
  * M = sum_i u_i u_i^T / sigma_i^2.
  *
- * The general form `galaxyFieldInverseCovariance` cannot express: that one
+ * The general form `splatInverseCovariance` cannot express: that one
  * takes a pole-axis tilt plus a shear, which can only tip a blob about +Y.
  * A blob laid tangent to the warped disc is tipped about its own radial axis
  * too (see `warpSurfaceFrame`), so its frame is a full rotation.

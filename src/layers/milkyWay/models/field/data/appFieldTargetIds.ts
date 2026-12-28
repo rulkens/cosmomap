@@ -1,4 +1,4 @@
-import type { AppFieldTargetId } from '../../../splats/@types/AppFieldTargetId';
+import type { AppSplatTargetId } from '../../../splats/@types/AppSplatTargetId';
 import { FIELD_TARGET_IDS } from './fieldTargetIds';
 
 /**
@@ -7,5 +7,5 @@ import { FIELD_TARGET_IDS } from './fieldTargetIds';
  * there, and at its divisor of 1 the row held ~66 MB at 4K.
  */
 export const APP_FIELD_TARGET_IDS = FIELD_TARGET_IDS.filter(
-  (id): id is AppFieldTargetId => id !== 'extras',
+  (id): id is AppSplatTargetId => id !== 'extras',
 );

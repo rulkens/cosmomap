@@ -10,8 +10,8 @@
 import type { DustTransmitTarget } from '../../../../../src/layers/milkyWay/splats/@types/DustTransmitTarget';
 import type { FieldRow } from '../../../@types/engine/FieldRow';
 import type { FieldRowKey } from '../../../@types/engine/FieldRowKey';
-import type { FieldTargetId } from '../../../../../src/layers/milkyWay/splats/@types/FieldTargetId';
-import type { GalaxyFieldRenderTargets } from '../../../../../src/layers/milkyWay/splats/@types/GalaxyFieldRenderTargets';
+import type { SplatTargetId } from '../../../../../src/layers/milkyWay/splats/@types/SplatTargetId';
+import type { SplatRenderTargets } from '../../../../../src/layers/milkyWay/splats/@types/SplatRenderTargets';
 import type { HiiTier } from '../../../../../src/layers/milkyWay/splats/@types/HiiTier';
 import type { Vec2 } from '../../../../../packages/shared/src/@types/math/Vec2';
 
@@ -36,7 +36,7 @@ export function createGalaxyRenderTargets(
   let ldrTex: GPUTexture;
   let aggregateTex: GPUTexture;
   /**
-   * Every field target, keyed by `FieldTargetId` plus the debug `dustView`:
+   * Every field target, keyed by `SplatTargetId` plus the debug `dustView`:
    * the texture and the ONE view the field
    * module binds. A reallocation replaces both, which is what tells the
    * module's bind-group cache to rebuild.
@@ -147,7 +147,7 @@ export function createGalaxyRenderTargets(
     allocateFieldRow(kind, `galaxy:hiiTierTex:${kind}`, w, h, formats.hdr, RA_TB);
   }
 
-  function allocateFieldTarget(id: FieldTargetId, w: number, h: number): void {
+  function allocateFieldTarget(id: SplatTargetId, w: number, h: number): void {
     if (id === 'field') allocateField(w, h);
     // `allocateDust` covers `dustView` too — see its doc.
     else if (id === 'dustMap') allocateDust(w, h);
@@ -227,7 +227,7 @@ export function createGalaxyRenderTargets(
     get aggregateTex(): GPUTexture {
       return aggregateTex;
     },
-    get fieldTargets(): Required<GalaxyFieldRenderTargets> {
+    get fieldTargets(): Required<SplatRenderTargets> {
       return {
         field: row('field').target,
         dustMap: row('dustMap').target,

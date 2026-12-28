@@ -10,12 +10,12 @@
 import { vec3n, type Mat4 } from 'wgpu-matrix';
 import type { FrameView } from '../../../../../@types/engine/frame/FrameView';
 import type { Vec3 } from '../../../../../../packages/shared/src/@types/math/Vec3';
-import type { FieldView } from '../../../splats/@types/FieldView';
+import type { GalaxyCamera } from '../../../splats/@types/GalaxyCamera';
 import { frameUp } from '../../../../../utils/camera/orbitPose/frameUp';
 import { imagePlaneBasis } from '../../../../../utils/camera/orbitPose/imagePlaneBasis';
 import { orbitForwardOf } from '../../../../../utils/camera/orbitPose/orbitForwardOf';
 
-export function deriveFieldView(frame: FrameView, toGalaxy: Mat4): FieldView {
+export function deriveFieldView(frame: FrameView, toGalaxy: Mat4): GalaxyCamera {
   const { cam } = frame;
   const fwd = orbitForwardOf(cam);
   const basis = imagePlaneBasis(fwd, cam.roll ?? 0, frameUp(cam.upBasis));

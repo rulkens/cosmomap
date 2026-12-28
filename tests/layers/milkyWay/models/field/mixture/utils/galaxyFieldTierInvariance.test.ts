@@ -15,12 +15,12 @@ import { DEFAULT_GALAXY_STAR_FORMATION_PARAMS } from '../../../../../../../src/l
 import { buildGalaxyFieldMixture } from '../../../../../../../src/layers/milkyWay/models/field/mixture/utils/galaxyFieldMixture';
 import { buildHiiRegions } from '../../../../../../../src/layers/milkyWay/models/field/starFormation/utils/buildHiiRegions';
 import { REFERENCE_GALAXIES } from '../../../../../../../tools/galaxy-renderer/src/data/referenceGalaxies';
-import type { GalaxyFieldComponent } from '../../../../../../../src/layers/milkyWay/splats/@types/GalaxyFieldComponent';
+import type { Splat } from '../../../../../../../src/layers/milkyWay/splats/@types/Splat';
 import type { GalaxyParams } from '../../../../../../../src/@types/galaxy/GalaxyParams';
 import { DEFAULT_GALAXY_FIELD_TUNING } from '../../../../../../../src/layers/milkyWay/models/field/mixture/data/defaultGalaxyFieldTuning.constants';
 
 /** A Gaussian's 3D integral from its packed INVERSE covariance — as in the flux ledger. */
-function componentFlux(component: GalaxyFieldComponent): number {
+function componentFlux(component: Splat): number {
   const [xx, yy, zz] = component.invCovDiagonal;
   const [xy, xz, yz] = component.invCovOffDiagonal;
   const det = xx * (yy * zz - yz * yz) - xy * (xy * zz - yz * xz) + xz * (xy * yz - yy * xz);

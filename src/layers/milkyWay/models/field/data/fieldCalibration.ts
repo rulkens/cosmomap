@@ -5,10 +5,10 @@
  * the starting point the tool overrides from its own knobs.
  */
 import type { FieldHostTuning } from '../host/@types/FieldHostTuning';
-import type { FieldTargetId } from '../../../splats/@types/FieldTargetId';
+import type { SplatTargetId } from '../../../splats/@types/SplatTargetId';
 
 export const FIELD_CALIBRATION = {
-  // 1.0 is the calibration point itself — see `FIELD_EXPOSURE_GAUGE`.
+  // 1.0 is the calibration point itself — see `SPLAT_EXPOSURE_GAUGE`.
   exposure: 1,
   divisors: {
     // Coarse because the field is FILL-bound and a sum of wide Gaussians
@@ -32,7 +32,7 @@ export const FIELD_CALIBRATION = {
     // DIG is the biggest, softest, lowest-frequency tier: a coarse target costs
     // no visible detail while cutting fragment work by about the square of this.
     dig: 4,
-  } satisfies Record<FieldTargetId, number>,
+  } satisfies Record<SplatTargetId, number>,
   render: {
     // 4.5 mirrors splatSilhouette.wesl's SPLAT_CUT, so the fade starts exactly
     // where the eye enters a component's truncation sphere; 1.5 is gone before
@@ -46,7 +46,7 @@ export const FIELD_CALIBRATION = {
     // units. The owner's pick: it dims the far arms by a few 8-bit steps
     // for about 1 ms a frame. 1e-4 keeps the canvas within one step.
     cutFloor: 1e-3,
-    // One static value could not serve both regimes; `deriveFieldFrameLanes`
+    // One static value could not serve both regimes; `deriveSplatFrameLanes`
     // blends them by camera distance.
     starGrainFeatureScaleNear: 6,
     starGrainFeatureScaleFar: 24,

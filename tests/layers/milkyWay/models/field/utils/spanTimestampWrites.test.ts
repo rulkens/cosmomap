@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 
 import { spanTimestampWrites } from '../../../../../../src/layers/milkyWay/models/field/utils/spanTimestampWrites';
-import type { FieldFramePlan } from '../../../../../../src/layers/milkyWay/splats/@types/FieldFramePlan';
+import type { SplatFramePlan } from '../../../../../../src/layers/milkyWay/splats/@types/SplatFramePlan';
 
 const QUERY_SET = { label: 'timing' } as unknown as GPUQuerySet;
 
@@ -15,7 +15,7 @@ function claimSpy() {
   }));
 }
 
-function planOf(encodes: FieldFramePlan['encodes']): FieldFramePlan {
+function planOf(encodes: SplatFramePlan['encodes']): SplatFramePlan {
   return { encodes, composites: encodes.filter((id) => id !== 'dustMap'), youngDiscFade: 1 };
 }
 

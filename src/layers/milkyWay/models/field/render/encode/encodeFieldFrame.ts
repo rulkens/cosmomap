@@ -4,14 +4,14 @@ import type { FieldFrameEncodeArgs } from '../@types/FieldFrameEncodeArgs';
 import type { GalaxyFieldDef } from '../../@types/GalaxyFieldDef';
 import { HII_TIER_KINDS } from '../../../../splats/data/hiiTiers';
 import { findHiiSegment } from '../../../../splats/utils/findHiiSegment';
-import { fieldTargetOf } from '../../../../splats/utils/fieldTargetOf';
-import { fieldHeaderValues } from '../../../../splats/header/utils/fieldHeaderValues';
+import { splatTargetOf } from '../../../../splats/utils/splatTargetOf';
+import { splatHeaderValues } from '../../../../splats/header/utils/splatHeaderValues';
 import { writeUniformBuffer } from '../../../../../../utils/gpu/writeUniformBuffer';
 import { FIELD_UNIFORMS } from '../../../../splats/render/uniforms/fieldUniforms';
 import { drawFieldDustMap } from '../draw/drawFieldDustMap';
-import { drawFieldDustPresent } from '../../../../splats/render/draw/drawFieldDustPresent';
-import { drawFieldDustTransmit } from '../../../../splats/render/draw/drawFieldDustTransmit';
-import { drawFieldSplat } from '../../../../splats/render/draw/drawFieldSplat';
+import { drawDustPresent } from '../../../../splats/render/draw/drawDustPresent';
+import { drawDustTransmit } from '../../../../splats/render/draw/drawDustTransmit';
+import { drawSplats } from '../../../../splats/render/draw/drawSplats';
 import { drawHiiSplat } from '../../../../splats/render/draw/drawHiiSplat';
 
 /**
@@ -28,7 +28,7 @@ export const encodeFieldFrame: EncodeFn<GalaxyFieldDef, [args: FieldFrameEncodeA
     ism,
     textures,
     headers,
-    fieldCounts,
+    splatCounts,
     hiiSegments,
     dustViewWanted,
     timestampWrites,
@@ -36,8 +36,8 @@ export const encodeFieldFrame: EncodeFn<GalaxyFieldDef, [args: FieldFrameEncodeA
 ) => {
   const { device, resources } = field;
   const upload = (buffer: GPUBuffer, header: FieldFrameEncodeArgs['headers']['field']): void =>
-    writeUniformBuffer(device, buffer, FIELD_UNIFORMS, fieldHeaderValues(header));
-  upload(resources.fieldUniforms, headers.field);
+    writeUniformBuffer(device, buffer, FIELD_UNIFORMS, splatHeaderValues(header));
+  upload(resources.splatUniforms, headers.field);
   upload(resources.hiiUniforms, headers.hii);
   const tierUbo = {
     shells: resources.shellsUniforms,
@@ -55,7 +55,7 @@ export const encodeFieldFrame: EncodeFn<GalaxyFieldDef, [args: FieldFrameEncodeA
         targets.dustMap.view,
         claim(id),
       );
-      drawFieldDustMap(dustMap, field, ism, textures, fieldCounts.dust);
+      drawFieldDustMap(dustMap, field, ism, textures, splatCounts.dust);
       dustMap.end();
       // Rides this id: the transmit has no divisor, slot or composite, and must follow every map rewrite.
       const transmit = encoder.beginRenderPass({
@@ -66,19 +66,19 @@ export const encodeFieldFrame: EncodeFn<GalaxyFieldDef, [args: FieldFrameEncodeA
           storeOp: 'store',
         })),
       });
-      drawFieldDustTransmit(transmit, field, textures);
+      drawDustTransmit(transmit, field, textures);
       transmit.end();
       // Beside the emission splat, not replacing it, and untimed: one timestamp pair cannot bracket two passes.
       if (targets.dustView && dustViewWanted) {
         const present = beginClearPass(encoder, 'galaxy:dustPresentPass', targets.dustView.view);
-        drawFieldDustPresent(present, field, textures);
+        drawDustPresent(present, field, textures);
         present.end();
       }
     } else if (id === 'field') {
       // The whole emission list, central galaxy then extras. `emission`, not the packed total:
       // the dust slice belongs to the dust map pass alone.
       const pass = beginClearPass(encoder, 'galaxy:fieldPass', targets.field.view, claim(id));
-      drawFieldSplat(pass, field, ism, textures, fieldCounts.emission);
+      drawSplats(pass, field, ism, textures, splatCounts.emission);
       pass.end();
     } else {
       // An HII tier or the extras, each at its own divisor: a shell is small and bright enough
@@ -87,7 +87,7 @@ export const encodeFieldFrame: EncodeFn<GalaxyFieldDef, [args: FieldFrameEncodeA
       const pass = beginClearPass(
         encoder,
         `galaxy:hiiPass:${id}`,
-        fieldTargetOf(targets, id).view,
+        splatTargetOf(targets, id).view,
         claim(id),
       );
       drawHiiSplat(pass, field, ism, textures, {

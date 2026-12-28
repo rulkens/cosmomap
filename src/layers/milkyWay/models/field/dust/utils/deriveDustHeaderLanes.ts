@@ -12,8 +12,8 @@ import { dustNoiseTileUnits } from './dustParticleCloud';
 import { extinctionKRgb } from '../../../../../../utils/rendering/extinctionKRgb';
 
 import type { DustHeaderLanes } from '../../../../splats/dust/@types/DustHeaderLanes';
-import type { FieldDustCarve } from '../../../../splats/dust/@types/FieldDustCarve';
-import type { FieldDustNoise } from '../../../../splats/dust/@types/FieldDustNoise';
+import type { SplatDustCarve } from '../../../../splats/dust/@types/SplatDustCarve';
+import type { SplatDustNoise } from '../../../../splats/dust/@types/SplatDustNoise';
 import { dustSigmaR } from './dustSigmaR';
 
 /**
@@ -26,9 +26,9 @@ import { dustSigmaR } from './dustSigmaR';
 const DUST_REACH_FLOOR = 1e-3;
 
 /** `amplitude: 0` is what makes dustMap.wesl branch out of the erosion multiply entirely. */
-const NO_NOISE: FieldDustNoise = { tileUnits: 1, amplitude: 0, cloudOffset: 0, contrastExp: 1 };
+const NO_NOISE: SplatDustNoise = { tileUnits: 1, amplitude: 0, cloudOffset: 0, contrastExp: 1 };
 /** `carve: 0` is what makes dustMap.wesl branch out of S5 entirely (the mandatory identity). */
-const NO_CARVE: FieldDustCarve = { carve: 0, sharpness: 0.5, stretch: 1 };
+const NO_CARVE: SplatDustCarve = { carve: 0, sharpness: 0.5, stretch: 1 };
 
 export function deriveDustHeaderLanes(
   geometry: GalaxyDescription | null,

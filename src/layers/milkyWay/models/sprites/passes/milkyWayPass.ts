@@ -3,7 +3,7 @@ import { passDef } from '../../../../../services/engine/frame/passDef';
 import { drawMilkyWayPick } from '../../../picking/render/draw/drawMilkyWayPick';
 import { drawMilkyWayCloudDust } from '../render/draw/drawMilkyWayCloudDust';
 import type { MilkyWayRuntime } from '../../../@types/MilkyWayRuntime';
-import { deriveMilkyWayCloudAlpha } from '../../utils/deriveMilkyWayCloudAlpha';
+import { deriveMilkyWayAlpha } from '../../utils/deriveMilkyWayAlpha';
 import { milkyWayCamPosModel } from '../render/milkyWayCamPosModel';
 import { milkyWayModelCached } from '../../utils/milkyWayModelCached';
 import { isPickableUnderFocus } from '../../../../../utils/structure/isPickableUnderFocus';
@@ -67,14 +67,14 @@ export function milkyWayPass(runtime: MilkyWayRuntime): ContentPass<'milkyWayDis
     // renderer mode, so the disc stays clickable when the dust is off. It is
     // narrower than the alpha; see `MILKY_WAY_PICK_MIN_DISTANCE_MPC` above.
     pickEnabled({ ctx, fade }) {
-      if (deriveMilkyWayCloudAlpha(ctx, fade, runtime.pickCode) === null) return false;
+      if (deriveMilkyWayAlpha(ctx, fade, runtime.pickCode) === null) return false;
       if (!isPickableUnderFocus(MILKY_WAY_CENTER_WORLD, ctx.snapshot.focus)) return false;
       const camDistMpc = Math.hypot(ctx.drawCamPos[0], ctx.drawCamPos[1], ctx.drawCamPos[2]);
       return camDistMpc >= MILKY_WAY_PICK_MIN_DISTANCE_MPC;
     },
 
     draw({ pass, view, ctx, state, renderers: { cloud }, fade }) {
-      const fadeAlpha = deriveMilkyWayCloudAlpha(ctx, fade, runtime.pickCode);
+      const fadeAlpha = deriveMilkyWayAlpha(ctx, fade, runtime.pickCode);
       if (fadeAlpha === null || runtime.cloud.buffers === null) return;
 
       drawMilkyWayCloudDust(pass, cloud, {

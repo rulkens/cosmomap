@@ -4,7 +4,7 @@ import { ready } from '../../../../../../services/gpu/ready';
 import { releaseResources } from '../../../../../../services/gpu/resources/releaseResources';
 import { resourcesFor } from '../../../../../../services/gpu/resources/resourcesFor';
 import { writeUniformBuffer } from '../../../../../../utils/gpu/writeUniformBuffer';
-import type { FieldVolumesDef } from '../../@types/FieldVolumesDef';
+import type { NoiseVolumesDef } from '../../@types/NoiseVolumesDef';
 import {
   STAR_GRAIN_KEY,
   STAR_GRAIN_LEVEL_OFFSETS,
@@ -29,7 +29,7 @@ import { STAR_GRAIN_BAKE_UNIFORMS } from '../uniforms/starGrainBakeUniforms';
  * (the field went off, or a newer contrast superseded this one), so a stale bake never lands.
  */
 export const bakeStarGrain: JobFn<
-  FieldVolumesDef,
+  NoiseVolumesDef,
   [contrast: number, signal?: AbortSignal],
   void
 > = async (renderer, contrast, signal) => {

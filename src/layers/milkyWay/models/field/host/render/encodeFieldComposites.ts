@@ -1,6 +1,6 @@
-import type { FieldFramePlan } from '../../../../splats/@types/FieldFramePlan';
-import type { GalaxyFieldRenderTargets } from '../../../../splats/@types/GalaxyFieldRenderTargets';
-import { fieldTargetOf } from '../../../../splats/utils/fieldTargetOf';
+import type { SplatFramePlan } from '../../../../splats/@types/SplatFramePlan';
+import type { SplatRenderTargets } from '../../../../splats/@types/SplatRenderTargets';
+import { splatTargetOf } from '../../../../splats/utils/splatTargetOf';
 
 /**
  * the field's reduced-resolution targets folded into
@@ -14,9 +14,9 @@ import { fieldTargetOf } from '../../../../splats/utils/fieldTargetOf';
  * only because neither upsample writes a uniform that differs between them.
  */
 export function encodeFieldComposites(
-  plan: FieldFramePlan,
-  targets: GalaxyFieldRenderTargets,
+  plan: SplatFramePlan,
+  targets: SplatRenderTargets,
   composite: (view: GPUTextureView) => void,
 ): void {
-  for (const id of plan.composites) composite(fieldTargetOf(targets, id).view);
+  for (const id of plan.composites) composite(splatTargetOf(targets, id).view);
 }

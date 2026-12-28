@@ -347,7 +347,6 @@ const ALLOWED: readonly string[] = [
   'src/layers/milkyWay/models/field/dust/data/defaultGalaxyDustCloudParams.ts',
   'src/layers/milkyWay/models/field/dust/data/defaultGalaxyDustParams.ts',
   'src/layers/milkyWay/models/field/host/data/dustMapFormat.ts',
-  'src/layers/milkyWay/splats/data/fieldExposureGauge.ts',
   'src/layers/milkyWay/models/field/ismMap/data/defaultGalaxyIsmMapFluidParams.ts',
   'src/layers/milkyWay/models/field/ismMap/data/defaultGalaxyIsmMapParams.ts',
   'src/layers/milkyWay/models/field/ismMap/data/ismMapAmbientDust.ts',

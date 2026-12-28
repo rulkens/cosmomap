@@ -1,6 +1,6 @@
 /**
  * dustSliceEdges — the dust map's per-frame depth-slice partition, read by
- * `deriveFieldFrameLanes`.
+ * `deriveSplatFrameLanes`.
  *
  * Full derivation lives in `io.wesl`'s `dustSlices` doc; short version: the
  * spacing between tNear and tFar is GEOMETRIC (equal ratios per slice), which
@@ -8,13 +8,13 @@
  * logarithmic once the eye is inside it and the 0.02*R floor engages (it
  * keeps tNear off zero, since a zero tNear makes tFar/tNear diverge).
  */
-import type { FieldDustSlices } from '../@types/FieldDustSlices';
+import type { SplatDustSlices } from '../@types/SplatDustSlices';
 
 /**
  * @param eyeDistance  Distance from the eye to the dust's own origin (D).
  * @param reachR       The dust's own reach (R) — 3x its widest component's sigmaR.
  */
-export function dustSliceEdges(eyeDistance: number, reachR: number): FieldDustSlices {
+export function dustSliceEdges(eyeDistance: number, reachR: number): SplatDustSlices {
   const tNear = Math.max(eyeDistance - reachR, 0.02 * reachR);
   const tFar = eyeDistance + reachR;
   const ratio = tFar / tNear;

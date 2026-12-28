@@ -14,7 +14,7 @@ import { warpHeight } from '../../mixture/utils/warpHeight';
 import { warpSurfaceFrame } from '../../mixture/utils/warpSurfaceFrame';
 import { gaussian } from '../../../../../../../packages/shared/src/utils/random/gaussian';
 import { mulberry32 } from '../../../../../../../packages/shared/src/utils/random/mulberry32';
-import type { GalaxyFieldComponent } from '../../../../splats/@types/GalaxyFieldComponent';
+import type { Splat } from '../../../../splats/@types/Splat';
 import type { GalaxyDescription } from '../../../../../../@types/galaxy/GalaxyDescription';
 import type { GalaxyFieldTuning } from '../../mixture/@types/GalaxyFieldTuning';
 import type { GalaxyIsmMap } from '../../../../../../@types/galaxy/GalaxyIsmMap';
@@ -202,7 +202,7 @@ export function buildDigVeil(
   shellFluxSum: number,
   recentEventCount: number,
   seed: number,
-): readonly GalaxyFieldComponent[] {
+): readonly Splat[] {
   // Stale-stored-tuning guard: a preset saved before this knob existed
   // carries an `hii` section with no `dig` object at all — missing means
   // DIG OFF, the same "undefined = pre-feature stored tuning" discipline
@@ -262,7 +262,7 @@ export function buildDigVeil(
   // this knob existed carries a `dig` object with no `texture` key.
   const digTextureWeight = dig.texture ?? 0;
 
-  const out: GalaxyFieldComponent[] = [];
+  const out: Splat[] = [];
   for (let c = 0; c < complexes; c++) {
     const seedFrame = placeDigMapComplex(rng, geometry, cdf);
     const axes = scatterAxesForCoherence(seedFrame, coherence, rng);

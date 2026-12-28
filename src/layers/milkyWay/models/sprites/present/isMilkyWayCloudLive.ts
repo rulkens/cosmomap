@@ -1,6 +1,6 @@
 import type { FrameView } from '../../../../../@types/engine/frame/FrameView';
 import type { PassState } from '../../../../../@types/engine/frame/PassState';
-import { deriveMilkyWayCloudAlpha } from '../../utils/deriveMilkyWayCloudAlpha';
+import { deriveMilkyWayAlpha } from '../../utils/deriveMilkyWayAlpha';
 import { selectMilkyWayParts } from '../../../state/milkyWay/selectors';
 
 /**
@@ -17,6 +17,6 @@ export function isMilkyWayCloudLive(
 ): boolean {
   return (
     selectMilkyWayParts(state.settings.milkyWay).cloud &&
-    deriveMilkyWayCloudAlpha(ctx, fade, pickCode) !== null
+    deriveMilkyWayAlpha(ctx, fade, pickCode) !== null
   );
 }

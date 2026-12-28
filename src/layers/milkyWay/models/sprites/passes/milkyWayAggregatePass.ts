@@ -2,7 +2,7 @@ import type { ContentPass } from '../../../../../@types/engine/frame/ContentPass
 import { passDef } from '../../../../../services/engine/frame/passDef';
 import { drawMilkyWayCloudStars } from '../render/draw/drawMilkyWayCloudStars';
 import type { MilkyWayRuntime } from '../../../@types/MilkyWayRuntime';
-import { deriveMilkyWayCloudAlpha } from '../../utils/deriveMilkyWayCloudAlpha';
+import { deriveMilkyWayAlpha } from '../../utils/deriveMilkyWayAlpha';
 import { milkyWayCamPosModel } from '../render/milkyWayCamPosModel';
 import { milkyWayModelCached } from '../../utils/milkyWayModelCached';
 import { isMilkyWayCloudLive } from '../present/isMilkyWayCloudLive';
@@ -30,7 +30,7 @@ export function milkyWayAggregatePass(runtime: MilkyWayRuntime): ContentPass<'mi
     drawRenderers: () => ({ cloud: runtime.cloudRenderer }),
 
     draw({ pass, view, ctx, state, renderers: { cloud }, fade }) {
-      const fadeAlpha = deriveMilkyWayCloudAlpha(ctx, fade, runtime.pickCode);
+      const fadeAlpha = deriveMilkyWayAlpha(ctx, fade, runtime.pickCode);
       if (fadeAlpha === null || runtime.cloud.buffers === null) return;
 
       // Load-bearing size, not cosmetic — see the module header.

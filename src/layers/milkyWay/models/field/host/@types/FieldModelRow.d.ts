@@ -1,12 +1,12 @@
 import type { Vec3 } from '../../../../../../../packages/shared/src/@types/math/Vec3';
 import type { FieldHostTuning } from './FieldHostTuning';
 import type { FieldEncodeArgs } from '../../render/@types/FieldEncodeArgs';
-import type { FieldFramePlan } from '../../../../splats/@types/FieldFramePlan';
+import type { SplatFramePlan } from '../../../../splats/@types/SplatFramePlan';
 import type { FieldModelSync } from './FieldModelSync';
-import type { FieldTargetId } from '../../../../splats/@types/FieldTargetId';
+import type { SplatTargetId } from '../../../../splats/@types/SplatTargetId';
 import type { GalaxyFieldHost } from './GalaxyFieldHost';
 import type { GalaxyFieldMixtureInput } from '../../mixture/@types/GalaxyFieldMixtureInput';
-import type { GalaxyFieldRenderTargets } from '../../../../splats/@types/GalaxyFieldRenderTargets';
+import type { SplatRenderTargets } from '../../../../splats/@types/SplatRenderTargets';
 
 /** All a host calls of its model. `plan`, `encode` and `composite` need a drawable `sync`. */
 export type FieldModelRow = {
@@ -21,9 +21,9 @@ export type FieldModelRow = {
   readonly plan: (
     host: GalaxyFieldHost,
     tuning: FieldHostTuning,
-    targetIds: readonly FieldTargetId[],
+    targetIds: readonly SplatTargetId[],
     eye: Readonly<Vec3>,
-  ) => FieldFramePlan;
+  ) => SplatFramePlan;
   readonly encode: (
     encoder: GPUCommandEncoder,
     host: GalaxyFieldHost,
@@ -31,8 +31,8 @@ export type FieldModelRow = {
   ) => void;
   /** `draw` composites one target's view. */
   readonly composite: (
-    plan: FieldFramePlan,
-    targets: GalaxyFieldRenderTargets,
+    plan: SplatFramePlan,
+    targets: SplatRenderTargets,
     draw: (view: GPUTextureView) => void,
   ) => void;
   /** The field's off edge. A second call does nothing. */

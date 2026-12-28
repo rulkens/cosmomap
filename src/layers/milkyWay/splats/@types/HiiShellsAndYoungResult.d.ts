@@ -1,4 +1,4 @@
-import type { GalaxyFieldComponent } from './GalaxyFieldComponent';
+import type { Splat } from './Splat';
 import type { HiiSegment } from './HiiSegment';
 
 /**
@@ -11,7 +11,7 @@ import type { HiiSegment } from './HiiSegment';
  * actually built.
  */
 export type HiiShellsAndYoungResult = {
-  readonly components: readonly GalaxyFieldComponent[];
+  readonly components: readonly Splat[];
   readonly segments: readonly HiiSegment[];
   readonly shellFluxSum: number;
   readonly recentEventCount: number;

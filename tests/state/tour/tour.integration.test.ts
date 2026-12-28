@@ -21,7 +21,7 @@ import { cosmicFlows } from '../../../src/compositions/clips/cosmicFlows';
 import { INITIAL_SETTINGS } from '../../../src/state/settings/initialSettings';
 import { DEFAULT_ORIENTATION } from '../../../src/data/defaults';
 import { galaxyPointSpritesPass } from '../../../src/layers/galaxyCatalog/pointSprites/passes/galaxyPointSpritesPass';
-import { deriveMilkyWayCloudAlpha } from '../../../src/layers/milkyWay/models/utils/deriveMilkyWayCloudAlpha';
+import { deriveMilkyWayAlpha } from '../../../src/layers/milkyWay/models/utils/deriveMilkyWayAlpha';
 import { APP_VISIBILITY_REGISTRY } from '../../../src/compositions/appVisibility';
 import { gatePassByFade } from '../../../src/services/engine/layer/gatePassByFade';
 import { resolveFadeValue } from '../../../src/services/engine/presentation/resolveFadeValue';
@@ -272,7 +272,7 @@ describe('cosmicFlows clip — clipOpacity end-to-end', () => {
     const alphaWith = (clipFactor: number): number | null => {
       const state = makeDrawState(fades, makeClipStub(clipFactor));
       const ctx = makeDrawCtx(0, MW_CAM_POS);
-      return deriveMilkyWayCloudAlpha(
+      return deriveMilkyWayAlpha(
         ctx,
         resolveFadeValue(state, ctx.snapshot, 'milkyWayDisk'),
         milkyWayPickCode(),

@@ -3,7 +3,7 @@ import type { FieldRig } from '../@types/FieldRig';
 import type { FieldState } from '../@types/FieldState';
 import { releaseIsmMapResources } from '../../ismMap/resident/utils/releaseIsmMapResources';
 import { releasePlacementResources } from '../../placement/resident/utils/releasePlacementResources';
-import { releaseFieldVolumes } from '../../../../splats/volumes/utils/releaseFieldVolumes';
+import { releaseNoiseVolumes } from '../../../../splats/volumes/utils/releaseNoiseVolumes';
 
 /**
  * The field's off edge: aborts the bakes in flight, frees every lazily held GPU resource (volumes,
@@ -16,10 +16,10 @@ export function releaseField(rig: FieldRig, state: FieldState): void {
   state.grain.abort?.abort();
   state.grain = { contrast: null, running: false, abort: null };
   state.ismMap.release();
-  releaseFieldVolumes(rig.volumes);
+  releaseNoiseVolumes(rig.volumes);
   releaseIsmMapResources(rig.ism);
   releasePlacementResources(rig.placement);
-  clearBuffer(rig.field.resources.fieldComps);
+  clearBuffer(rig.field.resources.splatComps);
   clearBuffer(rig.field.resources.hiiComps);
   state.ledger.keys.clear();
   state.ledger.tokens.clear();

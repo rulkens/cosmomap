@@ -1,4 +1,4 @@
-import type { FieldFramePlan } from '../../../../splats/@types/FieldFramePlan';
+import type { SplatFramePlan } from '../../../../splats/@types/SplatFramePlan';
 import type { FieldHostTuning } from './FieldHostTuning';
 
 /**
@@ -8,5 +8,5 @@ import type { FieldHostTuning } from './FieldHostTuning';
  */
 export type FieldPlannerValue = {
   readonly tuning: FieldHostTuning;
-  readonly plan: FieldFramePlan;
+  readonly plan: SplatFramePlan;
 } | null;

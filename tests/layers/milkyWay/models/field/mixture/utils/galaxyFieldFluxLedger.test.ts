@@ -15,7 +15,7 @@ import { describeGalaxy } from '../../../../../../../src/services/engine/galaxyG
 import { buildGalaxyFieldMixture } from '../../../../../../../src/layers/milkyWay/models/field/mixture/utils/galaxyFieldMixture';
 import { REFERENCE_GALAXIES } from '../../../../../../../tools/galaxy-renderer/src/data/referenceGalaxies';
 import type { ReferenceGalaxy } from '../../../../../../../tools/galaxy-renderer/@types/data/ReferenceGalaxy';
-import type { GalaxyFieldComponent } from '../../../../../../../src/layers/milkyWay/splats/@types/GalaxyFieldComponent';
+import type { Splat } from '../../../../../../../src/layers/milkyWay/splats/@types/Splat';
 import type { GalaxyFieldMixtureResult } from '../../../../../../../src/layers/milkyWay/models/field/mixture/@types/GalaxyFieldMixtureResult';
 import type { GalaxyDescription } from '../../../../../../../src/@types/galaxy/GalaxyDescription';
 import type { GalaxyArmTuning } from '../../../../../../../src/layers/milkyWay/models/field/arms/@types/GalaxyArmTuning';
@@ -26,7 +26,7 @@ import { DEFAULT_GALAXY_FIELD_TUNING } from '../../../../../../../src/layers/mil
  * A * (2*pi)^1.5 / sqrt(det M), M the inverse covariance. Test scaffolding —
  * the shader integrates the same quantity but never as a number the CPU sees.
  */
-function componentFlux(component: GalaxyFieldComponent): number {
+function componentFlux(component: Splat): number {
   const [xx, yy, zz] = component.invCovDiagonal;
   const [xy, xz, yz] = component.invCovOffDiagonal;
   const det = xx * (yy * zz - yz * yz) - xy * (xy * zz - yz * xz) + xz * (xy * yz - yy * xz);

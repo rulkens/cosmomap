@@ -30,6 +30,6 @@ export function buildDustDispatchInput(
     ringMeansBuffer: ctx.ism.resources.ringMeans,
     ismMapTexture: ismTexture(ctx.ism, 'map'),
     orientationTexture: ismTexture(ctx.ism, 'orientation'),
-    fieldCompsBuffer: ensureBufferBytes(ctx.device, ctx.field.resources.fieldComps, 0),
+    fieldCompsBuffer: ensureBufferBytes(ctx.device, ctx.field.resources.splatComps, 0),
   };
 }

@@ -1,4 +1,4 @@
-import type { GalaxyFieldRenderTargets } from '../../../../src/layers/milkyWay/splats/@types/GalaxyFieldRenderTargets';
+import type { SplatRenderTargets } from '../../../../src/layers/milkyWay/splats/@types/SplatRenderTargets';
 import type { Vec2 } from '../../../../packages/shared/src/@types/math/Vec2';
 import type { TargetDivisors } from './TargetDivisors';
 
@@ -12,7 +12,7 @@ export type GalaxyRenderTargets = {
   readonly ldrTex: GPUTexture;
   readonly aggregateTex: GPUTexture;
   /** The field module's targets, `dustView` included. Rebuilt per read; each view is stable until its reallocation. */
-  readonly fieldTargets: Required<GalaxyFieldRenderTargets>;
+  readonly fieldTargets: Required<SplatRenderTargets>;
   readonly bloomMips: readonly GPUTexture[];
   /** Pixel size of a target at `divisor` — also what the passes pack as `viewportPx`. */
   reducedSize(divisor: number): Vec2;

@@ -10,10 +10,10 @@
  * already available to any caller holding the geometry.
  */
 import type { GalaxyFieldArmRecord } from '../../../../../../@types/galaxy/GalaxyFieldArmRecord';
-import type { GalaxyFieldComponent } from '../../../../splats/@types/GalaxyFieldComponent';
+import type { Splat } from '../../../../splats/@types/Splat';
 
 export type GalaxyFieldMixtureResult = {
-  readonly components: readonly GalaxyFieldComponent[];
+  readonly components: readonly Splat[];
   readonly spurCloudReservation: {
     readonly offset: number;
     readonly count: number;

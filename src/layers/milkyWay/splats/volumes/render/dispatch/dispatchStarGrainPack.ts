@@ -1,7 +1,7 @@
 import { bindGroup } from '../../../../../../../packages/shared/src/services/gpu/pipelines/bindGroup';
 import { resourcesFor } from '../../../../../../services/gpu/resources/resourcesFor';
 import type { DispatchFn } from '../../../../../../@types/rendering/DispatchFn';
-import type { FieldVolumesDef } from '../../@types/FieldVolumesDef';
+import type { NoiseVolumesDef } from '../../@types/NoiseVolumesDef';
 import {
   STAR_GRAIN_KEY,
   STAR_GRAIN_LEVEL_BYTES,
@@ -13,7 +13,7 @@ import { starGrainLevelView } from '../../utils/starGrainLevelView';
 import { STAR_GRAIN_PACK_LAYOUT } from '../layouts/starGrainPackLayout';
 
 /** Divides scratch level `mip` by the volume's mean (the top level) and packs it as half-float rows. */
-export const dispatchStarGrainPack: DispatchFn<FieldVolumesDef, [mip: number]> = (
+export const dispatchStarGrainPack: DispatchFn<NoiseVolumesDef, [mip: number]> = (
   pass,
   volumes,
   mip,

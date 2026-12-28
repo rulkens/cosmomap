@@ -1,41 +1,38 @@
-import type { GalaxyFieldComponent } from '../@types/GalaxyFieldComponent';
+import type { Splat } from '../@types/Splat';
 import type { HiiSegment } from '../@types/HiiSegment';
 import type { HiiShellsAndYoungResult } from '../@types/HiiShellsAndYoungResult';
-import { FIELD_COMPONENT_FLOATS, packFieldComponents } from '../header/utils/packFieldUniforms';
+import { SPLAT_FLOATS, packSplats } from '../header/utils/packSplats';
 
 /**
  * `hiiComps`' whole contents plus its buffer-wide
- * segmentation. A SEPARATE buffer rather than a further slice of `fieldComps`:
+ * segmentation. A SEPARATE buffer rather than a further slice of `splatComps`:
  * see `hiiComps` in createGalaxyFieldRenderer.ts for why the tier cannot share
  * the field's target, and a shared
  * BUFFER with a separate TARGET would still mean one draw painting into two
  * attachments, which WebGPU has no way to do. DIG's span is a RESERVATION
- * written zero here, exactly `packFieldSlices`' dust-tail discipline, except
+ * written zero here, exactly `packSplatSlices`' dust-tail discipline, except
  * EMBEDDED between shells and young (matching the tier's original ordering).
  */
 export function packHiiSlices(
   hii: HiiShellsAndYoungResult,
-  extras: readonly (readonly GalaxyFieldComponent[])[],
+  extras: readonly (readonly Splat[])[],
   digCount: number,
 ): { packed: Float32Array; segments: readonly HiiSegment[] } {
   const shellsCount = hii.segments.find((s) => s.label === 'hii:shells')?.count ?? 0;
-  const packedShells = packFieldComponents(hii.components.slice(0, shellsCount));
-  const packedYoung = packFieldComponents(hii.components.slice(shellsCount));
-  const extrasComponents: GalaxyFieldComponent[] = [];
+  const packedShells = packSplats(hii.components.slice(0, shellsCount));
+  const packedYoung = packSplats(hii.components.slice(shellsCount));
+  const extrasComponents: Splat[] = [];
   for (const extra of extras) extrasComponents.push(...extra);
-  const packedExtras = packFieldComponents(extrasComponents);
+  const packedExtras = packSplats(extrasComponents);
 
   const packed = new Float32Array(
-    packedShells.length +
-      digCount * FIELD_COMPONENT_FLOATS +
-      packedYoung.length +
-      packedExtras.length,
+    packedShells.length + digCount * SPLAT_FLOATS + packedYoung.length + packedExtras.length,
   );
   let offset = 0;
   packed.set(packedShells, offset);
   offset += packedShells.length;
-  const digOffset = offset / FIELD_COMPONENT_FLOATS;
-  offset += digCount * FIELD_COMPONENT_FLOATS;
+  const digOffset = offset / SPLAT_FLOATS;
+  offset += digCount * SPLAT_FLOATS;
   packed.set(packedYoung, offset);
   offset += packedYoung.length;
   packed.set(packedExtras, offset);

@@ -3,13 +3,13 @@ import { createRenderer } from '../../../../../services/gpu/createRenderer';
 import { rendererDef } from '../../../../../services/gpu/rendererDef';
 import { uniformBuffer } from '../../../../../services/gpu/resources/uniformBuffer';
 import type { GalaxyFieldRenderer } from '../@types/GalaxyFieldRenderer';
-import { FIELD_COMPONENT_FLOATS } from '../../../splats/header/utils/packFieldUniforms';
+import { SPLAT_FLOATS } from '../../../splats/header/utils/packSplats';
 import { DUST_MAP_SAMPLER } from './samplers/dustMapSampler';
 import { FIELD_UNIFORMS } from '../../../splats/render/uniforms/fieldUniforms';
 import { dustMapPipeline } from './pipelines/dustMapPipeline';
 import { dustPresentPipeline } from '../../../splats/render/pipelines/dustPresentPipeline';
 import { dustTransmitPipeline } from '../../../splats/render/pipelines/dustTransmitPipeline';
-import { fieldSplatPipeline } from '../../../splats/render/pipelines/fieldSplatPipeline';
+import { splatPipeline } from '../../../splats/render/pipelines/splatPipeline';
 import { hiiErosionPipeline } from '../../../splats/render/pipelines/hiiErosionPipeline';
 import { hiiExtrasPipeline } from '../../../splats/render/pipelines/hiiExtrasPipeline';
 import { hiiYoungPipeline } from '../../../splats/render/pipelines/hiiYoungPipeline';
@@ -29,7 +29,7 @@ export function createGalaxyFieldRenderer(
     rendererDef({
       label: 'galaxyField',
       pipelines: {
-        fieldSplat: fieldSplatPipeline(hdrFormat),
+        splat: splatPipeline(hdrFormat),
         hiiYoung: hiiYoungPipeline(hdrFormat),
         hiiErosion: hiiErosionPipeline(hdrFormat),
         hiiExtras: hiiExtrasPipeline(hdrFormat),
@@ -38,19 +38,19 @@ export function createGalaxyFieldRenderer(
         dustPresent: dustPresentPipeline(hdrFormat),
       },
       resources: {
-        fieldUniforms: uniformBuffer(FIELD_UNIFORMS.size),
+        splatUniforms: uniformBuffer(FIELD_UNIFORMS.size),
         hiiUniforms: uniformBuffer(FIELD_UNIFORMS.size),
         shellsUniforms: uniformBuffer(FIELD_UNIFORMS.size),
         youngUniforms: uniformBuffer(FIELD_UNIFORMS.size),
         digUniforms: uniformBuffer(FIELD_UNIFORMS.size),
-        fieldComps: storageBuffer({
+        splatComps: storageBuffer({
           resizable: true,
-          initialBytes: FIELD_COMPONENT_FLOATS * 4,
+          initialBytes: SPLAT_FLOATS * 4,
           copySource: true,
         }),
         hiiComps: storageBuffer({
           resizable: true,
-          initialBytes: FIELD_COMPONENT_FLOATS * 4,
+          initialBytes: SPLAT_FLOATS * 4,
           copySource: true,
         }),
         dustMapSampler: DUST_MAP_SAMPLER,

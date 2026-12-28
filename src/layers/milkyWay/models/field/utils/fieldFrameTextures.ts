@@ -1,22 +1,22 @@
 import type { Resourced } from '../../../../../@types/rendering/Resourced';
 import type { Renderer } from '../../../../../@types/rendering/Renderer';
 import type { FieldRig } from '../stages/@types/FieldRig';
-import type { GalaxyFieldRenderTargets } from '../../../splats/@types/GalaxyFieldRenderTargets';
+import type { SplatRenderTargets } from '../../../splats/@types/SplatRenderTargets';
 import type { IsmMapDef } from '../ismMap/@types/IsmMapDef';
 import { ismTexture } from '../ismMap/resident/utils/ismTexture';
-import type { FieldFrameTextures } from '../../../splats/render/@types/FieldFrameTextures';
-import type { FieldVolumeName } from '../../../splats/volumes/@types/FieldVolumeName';
+import type { SplatTextures } from '../../../splats/render/@types/SplatTextures';
+import type { NoiseVolumeName } from '../../../splats/volumes/@types/NoiseVolumeName';
 import { starGrainTexture } from '../../../splats/volumes/utils/starGrainTexture';
-import { fieldVolumeTexture } from '../../../splats/volumes/utils/fieldVolumeTexture';
+import { noiseVolumeTexture } from '../../../splats/volumes/utils/noiseVolumeTexture';
 
 /** What a view's field draws bind beyond the field's own buffers: its dust targets, the baked volumes and the ISM's cartesian bake. */
 export function fieldFrameTextures(
   rig: FieldRig,
   ism: Resourced<IsmMapDef>,
-  targets: GalaxyFieldRenderTargets,
-): FieldFrameTextures {
-  const volume = (name: FieldVolumeName): GPUTexture =>
-    fieldVolumeTexture(rig.volumes, name) as GPUTexture;
+  targets: SplatRenderTargets,
+): SplatTextures {
+  const volume = (name: NoiseVolumeName): GPUTexture =>
+    noiseVolumeTexture(rig.volumes, name) as GPUTexture;
   return {
     dustMap: targets.dustMap.view,
     dustTransmit: targets.dustTransmit.view,

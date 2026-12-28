@@ -160,7 +160,7 @@ export const GALAXY_FIELD_STAGES: readonly BuildStage<
     after: [],
     key: (ctx) => [ctx.model.fieldPack],
     run: (ctx) => {
-      uploadSplats(ctx, ctx.field.resources.fieldComps, ctx.model.fieldPack.packed);
+      uploadSplats(ctx, ctx.field.resources.splatComps, ctx.model.fieldPack.packed);
     },
   },
   {

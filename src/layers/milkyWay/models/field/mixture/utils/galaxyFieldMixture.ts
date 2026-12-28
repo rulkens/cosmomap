@@ -19,14 +19,14 @@ import { cross3 } from '../../../../../../../packages/shared/src/utils/math/cros
 import { discLightScaleLength } from './discLightScaleLength';
 import { discWarpShear } from './discWarpShear';
 import { distance3 } from '../../../../../../utils/math/distance3';
-import { galaxyFieldInverseCovariance } from '../../../../splats/utils/galaxyFieldInverseCovariance';
+import { splatInverseCovariance } from '../../../../splats/utils/splatInverseCovariance';
 import { inverseCovarianceFromFrame } from '../../../../splats/utils/inverseCovarianceFromFrame';
 import { lerpVec3 } from '../../../../../../../packages/shared/src/utils/math/lerpVec3';
 import { spheroidEmissionSigma } from './spheroidEmissionSigma';
 import { warpHeight } from './warpHeight';
 import { warpSurfaceFrame } from './warpSurfaceFrame';
 import type { GalaxyFieldArmRecord } from '../../../../../../@types/galaxy/GalaxyFieldArmRecord';
-import type { GalaxyFieldComponent } from '../../../../splats/@types/GalaxyFieldComponent';
+import type { Splat } from '../../../../splats/@types/Splat';
 import type { GalaxyFieldMixtureResult } from '../@types/GalaxyFieldMixtureResult';
 import type { GalaxyDescription } from '../../../../../../@types/galaxy/GalaxyDescription';
 import type { GalaxyFieldTuning } from '../@types/GalaxyFieldTuning';
@@ -49,7 +49,7 @@ import { DEFAULT_GALAXY_FIELD_TUNING } from '../data/defaultGalaxyFieldTuning.co
  *
  * `pushArmRidges` budgets its per-arm blob count against this cap
  * (`perArmBudget`), so arm overflow is impossible by construction;
- * `packFieldUniforms` still clamps silently if another population pushes
+ * `packSplats` still clamps silently if another population pushes
  * past it.
  */
 export const GALAXY_FIELD_MAX_COMPONENTS = 3000;
@@ -77,7 +77,7 @@ function shapeOf(
   sigmaPole: number,
   sigmaAcross: number,
   tiltRad: number,
-): Pick<GalaxyFieldComponent, 'invCovDiagonal' | 'invCovOffDiagonal' | 'boundRadius'> {
+): Pick<Splat, 'invCovDiagonal' | 'invCovOffDiagonal' | 'boundRadius'> {
   const radius = MEAN_RADIUS_PER_SIGMA * Math.sqrt(sigmaAlong * sigmaAcross);
   const [shearX, shearZ] = discWarpShear(radius, geometry);
   // The shear S^-1 stretches the unsheared ellipsoid by at most this factor
@@ -86,7 +86,7 @@ function shapeOf(
   const boundRadius =
     Math.max(sigmaAlong, sigmaPole, sigmaAcross) * (1 + Math.hypot(shearX, shearZ));
   return {
-    ...galaxyFieldInverseCovariance({
+    ...splatInverseCovariance({
       sigmaAlong,
       sigmaPole,
       sigmaAcross,
@@ -170,11 +170,7 @@ const BULGE_BODY_SIGMA_RATIO = Math.sqrt(
  * mixture tracks whatever the generator was handed, so do not hardcode F98's
  * numbers back in here.
  */
-function pushDisc(
-  geometry: GalaxyDescription,
-  out: GalaxyFieldComponent[],
-  tuning: GalaxyFieldTuning,
-): number {
+function pushDisc(geometry: GalaxyDescription, out: Splat[], tuning: GalaxyFieldTuning): number {
   if (!tuning.disc.enabled || geometry.light.disc <= 0) return 0;
   const scaleLen = discLightScaleLength(geometry);
   const central = geometry.light.disc / (2 * Math.PI * scaleLen * scaleLen);
@@ -307,7 +303,7 @@ function ringAnnulusWeights(radii: readonly number[], spacing: number, h: number
  */
 function pushWarpedOuterDisc(
   geometry: GalaxyDescription,
-  out: GalaxyFieldComponent[],
+  out: Splat[],
   tuning: GalaxyFieldTuning,
 ): number {
   if (!tuning.disc.enabled || geometry.light.disc <= 0) return 0;
@@ -492,7 +488,7 @@ function clampedArmSpurShare(tuning: GalaxyFieldTuning): number {
  */
 function pushArmRidges(
   geometry: GalaxyDescription,
-  out: GalaxyFieldComponent[],
+  out: Splat[],
   tuning: GalaxyFieldTuning,
   discFlux: number,
   reservedComponents: number,
@@ -514,7 +510,7 @@ function pushArmRidges(
   // built in a local array and appended after the arms — see
   // `buildGalaxyFieldMixture`) bound what arms may still spend, split evenly
   // across them — makes cap overflow structurally impossible rather than a
-  // silent packFieldUniforms clamp.
+  // silent packSplats clamp.
   const perArmBudget = Math.floor(
     (GALAXY_FIELD_MAX_COMPONENTS - out.length - reservedComponents) / geometry.numArms,
   );
@@ -583,11 +579,7 @@ function pushArmRidges(
 }
 
 /** buildBulge's two radial branches, squashed by flattening / bulgeAxisZ and rotated. */
-function pushBulge(
-  geometry: GalaxyDescription,
-  out: GalaxyFieldComponent[],
-  tuning: GalaxyFieldTuning,
-): void {
+function pushBulge(geometry: GalaxyDescription, out: Splat[], tuning: GalaxyFieldTuning): void {
   if (!tuning.disc.enabled || geometry.light.bulge <= 0) return;
   const { outerRadius, bulgeRadius, bulgeConcentration } = geometry;
   const sigma = spheroidEmissionSigma(
@@ -632,11 +624,7 @@ function pushBulge(
 }
 
 /** buildBar — absent for every category whose barLength is zero. */
-function pushBar(
-  geometry: GalaxyDescription,
-  out: GalaxyFieldComponent[],
-  tuning: GalaxyFieldTuning,
-): void {
+function pushBar(geometry: GalaxyDescription, out: Splat[], tuning: GalaxyFieldTuning): void {
   if (!tuning.disc.enabled || geometry.light.bar <= 0 || geometry.barLength <= 0) return;
   const sigmaAlong = BAR_ALONG_RATIO * geometry.barLength;
   const sigmaAcross = BAR_ACROSS_RATIO * geometry.barLength;
@@ -652,11 +640,7 @@ function pushBar(
 }
 
 /** buildHalo — the faint envelope, squashed along the pole by the same flattening. */
-function pushHalo(
-  geometry: GalaxyDescription,
-  out: GalaxyFieldComponent[],
-  tuning: GalaxyFieldTuning,
-): void {
+function pushHalo(geometry: GalaxyDescription, out: Splat[], tuning: GalaxyFieldTuning): void {
   if (!tuning.disc.enabled || geometry.light.halo <= 0) return;
   const { outerRadius } = geometry;
   const sigma = spheroidEmissionSigma({
@@ -715,7 +699,7 @@ export function buildGalaxyFieldMixture(
   geometry: GalaxyDescription,
   tuning: GalaxyFieldTuning = DEFAULT_GALAXY_FIELD_TUNING,
 ): GalaxyFieldMixtureResult {
-  const out: GalaxyFieldComponent[] = [];
+  const out: Splat[] = [];
 
   // `pushArmRidges`' contrast law needs a disc to measure its excess against
   // even when the FLUX FIELD pill has hidden the disc itself — the disc
@@ -724,7 +708,7 @@ export function buildGalaxyFieldMixture(
   // such independent pill and stay gated on `tuning.disc.enabled` directly:
   // the FLUX FIELD pill is the smooth-field master for them; arms are the
   // only layer with a pill of their own.
-  const discOut: GalaxyFieldComponent[] = [];
+  const discOut: Splat[] = [];
   const discTuning: GalaxyFieldTuning = tuning.disc.enabled
     ? tuning
     : { ...tuning, disc: { ...tuning.disc, enabled: true } };
@@ -739,7 +723,7 @@ export function buildGalaxyFieldMixture(
   // The particle cloud's own budget is reserved the SAME way: computed
   // before `pushArmRidges` runs so its `perArmBudget` shrinks to leave room,
   // rather than the cloud starving the ridge chain (or vice versa) via a
-  // silent `packFieldUniforms` clamp. `deriveArmCloudCount` is also the
+  // silent `packSplats` clamp. `deriveArmCloudCount` is also the
   // slot COUNT `createIsmMapPlaceArmCloud.ts` packs for `placeArmCloud.wesl`'s
   // GPU dispatch (Task 13), so the reservation and the build can never
   // disagree.
@@ -810,7 +794,7 @@ export function buildGalaxyFieldMixture(
   // (createIsmMapPlaceArmSpurCloud.ts) fills them post-submit, the same
   // "CPU decides slot COUNT, shader decides slot CONTENT" split placeDust.wesl
   // established. `offset` is this galaxy's OWN local index into `out` at
-  // push time — valid as an absolute `fieldComps` index only for the
+  // push time — valid as an absolute `splatComps` index only for the
   // CENTRAL galaxy (whose mixture always sits first in the emission
   // concatenation); an extra's own reservation is never GPU-filled yet
   // (dust took the identical central-only cut in Task 7; a follow-up widens
@@ -837,7 +821,7 @@ export function buildGalaxyFieldMixture(
  * can't fault). One shared readonly object — every reserved slot packs the
  * same bytes, so nothing is gained by allocating `count` distinct ones.
  */
-const SPUR_CLOUD_RESERVED_COMPONENT: GalaxyFieldComponent = {
+const SPUR_CLOUD_RESERVED_COMPONENT: Splat = {
   amplitude: 0,
   invCovDiagonal: [0, 0, 0],
   invCovOffDiagonal: [0, 0, 0],
@@ -847,7 +831,7 @@ const SPUR_CLOUD_RESERVED_COMPONENT: GalaxyFieldComponent = {
 };
 
 /** The arm-cloud twin of `SPUR_CLOUD_RESERVED_COMPONENT` — same shape, same reasoning. */
-const ARM_CLOUD_RESERVED_COMPONENT: GalaxyFieldComponent = {
+const ARM_CLOUD_RESERVED_COMPONENT: Splat = {
   amplitude: 0,
   invCovDiagonal: [0, 0, 0],
   invCovOffDiagonal: [0, 0, 0],

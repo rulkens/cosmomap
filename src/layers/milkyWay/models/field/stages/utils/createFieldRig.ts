@@ -1,7 +1,7 @@
 import type { FieldRig } from '../@types/FieldRig';
 import { createIsmMapRenderer } from '../../ismMap/render/ismMapRenderer';
 import { createPlacementRenderer } from '../../placement/render/placementRenderer';
-import { createFieldVolumesRenderer } from '../../../../splats/volumes/render/fieldVolumesRenderer';
+import { createNoiseVolumesRenderer } from '../../../../splats/volumes/render/noiseVolumesRenderer';
 import { createGalaxyFieldRenderer } from '../../render/galaxyFieldRenderer';
 
 /** The field's renderers. Allocates only small buffers and compiles nothing; pipelines compile on the first `ready()` the planner asks. */
@@ -14,7 +14,7 @@ export function createFieldRig(
 ): FieldRig {
   return {
     field: createGalaxyFieldRenderer(device, formats),
-    volumes: createFieldVolumesRenderer(device),
+    volumes: createNoiseVolumesRenderer(device),
     ism: createIsmMapRenderer(device),
     placement: createPlacementRenderer(device),
   };

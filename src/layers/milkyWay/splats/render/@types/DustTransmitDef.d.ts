@@ -6,6 +6,6 @@ import type { UniformBufferSpec } from '../../../../../@types/rendering/resource
 export type DustTransmitDef = RendererDef<
   Record<'dustTransmit', RenderPipelineSpec>,
   {
-    fieldUniforms: UniformBufferSpec;
+    splatUniforms: UniformBufferSpec;
   }
 >;

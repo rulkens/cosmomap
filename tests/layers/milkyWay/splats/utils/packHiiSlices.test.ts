@@ -6,11 +6,11 @@
 import { describe, expect, it } from 'vitest';
 
 import { packHiiSlices } from '../../../../../src/layers/milkyWay/splats/utils/packHiiSlices';
-import { FIELD_COMPONENT_FLOATS } from '../../../../../src/layers/milkyWay/splats/header/utils/packFieldUniforms';
-import type { GalaxyFieldComponent } from '../../../../../src/layers/milkyWay/splats/@types/GalaxyFieldComponent';
+import { SPLAT_FLOATS } from '../../../../../src/layers/milkyWay/splats/header/utils/packSplats';
+import type { Splat } from '../../../../../src/layers/milkyWay/splats/@types/Splat';
 import type { HiiShellsAndYoungResult } from '../../../../../src/layers/milkyWay/splats/@types/HiiShellsAndYoungResult';
 
-const component = (amplitude: number): GalaxyFieldComponent => ({
+const component = (amplitude: number): Splat => ({
   amplitude,
   invCovDiagonal: [1, 1, 1],
   invCovOffDiagonal: [0, 0, 0],
@@ -44,7 +44,7 @@ describe('packHiiSlices', () => {
       { label: 'hii:young', first: 6, count: 3 },
     ]);
     // Amplitude is [4i+0].w: the two shells, then a zero DIG block, then young.
-    const amplitudeAt = (record: number) => packed[record * FIELD_COMPONENT_FLOATS + 3];
+    const amplitudeAt = (record: number) => packed[record * SPLAT_FLOATS + 3];
     expect(amplitudeAt(1)).toBe(2);
     expect(amplitudeAt(2)).toBe(0);
     expect(amplitudeAt(5)).toBe(0);
@@ -60,6 +60,6 @@ describe('packHiiSlices', () => {
     const extras = [[component(10)], [component(11), component(12)]];
     const { packed, segments } = packHiiSlices(HII, extras, 4);
     expect(segments[3]).toEqual({ label: 'hii:extras', first: 9, count: 3 });
-    expect(packed).toHaveLength(totalRecords(segments) * FIELD_COMPONENT_FLOATS);
+    expect(packed).toHaveLength(totalRecords(segments) * SPLAT_FLOATS);
   });
 });

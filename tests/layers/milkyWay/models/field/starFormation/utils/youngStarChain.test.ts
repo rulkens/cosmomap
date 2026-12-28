@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { describeGalaxy } from '../../../../../../../src/services/engine/galaxyGenerator/shared/describeGalaxy';
 import { DEFAULT_GALAXY_FIELD_TUNING } from '../../../../../../../src/layers/milkyWay/models/field/mixture/data/defaultGalaxyFieldTuning.constants';
 import { buildYoungStarChain } from '../../../../../../../src/layers/milkyWay/models/field/starFormation/utils/youngStarChain';
-import type { GalaxyFieldComponent } from '../../../../../../../src/layers/milkyWay/splats/@types/GalaxyFieldComponent';
+import type { Splat } from '../../../../../../../src/layers/milkyWay/splats/@types/Splat';
 import type { GalaxyFieldTuning } from '../../../../../../../src/layers/milkyWay/models/field/mixture/@types/GalaxyFieldTuning';
 import type { GalaxyParams } from '../../../../../../../src/@types/galaxy/GalaxyParams';
 
@@ -55,19 +55,19 @@ function tuningWith(overrides: {
  * A Gaussian's 3D integral from a component's packed INVERSE covariance —
  * same recovery `galaxyFieldFluxLedger.test.ts`'s own `componentFlux` uses.
  */
-function componentFlux(component: GalaxyFieldComponent): number {
+function componentFlux(component: Splat): number {
   const [xx, yy, zz] = component.invCovDiagonal;
   const [xy, xz, yz] = component.invCovOffDiagonal;
   const det = xx * (yy * zz - yz * yz) - xy * (xy * zz - yz * xz) + xz * (xy * yz - yy * xz);
   return det > 0 ? (component.amplitude * (2 * Math.PI) ** 1.5) / Math.sqrt(det) : 0;
 }
 
-function totalFlux(components: readonly GalaxyFieldComponent[]): number {
+function totalFlux(components: readonly Splat[]): number {
   return components.reduce((sum, component) => sum + componentFlux(component), 0);
 }
 
 /** In-plane radius from `center`'s [x, y, z], `y` the pole axis — buildHiiRegions.test.ts's own convention. */
-function fluxWeightedMeanRadius(components: readonly GalaxyFieldComponent[]): number {
+function fluxWeightedMeanRadius(components: readonly Splat[]): number {
   let fluxSum = 0;
   let weightedRadiusSum = 0;
   for (const component of components) {

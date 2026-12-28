@@ -1,6 +1,6 @@
 import type { ClaimTimestampWrites } from '../../../../../@types/gpu/timing/ClaimTimestampWrites';
-import type { FieldFramePlan } from '../../../splats/@types/FieldFramePlan';
-import type { FieldTargetId } from '../../../splats/@types/FieldTargetId';
+import type { SplatFramePlan } from '../../../splats/@types/SplatFramePlan';
+import type { SplatTargetId } from '../../../splats/@types/SplatTargetId';
 
 /**
  * One compute timing slot bracketing every pass the plan encodes: the first
@@ -11,8 +11,8 @@ import type { FieldTargetId } from '../../../splats/@types/FieldTargetId';
  */
 export function spanTimestampWrites(
   claim: ClaimTimestampWrites,
-  plan: FieldFramePlan,
-): (id: FieldTargetId) => GPURenderPassTimestampWrites | undefined {
+  plan: SplatFramePlan,
+): (id: SplatTargetId) => GPURenderPassTimestampWrites | undefined {
   const last = plan.encodes.at(-1);
   // null: not asked yet; undefined: claimed, but timing is off; else the slot's writes.
   let claimed: GPUComputePassTimestampWrites | undefined | null = null;

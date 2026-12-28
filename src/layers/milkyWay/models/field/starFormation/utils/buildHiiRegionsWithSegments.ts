@@ -1,5 +1,5 @@
 import { buildHiiShellsAndYoungWithSegments } from './buildHiiShellsAndYoungWithSegments';
-import type { GalaxyFieldComponent } from '../../../../splats/@types/GalaxyFieldComponent';
+import type { Splat } from '../../../../splats/@types/Splat';
 import type { GalaxyDescription } from '../../../../../../@types/galaxy/GalaxyDescription';
 import type { GalaxyFieldTuning } from '../../mixture/@types/GalaxyFieldTuning';
 import type { GalaxyIsmMap } from '../../../../../../@types/galaxy/GalaxyIsmMap';
@@ -8,7 +8,7 @@ import type { HiiSegment } from '../../../../splats/@types/HiiSegment';
 import { buildDigVeil } from './buildDigVeil';
 
 const EMPTY_HII_RESULT: {
-  readonly components: readonly GalaxyFieldComponent[];
+  readonly components: readonly Splat[];
   readonly segments: readonly HiiSegment[];
 } = { components: [], segments: [] };
 
@@ -30,7 +30,7 @@ export function buildHiiRegionsWithSegments(
   seed: number,
   ismMap: GalaxyIsmMap | null,
 ): {
-  readonly components: readonly GalaxyFieldComponent[];
+  readonly components: readonly Splat[];
   readonly segments: readonly HiiSegment[];
 } {
   const base = buildHiiShellsAndYoungWithSegments(geometry, tuning, starFormation, seed);

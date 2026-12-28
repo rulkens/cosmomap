@@ -3,7 +3,7 @@ import type { GalaxyFieldTuning } from '../../mixture/@types/GalaxyFieldTuning';
 
 export type PlaceArmCloudDispatchInput = {
   readonly seed: number;
-  /** This galaxy's own absolute `fieldComps` slot offset — `GalaxyFieldMixtureResult.armCloudReservation.offset`, central-galaxy-only today. */
+  /** This galaxy's own absolute `splatComps` slot offset — `GalaxyFieldMixtureResult.armCloudReservation.offset`, central-galaxy-only today. */
   readonly offset: number;
   readonly count: number;
   readonly flux: number;

@@ -1,3 +1,3 @@
-import type { FieldVolumeName } from './FieldVolumeName';
+import type { NoiseVolumeName } from './NoiseVolumeName';
 
-export type BakeVolumePipelineOptions = { readonly volume: FieldVolumeName };
+export type BakeVolumePipelineOptions = { readonly volume: NoiseVolumeName };

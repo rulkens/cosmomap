@@ -4,13 +4,13 @@ import type { FieldRig } from '../stages/@types/FieldRig';
 import type { FieldState } from '../stages/@types/FieldState';
 import type { GalaxyFieldDef } from '../@types/GalaxyFieldDef';
 import type { IsmMapDef } from '../ismMap/@types/IsmMapDef';
-import { FIELD_COMPONENT_FLOATS } from '../../../splats/header/utils/packFieldUniforms';
-import { buildFieldHeaderInputs } from '../../../splats/header/utils/buildFieldHeaderInputs';
-import { deriveFieldFrameLanes } from '../../../splats/utils/deriveFieldFrameLanes';
+import { SPLAT_FLOATS } from '../../../splats/header/utils/packSplats';
+import { buildSplatHeaderInputs } from '../../../splats/header/utils/buildSplatHeaderInputs';
+import { deriveSplatFrameLanes } from '../../../splats/utils/deriveSplatFrameLanes';
 import { encodeFieldFrame } from '../render/encode/encodeFieldFrame';
 import { mapHiiTiers } from '../../../splats/data/hiiTiers';
 import { fieldFrameTextures } from './fieldFrameTextures';
-import { fieldTargetOf } from '../../../splats/utils/fieldTargetOf';
+import { splatTargetOf } from '../../../splats/utils/splatTargetOf';
 import { youngStarsFor } from './youngStarsFor';
 
 /**
@@ -30,14 +30,14 @@ export function encodeField(
   const { tuning, plan, camera, targets } = args;
   if (!state.committed) throw new Error('encodeField: the field has not synced yet');
   const { fieldPack, hiiPack, dustHeaderLanes, centralField: central } = state.committed.model;
-  const fieldCounts = fieldPack.counts;
+  const splatCounts = fieldPack.counts;
   const sizeOf = (target: {
     readonly sizePx: { readonly width: number; readonly height: number };
   }): [number, number] => [target.sizePx.width, target.sizePx.height];
 
-  const headers = buildFieldHeaderInputs({
+  const headers = buildSplatHeaderInputs({
     camera,
-    frame: deriveFieldFrameLanes({
+    frame: deriveSplatFrameLanes({
       camera,
       exposure: args.exposure,
       fade: args.fade,
@@ -47,9 +47,9 @@ export function encodeField(
     }),
     render: tuning.render,
     model: {
-      fieldCounts,
+      splatCounts,
       dustHeaderLanes,
-      hiiCount: hiiPack.packed.length / FIELD_COMPONENT_FLOATS,
+      hiiCount: hiiPack.packed.length / SPLAT_FLOATS,
       // `?? 0`/`?? 1`: a preset saved before these knobs existed carries no such key.
       hiiTexture: {
         scale: tuning.field.hii.shells.textureScale ?? 0,
@@ -64,7 +64,7 @@ export function encodeField(
       dustMap: sizeOf(targets.dustMap),
       // Only the extras pass reads this size, and it never runs without the target.
       extras: sizeOf(targets.extras ?? targets.field),
-      ...mapHiiTiers((kind) => sizeOf(fieldTargetOf(targets, kind))),
+      ...mapHiiTiers((kind) => sizeOf(splatTargetOf(targets, kind))),
     },
   });
   encodeFieldFrame(encoder, field, {
@@ -73,7 +73,7 @@ export function encodeField(
     ism,
     textures: fieldFrameTextures(rig, ism, targets),
     headers,
-    fieldCounts,
+    splatCounts,
     hiiSegments: hiiPack.segments,
     dustViewWanted: tuning.render.debugViews.dust > 0,
     timestampWrites: args.timestampWrites,

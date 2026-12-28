@@ -1,7 +1,7 @@
 import type { DigVeilBudget } from '../placement/@types/DigVeilBudget';
 import type { PlaceDustBudget } from '../placement/@types/PlaceDustBudget';
 import type { DustHeaderLanes } from '../../../splats/dust/@types/DustHeaderLanes';
-import type { FieldSliceCounts } from '../../../splats/@types/FieldSliceCounts';
+import type { SplatSliceCounts } from '../../../splats/@types/SplatSliceCounts';
 import type { GalaxyFieldMixtureResult } from '../mixture/@types/GalaxyFieldMixtureResult';
 import type { HiiSegment } from '../../../splats/@types/HiiSegment';
 import type { IsmMapArmForcing } from '../ismMap/@types/IsmMapArmForcing';
@@ -17,7 +17,7 @@ export type GalaxyFieldModel = {
   readonly dustHeaderLanes: DustHeaderLanes;
   readonly dustBudget: PlaceDustBudget | null;
   readonly digBudget: DigVeilBudget | null;
-  readonly fieldPack: { readonly packed: Float32Array; readonly counts: FieldSliceCounts };
+  readonly fieldPack: { readonly packed: Float32Array; readonly counts: SplatSliceCounts };
   readonly hiiPack: { readonly packed: Float32Array; readonly segments: readonly HiiSegment[] };
   readonly armForcing: IsmMapArmForcing;
   readonly fluidEvents: IsmMapFluidEvents;

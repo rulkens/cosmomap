@@ -22,7 +22,7 @@ import { warpHeight } from '../../mixture/utils/warpHeight';
 import { warpSurfaceFrame } from '../../mixture/utils/warpSurfaceFrame';
 import { gaussian } from '../../../../../../../packages/shared/src/utils/random/gaussian';
 import { mulberry32 } from '../../../../../../../packages/shared/src/utils/random/mulberry32';
-import type { GalaxyFieldComponent } from '../../../../splats/@types/GalaxyFieldComponent';
+import type { Splat } from '../../../../splats/@types/Splat';
 import type { GalaxyDescription } from '../../../../../../@types/galaxy/GalaxyDescription';
 import type { GalaxyFieldTuning } from '../../mixture/@types/GalaxyFieldTuning';
 import type { GalaxyStarFormationParams } from '../@types/GalaxyStarFormationParams';
@@ -348,7 +348,7 @@ export function buildHiiShellsAndYoungWithSegments(
   // The shell IS the ionized gas, so it takes the palette's CORE lane —
   // metallicity sets the [OIII]/Ha balance that decides teal vs crimson, and
   // `hiiPalette` is the one place that law lives. No conversion: `gen.hiiCore`
-  // and `GalaxyFieldComponent.color` are both linear RGB in 0..1. The halo lane
+  // and `Splat.color` are both linear RGB in 0..1. The halo lane
   // has no counterpart here — this tier resolves the shell instead of glowing it.
   const shellColor = geometry.hiiPalette.core;
 
@@ -371,7 +371,7 @@ export function buildHiiShellsAndYoungWithSegments(
   // BUILDING, not just zero the flux) — a disabled tier still needs its flux
   // split computed so the tiers that anchor off it don't see a discontinuity.
   const shellsEnabled = tuning.hii.shells.enabled ?? true;
-  const out: GalaxyFieldComponent[] = [];
+  const out: Splat[] = [];
 
   // Accumulated in the SAME currency the shell/cluster amplitudes below are
   // drawn from (flux, pre-division-by-sprite-count) — the DIG veil's total

@@ -1,4 +1,4 @@
-import type { AppFieldTargetId } from '../../../splats/@types/AppFieldTargetId';
+import type { AppSplatTargetId } from '../../../splats/@types/AppSplatTargetId';
 import type { RenderTargetSpec } from '../../../../../@types/engine/frame/RenderTargetSpec';
 import { HDR_TARGET_FORMAT } from '../../../../../data/renderTargetFormats';
 import { APP_FIELD_TARGET_IDS } from '../data/appFieldTargetIds';
@@ -13,7 +13,7 @@ import { fieldTargetRowId } from '../utils/fieldTargetRowId';
 const row = (
   id: string,
   format: GPUTextureFormat,
-  divisor: AppFieldTargetId,
+  divisor: AppSplatTargetId,
   layers?: number,
 ): RenderTargetSpec => ({
   id,

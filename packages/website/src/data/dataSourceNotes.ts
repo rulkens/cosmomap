@@ -21,7 +21,7 @@ export const DATA_SOURCE_NOTES: Readonly<Record<string, DataSourceNote>> = {
     about:
       'Nearly every star in CosmoMap is a row of Gaia’s third data release. We read the stars brighter than magnitude 14 in Gaia’s own G band, join a distance estimate to each, and add two smaller catalogues for the stars that this cut or Gaia’s detectors miss: the nearby faint ones and the very bright ones.',
     facts: ['sci-star-observables', 'sci-star-distance', 'sim-star-coverage', 'sim-star-epoch'],
-    shows: '“Gaia Stars” switch under Star catalogs.',
+    shows: '“Gaia Stars” switch in the options of Stars.',
     scene: 'stars',
     setting: 'star-catalogs',
     view: { to: 'focus=star-sun', label: 'Open the Sun, with the Gaia stars behind it' },
@@ -38,7 +38,7 @@ export const DATA_SOURCE_NOTES: Readonly<Record<string, DataSourceNote>> = {
     description:
       'The 331,312 stars within 100 parsecs of the Sun, from Gaia’s own list of nearby stars.',
     facts: ['sim-star-coverage'],
-    shows: 'Part of the “Gaia Stars” switch under Star catalogs.',
+    shows: 'Part of the “Gaia Stars” switch in the options of Stars.',
     scene: 'stars',
     setting: 'star-catalogs',
   },
@@ -46,15 +46,15 @@ export const DATA_SOURCE_NOTES: Readonly<Record<string, DataSourceNote>> = {
     description:
       'The brightest stars in the sky, which are too bright for Gaia’s detectors, from the 2007 re-reduction of Hipparcos.',
     facts: ['sim-star-coverage'],
-    shows: 'Part of the “Gaia Stars” switch under Star catalogs.',
+    shows: 'Part of the “Gaia Stars” switch in the options of Stars.',
     scene: 'stars',
     setting: 'star-catalogs',
   },
   'd3-celestial': {
     description: 'The stick figures of the 88 constellations, from Olaf Frohn’s d3-celestial.',
-    shows: '“Constellations” switch under Labels & Guides. Off at first.',
+    shows: '“Constellations” row in the layer rail. Off at first.',
     scene: 'stars',
-    setting: 'labels--guides',
+    setting: 'labels-and-single-switch-layers',
   },
   'galaxy-dust': {
     description:
@@ -68,7 +68,7 @@ export const DATA_SOURCE_NOTES: Readonly<Record<string, DataSourceNote>> = {
     title: 'Named stars, typed by hand',
     description:
       'The stars CosmoMap knows by name, with the figures and the paragraph on each one’s card, typed by hand.',
-    shows: '“Famous Stars” and “Sun” switches under Star catalogs.',
+    shows: '“Famous Stars” and “Sun” switches in the options of Stars.',
     scene: 'stars',
     setting: 'star-catalogs',
     view: { to: 'focus=star-betelgeuse', label: 'Open Betelgeuse' },
@@ -77,7 +77,7 @@ export const DATA_SOURCE_NOTES: Readonly<Record<string, DataSourceNote>> = {
   's-stars': {
     description:
       'The orbits of 39 stars around the black hole at the centre of the Milky Way, from Gillessen and colleagues, 2017.',
-    shows: '“S-Star” switch under Star catalogs.',
+    shows: '“S-Star” switch in the options of Stars.',
     scene: 'the-milky-way',
     setting: 'star-catalogs',
     view: { to: 'focus=blackhole-sgr-a-star', label: 'Open the Galactic Centre' },
@@ -105,7 +105,7 @@ export const DATA_SOURCE_NOTES: Readonly<Record<string, DataSourceNote>> = {
     about:
       'SDSS gives a galaxy a spectrum, and with it a measured redshift. We run one query of our own against its seventeenth data release, which returns about 970,000 galaxies with their positions, redshifts, brightness in five bands and shapes. Why we run it in CasJobs is under Fetch on From catalogue to pixels; the query itself is in the repository’s data pipeline notes.',
     facts: ['survey-gaps', 'sci-redshifts', 'sim-flux-limits', 'sim-data-sizes'],
-    shows: '“SDSS” switch under Galaxy catalogs.',
+    shows: '“SDSS” switch in the options of Galaxies.',
     scene: 'the-galaxy-surveys',
     setting: 'galaxy-catalogs',
     figure: 'science-wedges',
@@ -116,7 +116,7 @@ export const DATA_SOURCE_NOTES: Readonly<Record<string, DataSourceNote>> = {
     about:
       '2MRS is the redshift survey of the brightest galaxies of the 2MASS infrared sky survey. We read its table 3: one row per galaxy, with a position, a velocity and three infrared magnitudes. It is small enough that every data size loads the same set: 34,974 of its 44,599 rows.',
     facts: ['2mrs-coverage', 'sim-frames', 'sim-flux-limits'],
-    shows: '“2MRS” switch under Galaxy catalogs.',
+    shows: '“2MRS” switch in the options of Galaxies.',
     scene: 'the-galaxy-surveys',
     setting: 'galaxy-catalogs',
     figure: 'guide-card-galaxy',
@@ -134,7 +134,7 @@ export const DATA_SOURCE_NOTES: Readonly<Record<string, DataSourceNote>> = {
     about:
       'GLADE is a list of galaxies over the whole sky, put together from several older catalogues. It fills the regions SDSS never observed, at the cost of mixing measured redshifts with estimated ones.',
     facts: ['sci-photometric-share', 'sim-duplicates'],
-    shows: '“GLADE” switch under Galaxy catalogs.',
+    shows: '“GLADE” switch in the options of Galaxies.',
     scene: 'the-galaxy-surveys',
     setting: 'galaxy-catalogs',
     figure: 'guide-density-corrected',
@@ -163,7 +163,7 @@ export const DATA_SOURCE_NOTES: Readonly<Record<string, DataSourceNote>> = {
     about:
       'Milliquas is a compilation of published quasars and other active galactic nuclei. We keep the rows that have a usable redshift and place each by it. They skip the step that removes duplicates between catalogues: a quasar and the galaxy around it are two things at one position.',
     facts: ['sci-deepest', 'sim-quasar-boost'],
-    shows: '“Milliquas” switch under Galaxy catalogs.',
+    shows: '“Milliquas” switch in the options of Galaxies.',
     scene: 'the-galaxy-surveys',
     setting: 'galaxy-catalogs',
     figure: 'lesson-universe',
@@ -175,7 +175,7 @@ export const DATA_SOURCE_NOTES: Readonly<Record<string, DataSourceNote>> = {
       'From DESI’s first data release we read the large-scale-structure catalogues of four classes of target and cut three regions out of them. They are samples, one of them a deep cone that shows how much farther DESI reaches than the older surveys.',
     facts: ['sim-desi-patches', 'sci-desi-brightness'],
     shows:
-      '“DESI Deep Field”, “DESI Wedge” and “Sloan Great Wall” switches under Galaxy catalogs. Off at first.',
+      '“DESI Deep Field”, “DESI Wedge” and “Sloan Great Wall” switches in the options of Galaxies. Off at first.',
     scene: 'the-galaxy-surveys',
     setting: 'galaxy-catalogs',
   },
@@ -194,7 +194,7 @@ export const DATA_SOURCE_NOTES: Readonly<Record<string, DataSourceNote>> = {
       'The 81 galaxies CosmoMap knows by name, with the figures and the paragraph on each one’s card.',
     about:
       'This is a list we keep by hand of the galaxies CosmoMap knows by name, with what their cards show: names, position, distance, size, type and a paragraph. The names, positions, distances and sizes come from HyperLEDA. Most paragraphs come from Wikipedia, shortened; we wrote the rest.',
-    shows: '“Famous” switch under Galaxy catalogs.',
+    shows: '“Famous” switch in the options of Galaxies.',
     scene: 'nearby-galaxies',
     setting: 'galaxy-catalogs',
     view: { to: 'focus=m31', label: 'Open Andromeda' },
@@ -215,7 +215,7 @@ export const DATA_SOURCE_NOTES: Readonly<Record<string, DataSourceNote>> = {
     about:
       'MCXC is a catalogue of galaxy clusters detected in X-rays, compiled from earlier catalogues. We keep the most massive and draw a marker for each, unless a cluster we placed by hand stands at the same spot.',
     facts: ['sci-structures', 'sci-markers'],
-    shows: '“Clusters” switch under Clusters and voids.',
+    shows: '“Clusters” switch in the options of Clusters and voids.',
     scene: 'clusters-superclusters-and-voids',
     setting: 'clusters-and-voids',
   },
@@ -224,7 +224,7 @@ export const DATA_SOURCE_NOTES: Readonly<Record<string, DataSourceNote>> = {
     about:
       'MSCC is a catalogue of superclusters, each a group of the clusters of the Abell catalogue. We keep the richest and draw a marker for each, unless a supercluster we placed by hand stands at the same spot.',
     facts: ['sci-structures', 'sci-markers'],
-    shows: '“Superclusters” switch under Clusters and voids.',
+    shows: '“Superclusters” switch in the options of Clusters and voids.',
     scene: 'clusters-superclusters-and-voids',
     setting: 'clusters-and-voids',
   },
@@ -233,7 +233,8 @@ export const DATA_SOURCE_NOTES: Readonly<Record<string, DataSourceNote>> = {
       '42 clusters, groups, superclusters and voids placed by hand, each with a paragraph on its card.',
     title: 'Featured structures, placed by hand',
     facts: ['sci-structures', 'sci-markers'],
-    shows: '“Clusters”, “Superclusters”, “Voids” and “Groups” switches under Clusters and voids.',
+    shows:
+      '“Clusters”, “Superclusters”, “Voids” and “Groups” switches in the options of Clusters and voids.',
     scene: 'clusters-superclusters-and-voids',
     setting: 'clusters-and-voids',
     figure: 'void-bootes',
@@ -243,7 +244,7 @@ export const DATA_SOURCE_NOTES: Readonly<Record<string, DataSourceNote>> = {
       '71 star clusters and nebulae of the Milky Way placed by hand, each with the paper or catalogue its distance and size come from.',
     title: 'Milky Way structures, placed by hand',
     shows:
-      '“Open clusters”, “Globular clusters”, “Nebulae” and “Galactic Centre” switches under Clusters and nebulae.',
+      '“Open clusters”, “Globular clusters”, “Nebulae” and “Galactic Centre” switches in the options of Clusters and nebulae.',
     scene: 'the-milky-way',
     setting: 'clusters-and-nebulae',
   },
@@ -253,14 +254,14 @@ export const DATA_SOURCE_NOTES: Readonly<Record<string, DataSourceNote>> = {
     about:
       'The glow of the cosmic web is a density field that the catalogue’s authors computed from the positions of SDSS galaxies, which we reduce to three sizes and draw as light.',
     facts: ['sci-density-field'],
-    shows: '“Cosmic Web (SDSS)” switch under Cosmic web density.',
+    shows: '“Cosmic Web (SDSS)” switch in the options of Cosmic web density.',
     scene: 'filaments-and-the-cosmic-web',
     setting: 'cosmic-web-density',
     figure: 'science-web-density',
   },
   polyphorm: {
     description: 'The program and the method behind the two density fields of the cosmic web.',
-    shows: '“Cosmic Web (2MRS)” switch under Cosmic web density. Off at first.',
+    shows: '“Cosmic Web (2MRS)” switch in the options of Cosmic web density. Off at first.',
     scene: 'filaments-and-the-cosmic-web',
     setting: 'cosmic-web-density',
     figure: 'lesson-cosmic-web',
@@ -271,7 +272,7 @@ export const DATA_SOURCE_NOTES: Readonly<Record<string, DataSourceNote>> = {
     about:
       'CF4++ is a reconstruction built on the Cosmicflows-4 distances: where the matter around us is and how it moves apart from the expansion. We draw its mean velocity field.',
     facts: ['sci-flows'],
-    shows: '“Galaxy flows” switch in the Settings panel.',
+    shows: '“Galaxy flows” row in the layer rail.',
     setting: 'galaxy-flows',
     view: { to: 'exhibit=cosmicFlows', label: 'Open the Cosmic Flows exhibit' },
     figure: 'dome-exhibit',

@@ -22,7 +22,7 @@ import InterstellarDustTuningSectionContainer from './controls/ui/InterstellarDu
  * The interstellarDust Layer: the Edenhofer 2024 dust map. It loads the pyramid, streams its detail
  * region, and in its extinction view marches the `extinction` row the star consumers sample; its glow
  * and density views accumulate in the retained half-res `dust-glow` row instead, and nothing dims.
- * One SettingsPanel section and one DebugPanel section.
+ * One settings section and one DebugPanel section.
  */
 export const interstellarDustLayer = defineLayer({
   name: 'interstellarDust',

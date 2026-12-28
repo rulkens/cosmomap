@@ -7,7 +7,7 @@
  * carrying its own copy.
  *
  * Deliberately NOT `common/Slider`: that one is the explorer-facing pill with
- * a painted fill bar and pointer-drag maths, sized for the SettingsPanel. The
+ * a painted fill bar and pointer-drag maths, sized for the app's settings. The
  * dev panel wants a bare native `<input type=range>` — dense, keyboard- and
  * screen-reader-native for free, and visually consistent with the clip-path
  * inspector's rows.

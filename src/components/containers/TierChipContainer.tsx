@@ -19,7 +19,7 @@
  */
 
 import { memo, useCallback } from 'react';
-import { TierChip } from '../SettingsPanel/TierChip';
+import { TierChip } from '../ViewSettings/TierChip';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { selectTier } from '../../state/tier/selectors';
 import { requestTier } from '../../state/tier/requestTier';

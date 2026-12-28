@@ -1,0 +1,5 @@
+.list {
+  /* Apart from Labels and View settings, as in the rail. */
+  margin: 0 0 var(--space-4);
+  padding: 0;
+}

@@ -18,7 +18,7 @@
 // pixel in a cluster core can be 10000x dimmer than a foreground star
 // and 10000x brighter than the faintest filament strand.  No single
 // curve serves every intent.  The five curves below trade off different
-// virtues so the viewer (or the renderer settings panel) can pick:
+// virtues so the viewer (or the Tone curve setting) can pick:
 //
 //   Linear   — debug bypass; lets you see exactly where the HDR clips.
 //   Reinhard — soft natural-feeling shoulder; the default for general

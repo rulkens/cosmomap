@@ -24,6 +24,7 @@
 
 import { createSelector } from '@reduxjs/toolkit';
 
+import type { ShowKey } from '../../@types/animation/ShowKey';
 import { engineRoute } from '../../store/constants';
 import { selectHdrEnabled } from '../settings/selectors';
 import type { RootState } from '../../store/types';
@@ -142,3 +143,6 @@ export const selectDesiredSwapFormat = (state: RootState): GPUTextureFormat =>
   selectHdrCapable(state) && selectHdrEnabled(state)
     ? 'rgba16float'
     : navigator.gpu.getPreferredCanvasFormat();
+
+export const selectShowKeysInBand = (state: RootState): readonly ShowKey[] =>
+  selectEngine(state).showKeysInBand;

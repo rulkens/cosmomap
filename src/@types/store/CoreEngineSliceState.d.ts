@@ -6,6 +6,7 @@
  * at a time; a missing key means "not yet reported", not "zero".
  */
 
+import type { ShowKey } from '../animation/ShowKey';
 import type { EngineStatus } from '../engine/EngineStatus';
 import type { ScaleInfo } from '../engine/ScaleInfo';
 import type { SourceId } from '../data/SourceId';
@@ -33,6 +34,8 @@ export type CoreEngineSliceState = {
    * targets' live format.
    */
   hdrCapable: boolean;
+  /** Show entries whose distance bands let them draw from this eye; settings not considered. */
+  showKeysInBand: readonly ShowKey[];
   sourceCounts: Partial<Record<SourceId, number>>;
   loadProgress: LoadProgressState | null;
   /**

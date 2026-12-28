@@ -188,7 +188,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     id: 'data-size',
     term: 'Data size (Tier)',
-    text: 'How much of the catalogues the app loads: small, medium or large. The app’s Settings panel calls it Tier. A phone starts with the smallest.',
+    text: 'How much of the catalogues the app loads: small, medium or large. The app calls it Tier, under View settings. A phone starts with the smallest.',
     facts: ['phone-data-size', 'app-data-size-choice'],
     more: { label: 'All settings', path: '/docs/reference/settings/#data-size' },
   },
@@ -450,7 +450,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     id: 'layer',
     term: 'Layer',
-    text: 'One of the things the app draws over the same space, such as the stars, a galaxy catalogue, the cosmic web density or the constellation lines. Most have a switch in the Settings panel.',
+    text: 'One of the things the app draws over the same space, such as the stars, a galaxy catalogue, the cosmic web density or the constellation lines. Most have a row in the layer rail at the lower left of the app, which switches them.',
     facts: ['gloss-layer'],
     more: SETTINGS,
   },

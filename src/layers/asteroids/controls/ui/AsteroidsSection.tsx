@@ -1,12 +1,6 @@
-/**
- * AsteroidsSection — the Settings panel's asteroids group: the master switch on the header, one
- * switch per class and the Layer's own brightness. A pure function of props, like
- * `SatellitesSection`; the master shows "mixed" while it is on and some class is off.
- */
-
 import { memo } from 'react';
 import Slider from '../../../../../packages/shared/src/components/common/Slider/Slider';
-import styles from '../../../../components/SettingsPanel/SettingsPanel.module.css';
+import styles from '../../../../components/common/controlRow.module.css';
 import { ASTEROID_CLASSES } from '../../../../data/asteroids/asteroidClasses';
 import { ASTEROID_CLASS_LABELS } from '../data/asteroidClassLabels';
 import type { AsteroidClass } from '../../../../@types/asteroids/AsteroidClass';
@@ -19,6 +13,7 @@ type AsteroidsSectionProps = {
   onBrightnessChange: (v: number) => void;
 };
 
+/** The asteroids' settings: one switch per class and the Layer's own brightness. Props only. */
 function AsteroidsSection({
   items,
   brightness,
@@ -28,7 +23,7 @@ function AsteroidsSection({
   return (
     <>
       {ASTEROID_CLASSES.map((cls) => (
-        <div className={styles.panelRow} key={cls}>
+        <div className={styles.row} key={cls}>
           <label htmlFor={`toggle-asteroid-class-${cls}`}>{ASTEROID_CLASS_LABELS[cls]}</label>
           <input
             id={`toggle-asteroid-class-${cls}`}
@@ -39,7 +34,7 @@ function AsteroidsSection({
           />
         </div>
       ))}
-      <div className={styles.panelRow}>
+      <div className={styles.row}>
         <Slider
           label="Brightness"
           value={brightness}

@@ -1,0 +1,39 @@
+/* Space opens first, then the row fades in. A popover inside inherits the hidden visibility. */
+
+.root {
+  list-style: none;
+  display: grid;
+  /* `minmax(0, …)`: an auto column is as wide as a hidden name. */
+  grid-template: 1fr / minmax(0, 1fr);
+  transition: grid-template-rows var(--duration-base) var(--ease-standard);
+}
+
+.clip {
+  min-height: 0;
+  /* `clip`, and on y only: content may reach out sideways. */
+  overflow-y: clip;
+  transition:
+    opacity var(--duration-base) ease-out var(--duration-fast),
+    visibility 0s;
+}
+
+.root[inert] {
+  grid-template-rows: 0fr;
+  transition-delay: var(--duration-fast);
+}
+
+.root[inert] > .clip {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--duration-fast) ease-out,
+    visibility 0s var(--duration-fast);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root,
+  .clip,
+  .root[inert] > .clip {
+    transition: none;
+  }
+}

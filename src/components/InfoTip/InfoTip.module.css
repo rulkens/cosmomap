@@ -132,7 +132,6 @@
   border-radius: 2px;
 }
 
-
 .tip {
   /*
    * Pre-anchor-positioning fallback geometry.  Modern browsers will
@@ -140,7 +139,7 @@
    * trigger with `transform: translateX(-50%)` is the unbiased
    * default — works mediocre everywhere but doesn't favour either
    * viewport edge.  Tooltips on far-right triggers (InfoCard) and
-   * far-left triggers (SettingsPanel) will both clip slightly on
+   * far-left triggers (the layer rail) will both clip slightly on
    * pre-anchor Safari builds.  Acceptable for an aging fallback.
    */
   position: absolute;
@@ -259,7 +258,7 @@
      * Centered above is the default placement.  The fallback list
      * lets the browser slide the panel toward whichever side of the
      * trigger has more viewport room — same physics works for the
-     * top-right InfoCard, the left-edge SettingsPanel, and any
+     * top-right InfoCard, the left-edge layer rail, and any
      * future panel anchored anywhere.  See module header for why an
      * explicit cell list is needed instead of the textbook `flip-
      * inline` tactic.

@@ -20,7 +20,7 @@
  * The toggle can only HIDE a pass that would otherwise have rendered
  * this frame — it never force-enables a pass whose own `enabled()`
  * gate returned false (e.g. there are no thumbnails on screen, or the
- * settings panel turned filaments off).  This matches the encoder
+ * filaments layer is switched off).  This matches the encoder
  * loop: `pass.enabled() && disabledPasses[pass.name] !== true`.
  *
  * ### Where the disabled record lives

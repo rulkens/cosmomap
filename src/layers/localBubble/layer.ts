@@ -1,7 +1,7 @@
 /**
  * The Local Bubble Layer: an additive Fresnel shell over the baked cavity
- * mesh — one renderer, one asset slot, one pass, one show entry, a toggle row in
- * "Labels & guides" and a DebugPanel tuning section.
+ * mesh — one renderer, one asset slot, one pass, one show entry, a layer switch
+ * and a DebugPanel tuning section.
  */
 
 import BubbleIcon from '../../components/icons/BubbleIcon/BubbleIcon';

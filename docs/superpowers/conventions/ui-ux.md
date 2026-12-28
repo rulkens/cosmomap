@@ -185,7 +185,7 @@ The first six are the owner's rulings; the rest come from the sources, where the
    and overlays: headless Chromium at the same two viewports.
 2. In both widths: every key and action is visible on screen (Interaction 6).
 3. In both widths: nothing you added covers existing UI. Site: `Nav`, the left `DocsNav` sidebar, the
-   right "on this page" list (`.toc`), `SectionNav`. App: `SettingsPanel`, `NavigationPanel`,
+   right "on this page" list (`.toc`), `SectionNav`. App: `HudRail`, `MobileSheet`,
    `InfoCard`, `StatusBar`, `TimeBar`. "Known overlap" is not a pass.
 4. Escape, Enter and the next shortcut tried in every state, keyboard only; the focus ring seen.
 5. Each action tried, then taken back. Each error forced once and read.

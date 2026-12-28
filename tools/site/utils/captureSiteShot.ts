@@ -10,15 +10,10 @@ import { shootPairedRemote } from './shootPairedRemote';
 // Typed as a person types, then long enough for the palette's results to land.
 const KEY_DELAY_MS = 60;
 const RESULTS_SETTLE_MS = 1200;
-// A panel section unfolds over a short transition.
+// A panel, a sheet or the whole interface shows over a short transition.
 const PANEL_SETTLE_MS = 600;
 // `minimalUi`: the app's own accessible names, which its CSS-module class names are not stable enough to be.
-const MINIMAL_UI_CSS = [
-  'Navigation cheatsheet',
-  'Renderer settings',
-  'Scale reference',
-  'Time controls',
-]
+const MINIMAL_UI_CSS = ['Layers', 'View', 'Scale reference', 'Time controls']
   .map((name) => `[aria-label="${name}"]`)
   .join(', ')
   .concat(' { visibility: hidden !important; }');
@@ -40,12 +35,13 @@ export async function captureSiteShot(
     await page.keyboard.type(shot.settings.searchFor, { delay: KEY_DELAY_MS });
     await page.waitForTimeout(RESULTS_SETTLE_MS);
   }
-  for (const heading of shot.settings?.open ?? []) {
-    // The heading's own text, not the button's name: a heading with a switch is named after both.
-    await page.locator('button', { has: page.locator(`span:text-is("${heading}")`) }).click();
+  for (const name of shot.settings?.open ?? []) {
+    // Dispatched, not pointed at: the slim rail's arrows take no pointer until their row is hovered.
+    await page.getByRole('button', { name, exact: true }).dispatchEvent('click');
     await page.waitForTimeout(PANEL_SETTLE_MS);
   }
   for (const key of shot.settings?.keys ?? []) await page.keyboard.press(key);
+  if (shot.settings?.keys) await page.waitForTimeout(PANEL_SETTLE_MS);
   if (shot.settings?.minimalUi) await page.addStyleTag({ content: MINIMAL_UI_CSS });
   // A `ui` shot is the page as a visitor sees it; the rest are the canvas alone.
   if (shot.settings?.remote) return { master: await shootPairedRemote(page, base, shot) };

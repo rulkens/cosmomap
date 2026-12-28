@@ -4,7 +4,7 @@
  */
 
 import { memo } from 'react';
-import styles from '../../../../components/SettingsPanel/SettingsPanel.module.css';
+import styles from '../../../../components/common/controlRow.module.css';
 import type { InterstellarDustView } from '../../@types/InterstellarDustView';
 import { DUST_VIEW_OPTIONS } from '../data/dustViewOptions.constants';
 import { DUST_VIEW_LABELS } from '../data/dustViewLabels.constants';
@@ -17,7 +17,7 @@ export type InterstellarDustSectionProps = {
 function InterstellarDustSection({ view, onViewChange }: InterstellarDustSectionProps) {
   return (
     <>
-      <div className={styles.panelRow}>
+      <div className={styles.row}>
         <label htmlFor="interstellar-dust-view">View</label>
         <select
           id="interstellar-dust-view"

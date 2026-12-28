@@ -1,0 +1,33 @@
+.root {
+  display: grid;
+  /* Under `--touch-target`, so the list fits a phone; the whole width takes the tap. */
+  grid-template: 36px / 1fr var(--touch-target);
+}
+
+.main {
+  grid-area: 1 / 1 / auto / -1;
+}
+
+/* Over the end of the row's button. */
+.arrow {
+  grid-area: 1 / 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--color-fg-tertiary);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-xl);
+  cursor: pointer;
+}
+
+/* Only a sign: the row's own button opens the page. */
+span.arrow {
+  pointer-events: none;
+}
+
+.arrow:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}

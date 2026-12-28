@@ -1,6 +1,6 @@
 /* src/components/common/PillButton/PillButton.module.css */
 /*
- * Same surface vocabulary as InfoCard / SettingsPanel: dark blue
+ * Same surface vocabulary as InfoCard: dark blue
  * frosted glass; hover/focus shifts to the strong variant and the
  * inherited `color` (used by child icons via currentColor) jumps to
  * the cosmic-blue accent.

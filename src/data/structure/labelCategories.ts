@@ -18,7 +18,7 @@ import { SOURCE_ENTRIES } from '../sourceEntries';
  *     per-record catalog.
  *
  * This is the label-visibility axis: settings toggles, fade registration, and
- * the SettingsPanel label-on/off rows all iterate this set. Bulk galaxy catalogs
+ * the Labels switch all iterate this set. Bulk galaxy catalogs
  * (SDSS, GLADE, 2MRS, Milliquas) and the survey-wide Gaia star bin do not bear
  * labels and are excluded.
  *

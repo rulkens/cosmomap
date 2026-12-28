@@ -1,6 +1,6 @@
 /**
- * CosmicWebDensitySectionContainer — store boundary for the SettingsPanel's
- * "Cosmic web density" section. Reads the per-field
+ * CosmicWebDensitySectionContainer — store boundary for the "Cosmic web
+ * density" settings. Reads the per-field
  * items Record and wraps its dispatch in `useCallback`. The
  * presentational `CosmicWebDensitySection` imports nothing from `store/` or
  * `state/`.

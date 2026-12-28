@@ -50,7 +50,7 @@ export const selectGalaxyFalloffStrength = createSelector(
 
 /**
  * selectVisibleCatalogs — the ids of the galaxy catalogs whose `enabled` bit is
- * set, as the SettingsPanel checkboxes read them. The panel's intent set (no
+ * set, as the catalog switches read them. The intent set (no
  * fade-out tail), not an engine set: the engine derives its own from the values
  * core hands, in `visibleCatalogsOf`.
  */

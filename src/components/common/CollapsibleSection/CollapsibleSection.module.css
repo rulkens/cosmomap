@@ -32,12 +32,10 @@
   text-align: left;
 }
 
-/* The app SettingsPanel's pill-toggle vocabulary, composed across the tree
- * rather than copied: the tool boots the app's global.css, so every token the
- * pill references resolves here too, and a retune of the app's control look
- * follows automatically. */
+/* The app's pill switch, composed rather than copied: the tools boot the app's global.css, so its
+ * tokens resolve here too. */
 .headerToggle {
-  composes: pillToggle from '../../../../packages/shared/src/components/SettingsPanel/pillToggle.module.css';
+  composes: pillToggle from '../../../../packages/shared/src/components/common/pillToggle.module.css';
   margin-right: 8px;
 }
 

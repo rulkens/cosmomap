@@ -42,9 +42,6 @@ only the numeric rows, is the open question.
 
 ## Interactions
 
-- **[SettingsPanel polish](2026-07-22-settings-panel-polish.md)** — same files, and its
-  section re-ordering would be far cheaper against a table than against 2.3k lines of
-  hand-coded rows. Sequence this first, or accept doing the reflow twice.
 - Branch `settings-seam` carries an agreed settings-by-source-type design awaiting a
   plan. Check it before specing this — the two overlap and the seam work may already
   answer part of it.

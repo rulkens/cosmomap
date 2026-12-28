@@ -8,7 +8,7 @@ import { memo } from 'react';
 import type { CosmicWebDensitySettings } from '../../@types/CosmicWebDensitySettings';
 import type { CosmicWebDensityFieldId } from '../../@types/CosmicWebDensityFieldId';
 import { COSMIC_WEB_DENSITY_SOURCE_ROWS } from '../../sources/cosmicWebDensitySourceRows';
-import styles from '../../../../components/SettingsPanel/SettingsPanel.module.css';
+import styles from '../../../../components/common/controlRow.module.css';
 
 export type CosmicWebDensitySectionProps = {
   items: CosmicWebDensitySettings['items'];
@@ -19,7 +19,7 @@ function CosmicWebDensitySection({ items, onRowEnabledChange }: CosmicWebDensity
   return (
     <>
       {COSMIC_WEB_DENSITY_SOURCE_ROWS.map((entry) => (
-        <div className={styles.panelRow} key={entry.id}>
+        <div className={styles.row} key={entry.id}>
           <label htmlFor={`toggle-cosmic-web-density-${entry.id}`}>{entry.label}</label>
           <input
             id={`toggle-cosmic-web-density-${entry.id}`}

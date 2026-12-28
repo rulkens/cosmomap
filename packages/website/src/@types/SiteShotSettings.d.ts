@@ -39,7 +39,7 @@ export type SiteShotSettings = {
   tourStep?: number;
   /** The app's own interface in the picture: a screenshot of the page, not of the canvas alone. */
   ui?: true;
-  /** With `ui`: the navigation and settings panels, the scale bar and the clock hidden; the top bar and the info card stay. */
+  /** With `ui`: the layer rail, the scale bar and the clock hidden; the top bar and the info card stay. */
   minimalUi?: true;
   /** With `ui`: open the app’s search and type this before the shot; an empty string leaves it on its picture cards. */
   searchFor?: string;
@@ -47,7 +47,7 @@ export type SiteShotSettings = {
   keys?: readonly string[];
   /** With `ui`: the app's debug panel open, as the D key opens it. */
   debugPanel?: true;
-  /** With `ui`: headings of the app's panels to click before the shot, in order (`Settings` itself where the panel starts folded). */
+  /** With `ui`: buttons of the app to click before the shot, in order, each by its accessible name (`Layers` on a phone, `Galaxies options`, `View settings`). */
   open?: readonly string[];
   /** With `query: 'dome'`: the dome opens with `?remote`, and the picture is a phone's remote page paired to it, not the dome. */
   remote?: true;

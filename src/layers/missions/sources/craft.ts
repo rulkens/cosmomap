@@ -2,7 +2,7 @@ import type { CraftSourceEntry } from '../../../@types/data/craft/CraftSourceEnt
 
 /**
  * Every craft, as one row. `label`/`plural` name the CATEGORY, not the occupants, because the
- * Labels & Guides checkbox this row seeds mutes every craft caption together; naming one craft
+ * Labels switch mutes every craft caption together; naming one craft
  * would read as a per-craft toggle.
  */
 export const CRAFT_ENTRY = {

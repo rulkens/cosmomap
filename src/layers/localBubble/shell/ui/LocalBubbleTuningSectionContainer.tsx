@@ -1,7 +1,7 @@
 /**
  * LocalBubbleTuningSectionContainer — the Local Bubble's DebugPanel knobs and
  * their store boundary in one file: one slider does not earn the
- * Container/Section split. The on/off toggle lives in "Labels & guides".
+ * Container/Section split. The on/off switch is the layer's own.
  */
 
 import { memo, useCallback } from 'react';

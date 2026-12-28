@@ -19,6 +19,8 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
 import { engineRoute } from '../../store/constants';
+import { sameElements } from '../../utils/object/sameElements';
+import type { ShowKey } from '../../@types/animation/ShowKey';
 import type { CoreEngineSliceState } from '../../@types/store/CoreEngineSliceState';
 import type { EngineStatus } from '../../@types/engine/EngineStatus';
 import type { ScaleInfo } from '../../@types/engine/ScaleInfo';
@@ -37,6 +39,7 @@ const CORE_INITIAL: CoreEngineSliceState = {
   scale: INITIAL_SCALE,
   focusedBodyDistanceMpc: null,
   hdrCapable: false,
+  showKeysInBand: [],
   sourceCounts: {},
   loadProgress: null,
   layerSearch: {},
@@ -112,6 +115,14 @@ const engineSlice = createSlice({
       }
     },
 
+    // ── show keys in band ────────────────────────────────────────────────────
+    // DEDUP-ON-WRITE by content, same rationale as engineScaleChanged: each report is a fresh array.
+    engineShowKeysInBandChanged: (state, action: PayloadAction<readonly ShowKey[]>) => {
+      if (!sameElements(state.showKeysInBand, action.payload)) {
+        state.showKeysInBand = [...action.payload];
+      }
+    },
+
     // ── HDR display capability ───────────────────────────────────────────────
     // Live, not a boot snapshot: `initGpu`'s matchMedia `change` listener
     // (`watchHdrCapability` in `device.ts`) re-dispatches this whenever the
@@ -153,6 +164,7 @@ export const {
   engineScaleChanged,
   engineBodyDistanceReported,
   engineHdrCapabilityChanged,
+  engineShowKeysInBandChanged,
   factsReported,
   layerFactsSeeded,
 } = engineSlice.actions;

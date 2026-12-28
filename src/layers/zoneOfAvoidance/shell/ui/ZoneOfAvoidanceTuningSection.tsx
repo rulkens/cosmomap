@@ -1,6 +1,6 @@
 /**
  * Zone of Avoidance tuning subsection; look knobs from `ZONE_OF_AVOIDANCE_SLIDER_FIELDS`.
- * Dev-only; SettingsPanel surfaces visibility toggles only.
+ * Dev-only; the layer rail has its switch only.
  */
 
 import type { ReactElement } from 'react';

@@ -32,7 +32,6 @@ import { orientationFrameLabel } from '../../../src/data/orientation/orientation
 import { ORIENTATION_FRAMES } from '../../../src/data/orientation/orientationFrames';
 import { SOURCE_ENTRIES } from '../../../src/data/sourceEntries';
 import { CATEGORY_DISPLAY_INFO } from '../../../src/data/structure/categoryDisplayInfo';
-import { LABEL_CATEGORIES } from '../../../src/data/structure/labelCategories';
 import { STRUCTURE_IDS } from '../../../src/data/structure/structureIds';
 import { ALL_TONE_MAP_CURVES, toneMapCurveLabel } from '../../../src/data/toneMapCurve';
 import { BLACK_HOLE_FOCUS_PREFIX } from '../../../src/layers/blackHoles/markers/present/blackHoleFocusPrefix';
@@ -84,16 +83,15 @@ describe('Settings page', () => {
   const app = leaves({ ...INITIAL_SETTINGS, tier: initialTierFromViewport(1200) });
   const read = (file: string) => readFileSync(join(ROOT, file), 'utf8');
 
-  // Values the app's settings hold that no control of the Settings panel
+  // Values the app's settings hold that no control of the rail or View settings
   // changes: the debug panel's, a tour's or an exhibit's, or nobody's.
   const NOT_IN_PANEL = [
     /^debug\./,
     /^(surfaceTileDebug|terrainPickMarker)\./,
     /^timeline\.(lane|speed)$/,
     /^missionTrails\.nearPlanets$/,
-    /^(constellations|lightTime|zoneOfAvoidance|stellarStreams)\.labelEnabled$/,
+    /\.labelEnabled$/,
     /^stellarStreams\.(streak|haze)\.\w+$/,
-    /^missions\.items\.[\w-]+\.labelEnabled$/,
     /^picking\./,
     /^extinction\.(rv|redness)$/,
     /^focusMoves\.(eased|geodesic)\./,
@@ -107,8 +105,6 @@ describe('Settings page', () => {
     /^earth\.(atmosphereExposure|ambientLight|oceanRoughness)$/,
     /^flow\.(mode|count|trail|flowSpeed|densityBias|wander|boundaryFadeWidth)$/,
     /^galaxyCatalogs\.(brightness|provenance\..+)$/,
-    /^galaxyCatalogs\.items\.(sdss|2mrs|glade|milliquas|desiDeep|desiWedge|desiSgw)\.labelEnabled$/,
-    /^starCatalogs\.items\.(gaiaStars|sStar)\.labelEnabled$/,
     /^starCatalogs\.(refineThreshold|glowOverlap|exposure(Near|Mid|Far)X|aggregateIntensityCap|chunkSlotsOverride)$/,
     /^milkyWay\.(enabled|renderer|cloud\.\w+|field\..+)$/,
     /^cosmicWebDensity\.items\.[\w-]+\.(contrast|densityScale|paletteId|trim|exposure|bands|intensity|showLevels)$/,
@@ -156,9 +152,9 @@ describe('Settings page', () => {
       expect(named(prefix, (id) => CATEGORY_DISPLAY_INFO[id as LabelCategory]?.plural)).toEqual([]);
     }
 
-    const guides = DOCS_SETTINGS.find((group) => group.id === 'labels-and-guides')!.rows.slice(1);
+    const guides = DOCS_SETTINGS.find((group) => group.id === 'single-switch-layers')!.rows;
     expect(guides.map((row) => row.name)).toEqual([
-      ...LABEL_CATEGORIES.map((category) => CATEGORY_DISPLAY_INFO[category].plural),
+      'Labels',
       ...APP_GUIDE_ROWS.map((row) => row.title),
     ]);
   });
@@ -174,7 +170,7 @@ describe('Settings page', () => {
     const options = (file: string, pattern: RegExp) =>
       [...read(file).matchAll(pattern)].map((match) => match[1]).join(', ');
     expect(values('Tier')).toBe(
-      options('src/components/SettingsPanel/TierChip.tsx', /label: '(\w+)'/g),
+      options('src/components/ViewSettings/TierChip.tsx', /label: '(\w+)'/g),
     );
     expect(values('Density correction')).toBe(
       options(
@@ -198,11 +194,11 @@ describe('Settings page', () => {
       const groups = DOCS_SETTINGS.filter((group) => group.file === file);
       const text = read(file).replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '');
       const sliders = [...text.matchAll(/<Slider\s+label="([^"]+)"/g)].map((match) => match[1]!);
-      const headings = [...text.matchAll(/<CollapsibleSection\s+title="([^"]+)"/g)].map(
+      const headings = [...text.matchAll(/<FoldSection\s+title="([^"]+)"/g)].map(
         (match) => match[1]!,
       );
       // The two patterns want the name as the tag's first prop: a tag written another way must fail here, not go unread.
-      expect(text.match(/<(Slider|CollapsibleSection)\b/g) ?? [], file).toHaveLength(
+      expect(text.match(/<(Slider|FoldSection)\b/g) ?? [], file).toHaveLength(
         sliders.length + headings.length,
       );
       const titles = [...rowTitlesOf(file), ...headings];
@@ -217,7 +213,7 @@ describe('Settings page', () => {
         ),
         file,
       ).toEqual(sorted([...sliders, ...flow]));
-      if (!file.endsWith('TierChip.tsx'))
+      if (!/(TierChip|HudRail)\.tsx$/.test(file))
         expect(sorted(groups.map((group) => group.title)), file).toEqual(sorted(titles));
     }
   });

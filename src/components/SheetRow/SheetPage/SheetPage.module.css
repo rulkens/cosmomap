@@ -1,0 +1,83 @@
+/*
+ * Lies over MobileSheet's panel (its `--sheet-panel` anchor) without a ground of its own: the
+ * panel's content slides out to the left at the same pace, so the two never overlap.
+ */
+
+.root {
+  position: fixed;
+  inset: calc(anchor(--sheet-panel top) + var(--space-8)) anchor(--sheet-panel right)
+    anchor(--sheet-panel bottom) anchor(--sheet-panel left);
+  box-sizing: border-box;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  color: var(--color-fg-base);
+  background: none;
+  border: 0;
+  translate: 100%;
+  transition: translate var(--duration-base) var(--ease-standard);
+}
+
+.root:popover-open {
+  display: flex;
+  flex-direction: column;
+  translate: 0;
+}
+
+@starting-style {
+  .root:popover-open {
+    translate: 100%;
+  }
+}
+
+/* Slide out only where `overlay` holds the closing popover in the top layer. */
+@supports (overlay: auto) {
+  .root {
+    transition:
+      translate var(--duration-base) var(--ease-standard),
+      overlay var(--duration-base) allow-discrete,
+      display var(--duration-base) allow-discrete;
+  }
+}
+
+.back {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: var(--touch-target);
+  padding: 0 var(--space-7);
+  font: inherit;
+  color: var(--color-fg);
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.back:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.back svg {
+  color: var(--color-fg-tertiary);
+  rotate: 180deg;
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 var(--space-7) var(--space-6);
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    transition: none;
+  }
+}

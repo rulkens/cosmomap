@@ -1,7 +1,7 @@
 /*
  * DesktopSpread — the Features page's desktop part, laid open: a render of the Andromeda Galaxy across the page
  * with two pieces of the app's interface, taken on a clear ground, standing off it at different depths. The
- * Navigation panel (the mouse and the keyboard) hangs from its lower left and the galaxy's card from its upper
+ * layer rail hangs from its lower left and the galaxy's card from its upper
  * right, as they sit in the app; the three move apart a little as the page scrolls, and lean away from the
  * pointer, the nearer card the most, so the depth can be felt.
  */
@@ -36,7 +36,7 @@ function DesktopSpread({ title, line, href, label }: DesktopSpreadProps) {
           <div className={styles.render}>
             <Shot id={RENDER} sizes={RENDER_SIZES} />
           </div>
-          <div className={styles.navigation}>
+          <div className={styles.rail}>
             <Shot id="ui-navigation" sizes={PIECE_SIZES} />
           </div>
           <div className={styles.card}>

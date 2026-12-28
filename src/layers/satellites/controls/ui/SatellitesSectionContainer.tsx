@@ -1,6 +1,6 @@
 /**
- * SatellitesSectionContainer — store boundary for the satellites section. Both switches write
- * through the generic `setVisibility`, the same path the "Labels & guides" rows take, so the
+ * SatellitesSectionContainer — store boundary for the satellites section. The class switches write
+ * through the generic `setVisibility`, the same path the layer switches take, so the
  * cluster needs no reducer of its own.
  */
 

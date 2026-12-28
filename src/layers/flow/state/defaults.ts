@@ -9,7 +9,7 @@ import type { FlowSettings } from '../@types/FlowSettings';
 
 /**
  * Default state of the CF4++ peculiar-velocity flow-field overlay — the
- * shared seed for `settings.flow` (engine) and the SettingsPanel store
+ * shared seed for `settings.flow` (engine) and the store
  * fallback (App.tsx).
  *
  * `enabled` is off because the velocity cube is tens of MB and demand-loads on

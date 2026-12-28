@@ -12,6 +12,6 @@
  * A string union, not a numeric enum, because the mode is CPU/UI state: the
  * renderer selects a compute entry point by mode, it never uploads the value
  * to a shader (contrast `BiasMode`, whose numeric values ARE the GPU
- * contract). Keeping it a string keeps the settings panel + handle readable.
+ * contract). Keeping it a string keeps the settings + handle readable.
  */
 export type FlowMode = 'advect' | 'streamline';

@@ -26,9 +26,8 @@ const PLAN: FieldFramePlan = {
 };
 
 const TUNING = {} as FieldHostTuning;
-const INPUT = { seed: 1 };
 const SLOT = { current: () => COMMITTED };
-const COMMITTED = { input: INPUT, model: {}, seq: 1 };
+const COMMITTED = { input: { seed: 1 }, model: {}, seq: 1 };
 
 vi.mock('../../../src/layers/milkyWay/field/stages/utils/syncField', () => ({
   syncField: vi.fn(() => ({ pending: false, rebuilt: {} })),
@@ -43,9 +42,7 @@ vi.mock('../../../src/layers/milkyWay/field/utils/planField', () => ({
 function makeRuntime(cloudPending = false) {
   return fake<MilkyWayRuntime>({
     cloud: { inFlight: cloudPending },
-    field: {},
-    fieldState: { active: false, committed: COMMITTED },
-    fieldModelSlot: SLOT,
+    fieldHost: { rig: {}, field: { active: false, committed: COMMITTED }, modelSlot: SLOT },
     fieldTuningFor: () => TUNING,
     requestRender: () => {},
   });
@@ -98,14 +95,13 @@ describe('milkyWay frame planner', () => {
     expect(countsAsked()).toEqual([100000]);
   });
 
-  it('the planner value carries the tuning, input and plan only while the field part is on and drawable', () => {
+  it('the planner value carries the tuning and plan only while the field part is on and drawable', () => {
     const planner = milkyWayPlanner(makeRuntime());
     vi.mocked(syncField).mockClear();
     expect(planner.plan(snapshotStub, viewsStub, stateStub(true, 1, 'v1'), 1).value).toBeNull();
-    expect(vi.mocked(syncField).mock.calls[0]![2]).toBeNull();
+    expect(syncField).not.toHaveBeenCalled();
     expect(planner.plan(snapshotStub, viewsStub, stateStub(true, 1, 'v2'), 1).value).toEqual({
       tuning: TUNING,
-      input: INPUT,
       plan: PLAN,
     });
     vi.mocked(fieldDrawable).mockReturnValueOnce(false);

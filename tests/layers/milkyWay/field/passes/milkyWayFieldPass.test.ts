@@ -27,7 +27,6 @@ describe('milkyWayFieldPass', () => {
   const runtime = fake<MilkyWayRuntime>({});
   const value: FieldPlannerValue = {
     tuning: {} as never,
-    input: {} as never,
     plan: {
       encodes: ['dustMap', 'field', 'shells'],
       composites: ['field', 'shells'],

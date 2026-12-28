@@ -6,7 +6,7 @@ import { passDef } from '../../../../services/engine/frame/passDef';
 import { extinctionInputOf } from '../../../../utils/rendering/extinctionInputOf';
 import { drawUpsample } from '../../../../services/gpu/renderers/upsample/render/draw/drawUpsample';
 import { drawExtinctedUpsample } from '../../../../services/gpu/renderers/upsample/render/draw/drawExtinctedUpsample';
-import { encodeFieldComposites } from '../host/render/encodeFieldComposites';
+import { FIELD_MODEL_ROW } from '../data/fieldModelRow.constants';
 import { milkyWayFieldAlpha } from '../present/milkyWayFieldAlpha';
 import { fieldRenderTargetsOf } from '../utils/fieldRenderTargetsOf';
 import { fieldRenderersFor } from '../utils/fieldRenderersFor';
@@ -43,7 +43,7 @@ export function milkyWayFieldPass(
         sampled[EXTINCTION_TARGET_ID],
         state.settings.extinction,
       );
-      encodeFieldComposites(plan, fieldRenderTargetsOf(ctx.snapshot.renderTargets), (view) => {
+      FIELD_MODEL_ROW.composite(plan, fieldRenderTargetsOf(ctx.snapshot.renderTargets), (view) => {
         if (extinction === null) drawUpsample(pass, upsample, view);
         else drawExtinctedUpsample(pass, extinctedUpsample, view, extinction);
       });

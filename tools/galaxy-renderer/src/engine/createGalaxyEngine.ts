@@ -14,16 +14,10 @@ import { createFrameTimer } from './timing/createFrameTimer';
 import { createReportThrottle } from './timing/createReportThrottle';
 import { TIMING_SLOTS } from './timing/timingSlots';
 import { createRafLoop } from './createRafLoop';
-import { createFieldRig } from '../../../../src/layers/milkyWay/field/stages/utils/createFieldRig';
-import { createFieldState } from '../../../../src/layers/milkyWay/field/stages/utils/createFieldState';
+import { createGalaxyFieldHost } from '../../../../src/layers/milkyWay/field/host/utils/createGalaxyFieldHost';
+import { FIELD_MODEL_ROW } from '../../../../src/layers/milkyWay/field/data/fieldModelRow.constants';
 import { destroyField } from '../../../../src/layers/milkyWay/field/stages/utils/destroyField';
-import { encodeField } from '../../../../src/layers/milkyWay/field/utils/encodeField';
-import { fieldDrawable } from '../../../../src/layers/milkyWay/field/stages/utils/fieldDrawable';
-import { planField } from '../../../../src/layers/milkyWay/field/utils/planField';
-import { createFieldModelSlot } from '../../../../src/layers/milkyWay/field/model/utils/createFieldModelSlot';
-import { fieldMixtureInputOf } from '../../../../src/layers/milkyWay/field/stages/utils/fieldMixtureInputOf';
 import { sameRequest } from '../../../../src/utils/loading/sameRequest';
-import { syncField } from '../../../../src/layers/milkyWay/field/stages/utils/syncField';
 import { createFieldOverlayRenderer } from '../../../../src/layers/milkyWay/field/overlay/render/fieldOverlayRenderer';
 import { drawFieldOverlay } from '../../../../src/layers/milkyWay/field/overlay/render/draw/drawFieldOverlay';
 import { readbackOrientation } from '../../../../src/layers/milkyWay/field/ismMap/render/jobs/readbackOrientation';
@@ -39,7 +33,6 @@ import { toBloomPassInputs } from './post/toBloomPassInputs';
 import { createGradePipeline, GRADE_LAYOUT } from './post/createGradePipeline';
 import { bindGroup } from '../../../../packages/shared/src/services/gpu/pipelines/bindGroup';
 import { createCloudPipelines } from './sprites/createCloudPipelines';
-import { encodeFieldComposites } from '../../../../src/layers/milkyWay/field/host/render/encodeFieldComposites';
 import { encodeStarPass } from './sprites/encodeStarPass';
 import { encodeTransmittanceDust } from './sprites/encodeTransmittanceDust';
 import { createGalaxyModel } from './model/createGalaxyModel';
@@ -97,8 +90,8 @@ const FADE_REPORT_INTERVAL_MS = 100;
 /**
  * GPU orchestration for the v1 sprite tier and the post
  * chain: device, targets, per-frame encode. The whole analytic field belongs
- * to the field host (`createFieldRig` and `syncField`, shared with the app); galaxy state to
- * `model/createGalaxyModel.ts`; camera to `createOrbitCameraInput`;
+ * to the field host (`createGalaxyFieldHost` and `FIELD_MODEL_ROW`, shared with the app); galaxy
+ * state to `model/createGalaxyModel.ts`; camera to `createOrbitCameraInput`;
  * `timing/timingSlots.ts` is the one account of the pass chain. What is still
  * DUPLICATED here rather than shared is `runBloom`'s pass order and the cloud
  * pipelines, so a runtime sequence change must be mirrored by hand.
@@ -160,19 +153,17 @@ export async function createGalaxyEngine(
   const render = { ...DEFAULT_RENDER_SETTINGS, ...DEFAULT_LOD_SETTINGS };
 
   // ---- the analytic field: the host the app shares ----
-  // `debug` carries the renderer and readbacks only the tool's diagnostics
-  // reach. Both hooks feed `model`, which is in scope by the time either fires
-  // (nothing rebuilds at construction).
-  const rig = createFieldRig(device, {
-    hdrFormat: HDR,
-    dustMapFormat: DUST_MAP_FORMAT,
-  });
+  // The ISM copy's landing is the seeding view's cue; `model` is in scope by the time it fires
+  // (nothing rebuilds at construction). The tool draws every frame, so a model's landing needs no
+  // render request.
+  const host = createGalaxyFieldHost(
+    device,
+    { hdrFormat: HDR, dustMapFormat: DUST_MAP_FORMAT },
+    () => model.noteIsmMapLanded(),
+    () => {},
+  );
+  const { rig } = host;
   const overlay = createFieldOverlayRenderer(device, HDR);
-  // The ISM copy's landing is the seeding view's cue; `model` is in scope by the time it fires.
-  const fieldState = createFieldState(rig.ism, () => model.noteIsmMapLanded());
-  // The tool's field model, built by the worker pool from the same slot the app uses. The tool
-  // draws every frame, so a landing needs no render request.
-  const fieldModelSlot = createFieldModelSlot(() => {});
   // The tool has no frame executor to gate on declarations: land every field pipeline at setup.
   await Promise.all([rig.field, rig.ism, rig.placement, overlay].map(compileAllSpecs));
 
@@ -232,7 +223,7 @@ export async function createGalaxyEngine(
   // seed, extras); `drawFrame` hands it over once per frame.
   const model = await createGalaxyModel({
     device,
-    ismMapData: () => fieldState.ismCopy.current(),
+    ismMapData: () => host.field.ismCopy.current(),
     readOrientation: (grid) => readbackOrientation(rig.ism, grid),
     writeRingMeans: (means) => device.queue.writeBuffer(rig.ism.resources.ringMeans, 0, means),
     render,
@@ -472,17 +463,15 @@ export async function createGalaxyEngine(
     if (hostTuning) {
       // Every knob edit reaches the worker as a new input; the slot keeps the old model drawing
       // until the new one lands.
-      const input = fieldMixtureInputOf(hostTuning);
+      const input = FIELD_MODEL_ROW.request(hostTuning);
+      const slot = FIELD_MODEL_ROW.slot(host);
       // One build in flight: a drag's newer inputs wait, and the latest goes out when it lands.
-      const busy = ['loading', 'committing'].includes(fieldModelSlot.state().kind);
-      if (!busy && !sameRequest(fieldModelSlot.lastRequest(), input)) {
-        void fieldModelSlot.load(input);
-      }
+      const busy = ['loading', 'committing'].includes(slot.state().kind);
+      if (!busy && !sameRequest(slot.lastRequest(), input)) void slot.load(input);
     }
-    const { rebuilt } = syncField(rig, fieldState, hostTuning, fieldModelSlot, () =>
-      model.noteIsmMapLanded(),
-    );
-    if (rebuilt.orientationGrid) model.noteOrientationRebuilt(rebuilt.orientationGrid);
+    const sync =
+      hostTuning && FIELD_MODEL_ROW.sync(host, hostTuning, () => model.noteIsmMapLanded());
+    if (sync?.rebuilt.orientationGrid) model.noteOrientationRebuilt(sync.rebuilt.orientationGrid);
     const fieldReady = ready(device, rig.field);
     const ismReady = ready(device, rig.ism);
     const overlayReady = ready(device, overlay);
@@ -490,14 +479,13 @@ export async function createGalaxyEngine(
     // for the tool's dust view and overlays below, which the plan does not cover.
     const fieldLive =
       render.analyticField &&
-      hostTuning !== null &&
+      sync?.drawable === true &&
       fieldReady !== null &&
       ismReady !== null &&
-      overlayReady !== null &&
-      fieldDrawable(rig, fieldState);
+      overlayReady !== null;
     const plan =
       fieldLive && hostTuning
-        ? planField(fieldState, hostTuning, FIELD_TARGET_IDS, frameView.camera.eye)
+        ? FIELD_MODEL_ROW.plan(host, hostTuning, FIELD_TARGET_IDS, frameView.camera.eye)
         : null;
 
     const timingCtx = timing.beginFrame();
@@ -521,22 +509,16 @@ export async function createGalaxyEngine(
     // Read per frame, not captured: a resize or a divisor drag replaces rows.
     const fieldTargets = targets.fieldTargets;
     if (fieldLive && plan && hostTuning) {
-      encodeField(
-        enc,
-        rig,
-        fieldState,
-        { field: fieldReady, ism: ismReady },
-        {
-          tuning: hostTuning,
-          plan,
-          camera: frameView.camera,
-          exposure: render.analyticExposure,
-          fade: fade.alpha,
-          targets: fieldTargets,
-          timestampWrites: (id) =>
-            timing.descriptorFor(id === 'field' || id === 'dustMap' ? id : `hii:${id}`),
-        },
-      );
+      FIELD_MODEL_ROW.encode(enc, host, {
+        tuning: hostTuning,
+        plan,
+        camera: frameView.camera,
+        exposure: render.analyticExposure,
+        fade: fade.alpha,
+        targets: fieldTargets,
+        timestampWrites: (id) =>
+          timing.descriptorFor(id === 'field' || id === 'dustMap' ? id : `hii:${id}`),
+      });
     }
 
     // Scene pass: the aggregate folded into HDR, then transmittance dust over
@@ -560,7 +542,7 @@ export async function createGalaxyEngine(
       drawUpsample(pass, aggregateUpsample, targets.aggregateTex.createView());
       if (fieldLive && plan) {
         // The tool has no dust map, so the field composites are the plain additive upsample.
-        encodeFieldComposites(plan, fieldTargets, (view) =>
+        FIELD_MODEL_ROW.composite(plan, fieldTargets, (view) =>
           drawUpsample(pass, aggregateUpsample, view),
         );
         if (debugViews.dust > 0) drawUpsample(pass, aggregateUpsample, fieldTargets.dustView.view);
@@ -652,8 +634,8 @@ export async function createGalaxyEngine(
       destroyRenderer(bloomRenderer);
       destroyRenderer(compositorRenderer);
       destroyRenderer(aggregateUpsampleRenderer);
-      fieldModelSlot.cancel();
-      destroyField(rig, fieldState);
+      host.modelSlot.cancel();
+      destroyField(rig, host.field);
       destroyRenderer(overlay);
       // The size-dependent targets outlive every other resource here — the
       // only ones reallocated on resize, so an engine torn down and rebuilt

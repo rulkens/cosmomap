@@ -1,6 +1,6 @@
 import type { AssetWiringRow } from '../../../@types/loading/AssetWiringRow';
 import type { MilkyWayAssetKey } from '../@types/MilkyWayAssetKey';
-import { fieldMixtureInputOf } from './stages/utils/fieldMixtureInputOf';
+import { FIELD_MODEL_ROW } from './data/fieldModelRow.constants';
 import { selectMilkyWayParts } from '../state/milkyWay/selectors';
 import type { MilkyWayRuntime } from '../@types/MilkyWayRuntime';
 
@@ -18,11 +18,11 @@ export function fieldModelAssetRows(
   return [
     {
       key: 'milkyWayFieldModel',
-      slot: runtime.fieldModelSlot,
+      slot: FIELD_MODEL_ROW.slot(runtime.fieldHost),
       req: ({ settings }) => {
         const { field } = settings.milkyWay;
         return selectMilkyWayParts(settings.milkyWay).field
-          ? fieldMixtureInputOf(runtime.fieldTuningFor(field.dust))
+          ? FIELD_MODEL_ROW.request(runtime.fieldTuningFor(field.dust))
           : null;
       },
       demand: { near: { band: 'approachSun', edge: 'in', lead: 1.5, release: 2.5 } },

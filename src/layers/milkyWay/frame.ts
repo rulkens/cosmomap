@@ -5,17 +5,16 @@ import { reconcileMilkyWayCloud } from './cloud/utils/reconcileMilkyWayCloud';
 import { milkyWayCamPosModel } from './cloud/render/milkyWayCamPosModel';
 import { selectMilkyWayParts } from './state/milkyWay/selectors';
 import { APP_FIELD_TARGET_IDS } from './field/data/appFieldTargetIds';
-import { fieldDrawable } from './field/stages/utils/fieldDrawable';
-import { planField } from './field/utils/planField';
-import { syncField } from './field/stages/utils/syncField';
+import { FIELD_MODEL_ROW } from './field/data/fieldModelRow.constants';
 
 /**
  * the once-per-frame reconcile: while v1 is the renderer,
  * regenerate the cloud iff the live `starCount` disagrees with the buffers on
  * screen (see `reconcileMilkyWayCloud`), then sync the v2 field (allocate and
- * bake on its on edge, run its stage rows, free on its off edge) and plan its frame. The cloud
- * is not gated on `enabled` and reconciles before the passes, so re-enabling or switching v2 to
- * v1 regenerates at the current count before its first draw; under v2 nothing regenerates. The
+ * bake on its on edge, run its stage rows) and plan its frame, or free it on
+ * its off edge. The cloud is not gated on `enabled` and reconciles before the
+ * passes, so re-enabling or switching v2 to v1 regenerates at the current count
+ * before its first draw; under v2 nothing regenerates. The
  * field builds only once its model has committed: that asset row loads when the camera leaves
  * the Sun's neighbourhood (`fieldModelAssetRows`), since the CPU model and the ISM fluid rebuild
  * are the boot freeze on a phone at the home view. The value carries the one
@@ -39,28 +38,21 @@ export function milkyWayPlanner(
         reconcileMilkyWayCloud(runtime.cloudRenderer, runtime.cloud, settings.cloud.starCount);
       }
       const tuning = parts.field ? runtime.fieldTuningFor(settings.field.dust) : null;
-      const { pending } = syncField(
-        runtime.field,
-        runtime.fieldState,
-        tuning,
-        runtime.fieldModelSlot,
-        runtime.requestRender,
-      );
-      const { committed } = runtime.fieldState;
+      const host = runtime.fieldHost;
+      let value: FieldPlannerValue = null;
+      let pending = false;
+      if (tuning === null) FIELD_MODEL_ROW.release(host);
+      else {
+        const sync = FIELD_MODEL_ROW.sync(host, tuning, runtime.requestRender);
+        pending = sync.pending;
+        if (sync.drawable) {
+          const eye = milkyWayCamPosModel(views[0]!.drawCamPos);
+          const plan = FIELD_MODEL_ROW.plan(host, tuning, APP_FIELD_TARGET_IDS, eye);
+          value = { tuning, plan };
+        }
+      }
       return {
-        value:
-          tuning === null || committed === null || !fieldDrawable(runtime.field, runtime.fieldState)
-            ? null
-            : {
-                tuning,
-                input: committed.input,
-                plan: planField(
-                  runtime.fieldState,
-                  tuning,
-                  APP_FIELD_TARGET_IDS,
-                  milkyWayCamPosModel(views[0]!.drawCamPos),
-                ),
-              },
+        value,
         awake: false,
         settling: false,
         // Held while the field compiles or bakes, so capture waits for the field.

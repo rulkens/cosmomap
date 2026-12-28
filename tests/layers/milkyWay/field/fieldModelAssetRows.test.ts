@@ -23,7 +23,10 @@ import type { Vec3 } from '../../../../packages/shared/src/@types/math/Vec3';
 const fieldTuningFor = milkyWayFieldHostTuningFor();
 const slot = createFieldModelSlot(() => {});
 const fieldInputFor = (dust: boolean) => fieldMixtureInputOf(fieldTuningFor(dust));
-const [ROW] = fieldModelAssetRows({ fieldModelSlot: slot, fieldTuningFor } as MilkyWayRuntime);
+const [ROW] = fieldModelAssetRows({
+  fieldHost: { modelSlot: slot },
+  fieldTuningFor,
+} as MilkyWayRuntime);
 
 const settingsWith = (dust: boolean, renderer: 'v1' | 'v2' = 'v2') =>
   fake<Readonly<EngineSettingsState>>({

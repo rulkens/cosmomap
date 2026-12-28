@@ -10,7 +10,7 @@ import { spanTimestampWrites } from '../utils/spanTimestampWrites';
 import { milkyWayInverseModelCached } from '../../cloud/render/milkyWayInverseModelCached';
 import { MILKY_WAY_FIELD_COMPUTE_NAME } from '../data/milkyWayFieldComputeName';
 import { fieldRenderersFor } from '../utils/fieldRenderersFor';
-import { encodeField } from '../utils/encodeField';
+import { FIELD_MODEL_ROW } from '../data/fieldModelRow.constants';
 
 /**
  * the `mw-field` row: every field pass the planner's
@@ -30,12 +30,12 @@ export function milkyWayFieldCompute(
     // Declared only while the field part is on, so a field that is off compiles nothing; the
     // executor waits (and the frame votes loading) until both are compiled.
     encodeRenderers: (state) => fieldRenderersFor(runtime, state),
-    encode(encoder, ctx, state, claim, renderers, fade) {
+    encode(encoder, ctx, state, claim, _renderers, fade) {
       const alpha = milkyWayFieldAlpha(runtime, planner, state, ctx, fade);
       if (alpha === null) return;
       // Non-null: the gate above declines a null value.
       const { tuning, plan } = ctx.snapshot.plans.get(planner, ctx)!;
-      encodeField(encoder, runtime.field, runtime.fieldState, renderers, {
+      FIELD_MODEL_ROW.encode(encoder, runtime.fieldHost, {
         tuning,
         plan,
         camera: deriveFieldView(ctx, milkyWayInverseModelCached()),

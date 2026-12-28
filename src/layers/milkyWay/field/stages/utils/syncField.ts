@@ -10,7 +10,6 @@ import { ismMapGridRadiusOrDefault } from '../../ismMap/utils/ismMapGridRadiusOr
 import type { AssetSlot } from '../../../../../../packages/shared/src/@types/loading/AssetSlot';
 import type { FieldModelAsset } from '../../@types/FieldModelAsset';
 import { fieldStageContext } from './fieldStageContext';
-import { releaseField } from './releaseField';
 import { runFieldStages } from './runFieldStages';
 import { startFieldVolumeBake } from './startFieldVolumeBake';
 import { startStarGrainBake } from './startStarGrainBake';
@@ -19,7 +18,7 @@ const LOADING: ReadonlySet<string> = new Set(['loading', 'committing']);
 const NOTHING: FieldSyncResult = { pending: false, rebuilt: {} };
 
 /**
- * The planner's whole reconcile of the field, once a frame. Off: releases on the edge. On: the
+ * The whole reconcile of a field that is on, once a frame: the
  * first frame its model is requested allocates the ISM textures and starts the noise bake, so they
  * run beside the model's build, and a moved grain contrast starts the grain bake; each frame asks
  * for every renderer's pipelines (so they compile in parallel) and, once the model is committed
@@ -30,14 +29,10 @@ const NOTHING: FieldSyncResult = { pending: false, rebuilt: {} };
 export function syncField(
   rig: FieldRig,
   state: FieldState,
-  tuning: FieldHostTuning | null,
+  tuning: FieldHostTuning,
   modelSlot: AssetSlot<FieldModelAsset | null, unknown>,
   requestRender: () => void,
 ): FieldSyncResult {
-  if (tuning === null) {
-    if (state.active) releaseField(rig, state);
-    return NOTHING;
-  }
   const committed = modelSlot.current();
   state.committed = committed;
   const { device } = rig.field;

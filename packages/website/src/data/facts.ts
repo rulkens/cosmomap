@@ -306,12 +306,12 @@ export const FACTS: readonly Fact[] = [
     checked: '2026-10-07',
   },
   {
-    id: 'app-continue-anyway',
+    id: 'app-welcome-buttons',
     about: 'app',
-    text: 'While the app’s data loads, the two buttons on its welcome screen cannot be pressed. If loading takes longer than 8 seconds, a “Continue anyway” link appears.',
+    text: 'The two buttons on the app’s welcome screen appear as soon as the map can draw. You do not have to wait for the rest of the data.',
     source: `${REPO_BLOB}/src/hooks/useSplash.ts`,
     sourceLabel: 'the welcome screen’s waiting rule, in the CosmoMap repository',
-    checked: '2026-10-07',
+    checked: '2026-12-29',
   },
   {
     id: 'app-data-size-choice',

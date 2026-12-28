@@ -1,7 +1,6 @@
 // Data only: `appVisibility.ts` derives core's address types from this.
 
 import type { VisibilityEntry } from '../../@types/engine/layer/VisibilityEntry';
-import { FOREGROUND_RECEDE } from '../../data/bands/foregroundRecede';
 import { SOLAR_SYSTEM_CAPTION_RECEDE } from '../../data/bands/solarSystemCaptionRecede';
 import { STAR_CATALOG_IDS } from '../../data/starCatalog/starCatalogIds';
 import { SEEDED_STAR_CATALOGS } from './seededStars/data/seededStarCatalogs';
@@ -14,6 +13,7 @@ import { S_STAR_ENTRY } from './sources/s-star';
 import { GAIA_STARS_ENTRY } from './sources/gaia-stars';
 
 const KPC = SCALE_UNITS.KPC_TO_MPC;
+const PC = SCALE_UNITS.PC_TO_MPC;
 
 // The survey Gaia bin and the S-stars draw no names. A single-parameter `.filter` is what
 // lets `tsc` infer the narrowing predicate.
@@ -22,7 +22,11 @@ const LABEL_BEARING_STAR_CATALOG_IDS = STAR_CATALOG_SOURCE_ROWS.filter(
 ).map((entry) => entry.id);
 
 export const starCatalogVisibility = [
-  { key: 'sStarTrails', bands: { foreground: FOREGROUND_RECEDE } },
+  // The S-star orbits are milliparsecs wide: a few pixels already at 10 pc.
+  {
+    key: 'sStarTrails',
+    bands: { foreground: { from: 'galactic-centre', out: [10 * PC, 40 * PC] } },
+  },
   {
     key: 'starCatalog',
     cluster: 'starCatalogs',
@@ -31,7 +35,7 @@ export const starCatalogVisibility = [
     selects: ['starCatalog'],
     // Each seeded set dissolves from its own region; the survey stars hand off to the
     // procedural Milky-Way cloud from 8 to 25 kpc, and their row loads by that band too.
-    // No foreground band: each backdrop is 0 long before FOREGROUND_RECEDE starts.
+    // No foreground band: each backdrop is 0 long before the foreground gate.
     bands: {
       backdrop: {
         ...STAR_BACKDROP_DISSOLVE,

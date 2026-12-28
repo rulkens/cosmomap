@@ -54,16 +54,37 @@ describe('band items scoping', () => {
   });
 });
 
-// Pins that the near-field Layer rows yield at the foreground gate, where core skips their
-// passes: a band dropped from any of these entries draws a NEAR0 pass at galaxy zoom again.
-describe('near-field entries at the foreground gate', () => {
-  it.each(['sStarTrails', 'missionTrails', 'orbitTrails'])(
-    '%s is full inside the gate and gone at it',
+// Pins that the trails yield once they are too small to see: a band dropped from any of these
+// entries draws a NEAR0 pass at galaxy zoom again, and the HUD offers a switch for nothing.
+describe('trail bands', () => {
+  const { AU_TO_MPC, PC_TO_MPC } = SCALE_UNITS;
+  const sun = BODY_STATES.get(asSceneBodyId('sun'))!.positionMpc;
+  const gc = BODY_STATES.get(GALACTIC_CENTRE_ANCHOR.id)!.positionMpc;
+  const beside = (from: Readonly<Vec3>, d: number): Vec3 => [from[0], from[1] + d, from[2]];
+
+  it.each(['orbitTrails', 'missionTrails'])(
+    '%s is full to 5,000 AU from the Sun and gone at 20,000 AU',
     (key) => {
-      expect(valueAt(key, FOREGROUND_MAX_DISTANCE_MPC / 4)).toBe(1);
-      expect(valueAt(key, FOREGROUND_MAX_DISTANCE_MPC)).toBe(0);
+      expect(valueAtEye(key, beside(sun, 4_000 * AU_TO_MPC))).toBe(1);
+      expect(valueAtEye(key, beside(sun, 21_000 * AU_TO_MPC))).toBe(0);
     },
   );
+
+  it('sStarTrails is full to 10 pc from the Galactic Centre and gone at 40 pc', () => {
+    expect(valueAtEye('sStarTrails', beside(gc, 9 * PC_TO_MPC))).toBe(1);
+    expect(valueAtEye('sStarTrails', beside(gc, 41 * PC_TO_MPC))).toBe(0);
+  });
+
+  it('at the Galactic Centre only the S-star trails read, near Earth only the others', () => {
+    const atCentre = beside(gc, PC_TO_MPC);
+    const nearEarth = beside(sun, AU_TO_MPC);
+    expect(valueAtEye('orbitTrails', atCentre)).toBe(0);
+    expect(valueAtEye('missionTrails', atCentre)).toBe(0);
+    expect(valueAtEye('sStarTrails', atCentre)).toBe(1);
+    expect(valueAtEye('orbitTrails', nearEarth)).toBe(1);
+    expect(valueAtEye('missionTrails', nearEarth)).toBe(1);
+    expect(valueAtEye('sStarTrails', nearEarth)).toBe(0);
+  });
 });
 
 // Pins each seeded star set's backdrop dissolve to its own region's anchor. The eyes sit on

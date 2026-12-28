@@ -63,7 +63,7 @@ export type SceneTextProps = {
 
   It owns the dialog role, the focus trap and Esc (from `Splash.tsx`), the blur, the column and the cover (`left` on a desktop, `bottom` on a phone). Focus lands on the dialog itself, not on a link. The column scrolls when the window is shorter than it.
   The fade sits on the text and on each blur layer, never on their parent: opacity on a parent cuts `backdrop-filter` off from the scene.
-- [x] `Splash` becomes contents for it. The column box is 460 px high on a desktop and the text's own height plus the button row (`330px + 8.7 * clamp(16px, 4.5vw, 18px)`), 24 px from the bottom, on a phone: the same box as `#boot .boot-column`. Logo and title have no entrance, the rest one 300 ms fade. The error branch keeps its copy and its Reload. `data-splash-primary` stays on the main button (`loadMarksScript.ts` reads it).
+- [x] `Splash` becomes contents for it. The column box is 460 px high on a desktop and the text's own height plus the button row (`240.4px + 8.7 * clamp(16px, 4.5vw, 18px)`), 24 px from the bottom, on a phone: the same box as `#boot .boot-column`. Logo and title have no entrance, the rest one 300 ms fade. The error branch keeps its copy and its Reload. `data-splash-primary` stays on the main button (`loadMarksScript.ts` reads it).
 - [x] `ActionPill` gets `size?: 'default' | 'large'`: large is 46 px high with 14 px text and a 20 px icon.
 - [x] `SplashProgress` text in `--font-body`, 16 px.
 - [x] `app/index.html`: the new loading screen (patch supplied). Its logo and title must land within half a pixel of the welcome screen's at 1728×1000 and 400×850.

@@ -117,7 +117,7 @@
 
 @media (max-width: 768px) {
   .column {
-    min-height: min(330px + 8.7 * clamp(16px, 4.5vw, 18px), 100% - 80px);
+    min-height: min(240.4px + 8.7 * clamp(16px, 4.5vw, 18px), 100% - 80px);
     bottom: calc(24px - var(--space-4));
     max-width: none;
     gap: var(--space-10);
@@ -130,6 +130,10 @@
   .body {
     max-width: none;
     font-size: clamp(16px, 4.5vw, 18px);
+  }
+
+  .credits {
+    display: none;
   }
 
   .buttons {

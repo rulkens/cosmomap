@@ -1,6 +1,6 @@
 /**
  * CosmicWebFilamentsSectionContainer — store boundary for the "Cosmic web
- * filaments" SettingsPanel section. Reads `selectCosmicWebFilaments*` and
+ * filaments" settings section. Reads `selectCosmicWebFilaments*` and
  * wraps the `setCosmicWebFilamentsIntensity`
  * dispatch in `useCallback`. The presentational `CosmicWebFilamentsSection`
  * imports nothing from `store/` or `state/`.

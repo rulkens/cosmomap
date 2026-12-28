@@ -15,14 +15,14 @@ import { useState } from 'react';
 
 import { Panel } from '../../src/components/common/Panel/Panel';
 import Button from '../../packages/shared/src/components/common/Button/Button';
-import { TierChip } from '../../src/components/SettingsPanel/TierChip';
+import { TierChip } from '../../src/components/ViewSettings/TierChip';
 import GalaxiesSection from '../../src/components/SettingsPanel/GalaxiesSection';
 import StarsSection from '../../src/components/SettingsPanel/StarsSection';
 import CosmicWebSection from '../../src/components/SettingsPanel/CosmicWebSection';
 import FlowSection from '../../src/components/SettingsPanel/FlowSection';
 import StructuresSection from '../../src/layers/structure/ui/StructuresSection/StructuresSection';
 import LabelsSection from '../../src/components/SettingsPanel/LabelsSection';
-import DisplaySection from '../../src/components/SettingsPanel/DisplaySection';
+import DisplaySection from '../../src/components/ViewSettings/DisplaySection';
 import EarthSection from '../../src/components/SettingsPanel/EarthSection';
 
 import { Source } from '../../src/data/source';

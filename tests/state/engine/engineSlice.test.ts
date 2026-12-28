@@ -33,6 +33,7 @@ const base = (): CoreEngineSliceState => ({
   scale: { label: '…', widthPx: 100 },
   focusedBodyDistanceMpc: null,
   hdrCapable: false,
+  showKeysInBand: [],
   sourceCounts: {},
   loadProgress: null,
   layerSearch: {},

@@ -18,13 +18,12 @@ import StatusBarContainer from '../containers/StatusBarContainer';
 import ScaleBarContainer from '../containers/ScaleBarContainer';
 import SkyEntryButtonContainer from '../containers/SkyEntryButtonContainer';
 import SkyHudContainer from '../containers/SkyHudContainer';
-import NavigationPanelContainer from '../containers/NavigationPanelContainer';
 import TopBarContainer from '../containers/TopBarContainer';
 import TimeBarContainer from '../containers/TimeBarContainer';
 import PhoneHudContainer from '../containers/PhoneHudContainer';
 import SplashContainer from '../containers/SplashContainer';
 import LazyInfoCardContainer from '../containers/LazyInfoCardContainer';
-import LazySettingsPanelContainer from '../containers/LazySettingsPanelContainer';
+import LazyHudRailContainer from '../containers/LazyHudRailContainer';
 import LazyCommandPaletteContainer from '../containers/LazyCommandPaletteContainer';
 import LazyDebugPanelContainer from '../containers/LazyDebugPanelContainer';
 import ArrivalVeilContainer from '../containers/ArrivalVeilContainer';
@@ -109,12 +108,9 @@ export function App(): React.ReactElement {
             <SkyEntryButtonContainer phone={false} />
             <SkyHudContainer phone={false} />
             <TimeBarContainer hidden={paletteOpen || splashVisible} />
-            <div className={appStyles.leftStack}>
-              <NavigationPanelContainer />
-              <Suspense>
-                <LazySettingsPanelContainer />
-              </Suspense>
-            </div>
+            <Suspense>
+              <LazyHudRailContainer />
+            </Suspense>
           </>
         )}
         <TopBarContainer />

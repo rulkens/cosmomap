@@ -7,15 +7,15 @@ import type { MilkyWayStructureSettings } from '../../@types/MilkyWayStructureSe
 const OFF_BY_DEFAULT: ReadonlySet<MilkyWayStructureId> = new Set(['nebula']);
 
 /**
- * Milky Way structure overlay: the section on, rings and names on except the categories in
- * `OFF_BY_DEFAULT`.
+ * Milky Way structure overlay: the section on, names on, and rings on except the categories in
+ * `OFF_BY_DEFAULT` (a name follows its ring, `of`).
  */
 export const initialState: MilkyWayStructureSettings = {
   enabled: true,
   items: Object.fromEntries(
-    MILKY_WAY_STRUCTURE_IDS.map((c) => {
-      const on = !OFF_BY_DEFAULT.has(c);
-      return [c, { enabled: on, labelEnabled: on }];
-    }),
+    MILKY_WAY_STRUCTURE_IDS.map((c) => [
+      c,
+      { enabled: !OFF_BY_DEFAULT.has(c), labelEnabled: true },
+    ]),
   ) as Record<MilkyWayStructureId, StructureItemSettings>,
 };

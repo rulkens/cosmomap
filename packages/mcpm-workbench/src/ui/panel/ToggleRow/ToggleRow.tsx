@@ -1,7 +1,7 @@
 /**
  * ToggleRow — a boolean option as a pill row in the panel's row chrome. The
  * `<input type="checkbox">` IS the visible pill, the same sliding thumb as the
- * main app's SettingsPanel rows.
+ * main app's setting rows.
  */
 import type { ReactNode } from 'react';
 import PanelRow from '../PanelRow/PanelRow';

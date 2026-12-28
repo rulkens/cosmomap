@@ -167,6 +167,7 @@ export function runFrame(state: EngineState, deps: RunFrameDeps, nowMs: number):
     altitudeMpc: input.altitudeMpc,
     focusRow: state.selectionRows.focus,
     bodyStates,
+    visibilityEntries: state.visibilityEntries,
     stored,
   };
   for (const row of FRAME_READOUT_ROWS) row.publish(frame, deps.cb.store.dispatch);

@@ -1,0 +1,116 @@
+/* A foldable section of the view or layer settings: an uppercase header over an indented body. */
+
+/* A real <button> for focus, Enter/Space and `aria-expanded`, stripped of chrome. */
+button.header {
+  display: flex;
+  align-items: baseline;
+  width: 100%;
+  padding: var(--space-3) 0 var(--space-2);
+  background: transparent;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+}
+
+.header:focus-visible {
+  outline: 1px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-md);
+}
+
+/* One glyph rotated 90deg rather than swapped: transform animates and the title does not shift. */
+.chevron {
+  display: inline-block;
+  font-size: var(--font-size-sm);
+  color: var(--color-fg-ghost);
+  margin-right: var(--space-3);
+  position: relative;
+  top: -1px;
+  transition: var(--transition-chevron), var(--transition-color);
+  transform: rotate(0deg);
+}
+
+.chevronOpen {
+  transform: rotate(90deg);
+}
+
+/* Optional switch between chevron and title; `composes` keeps the pill look shared. */
+.headerToggle {
+  composes: pillToggle from '../../../../packages/shared/src/components/common/pillToggle.module.css';
+  margin: 0 var(--space-4) 0 0;
+  align-self: center;
+}
+
+.title {
+  font-size: var(--font-size-sm);
+  letter-spacing: var(--letter-spacing-widest);
+  text-transform: uppercase;
+  color: var(--color-fg-dim);
+  transition: var(--transition-color);
+}
+
+@media (hover: hover) {
+  .header:hover:not(:disabled) .title,
+  .header:hover:not(:disabled) .chevron {
+    color: var(--color-fg-subtle);
+  }
+}
+
+/*
+ * Open/close animates `grid-template-rows: 0fr → 1fr` (CSS cannot animate
+ * `height: auto`, and `interpolate-size` is not on Safari). The body needs
+ * `min-height: 0`, or the grid item refuses to collapse, and `overflow: hidden`
+ * to clip during the transition.
+ */
+.bodyWrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: var(--transition-collapse);
+}
+
+.bodyWrapperOpen {
+  grid-template-rows: 1fr;
+}
+
+/*
+ * The left rail ties the indented rows to the header; nested sections stack
+ * their own. Vertical padding lives on the open state below: a box can never be
+ * shorter than its padding, so it would survive the 0fr collapse as a ghost gap.
+ */
+.body {
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 0 0 var(--space-5);
+  margin-left: var(--space-2);
+  border-left: 1px solid var(--border-divider);
+  opacity: 0;
+  transition:
+    var(--transition-fade),
+    padding var(--duration-base) var(--ease-standard);
+}
+
+/* Direct child, not descendant: an open parent must not re-inflate a collapsed child's body. */
+.bodyWrapperOpen > .body {
+  padding-top: var(--space-1);
+  padding-bottom: var(--space-1);
+  opacity: 1;
+}
+
+/* Phone: the header row (disclosure + switch) matches a settings row. */
+@media (max-width: 768px) {
+  button.header {
+    align-items: center;
+    min-height: var(--list-row-height);
+    padding-block: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron,
+  .bodyWrapper,
+  .body {
+    transition: none;
+  }
+}

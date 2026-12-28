@@ -28,8 +28,8 @@ the `?mock=` mount never ships. How a mock is written: `src/dev/mocks/README.md`
 - **Tokens only**: `packages/shared/src/styles/tokens.css`, per ui-ux.md "Layout, type and colour". No raw
   colours, sizes or spacing.
 - **Find real panels by `aria-label`**: CSS-module class names are hashed. Some labels come
-  through props, so grep won't find the literal. `Navigation cheatsheet` is `Panel`'s `ariaLabel`
-  prop in `NavigationPanel.tsx`.
+  through props, so grep won't find the literal: the rail's `Layers` and `View` are `RailBox`'s
+  `label` prop in `HudRail.tsx`.
 - **Opaque surfaces**: put mocked elements on `--surface-card-strong` with a backdrop blur.
   Translucent controls over a star field read as see-through.
 - **Realistic content**: real place names and coordinates that match the pose, never invented

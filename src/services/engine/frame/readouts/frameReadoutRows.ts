@@ -2,10 +2,12 @@ import type { FrameReadoutRow } from '../../../../@types/engine/frame/FrameReado
 import { scaleReadoutRow } from './scaleReadoutRow';
 import { bodyDistanceReadoutRow } from './bodyDistanceReadoutRow';
 import { skyReadoutRow } from './skyReadoutRow';
+import { showKeysInBandReadoutRow } from './showKeysInBandReadoutRow';
 
 /** Every per-frame store readout, walked once per booted frame by `runFrame`. */
 export const FRAME_READOUT_ROWS: readonly FrameReadoutRow[] = [
   scaleReadoutRow,
   bodyDistanceReadoutRow,
   skyReadoutRow,
+  showKeysInBandReadoutRow,
 ];

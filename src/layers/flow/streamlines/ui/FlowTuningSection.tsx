@@ -1,10 +1,10 @@
 /**
  * FlowTuningSection — DebugPanel subsection exposing the CF4++ flow-field's
  * power-user motion knobs (count / trail / flowSpeed / densityBias / wander /
- * edgeFade).  The explorer-facing SettingsPanel surfaces only the "look"
- * controls (enabled / mode / intensity); these tunables shape the underlying
+ * edgeFade).  The layer rail surfaces only the
+ * switch and intensity; these tunables shape the underlying
  * particle motion and are dev-only — handy when calibrating the advect look but
- * too fiddly for the main panel.
+ * too fiddly for it.
  *
  * The rows are driven from `FLOW_SLIDER_FIELDS` (the `'debug'` surface), so the
  * field list, ranges, and value formatting live in one registry rather than

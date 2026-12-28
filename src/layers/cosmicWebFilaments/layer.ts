@@ -1,7 +1,7 @@
 /**
  * The cosmicWebFilaments Layer: the DisPerSE cosmic-web skeleton — one
  * renderer, one pass, one asset slot, one show entry, one source and its own
- * SettingsPanel section (a sibling of `cosmicWebDensity`'s, not a shared
+ * settings section (a sibling of `cosmicWebDensity`'s, not a shared
  * one — the Style-picker shortcut that once batched both masters is gone).
  */
 

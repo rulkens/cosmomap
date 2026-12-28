@@ -1,0 +1,79 @@
+/*
+ * A container can hide the name (`--row-name-opacity`) and leave only the icon clickable
+ * (`--row-events: none`), both after a wait (`--row-linger`) or at once (`--row-fades: none`).
+ */
+
+.root {
+  display: flex;
+  align-items: center;
+  /* Icon to name. */
+  gap: var(--space-8);
+  min-width: 0;
+  padding: 0 var(--space-1);
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-xl);
+  cursor: pointer;
+  pointer-events: var(--row-events, auto);
+  transition: var(--row-fades, pointer-events) 0s var(--row-linger, 0s) allow-discrete;
+}
+
+.root:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.chip {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-xl);
+  color: var(--color-fg-dim);
+  pointer-events: auto;
+  transition:
+    background-color var(--duration-color) ease-out,
+    color var(--duration-color) ease-out;
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--color-fg-label);
+  opacity: var(--row-name-opacity, 1);
+  transition: var(--row-fades, opacity) var(--duration-base) ease-out var(--row-linger, 0s);
+}
+
+@media (hover: hover) {
+  .root:hover .chip {
+    background: var(--surface-control-hover);
+    color: var(--color-fg);
+  }
+}
+
+/* Lit: a switch that is on, or a button whose own panel (right after it) is open. */
+.root:is([aria-pressed='true'], :has(+ :popover-open)) .chip {
+  background: color-mix(in srgb, var(--color-accent) 16%, transparent);
+  color: var(--color-accent);
+}
+
+.root:is([aria-pressed='true'], :has(+ :popover-open)) .name {
+  color: var(--color-fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip {
+    transition: none;
+  }
+
+  .name {
+    transition-duration: 0s;
+  }
+}

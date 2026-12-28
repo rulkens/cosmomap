@@ -5,7 +5,7 @@
 
 import { memo } from 'react';
 import { CATEGORY_DISPLAY_INFO } from '../../../../../data/structure/categoryDisplayInfo';
-import styles from '../../../../../components/SettingsPanel/SettingsPanel.module.css';
+import styles from '../../../../../components/common/controlRow.module.css';
 import type { StructureId } from '../../../../../@types/data/structure/StructureId';
 import type { StructureItemSettings } from '../../../@types/StructureItemSettings';
 
@@ -23,7 +23,7 @@ function StructuresSection({ items, onToggle, structureCounts }: StructuresSecti
       {(Object.keys(items) as StructureId[]).map((cat) => {
         const count = structureCounts?.[cat];
         return (
-          <div className={styles.panelRow} key={`marker-${cat}`}>
+          <div className={styles.row} key={`marker-${cat}`}>
             <label htmlFor={`toggle-marker-${cat}`}>
               {CATEGORY_DISPLAY_INFO[cat].plural}
               {count !== undefined && (

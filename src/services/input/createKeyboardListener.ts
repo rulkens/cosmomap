@@ -60,6 +60,8 @@ export function createKeyboardListener(
   return eventChannel<string>((emit) => {
     for (const shortcut of shortcuts) {
       hotkeys(shortcut.keys, (event, handler) => {
+        // An open popover takes Esc for itself; the browser closes it after this listener.
+        if (handler.key === 'escape' && document.querySelector(':popover-open')) return;
         if (shortcut.preventDefault) event.preventDefault();
         emit(handler.key);
       });

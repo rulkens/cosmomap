@@ -3,8 +3,8 @@
  * `lead`, one `DebugSlider` row per field inside a `DebugSection`, then
  * `children` (MW's copy button, ZoA's colour pickers).
  * No `.module.css` — it owns no chrome; every className comes from
- * `DebugSection`/`DebugSlider`. SettingsPanel's flow sliders are
- * deliberately NOT hosted here (D10) — different chrome, different panel.
+ * `DebugSection`/`DebugSlider`. The flow sliders of the layer rail are
+ * deliberately NOT hosted here (D10): different chrome.
  */
 
 import type { ReactElement, ReactNode } from 'react';

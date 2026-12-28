@@ -1,19 +1,11 @@
-/**
- * GalaxiesSection — presentational Galaxies thematic group for SettingsPanel:
- * per-catalog toggles, sliders, depth-fade and
- * density-correction controls. Pure props, no `store`/`state` import (tests
- * supply plain props, no Provider); `memo`'d so an unrelated parent
- * re-render bails on the prop-compare instead of re-rendering this section.
- */
-
 import { memo } from 'react';
 import { GALAXY_CATALOG_SOURCE_RECORD } from '../../sources/galaxyCatalogSourceRecord';
 import { BiasMode } from '../../../../data/galaxyCatalog/biasMode';
 import type { BiasMode as BiasModeT } from '../../@types/BiasMode';
 import type { GalaxyCatalogId } from '../../@types/GalaxyCatalogId';
-import CollapsibleSection from '../../../../components/SettingsPanel/CollapsibleSection';
+import FoldSection from '../../../../components/common/FoldSection/FoldSection';
 import Slider from '../../../../../packages/shared/src/components/common/Slider/Slider';
-import styles from '../../../../components/SettingsPanel/SettingsPanel.module.css';
+import styles from '../../../../components/common/controlRow.module.css';
 
 // ── Module-level constants ─────────────────────────────────────────────────────
 
@@ -78,11 +70,7 @@ type GalaxiesSectionProps = {
 
 // ── GalaxiesSection ────────────────────────────────────────────────────────────
 
-/**
- * Renders the Galaxies settings: a default-open "Galaxy catalogs" sub-section with per-catalog
- * checkboxes, and a default-closed "Advanced" sub-section with the point-size
- * slider, depth-fade toggle, and density-correction controls.
- */
+/** The galaxy catalogs' settings: per-catalog switches, sliders, depth fade and density correction. Props only. */
 function GalaxiesSection({
   visibleCatalogs,
   onToggleSource,
@@ -109,11 +97,11 @@ function GalaxiesSection({
           "Which catalog am I looking at" is the most common reason to drill into
           Galaxies, so it sits in front and is one fewer click away than the
           power-user knobs below. */}
-      <CollapsibleSection title="Galaxy catalogs" defaultOpen>
+      <FoldSection title="Galaxy catalogs" defaultOpen>
         {TOGGLEABLE_SOURCES.map((s) => {
           const count = sourceCounts?.[s];
           return (
-            <div className={styles.panelRow} key={s}>
+            <div className={styles.row} key={s}>
               <label htmlFor={`toggle-source-${s}`}>
                 {GALAXY_CATALOG_SOURCE_RECORD[s].label}
                 {count !== undefined && (
@@ -130,13 +118,13 @@ function GalaxiesSection({
             </div>
           );
         })}
-      </CollapsibleSection>
+      </FoldSection>
 
-      <CollapsibleSection title="Advanced">
+      <FoldSection title="Advanced">
         {/* Point size — galaxy-only tunable.  First in-panel trial of the
             compact Slider (label + value folded into one pill) in place of the
             house label-row + range-row + value-span triple. */}
-        <div className={styles.panelRow}>
+        <div className={styles.row}>
           <Slider
             label="Point size"
             value={pointSize}
@@ -150,7 +138,7 @@ function GalaxiesSection({
 
         {/* Galaxy surface-brightness calibration knobs — overall HDR gain,
             bloom ceiling, and the resolved-fraction readability falloff. */}
-        <div className={styles.panelRow}>
+        <div className={styles.row}>
           <Slider
             label="Galaxy brightness"
             value={sbScale}
@@ -162,7 +150,7 @@ function GalaxiesSection({
           />
         </div>
 
-        <div className={styles.panelRow}>
+        <div className={styles.row}>
           <Slider
             label="Bloom ceiling"
             value={sbMax}
@@ -174,7 +162,7 @@ function GalaxiesSection({
           />
         </div>
 
-        <div className={styles.panelRow}>
+        <div className={styles.row}>
           <Slider
             label="Distance falloff"
             value={falloffStrength}
@@ -187,7 +175,7 @@ function GalaxiesSection({
         </div>
 
         {/* Depth fade — galaxy-only tunable. */}
-        <div className={styles.panelRow}>
+        <div className={styles.row}>
           <label htmlFor="toggle-depth-fade">Depth fade</label>
           <input
             id="toggle-depth-fade"
@@ -199,7 +187,7 @@ function GalaxiesSection({
         </div>
 
         {/* Density correction (Malmquist bias) — dropdown + conditional M_lim slider. */}
-        <div className={styles.panelRow}>
+        <div className={styles.row}>
           <label htmlFor="bias-mode">Density correction</label>
           <select
             id="bias-mode"
@@ -213,7 +201,7 @@ function GalaxiesSection({
           </select>
         </div>
         {biasMode === BiasMode.VolumeLimited && (
-          <div className={styles.panelRow}>
+          <div className={styles.row}>
             <Slider
               label="M_lim"
               value={absMagLimit}
@@ -225,7 +213,7 @@ function GalaxiesSection({
             />
           </div>
         )}
-      </CollapsibleSection>
+      </FoldSection>
     </>
   );
 }

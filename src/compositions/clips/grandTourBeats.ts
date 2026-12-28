@@ -12,7 +12,7 @@
  * Caveat for standalone playback: a registry clip runs without
  * `withSceneSnapshotSaga`, so a beat's scene cues (the opening hide sweep,
  * focusedOnly flips, the clock) persist after the clip ends — wind them back
- * via the settings panel or a reload.
+ * by hand or with a reload.
  */
 
 import type { Clip } from '../../@types/animation/Clip';

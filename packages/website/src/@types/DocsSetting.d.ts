@@ -1,5 +1,5 @@
 /**
- * One control of the app's Settings panel, as the Settings page prints it.
+ * One control of the app's settings, as the Settings page prints it.
  * `name` is the label the app shows. `state` is the path of the value in the
  * app's settings (`tier` for the data size) and `firstValue` what the app
  * starts it with, so a test can hold both to the app's own starting state; a

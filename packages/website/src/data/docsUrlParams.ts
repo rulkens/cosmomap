@@ -104,7 +104,7 @@ export const DOCS_URL_PARAMS: readonly DocsUrlParam[] = [
     part: 'query',
     value: 'None',
     example: '?dome',
-    does: 'Starts the app in dome mode, drawing a fisheye disc, with the panels hidden (Tab shows them).',
+    does: 'Starts the app in dome mode, drawing a fisheye disc, with the interface hidden (Tab shows it).',
     unknown: 'There is none.',
     skipsWelcome: true,
   },

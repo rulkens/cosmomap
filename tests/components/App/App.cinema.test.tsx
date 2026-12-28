@@ -48,6 +48,12 @@ vi.mock('../../../src/hooks/useEngine', () => ({
   }),
 }));
 
+// The real lazy chunk takes seconds to transform on a loaded machine; the eager
+// container keeps the HUD assertions synchronous.
+vi.mock('../../../src/components/containers/LazyHudRailContainer', async () => ({
+  default: (await import('../../../src/components/containers/HudRailContainer')).default,
+}));
+
 vi.mock('../../../src/components/containers/LazyDebugPanelContainer', () => ({
   default: () => <div data-testid="debug-panel" />,
 }));
@@ -102,7 +108,7 @@ function renderApp(store: Store): ReturnType<typeof render> {
 const HUD_SELECTORS: readonly string[] = [
   '[aria-label="Search galaxies, stars, planets, and clusters"]', // SearchTrigger
   '[aria-label="About CosmoMap"]', // AboutPill
-  '[aria-label="Navigation cheatsheet"]', // NavigationPanel
+  '[aria-label="Layers"]', // HudRail
   '[aria-label="Scale reference"]', // ScaleBar
 ];
 
@@ -183,7 +189,7 @@ describe('App cinema mode', () => {
     const { container } = renderApp(makeStore());
 
     expect(container.querySelector('nav[aria-label="Dock"]')).not.toBeNull();
-    expect(container.querySelector('[aria-label="Navigation cheatsheet"]')).toBeNull();
+    expect(container.querySelector('[aria-label="Layers"]')).toBeNull();
     expect(container.querySelector('[aria-label="Scale reference"]')).toBeNull();
   });
 });

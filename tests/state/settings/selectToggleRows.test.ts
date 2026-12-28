@@ -13,7 +13,7 @@ function rowById(state: RootState, id: string) {
 }
 
 describe('selectToggleRows', () => {
-  // Guards the re-render the `memo` Labels & Guides section relies on skipping.
+  // Guards the re-render the `memo` label rows rely on skipping.
   it('returns the same array when an unrelated slice changes', () => {
     const before = selectToggleRows(INIT, APP_GUIDE_ROWS);
     const after = selectToggleRows(rootReducer(INIT, setPaletteOpen(true)), APP_GUIDE_ROWS);

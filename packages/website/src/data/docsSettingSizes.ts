@@ -4,7 +4,7 @@ const SAME = 'The same';
 
 /**
  * What each of the app's three data sizes holds, for the Settings page. The
- * counts are the ones the app's Settings panel printed beside each catalogue
+ * counts are the ones the app printed beside each catalogue
  * on the check date of the `ref-settings-sizes` row, read at each size in
  * turn; the Milky Way's are the app's MILKY_WAY_STARS_PER_TIER, which
  * tests/packages/website/docsReference.test.ts compares.

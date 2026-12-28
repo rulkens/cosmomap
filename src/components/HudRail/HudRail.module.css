@@ -1,0 +1,62 @@
+.root {
+  position: fixed;
+  bottom: var(--corner-offset);
+  left: var(--corner-offset);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+  /* The bounding box spans empty sky beside the rail: drags there belong to the camera. */
+  pointer-events: none;
+  /* A name outstays the pointer, so a slip off the row doesn't lose it. */
+  --row-linger: 300ms;
+  font: var(--font-size-md) / var(--line-height-base) var(--font-family-mono);
+  color: var(--color-fg-base);
+}
+
+.wide {
+  --rail-box-width: 250px;
+  --rail-reveal: 1;
+  --rail-events: auto;
+  --row-linger: 0s;
+  /* The box is the ground now. */
+  --rail-tip-opacity: 0;
+}
+
+/* On another row the last name goes at once. `none`: a new delay would not reach a fade that is
+ * already waiting. */
+.root:not(.wide):has(button:hover, :focus-visible) {
+  --row-fades: none;
+}
+
+/* Rows overflow the slim box, and so would their wrappers: only the rows' own parts take clicks. */
+.list,
+.list > li,
+.expand {
+  pointer-events: none;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+}
+
+/* Not a layer: only an icon until hover, in the wide rail too. */
+.wide .expand {
+  --rail-reveal: 0;
+}
+
+.expand svg {
+  transition: transform var(--duration-base) var(--ease-standard);
+}
+
+.wide .expand svg {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .expand svg {
+    transition: none;
+  }
+}

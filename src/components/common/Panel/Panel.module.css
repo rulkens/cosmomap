@@ -1,18 +1,5 @@
 /*
- * Panel.module.css — shared glassmorphic card chrome.
- *
- * Every visual atom referenced here lives in `packages/shared/src/styles/global.css` as a
- * CSS custom property; this stylesheet only composes them.  The HUD's
- * left-stack overlays (Navigation, Settings, Stats) all wear this chrome,
- * so a tweak to the glass look (border opacity, blur strength, header
- * spacing) lands here and propagates everywhere.
- *
- * What lives here vs. in the consuming panel:
- *   - Outer card (background, blur, border, font, width)              ← here
- *   - Title row (button reset, chevron, uppercase header text)        ← here
- *   - Body padding container                                          ← here
- *   - Per-row label/value/key/action cells                            ← consumer
- *   - Sliders, dropdowns, checkboxes, dividers, sub-section headings  ← consumer
+ * The glass card: surface, title row and body padding. The rows inside belong to the consumer.
  */
 
 .panel {
@@ -37,13 +24,7 @@
   width: var(--panel-width);
 }
 
-/*
- * Title strip — a flex row carrying the collapse-affordance button and,
- * optionally, an extra inline slot (used by SettingsPanel for the Tier
- * chip).  The bottom border that used to live on `.titleButton` moved
- * up here so it spans the full width regardless of whether an extra
- * slot is rendered.
- */
+/* Title row: the fold button and an optional extra slot, over one full-width border. */
 .titleRow {
   display: flex;
   align-items: center;
@@ -80,15 +61,7 @@
   user-select: none;
 }
 
-/*
- * Inline slot rendered to the right of the title.  Currently used by
- * SettingsPanel for the Tier chip — a compact dropdown that's the
- * most consequential always-visible control on the panel but doesn't
- * deserve a full body row of its own (UX-audit Q13 / converged
- * structure).  Padding mirrors the title button's right edge so the
- * chip sits visually inside the same header strip rather than tacked
- * on.
- */
+/* Slot right of the title. */
 .headerExtra {
   display: flex;
   align-items: center;
@@ -136,13 +109,7 @@
   /* Nudge up slightly for visual balance with the uppercase heading. */
   position: relative;
   top: -1px;
-  /*
-   * Animated rotation between ▸ (closed) and ▾ (open) — one glyph
-   * rotated 90° via CSS transform rather than swapping characters.
-   * CSS transitions can animate `transform` smoothly; they can't
-   * animate text-content swaps.  Mirrors CollapsibleSection's
-   * chevron so the affordance reads identically at every level.
-   */
+  /* One glyph rotated, not two swapped: only a transform can animate. */
   transition: var(--transition-chevron);
   transform: rotate(0deg);
 }
@@ -164,25 +131,8 @@
 }
 
 /*
- * Body wrapper + body — animates open/close via the same modern grid-
- * template-rows technique that CollapsibleSection uses for its sub-
- * sections.  Keeps the visual rhythm consistent across every nesting
- * level of the HUD (outer Panel → CollapsibleSection → controls).
- *
- * The wrapper is a single-row CSS Grid: `0fr` when closed (collapses
- * to zero height), `1fr` when open (grows to fit the body's intrinsic
- * height).  The body child has `min-height: 0` (without it, grid
- * items default to a min-height of `auto`, defeating the trick) and
- * `overflow: hidden` (so content visibly clips during the
- * transition).  Browsers interpolate `grid-template-rows` between the
- * two values smoothly; CSS still can't animate `height: auto`.
- *
- * Opacity tracks in parallel for a subtle fade-in — visible content
- * shouldn't pop into existence at full opacity from a zero-height
- * container; the eye reads that as a flicker.
- *
- * `prefers-reduced-motion` skips the transitions entirely.  WCAG 2.1
- * SC 2.3.3 best practice.
+ * Open/close animates `grid-template-rows: 0fr → 1fr`. The body child needs `min-height: 0`,
+ * or a grid item refuses to collapse.
  */
 .bodyWrapper {
   display: grid;

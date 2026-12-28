@@ -1,13 +1,3 @@
-/**
- * Panel — the shared glass card with a collapsible header (Navigation, Settings).
- *
- * Collapse state is session-only on purpose: a persisted fold made controls
- * "go missing" weeks later. The body stays mounted and folds with a
- * `grid-template-rows: 0fr → 1fr` transition (the one CollapsibleSection
- * uses); unmounting would make the ~80 settings controls pop in and out.
- * `useId` wires the title button's `aria-controls` to the body.
- */
-
 import { useId, useState, type ReactNode } from 'react';
 import cx from 'classnames';
 import styles from './Panel.module.css';
@@ -18,14 +8,17 @@ export type PanelProps = {
   /** Forwarded to the outer `<div>` as `aria-label`, for titles that aren't self-describing. */
   ariaLabel?: string;
   /**
-   * Placement slot in the title row after the title (SettingsPanel's Tier chip).
-   * It sits outside the title `<button>` (no interactive content inside a
-   * button); the consumer stops click bubbling so it doesn't toggle the fold.
+   * Slot in the title row. It sits outside the title `<button>` (no interactive content inside
+   * a button); the consumer stops click bubbling so it doesn't toggle the fold.
    */
   headerExtra?: ReactNode;
   children: ReactNode;
 };
 
+/**
+ * A glass card with a collapsible title. The body stays mounted and folds with a
+ * `grid-template-rows: 0fr → 1fr` transition, so its controls do not pop in and out.
+ */
 export function Panel({ title, ariaLabel, headerExtra, children }: PanelProps): ReactNode {
   const [open, setOpen] = useState<boolean>(true);
   const bodyId = `${useId()}-body`;

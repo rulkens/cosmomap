@@ -42,7 +42,7 @@
   mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 58%, transparent 100%);
 }
 
-.navigation img,
+.rail img,
 .card img {
   filter: drop-shadow(0 1.5rem 2.5rem rgb(0 0 0 / 0.6));
 }
@@ -53,7 +53,7 @@
 
 /*
  * Wide, the words take four columns and the render the other eight beside them, and the pieces break its edges:
- * the card rises from its upper right, the Navigation panel hangs from its lower left under the words. Each is
+ * the card rises from its upper right, the layer rail hangs from its lower left under the words. Each is
  * drawn a little under the size it has in the app.
  */
 @media (--wide) {
@@ -78,7 +78,7 @@
     position: relative;
   }
 
-  .navigation,
+  .rail,
   .card {
     position: absolute;
     z-index: 1;
@@ -86,7 +86,7 @@
   }
 
   /* The card, the nearest, leans furthest from the pointer and moves the most against the scroll. */
-  .navigation {
+  .rail {
     --depth: 1.25rem;
     --drift: 1.5rem;
     bottom: 2%;
@@ -124,7 +124,7 @@
     margin-inline: calc(-1 * var(--gutter));
   }
 
-  .navigation,
+  .rail,
   .card {
     position: relative;
     z-index: 1;
@@ -138,7 +138,7 @@
 }
 
 /* Wide, the pieces are nearer than the galaxy: as the page scrolls they move against it. */
-.navigation {
+.rail {
   composes: drift lean from '../../../../styles/motion.module.css';
 }
 

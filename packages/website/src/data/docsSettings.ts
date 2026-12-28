@@ -3,30 +3,19 @@ import type { DocsSettingGroup } from '../@types/DocsSettingGroup';
 const ON = 'On';
 const OFF = 'Off';
 const SWITCH = 'On or off';
-const PANEL = 'src/components/SettingsPanel';
+const VIEW_SETTINGS = 'src/components/ViewSettings';
 const GALAXIES = 'src/layers/galaxyCatalog/controls/ui/GalaxiesSection.tsx';
 const STARS = 'src/layers/starCatalog/controls/ui/StarsSection.tsx';
 const STRUCTURES = 'src/layers/structure/controls/ui/StructuresSection/StructuresSection.tsx';
-const LABELS = `${PANEL}/LabelsAndGuidesSection.tsx`;
-const DISPLAY = `${PANEL}/DisplaySection.tsx`;
-
-const label = (name: string, state: string, of: string) =>
-  ({
-    name,
-    control: 'switch',
-    does: `Shows the names of ${of}.`,
-    values: SWITCH,
-    first: ON,
-    state,
-    firstValue: true,
-  }) as const;
+const RAIL = 'src/components/HudRail/HudRail.tsx';
+const DISPLAY = `${VIEW_SETTINGS}/DisplaySection.tsx`;
 
 /**
- * Every control of the app's Settings panel, in the panel's order and under
- * its headings: what the Settings page (content/docs/reference/settings.mdx)
+ * Every control of the app's layer rail, its options panels and View
+ * settings: what the Settings page (content/docs/reference/settings.mdx)
  * prints. tests/packages/website/docsReference.test.ts holds the rows to the
  * app: each `state` and `firstValue` to the app's starting settings, every
- * value the app's settings hold to a row here or to a list of what the panel
+ * value the app's settings hold to a row here or to a list of what the app
  * does not show, and the names of sliders, lists and headings to the text of
  * the components that draw them. Each row was changed in the running app on
  * the check date of data/docsReferenceFacts.ts.
@@ -34,8 +23,8 @@ const label = (name: string, state: string, of: string) =>
 export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
   {
     id: 'data-size',
-    title: 'Settings',
-    file: `${PANEL}/TierChip.tsx`,
+    title: 'View settings',
+    file: `${VIEW_SETTINGS}/TierChip.tsx`,
     rows: [
       {
         name: 'Tier',
@@ -56,7 +45,7 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
       {
         name: 'Galaxies',
         control: 'switch',
-        does: 'Shows or hides every galaxy. The eight switches under it keep their own setting.',
+        does: 'Shows or hides every galaxy. The switches in its options keep their own setting.',
         values: SWITCH,
         first: ON,
         state: 'galaxyCatalogs.enabled',
@@ -207,7 +196,7 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
       {
         name: 'M_lim',
         control: 'slider',
-        does: 'The absolute magnitude a galaxy must be brighter than to be drawn. The slider is in the panel only while Density correction is on Volume-limited.',
+        does: 'The absolute magnitude a galaxy must be brighter than to be drawn. The slider shows only while Density correction is on Volume-limited.',
         values: '−24.0 to −15.0, in steps of 0.1',
         first: '−19.0',
         state: 'bias.absMagLimit',
@@ -223,8 +212,8 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
       {
         name: 'Stars',
         control: 'switch',
-        does: 'Shows or hides every star. The four switches under it keep their own setting.',
-        values: 'On, off, or a dash while it is on and one of the four is off',
+        does: 'Shows or hides every star. The switches in its options keep their own setting.',
+        values: SWITCH,
         first: ON,
         state: 'starCatalogs.enabled',
         firstValue: true,
@@ -309,7 +298,7 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
       {
         name: 'Cosmic web density',
         control: 'switch',
-        does: 'Shows or hides the glow of the cosmic web. The switches under it keep their own setting.',
+        does: 'Shows or hides the glow of the cosmic web. The switches in its options keep their own setting.',
         values: SWITCH,
         first: ON,
         state: 'cosmicWebDensity.enabled',
@@ -361,7 +350,7 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
       {
         name: 'Intensity',
         control: 'slider',
-        does: 'Sets how bright the lines are. The slider is in the panel only while the filaments are on.',
+        does: 'Sets how bright the lines are. The slider shows only while the filaments are on.',
         values: '0 to 1, in steps of 0.05',
         first: '1.00',
         state: 'cosmicWebFilaments.intensity',
@@ -531,7 +520,7 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
       {
         name: 'Clusters and voids',
         control: 'switch',
-        does: 'Shows or hides the markers of the clusters, groups and voids. The four switches under it keep their own setting.',
+        does: 'Shows or hides the markers of the clusters, groups and voids. The switches in its options keep their own setting.',
         values: SWITCH,
         first: ON,
         state: 'cosmicStructures.enabled',
@@ -540,7 +529,7 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
       {
         name: 'Galaxy clusters',
         control: 'switch',
-        does: 'Shows the marker of each galaxy cluster. The names have a switch of their own under Labels & Guides.',
+        does: 'Shows the marker of each galaxy cluster. The Labels switch in the rail hides the names and leaves the markers.',
         values: SWITCH,
         first: ON,
         state: 'cosmicStructures.items.galaxy-cluster.enabled',
@@ -583,7 +572,7 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
       {
         name: 'Clusters and nebulae',
         control: 'switch',
-        does: 'Shows or hides the markers inside the Milky Way. The four switches under it keep their own setting.',
+        does: 'Shows or hides the markers inside the Milky Way. The switches in its options keep their own setting.',
         values: SWITCH,
         first: ON,
         state: 'milkyWayStructures.enabled',
@@ -628,86 +617,17 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
     ],
   },
   {
-    id: 'labels-and-guides',
-    title: 'Labels & Guides',
-    file: LABELS,
+    id: 'single-switch-layers',
+    title: 'Labels and single-switch layers',
+    file: RAIL,
     rows: [
       {
-        name: 'Labels & Guides',
+        name: 'Labels',
         control: 'switch',
-        does: 'Sets every switch under it at once. With every one off it switches them all on, the Local Bubble and the constellations included; otherwise it switches them all off.',
-        values: 'On, off, or a dash while they differ',
-        first: 'A dash',
+        does: 'Shows or hides every name in the scene at once. The objects stay.',
+        values: SWITCH,
+        first: ON,
       },
-      label(
-        'Famous Galaxies',
-        'galaxyCatalogs.items.famousGalaxy.labelEnabled',
-        'the named galaxies',
-      ),
-      label('Famous Stars', 'starCatalogs.items.famousStar.labelEnabled', 'the named stars'),
-      {
-        ...label('Sun', 'starCatalogs.items.sun.labelEnabled', ''),
-        does: 'Shows the name of the Sun.',
-      },
-      {
-        ...label('Milky Way', 'milkyWay.labelEnabled', ''),
-        does: 'Shows the name of the Milky Way.',
-      },
-      {
-        ...label('Galactic Centre', 'blackHoles.items.sgr-a-star.labelEnabled', ''),
-        does: 'Shows the name of Sagittarius A*.',
-      },
-      label('Planets', 'bodies.items.planet.labelEnabled', 'the planets and the moons'),
-      {
-        ...label('Earth', 'bodies.items.earth.labelEnabled', ''),
-        does: 'Shows the name of Earth.',
-      },
-      label(
-        'Small bodies',
-        'bodies.items.small-body.labelEnabled',
-        'the asteroids Vesta and Bennu and the dwarf planet Ceres',
-      ),
-      label(
-        'Spacecraft',
-        'missions.items.craft.labelEnabled',
-        'the spacecraft and the other 3D models',
-      ),
-      label(
-        'Galaxy clusters',
-        'cosmicStructures.items.galaxy-cluster.labelEnabled',
-        'the galaxy clusters',
-      ),
-      label(
-        'Superclusters',
-        'cosmicStructures.items.supercluster.labelEnabled',
-        'the superclusters',
-      ),
-      label('Voids', 'cosmicStructures.items.void.labelEnabled', 'the voids'),
-      label(
-        'Galaxy groups',
-        'cosmicStructures.items.galaxy-group.labelEnabled',
-        'the groups of galaxies',
-      ),
-      label(
-        'Open clusters',
-        'milkyWayStructures.items.open-cluster.labelEnabled',
-        'the open clusters',
-      ),
-      label(
-        'Globular clusters',
-        'milkyWayStructures.items.globular-cluster.labelEnabled',
-        'the globular clusters',
-      ),
-      {
-        ...label('Nebulae', 'milkyWayStructures.items.nebula.labelEnabled', 'the nebulae'),
-        first: OFF,
-        firstValue: false,
-      },
-      label(
-        'Galactic Centre',
-        'milkyWayStructures.items.gc-cluster.labelEnabled',
-        'the star clusters near the centre of the Milky Way',
-      ),
       {
         name: 'S-star orbits',
         control: 'switch',
@@ -916,7 +836,7 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
   {
     id: 'camera-controls',
     title: 'Camera controls',
-    file: `${PANEL}/CameraControlsSection.tsx`,
+    file: `${VIEW_SETTINGS}/CameraControlsSection.tsx`,
     rows: [
       {
         name: 'Scheme',

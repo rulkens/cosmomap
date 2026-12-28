@@ -7,7 +7,7 @@
  *
  * The header is a ROW of independent controls rather than one big button: the
  * fold sits in its own `<button>` beside the optional master-toggle checkbox
- * (the app SettingsPanel's idiom) and the optional copy button. Nesting them
+ * and the optional copy button. Nesting them
  * inside the fold would be invalid HTML and would need stopPropagation on
  * every pointer event to keep the affordances apart.
  */

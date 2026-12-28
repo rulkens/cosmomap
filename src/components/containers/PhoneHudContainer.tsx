@@ -20,7 +20,7 @@ import ScaleBracketContainer from './ScaleBracketContainer';
 import SkyEntryButtonContainer from './SkyEntryButtonContainer';
 import SkyHudContainer from './SkyHudContainer';
 import LazyInfoCardContainer from './LazyInfoCardContainer';
-import LazyPhoneSettingsContainer from './LazyPhoneSettingsContainer';
+import LazyPhoneLayersContainer from './LazyPhoneLayersContainer';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { selectSelectedFocusable } from '../../state/selection/selectors';
 import { selectPaletteOpen, selectUiStackHidden } from '../../state/ui/selectors';
@@ -88,7 +88,7 @@ function PhoneHudContainer({ hidden }: PhoneHudContainerProps): ReactNode {
     sheet = (
       <MobileSheet resetKey="layers" panel={{ title: 'Layers', onClose: closeLayers }}>
         <Suspense>
-          <LazyPhoneSettingsContainer />
+          <LazyPhoneLayersContainer />
         </Suspense>
       </MobileSheet>
     );

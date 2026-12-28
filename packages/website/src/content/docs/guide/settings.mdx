@@ -1,6 +1,6 @@
 ---
 title: Settings guide
-description: The Settings panel shows and hides parts of the scene, sets the picture’s brightness, turns names off and chooses how much data loads. A reload undoes it.
+description: Show and hide parts of the scene with the layer rail, and set the brightness, the names and the data size. A reload undoes nearly all of it.
 job: "Which switch shows or hides this, or makes the picture brighter?"
 facts:
   [
@@ -17,41 +17,42 @@ facts:
 
 Every control, with its values and where it starts, is in [All settings](/docs/reference/settings/).
 
-## Find the panel
+## Find the settings
 
-The Settings panel is at the lower left. Click a heading to open it; a change shows at once. There is no reset button: reload the page to put everything back.
+The layer rail is a column of icons at the lower left of the app, one for each layer, with Labels and View settings under it. A change shows at once. No button resets the settings: reload the page to start again.
 
 {/* Below 700 px the figure shows the manifest row 'guide-settings-panel-phone', which it finds by name. */}
 
 <Figure id="guide-settings-panel" />
 
-<Fact id="settings-panel-grows" />
+<Fact id="settings-rail-use" />
 
-On a phone the panel is folded, and hidden while a card is open; see [Screens, quality and domes](/docs/guide/screens-and-domes/#phones-and-tablets).
+<Fact id="settings-rail-rows" />
+
+On a phone, the Layers button at the foot of the screen opens the same rows in the Layers sheet; see [Screens, quality and domes](/docs/guide/screens-and-domes/#phones-and-tablets).
 
 ## Show or hide things
 
-Each heading in the panel is one layer of the scene, and most carry a switch.
-
 | To show or hide | Use |
 | --- | --- |
-| Galaxies, one catalogue at a time | The eight switches under Galaxies |
-| Stars | The switch on Stars, or the four under it: named stars, Gaia stars, the Sun, the stars round the black hole |
-| The glow of the [cosmic web](/docs/reference/glossary/#cosmic-web) | The switch on Cosmic web density |
-| The filaments | The switch on Cosmic web filaments |
-| The flow ribbons | The switch on Galaxy flows |
-| The markers of galaxy clusters, superclusters, voids, galaxy groups, open and globular clusters, nebulae and the Galactic Centre | The switches under Clusters and voids and Clusters and nebulae |
-| Orbits, the [Zone of Avoidance](/docs/reference/glossary/#zone-of-avoidance) band, the [Local Bubble](/docs/reference/glossary/#local-bubble), the light-time spheres, the constellations | The last five switches under Labels & Guides |
+| Galaxies | Galaxies, and in its options one catalogue at a time |
+| Stars | Stars, and in its options named stars, Gaia stars, the Sun or the stars round the black hole |
+| The glow of the [cosmic web](/docs/reference/glossary/#cosmic-web) | Cosmic web density |
+| The filaments | Cosmic web filaments |
+| The flow ribbons | Galaxy flows |
+| Satellites, asteroids and dust | Satellites, Asteroids and Interstellar dust |
+| The markers of galaxy clusters, superclusters, voids, galaxy groups, open and globular clusters, nebulae and the Galactic Centre | Clusters and voids and Clusters and nebulae, and in their options one kind at a time |
+| Orbits, flight paths, the [Zone of Avoidance](/docs/reference/glossary/#zone-of-avoidance) band, the [Local Bubble](/docs/reference/glossary/#local-bubble), stellar streams, light-time spheres, the edge of the observable universe, constellations | The row of each |
 
 <Fact id="settings-structures-names" />
 
 <Fact id="settings-fetched-on-switch" />
 
-The three <Source id="desi">DESI</Source> regions, the filaments, the flow ribbons, the Local Bubble and the constellations are off at first. Planets, moons and spacecraft have no switch, and neither has the Milky Way. See [What is in the scene](/docs/start/scene/) for what each layer is.
+The three <Source id="desi">DESI</Source> regions, the filaments, the flow ribbons, the Local Bubble and the constellations are among the things that are off at first; [All settings](/docs/reference/settings/) says where each switch starts. Planets, moons and spacecraft have no switch, and neither has the Milky Way. See [What is in the scene](/docs/start/scene/) for what each layer is.
 
 ## Make it brighter or calmer
 
-All of this is under Display, the last heading.
+All of this is in View settings, under Display.
 
 <Fact id="settings-exposure" />
 
@@ -63,7 +64,7 @@ For a dark room, lower it by one or two EV. For a projector in a room that is no
 
 <Fact id="settings-hdr" />
 
-To change one layer and leave the rest, use that layer’s own sliders: Galaxy brightness and Point size under Galaxies and then Advanced, Star brightness and Star size under Stars and then Advanced, and Intensity under Cosmic web filaments and under Galaxy flows.
+To change one layer and leave the rest, open that layer’s options and use its own sliders: Galaxy brightness and Point size under Advanced for Galaxies, Star brightness and Star size under Advanced for Stars, and Intensity for Cosmic web filaments and for Galaxy flows.
 
 ## Turn names on or off
 
@@ -71,11 +72,13 @@ To change one layer and leave the rest, use that layer’s own sliders: Galaxy b
 
 <Fact id="settings-names-off" />
 
+<Fact id="settings-names-by-kind" />
+
 With the names off, a planet or a star can still be clicked itself, and found with the [search](/docs/guide/finding/).
 
 ## See more or fewer galaxies
 
-The data size is set in the title of the Settings panel. The control is marked Tier and offers Small, Medium and Large.
+The data size is set in View settings. The list is marked Tier and offers Small, Medium and Large.
 
 <Fact id="phone-data-size" />
 
@@ -119,7 +122,7 @@ No survey looked at the whole sky to the same depth, and the map shows it. One s
 
 <Figure id="guide-density-raw" />
 
-The link under each picture opens the app as it starts, with the correction on. To see the second picture yourself, open Galaxies, then Advanced, and set Density correction to “None — raw catalogue”.
+The link under each picture opens the app as it starts, with the correction on. To see the second picture yourself, open the options of Galaxies, then Advanced, and set Density correction to “None — raw catalogue”.
 
 <Fact id="settings-density-limits" />
 
@@ -131,6 +134,6 @@ The two fans of <Source id="sdss">SDSS</Source>, the empty band behind the Milky
 
 ## What is kept, and what a link carries
 
-The app keeps no settings. A reload, or a new visit, starts every one where [All settings](/docs/reference/settings/) says, and the data size goes back to the one the screen’s width chooses. A link carries the orientation and no other setting; see [Sharing a view](/docs/guide/sharing/#what-a-link-does-not-carry).
+Of the settings on this page, the app keeps only the camera control scheme and its friction settings. A reload, or a new visit, starts the rest where [All settings](/docs/reference/settings/) says, and the data size goes back to the one the screen’s width chooses. A link the app writes carries the orientation and no other setting; see [Sharing a view](/docs/guide/sharing/#what-a-link-does-not-carry).
 
 If a lesson needs the names off or the large size, say so beside the link, or set it on the room’s computer before the class comes in and leave the page open.

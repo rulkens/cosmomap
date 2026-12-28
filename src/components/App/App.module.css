@@ -1,16 +1,4 @@
-/* App.module.css — layout primitives owned by App.tsx: `.leftStack`, `.uiStack`. */
-
-/* Bottom-anchored column: DO NOT set `top:`, both anchors would stretch it. */
-.leftStack {
-  position: fixed;
-  bottom: var(--corner-offset);
-  left: var(--corner-offset);
-  z-index: 10;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  align-items: flex-start;
-}
+/* App.module.css — the HUD wrapper owned by App.tsx: `.uiStack`. */
 
 /*
  * Wrapper around every overlay, faded by the `Tab` hide-UI shortcut. Opacity

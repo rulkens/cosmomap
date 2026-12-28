@@ -326,10 +326,10 @@ export const FACTS: readonly Fact[] = [
   {
     id: 'app-data-size-choice',
     about: 'app',
-    text: 'The data size can be changed with the control in the title strip of the app’s Settings panel.',
-    source: `${REPO_BLOB}/src/components/SettingsPanel/TierChip.tsx`,
+    text: 'The data size can be changed under View settings in the app.',
+    source: `${REPO_BLOB}/src/components/ViewSettings/TierChip.tsx`,
     sourceLabel: 'the data size control, in the CosmoMap repository',
-    checked: '2026-10-07',
+    checked: '2026-12-28',
   },
   {
     id: 'exhibits',

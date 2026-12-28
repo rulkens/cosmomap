@@ -5,6 +5,7 @@
  * one — the Style-picker shortcut that once batched both masters is gone).
  */
 
+import FilamentsIcon from '../../components/icons/FilamentsIcon/FilamentsIcon';
 import { defineLayer } from '../../services/engine/layer/defineLayer';
 import { cosmicWebFilamentsLayerSettings } from './state/slices';
 import { cosmicWebFilamentsVisibility } from './visibility';
@@ -26,9 +27,13 @@ export const cosmicWebFilamentsLayer = defineLayer({
   assets: filamentsAssetRows,
   ui: [
     {
-      slot: 'main',
-      content: CosmicWebFilamentsSectionContainer,
-      title: 'Cosmic web filaments',
+      slot: 'layerRow',
+      content: {
+        toggle: 'cosmicWebFilaments',
+        title: 'Cosmic web filaments',
+        Icon: FilamentsIcon,
+        Component: CosmicWebFilamentsSectionContainer,
+      },
     },
   ],
 });

@@ -5,7 +5,6 @@
  */
 
 import { memo } from 'react';
-import CollapsibleSection from '../../../../components/SettingsPanel/CollapsibleSection';
 import styles from '../../../../components/SettingsPanel/SettingsPanel.module.css';
 import { SATELLITE_CLASSES } from '../../../../data/satellites/satelliteClasses';
 import { SATELLITE_CLASS_LABELS } from '../data/satelliteClassLabels';
@@ -13,28 +12,13 @@ import type { SatelliteClass } from '../../../../@types/satellites/SatelliteClas
 import type { SatellitesSettings } from '../../@types/SatellitesSettings';
 
 type SatellitesSectionProps = {
-  title: string;
-  enabled: boolean;
   items: SatellitesSettings['items'];
-  onToggleMaster: (enabled: boolean) => void;
   onToggleClass: (cls: SatelliteClass, enabled: boolean) => void;
 };
 
-function SatellitesSection({
-  title,
-  enabled,
-  items,
-  onToggleMaster,
-  onToggleClass,
-}: SatellitesSectionProps) {
-  const allEnabled = SATELLITE_CLASSES.every((cls) => items[cls].enabled);
+function SatellitesSection({ items, onToggleClass }: SatellitesSectionProps) {
   return (
-    <CollapsibleSection
-      title={title}
-      headerToggle={enabled}
-      headerToggleIndeterminate={enabled && !allEnabled}
-      onHeaderToggleChange={onToggleMaster}
-    >
+    <>
       {SATELLITE_CLASSES.map((cls) => (
         <div className={styles.panelRow} key={cls}>
           <label htmlFor={`toggle-satellite-class-${cls}`}>{SATELLITE_CLASS_LABELS[cls]}</label>
@@ -47,7 +31,7 @@ function SatellitesSection({
           />
         </div>
       ))}
-    </CollapsibleSection>
+    </>
   );
 }
 

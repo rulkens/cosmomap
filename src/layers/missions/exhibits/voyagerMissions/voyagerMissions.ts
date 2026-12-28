@@ -18,7 +18,8 @@ import {
   CRUISE,
   GALAXY_CATALOGS_OFF,
   STARS_DIMMED_UNLABELLED,
-  STRUCTURES_OFF,
+  COSMIC_STRUCTURES_OFF,
+  MILKY_WAY_STRUCTURES_OFF,
 } from './voyagerMissions.constants';
 import {
   CRAFTS,
@@ -47,7 +48,8 @@ export const voyagerMissions: Exhibit<'voyager-missions'> = {
     missions: missionsInitialState,
     timeline: { lane: CRAFTS[0]!.bodyId, speed: 1 },
     galaxyCatalogs: GALAXY_CATALOGS_OFF,
-    structures: STRUCTURES_OFF,
+    cosmicStructures: COSMIC_STRUCTURES_OFF,
+    milkyWayStructures: MILKY_WAY_STRUCTURES_OFF,
     starCatalogs: STARS_DIMMED_UNLABELLED,
     picking: {
       off: ['galaxyCatalog', 'structure', 'milkyWay', 'zoneOfAvoidance', 'satellite', 'asteroid'],

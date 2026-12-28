@@ -22,7 +22,7 @@ export function structureAssetRows(
       req: () => ({}),
       // Loads when ANY bulk category has its ring OR its label on.
       demand: {
-        shown: { address: 'structureRing', items: BULK_CATALOG_CATEGORIES },
+        shown: { address: 'cosmicStructure', items: BULK_CATALOG_CATEGORIES },
         labelsCount: true,
         near: { band: 'cosmic', edge: 'in', lead: 10, release: 100 },
       },

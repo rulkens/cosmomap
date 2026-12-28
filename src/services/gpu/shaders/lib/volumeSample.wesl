@@ -1,7 +1,8 @@
-// lib/volumeSample.wesl — one scalar-field read along a march in the stored box's local [0,1]³:
-// the coarse base mip pyramid at a distance-picked LOD, or the native-resolution detail region
-// (DetailRegionDraw) inside its boxes, mixed in a fading shell. The REGION override stays in the
-// calling shader (WESL exports no module vars), which passes it in as `regionMode`.
+// lib/volumeSample.wesl — one volume read along a march in the stored box's local [0,1]³: the whole
+// texel, one channel or four, from the coarse base mip pyramid at a distance-picked LOD, or from the
+// native-resolution detail region (DetailRegionDraw) inside its boxes, mixed in a fading shell. The
+// REGION override stays in the calling shader (WESL exports no module vars), which passes it in as
+// `regionMode`.
 
 import package::lib::volumeRaymarch::intersectAabb;
 
@@ -28,7 +29,7 @@ struct RegionSpans {
 
 // `level`: 0 region, 1 fading in, 2 fading out, 3 + the base LOD (capped at 5); LEVEL_TINTS order.
 struct VolumeSample {
-  value: f32,
+  value: vec4<f32>,
   level: u32,
 };
 
@@ -52,20 +53,20 @@ fn volumeLodOffset(mpcPerT: f32, pxPerRad: f32, baseVoxelMpc: f32) -> f32 {
 fn sampleVolume(base: texture_3d<f32>, baseSampler: sampler, region: texture_3d<f32>,
                 regionSampler: sampler, regionMode: u32, spans: RegionSpans, texScale: vec3<f32>,
                 fadeW: f32, pos: vec3<f32>, rayDistance: f32, lodOffset: f32, maxLod: f32) -> VolumeSample {
-  var value: f32;
+  var value: vec4<f32>;
   var level = 0u;
   if (regionMode != 0u && rayDistance >= spans.settledSpan.x && rayDistance < spans.settledSpan.y) {
-    value = textureSampleLevel(region, regionSampler, pos * texScale, 0.0).r;
+    value = textureSampleLevel(region, regionSampler, pos * texScale, 0.0);
   } else {
     let lod = clamp(log2(max(rayDistance, 1e-6)) + lodOffset, 0.0, maxLod);
-    value = textureSampleLevel(base, baseSampler, pos, lod).r;
+    value = textureSampleLevel(base, baseSampler, pos, lod);
     level = 3u + min(u32(round(lod)), 2u);
     // Both shells contain the settled box and meet only in it, so a sample here lies in at most one.
     if (regionMode == 2u) {
       let inInto = rayDistance >= spans.intoSpan.x && rayDistance < spans.intoSpan.y;
       let inOut = rayDistance >= spans.outSpan.x && rayDistance < spans.outSpan.y;
       if (inInto || inOut) {
-        let regionValue = textureSampleLevel(region, regionSampler, pos * texScale, 0.0).r;
+        let regionValue = textureSampleLevel(region, regionSampler, pos * texScale, 0.0);
         value = mix(value, regionValue, select(1.0 - fadeW, fadeW, inInto));
         level = select(2u, 1u, inInto);
       }

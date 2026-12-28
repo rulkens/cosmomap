@@ -1,12 +1,12 @@
 // Data only: `appVisibility.ts` derives core's address types from this.
 
 import type { VisibilityEntry } from '../../@types/engine/layer/VisibilityEntry';
-import { FOREGROUND_RECEDE } from '../../data/bands/foregroundRecede';
 import { SOLAR_SYSTEM_CAPTION_RECEDE } from '../../data/bands/solarSystemCaptionRecede';
+import { SOLAR_SYSTEM_TRAIL_RECEDE } from '../../data/bands/solarSystemTrailRecede.constants';
 import { CRAFT_ENTRY } from './sources/craft';
 
 export const missionsVisibility = [
-  { key: 'missionTrails', bands: { foreground: FOREGROUND_RECEDE } },
+  { key: 'missionTrails', bands: { foreground: SOLAR_SYSTEM_TRAIL_RECEDE } },
   // No `of`: the craft captions are independent of the trails. One item, the craft registry
   // row's "Spacecraft" category, switches every craft caption; core captions no craft.
   {

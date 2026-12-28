@@ -44,7 +44,7 @@ describe('mergeSettingsSnapshot', () => {
 
     // Other snapshot clusters untouched...
     expect(next.galaxyCatalogs).toBe(state.galaxyCatalogs);
-    expect(next.structures).toBe(state.structures);
+    expect(next.cosmicStructures).toBe(state.cosmicStructures);
     // ...and the non-snapshot clusters (tonemap/camera/bias/thumbnails/debug)
     // ride through unchanged — the reducer only ever swaps snapshot keys.
     expect(next.tonemap).toBe(state.tonemap);

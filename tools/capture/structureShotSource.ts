@@ -1,4 +1,4 @@
-import { STRUCTURE_IDS_BY_SCALE } from '../../src/data/structure/structureIdsByScale';
+import { MILKY_WAY_STRUCTURE_IDS } from '../../src/data/structure/milkyWayStructureIds.constants';
 import { structureAngularDiameterDeg } from './structureAngularDiameterDeg';
 import type { StructureId } from '../../src/@types/data/structure/StructureId';
 import type { StructureShotSource } from './@types/StructureShotSource';
@@ -19,7 +19,7 @@ const CUTOUT_IF_COMPACT: readonly StructureId[] = ['galaxy-cluster', 'galaxy-gro
  * capture tools share, so each anchor is shot by exactly one of them.
  */
 export function structureShotSource(s: StructureInfo): StructureShotSource {
-  if (STRUCTURE_IDS_BY_SCALE.milkyWay.includes(s.category)) return 'cutout';
+  if ((MILKY_WAY_STRUCTURE_IDS as readonly StructureId[]).includes(s.category)) return 'cutout';
   if (!CUTOUT_IF_COMPACT.includes(s.category)) return 'render';
   const diameter = structureAngularDiameterDeg(s.physicalRadiusMpc, Math.hypot(...s.worldPos));
   return diameter > MAX_CUTOUT_DIAMETER_DEG ? 'render' : 'cutout';

@@ -33,6 +33,7 @@ export function createDetailRegionHost<Id extends string>(
         if (!entry) {
           const region = createDetailRegion({
             device: deps.device,
+            channels: deps.channels,
             requestRender: deps.requestRender,
             attach: deps.attachOf(row.id),
             id: row.id,

@@ -5,6 +5,7 @@
  * its settings and its two DebugPanel/Labels-and-guides UI slots.
  */
 
+import ZoneOfAvoidanceIcon from '../../components/icons/ZoneOfAvoidanceIcon/ZoneOfAvoidanceIcon';
 import { defineLayer } from '../../services/engine/layer/defineLayer';
 import { HDR_TARGET_FORMAT } from '../../data/renderTargetFormats';
 import { zoneOfAvoidanceLayerSettings } from './state/slices';
@@ -54,7 +55,10 @@ export const zoneOfAvoidanceLayer = defineLayer({
     rows: (runtime) => [zoneOfAvoidanceSelectionRow(runtime.pickCode)],
   },
   ui: [
-    { slot: 'labelsAndGuides', content: { toggle: 'zoneOfAvoidance', label: 'Zone of Avoidance' } },
+    {
+      slot: 'layerRow',
+      content: { toggle: 'zoneOfAvoidance', title: 'Zone of Avoidance', Icon: ZoneOfAvoidanceIcon },
+    },
     { slot: 'debug', content: ZoneOfAvoidanceTuningSectionContainer },
     {
       slot: 'detailCard',

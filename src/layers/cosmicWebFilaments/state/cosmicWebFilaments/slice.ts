@@ -13,14 +13,10 @@ export const cosmicWebFilamentsSlice = createSlice({
   reducerPath: 'cosmicWebFilaments',
   initialState,
   reducers: {
-    setCosmicWebFilamentsEnabled: (filaments, action: PayloadAction<boolean>) => {
-      filaments.enabled = action.payload;
-    },
     setCosmicWebFilamentsIntensity: (filaments, action: PayloadAction<number>) => {
       filaments.intensity = action.payload;
     },
   },
 });
 
-export const { setCosmicWebFilamentsEnabled, setCosmicWebFilamentsIntensity } =
-  cosmicWebFilamentsSlice.actions;
+export const { setCosmicWebFilamentsIntensity } = cosmicWebFilamentsSlice.actions;

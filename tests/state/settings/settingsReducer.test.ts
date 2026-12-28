@@ -48,8 +48,8 @@ describe('settingsReducer', () => {
     expect(() =>
       settingsReducer(
         INITIAL_SETTINGS,
-        setVisibility({ cluster: 'galaxyCatalogs', field: 'enabled', on: false }),
+        setVisibility({ cluster: 'cosmicStructures', field: 'labelEnabled', on: false }),
       ),
-    ).toThrow(/galaxyCatalogs/);
+    ).toThrow(/cosmicStructures/);
   });
 });

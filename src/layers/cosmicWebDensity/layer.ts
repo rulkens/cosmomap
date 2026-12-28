@@ -7,6 +7,7 @@
  * both its SettingsPanel and DebugPanel sections.
  */
 
+import CosmicWebIcon from '../../components/icons/CosmicWebIcon/CosmicWebIcon';
 import { defineLayer } from '../../services/engine/layer/defineLayer';
 import { HDR_TARGET_FORMAT } from '../../data/renderTargetFormats';
 import { cosmicWebDensityLayerSettings } from './state/slices';
@@ -54,9 +55,13 @@ export const cosmicWebDensityLayer = defineLayer({
   assets: cosmicWebDensityAssetRows,
   ui: [
     {
-      slot: 'main',
-      content: CosmicWebDensitySectionContainer,
-      title: 'Cosmic web density',
+      slot: 'layerRow',
+      content: {
+        toggle: 'cosmicWebDensity',
+        title: 'Cosmic web density',
+        Icon: CosmicWebIcon,
+        Component: CosmicWebDensitySectionContainer,
+      },
     },
     { slot: 'debug', content: CosmicWebDensityTuningSectionContainer },
   ],

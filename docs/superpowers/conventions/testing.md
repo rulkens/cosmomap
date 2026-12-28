@@ -174,6 +174,18 @@ Type the mock at creation against the target signature —
 `vi.fn<() => void>()`, `vi.fn<(sel: Selection | null) => void>()` — and type helper
 options as that signature, not `ReturnType<typeof vi.fn>`.
 
+## What to run, and when
+
+- While you work, run only the test files of what you changed, by name
+  (`npm test -- <file> <file>`), plus `npm run typecheck:fast`. CSS and copy need the
+  browser, not tests.
+- No folder-wide runs and no bare `npm test` locally. Push to a draft PR early: CI runs
+  the full suite, and its green run on the pushed commit is the proof that it passes.
+- A test that only times out on a loaded machine is not rerun locally; CI decides.
+- A full local run is for when CI can't answer: CI is down, you are offline, or a
+  failure only shows with the whole suite.
+- Collect small fixes and check them once.
+
 ## When a test is flagged
 
 When a reviewer (or the `entanglement-radar` / `code-review` pass) flags a test as

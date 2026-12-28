@@ -50,7 +50,7 @@
  * `show`/`hide`/`fade` name the addresses `APP_VISIBILITY_REGISTRY` derives: show keys
  * (`'flow'`, `'survey'`), label addresses (`'label:milkyWay'`) and, for
  * `show`/`hide`, one item of a per-item entry (`'survey:milliquas'`,
- * `'label:structure:void'`). `'labels'` is expanded at construction, so a stored
+ * `'label:cosmicStructure:void'`). `'labels'` is expanded at construction, so a stored
  * effect holds atomic addresses only. Every arg takes one path at fire time
  * (`setVisibilityActionsFor`, the write carrying `over`). `fade` has no scoped
  * form: the clip channel is keyed by address.

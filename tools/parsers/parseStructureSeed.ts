@@ -23,13 +23,13 @@ import type { StructureId } from '../../src/@types/data/structure/StructureId';
 import { MPC_PER_LENGTH_UNIT } from '../../src/data/mpcPerLengthUnit';
 import { NEBULA_KIND_LABELS } from '../../src/data/structure/nebulaKindLabels';
 import { STRUCTURE_IDS } from '../../src/data/structure/structureIds';
-import { STRUCTURE_IDS_BY_SCALE } from '../../src/data/structure/structureIdsByScale';
+import { MILKY_WAY_STRUCTURE_IDS } from '../../src/data/structure/milkyWayStructureIds.constants';
 
 const NEBULA_KINDS: readonly string[] = Object.keys(NEBULA_KIND_LABELS);
 
 // Rows inside the Milky Way have no catalogue in this pipeline, so each names
 // the paper its numbers came from; the Milky Way scale marks exactly those categories.
-const SOURCE_REQUIRED: readonly string[] = STRUCTURE_IDS_BY_SCALE.milkyWay;
+const SOURCE_REQUIRED: readonly string[] = MILKY_WAY_STRUCTURE_IDS;
 
 const LENGTH_UNITS: readonly string[] = Object.keys(MPC_PER_LENGTH_UNIT);
 

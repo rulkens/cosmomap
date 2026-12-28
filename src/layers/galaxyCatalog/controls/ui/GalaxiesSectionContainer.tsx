@@ -30,9 +30,8 @@ import {
 import { setBiasMode, setAbsMagLimit } from '../../state/bias/slice';
 import type { GalaxyCatalogId } from '../../@types/GalaxyCatalogId';
 import type { BiasMode as BiasModeT } from '../../@types/BiasMode';
-import type { LayerMainSectionProps } from '../../../../@types/engine/layer/LayerMainSectionProps';
 
-function GalaxiesSectionContainer({ title }: LayerMainSectionProps): React.ReactElement {
+function GalaxiesSectionContainer(): React.ReactElement {
   const dispatch = useAppDispatch();
 
   // Per-source loaded point counts from the engine slice.  The engine
@@ -86,7 +85,6 @@ function GalaxiesSectionContainer({ title }: LayerMainSectionProps): React.React
 
   return (
     <GalaxiesSection
-      title={title}
       visibleCatalogs={visibleCatalogs}
       onToggleSource={onToggleSource}
       sourceCounts={sourceCounts}

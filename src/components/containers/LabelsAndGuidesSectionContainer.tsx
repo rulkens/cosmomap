@@ -15,11 +15,11 @@ import LabelsAndGuidesSection from '../SettingsPanel/LabelsAndGuidesSection';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { selectToggleRows } from '../../state/settings/selectToggleRows';
 import type { SectionRow } from '../../@types/components/SectionRow';
-import type { LayerToggleRow } from '../../@types/engine/layer/LayerToggleRow';
+import type { LayerRow } from '../../@types/engine/layer/LayerRow';
 
 type LabelsAndGuidesSectionContainerProps = {
-  /** Every composed Layer's `labelsAndGuides` `ui` entry, in composition order. */
-  readonly layerRows: readonly LayerToggleRow[];
+  /** The layer rows without settings, in composition order. */
+  readonly layerRows: readonly LayerRow[];
 };
 
 function LabelsAndGuidesSectionContainer({

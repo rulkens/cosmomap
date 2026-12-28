@@ -5,7 +5,6 @@
  */
 
 import { memo } from 'react';
-import CollapsibleSection from '../../../../components/SettingsPanel/CollapsibleSection';
 import Slider from '../../../../../packages/shared/src/components/common/Slider/Slider';
 import styles from '../../../../components/SettingsPanel/SettingsPanel.module.css';
 import { ASTEROID_CLASSES } from '../../../../data/asteroids/asteroidClasses';
@@ -14,32 +13,20 @@ import type { AsteroidClass } from '../../../../@types/asteroids/AsteroidClass';
 import type { AsteroidsSettings } from '../../@types/AsteroidsSettings';
 
 type AsteroidsSectionProps = {
-  title: string;
-  enabled: boolean;
   items: AsteroidsSettings['items'];
   brightness: number;
-  onToggleMaster: (enabled: boolean) => void;
   onToggleClass: (cls: AsteroidClass, enabled: boolean) => void;
   onBrightnessChange: (v: number) => void;
 };
 
 function AsteroidsSection({
-  title,
-  enabled,
   items,
   brightness,
-  onToggleMaster,
   onToggleClass,
   onBrightnessChange,
 }: AsteroidsSectionProps) {
-  const allEnabled = ASTEROID_CLASSES.every((cls) => items[cls].enabled);
   return (
-    <CollapsibleSection
-      title={title}
-      headerToggle={enabled}
-      headerToggleIndeterminate={enabled && !allEnabled}
-      onHeaderToggleChange={onToggleMaster}
-    >
+    <>
       {ASTEROID_CLASSES.map((cls) => (
         <div className={styles.panelRow} key={cls}>
           <label htmlFor={`toggle-asteroid-class-${cls}`}>{ASTEROID_CLASS_LABELS[cls]}</label>
@@ -63,7 +50,7 @@ function AsteroidsSection({
           format={(v) => `${v.toFixed(1)}×`}
         />
       </div>
-    </CollapsibleSection>
+    </>
   );
 }
 

@@ -2,9 +2,8 @@
 
 import { initialState as starCatalogsInitialState } from '../../../starCatalog/state/starCatalogs/initialState';
 import { initialState as galaxyCatalogsInitialState } from '../../../galaxyCatalog/state/galaxyCatalogs/initialState';
-import { initialState as structuresInitialState } from '../../../structure/state/structures/initialState';
-import type { StructureId } from '../../../../@types/data/structure/StructureId';
-import type { StructureItemSettings } from '../../../../@types/settings/StructureItemSettings';
+import { initialState as cosmicStructuresInitialState } from '../../../structure/state/cosmicStructures/initialState';
+import { initialState as milkyWayStructuresInitialState } from '../../../structure/state/milkyWayStructures/initialState';
 
 /** Held down so the trails read against the sky, as in the solar-system exhibit. */
 const STARFIELD_BRIGHTNESS = 0.3;
@@ -32,13 +31,24 @@ export const GALAXY_CATALOGS_OFF = {
   ) as typeof galaxyCatalogsInitialState.items,
 };
 
-export const STRUCTURES_OFF = {
+export const COSMIC_STRUCTURES_OFF = {
+  ...cosmicStructuresInitialState,
   items: Object.fromEntries(
-    Object.keys(structuresInitialState.items).map((id) => [
+    Object.keys(cosmicStructuresInitialState.items).map((id) => [
       id,
       { enabled: false, labelEnabled: false },
     ]),
-  ) as Record<StructureId, StructureItemSettings>,
+  ) as typeof cosmicStructuresInitialState.items,
+};
+
+export const MILKY_WAY_STRUCTURES_OFF = {
+  ...milkyWayStructuresInitialState,
+  items: Object.fromEntries(
+    Object.keys(milkyWayStructuresInitialState.items).map((id) => [
+      id,
+      { enabled: false, labelEnabled: false },
+    ]),
+  ) as typeof milkyWayStructuresInitialState.items,
 };
 
 export const STARS_DIMMED_UNLABELLED = {

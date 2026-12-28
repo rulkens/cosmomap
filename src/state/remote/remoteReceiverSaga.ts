@@ -45,7 +45,7 @@ import type { RelayRoom } from '../../@types/remote/RelayRoom';
 import type { RemoteId } from '../../@types/remote/RemoteId';
 import type { RemoteLinkStatus } from '../../@types/remote/RemoteLinkStatus';
 import type { RemoteTransport } from '../../@types/remote/RemoteTransport';
-import type { LayerToggleRow } from '../../@types/engine/layer/LayerToggleRow';
+import type { LayerRow } from '../../@types/engine/layer/LayerRow';
 import type { RootState } from '../../store/types';
 
 /** The dome sends at most one change-driven status per this many ms (four a second); a `hello` is answered apart. */
@@ -53,8 +53,8 @@ const STATUS_MIN_INTERVAL_MS = 250;
 
 export function* remoteReceiverSaga(
   transport: RemoteTransport,
-  guideRows: readonly LayerToggleRow[],
-  switchRows: readonly LayerToggleRow[],
+  guideRows: readonly LayerRow[],
+  switchRows: readonly LayerRow[],
 ): SagaIterator {
   const link = transport.host();
   const rooms = eventChannel<RelayRoom>((emit) => link.onRoom(emit), buffers.expanding());

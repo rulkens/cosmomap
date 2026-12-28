@@ -20,7 +20,7 @@ const SURVEYS_OFF_SETTINGS: EngineSettingsState = {
 
 const flipped = (from: EngineSettingsState, on: boolean) =>
   GALAXIES_SWITCH.addresses
-    .flatMap((address) => setVisibilityActionsFor(from, address, on))
+    .flatMap((address) => setVisibilityActionsFor(address, on))
     .reduce(settingsReducer, from);
 
 describe('isExhibitSwitchOn', () => {
@@ -38,7 +38,7 @@ describe('isExhibitSwitchOn', () => {
   });
 
   it('reads off while only some surveys are on', () => {
-    const [sdssOn] = setVisibilityActionsFor(SURVEYS_OFF_SETTINGS, 'survey:sdss', true);
+    const [sdssOn] = setVisibilityActionsFor('survey:sdss', true);
     const one = settingsReducer(SURVEYS_OFF_SETTINGS, sdssOn!);
     expect(isExhibitSwitchOn(one, GALAXIES_SWITCH)).toBe(false);
   });

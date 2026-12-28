@@ -6,7 +6,12 @@
  * section and the InfoCard detail cards.
  */
 
+import ClusterIcon from '../../components/icons/ClusterIcon/ClusterIcon';
+import NebulaIcon from '../../components/icons/NebulaIcon/NebulaIcon';
 import { defineLayer } from '../../services/engine/layer/defineLayer';
+import { COSMO, NEAR0 } from '../../services/engine/frame/slabs';
+import { COSMIC_STRUCTURE_IDS } from '../../data/structure/cosmicStructureIds.constants';
+import { MILKY_WAY_STRUCTURE_IDS } from '../../data/structure/milkyWayStructureIds.constants';
 import { structureLayerSettings } from './state/slices';
 import { structureVisibility } from './visibility';
 import { STRUCTURE_SOURCE_ROWS } from './sources/structureSourceRows';
@@ -20,7 +25,8 @@ import { structureLabelSource } from './markers/present/structureLabelSource';
 import { structureSearch } from './search/present/structureSearch';
 import { structureSelectionRow } from './selection/structureSelectionRow';
 import { structureSelectionKinds } from './selection/kinds';
-import StructuresSectionContainer from './controls/ui/StructuresSectionContainer';
+import MilkyWayStructuresSectionContainer from './controls/ui/MilkyWayStructuresSectionContainer';
+import CosmicStructuresSectionContainer from './controls/ui/CosmicStructuresSectionContainer';
 import StructureDetailCardContainer from './cards/ui/StructureDetailCardContainer';
 import CompactStructureCard from './cards/ui/CompactStructureCard/CompactStructureCard';
 import type { StructureFacts } from './@types/StructureFacts';
@@ -37,11 +43,14 @@ export const structureLayer = defineLayer({
   // become `defineLayer`'s inferred Runtime.
   assets: (runtime) => structureAssetRows(runtime),
   passes: (runtime) => [structureMarkersCosmoPass(runtime), structureMarkersNearPass(runtime)],
-  planners: (runtime) => [structureMarkersPlanner(runtime)],
+  planners: (runtime) => [
+    structureMarkersPlanner(runtime, 'cosmicStructure'),
+    structureMarkersPlanner(runtime, 'milkyWayStructure'),
+  ],
   guides: (runtime) => ({
     screenLabels: [
-      structureLabelSource(runtime, 'cosmic'),
-      structureLabelSource(runtime, 'milkyWay'),
+      structureLabelSource(runtime, COSMO, 'cosmicStructure', COSMIC_STRUCTURE_IDS),
+      structureLabelSource(runtime, NEAR0, 'milkyWayStructure', MILKY_WAY_STRUCTURE_IDS),
     ],
   }),
   selection: {
@@ -50,7 +59,24 @@ export const structureLayer = defineLayer({
   },
   search: structureSearch,
   ui: [
-    { slot: 'main', content: StructuresSectionContainer, title: 'Structures' },
+    {
+      slot: 'layerRow',
+      content: {
+        toggle: 'cosmicStructure',
+        title: 'Clusters and voids',
+        Icon: ClusterIcon,
+        Component: CosmicStructuresSectionContainer,
+      },
+    },
+    {
+      slot: 'layerRow',
+      content: {
+        toggle: 'milkyWayStructure',
+        title: 'Clusters and nebulae',
+        Icon: NebulaIcon,
+        Component: MilkyWayStructuresSectionContainer,
+      },
+    },
     {
       slot: 'detailCard',
       content: {

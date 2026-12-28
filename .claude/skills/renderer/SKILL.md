@@ -119,8 +119,8 @@ and its row is registered in `src/services/engine/frame/passes/index.ts`.
 
 1. `npm run wesl-types` after any shader struct or input edit (`tests/tools/utils/wesl/weslStructTypes.test.ts` fails when the generated file is stale).
 2. `npm run typecheck:fast` (inner loop), `npm run typecheck` before you finish.
-3. `npx vitest run tests/conventions tests/utils/gpu tests/services/gpu tests/services/engine/frame` (~25 s). `tests/conventions` catches a wrong
-   relative import in a `.d.ts` (tsc does not), a second symbol in a renderer file, a constants file without `.constants.ts`.
+3. `npm test -- <file> <file>`: the test files of what you changed, plus `relativeImportsResolve` (a wrong
+   relative import in a `.d.ts`, which tsc does not catch), `rendererFileHoldsOnlyFactory` (a second symbol in a renderer file) and `constantsFileSuffix` (a constants file without `.constants.ts`).
 4. Layout numbers (sizes, strides, offsets) come from the generator: a test that hard-codes one for a production shader is a bug in the test.
 5. eslint + prettier on the files you touched (prettier has no `.wesl` parser; skip those).
 6. A shader's runtime compile and the look are not covered by any of these: `npm run shot` (see `tools/shot/README.md`) for the visual, `npm run perf` before and after a perf-relevant change.

@@ -4,6 +4,7 @@
  * carried 179 of them). Only the `.js` family is banned:
  * `tools/` legitimately imports `.ts`-suffixed paths for the curator plugin.
  */
+import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { parseOnlyProject } from '../helpers/conventions/parseOnlyProject';
 import { walkFiles } from '../helpers/conventions/walkFiles';
@@ -30,6 +31,8 @@ expect(files.length).toBeGreaterThan(0);
 
 it('no relative import names a .js file: drop the suffix', { timeout: 30_000 }, () => {
   const offenders = files.flatMap((file) => {
+    // Parsing is the slow part, and a `.js` specifier cannot be written without this.
+    if (!/js['"]/.test(readFileSync(file, 'utf8'))) return [];
     const sourceFile = parseOnlyProject.addSourceFileAtPath(file);
     return [...sourceFile.getImportDeclarations(), ...sourceFile.getExportDeclarations()]
       .filter((decl) => {

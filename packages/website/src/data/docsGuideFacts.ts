@@ -896,7 +896,7 @@ export const DOCS_GUIDE_FACTS: readonly Fact[] = [
   {
     id: 'settings-structures-names',
     about: 'app',
-    text: 'Switching a kind of structure off under Structures takes away its markers and its names together. Switching its name off under Labels & Guides leaves the marker.',
+    text: 'Switching a kind of structure off under Clusters and voids or Clusters and nebulae takes away its markers and its names together. Switching its name off under Labels & Guides leaves the marker.',
     source: `${REPO_BLOB}/src/layers/structure/controls/ui/StructuresSection/StructuresSection.tsx`,
     sourceLabel: `the Structures section, ${IN_REPO}`,
     checked: CHECKED,

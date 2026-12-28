@@ -10,6 +10,7 @@
  * mesh handle, from its own mesh rows.
  */
 
+import PlanetOrbitIcon from '../../components/icons/PlanetOrbitIcon/PlanetOrbitIcon';
 import { defineLayer } from '../../services/engine/layer/defineLayer';
 import { BODY_SLAB_ROWS } from './slabs/present/bodySlabRows';
 import { bodyLayerSettings } from './state/slices';
@@ -107,7 +108,10 @@ export const bodyLayer = defineLayer({
   selection: { kinds: bodySelectionKinds, rows: (runtime) => [bodySelectionRow(runtime)] },
   search: () => bodySearch(),
   ui: [
-    { slot: 'labelsAndGuides', content: { toggle: 'orbitTrails', label: 'Orbit trails' } },
+    {
+      slot: 'layerRow',
+      content: { toggle: 'orbitTrails', title: 'Planet orbits', Icon: PlanetOrbitIcon },
+    },
     { slot: 'debug', content: SurfaceTileAtlasSectionContainer },
     { slot: 'debug', content: TerrainPickMarkerTuningSectionContainer },
     { slot: 'debug', content: EarthTuningSectionContainer },

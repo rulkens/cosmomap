@@ -26,6 +26,7 @@ export async function create(deps: LayerCoreDeps): Promise<InterstellarDustRunti
     volume: createDustVolumeSlot(device),
     regions: createDetailRegionHost<InterstellarDustFieldId>({
       device,
+      channels: 'r',
       requestRender: deps.requestRender,
       rows: INTERSTELLAR_DUST_SOURCE_ROWS,
       attachOf: (id) => (texture) => {

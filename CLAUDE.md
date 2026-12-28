@@ -41,6 +41,7 @@ The tree is self-describing; only what it doesn't show:
 - **Refactor the ground before building**: spec-sized features run the `refactor-ground` skill (CosmoMap specifics: [`.claude/refactor-ground.md`](.claude/refactor-ground.md)) after brainstorming and **before the spec is written**; the spec carries a "Ground preparation" section. Prep refactors are their own commits, first; separate PR or not is an explicit ask every time.
 - **Backlog hygiene**: [`docs/BACKLOG.md`](docs/BACKLOG.md) lists only _unstarted_ work as short index lines (title, readiness tag, one clause, `→ [details]` to `docs/backlog/YYYY-MM-DD-<slug>.md`). Picking an item up deletes line **and** detail file; done items are deleted, never struck through.
 - **Test what can break**: "will it ever fail on a real bug nothing else catches?" — [`testing.md`](docs/superpowers/conventions/testing.md). The suite stays green.
+- **Run only the tests of what you changed**, by file name, plus `typecheck:fast`; CI runs the full suite on the draft PR, and that green run is the proof, see [`testing.md`](docs/superpowers/conventions/testing.md#what-to-run-and-when).
 - **Fix a bug** → reproduce it as a failing test first.
 - **Simplicity over ease**: un-braid concerns that could vary independently ([`simplicity.md`](docs/superpowers/conventions/simplicity.md)). Run `entanglement-radar` over a diff **and over a spec/plan**; a section teaching an "asymmetry", "subtlety" or "special case" is a STOP-and-un-braid signal.
 - **Code is liability**: smallest diff wins, deletion beats addition, speculative generality and extra knobs are review findings. Neutral-or-negative evidence **halts** a landing; land or park is the user's ruling. `deletion-audit` runs after fix waves and at `/feature-done` ([`leanness.md`](docs/superpowers/conventions/leanness.md)).
@@ -69,7 +70,7 @@ npm run dev         # vite dev server (leave running)
 npm run build       # tsc --noEmit + vite build
 npm run typecheck   # both src and tools tsconfigs
 npm run typecheck:fast  # same two projects via the native TS 7 compiler — ~7x faster — then the website check
-npm test            # vitest run (single pass)
+npm test            # the full suite, CI's job; locally name files: npm test -- <file> <file>
 npm run test:watch  # vitest watch mode
 npm run build-all   # regenerate public/data/*.bin from raw catalogs
 npm run build-tiers # alias for build-all — emits per-tier .bin variants

@@ -1,0 +1,101 @@
+# Welcome and About screens
+
+**Goal:** a restyled welcome screen, a separate About screen that holds the keys, and a loading screen that hands over to the welcome screen without a jump.
+
+**Design source:** a live mockup the owner tuned, `src/dev/mocks/` in the worktree `about-screen` (gitignored): `aboutLive`, `aboutTitle`, `aboutParts`, `softBlur`, `welcomeJost`, `welcomeActions`, `logoLink`. Sizes, colours and wording come from there. It is CSS over the old markup, so take its values and not its structure. No spec: the decisions are below.
+
+## Decisions
+
+- Two screens. The welcome screen shows on a first visit; About opens from the top bar's round button, the phone dock and "Read more".
+- Closing About after "Read more" returns to the welcome screen. Esc and a click beside the text close it. The interface is hidden meanwhile.
+- Text in Jost (`--font-body`) weight 200, `--letter-spacing-tight`; titles in Cormorant. No leading lines, arrows or short underlines.
+- Text column left and vertically centred on a desktop, at the bottom on a phone. The view is centred in what the text leaves free (`useViewCover`).
+- The scene is blurred only beneath the text and sharpens gradually; four blur layers, 0.75 / 1.25 / 2.5 / 4 px.
+- Welcome: "Start exploring" is an `ActionPill` on Earth, "Take the tour" one in the text. Clicking beside the text also starts exploring.
+- About: logo, one sentence, four links with icons, "Keyboard shortcuts" (none on a phone), the EOX image credit, maker, version. No tour button, no list of datasets.
+- Behind the welcome screen: no names, no structure rings; Earth turns slowly, except on a phone and with reduced motion.
+- After exploring starts, the exhibits' `GestureHint` shows until each gesture has been made. Not after the tour.
+- The About icon is a plain i.
+- `CURRENT_SPLASH_VERSION` stays: nobody who closed the welcome screen sees it again.
+
+## Ground preparation
+
+- `Wordmark` lives in `packages/website` and the desktop app already reaches into it. The app would be the third user, so it moves to `packages/shared` first, as its own commit.
+- Both screens are the same thing with other contents: a dialog of text over the live scene. That is one component, `SceneText`, not two copies of a focus trap, a blur and a cover.
+- Names and rings are hidden where a visibility target is decided, so they fade and nothing downstream knows about the welcome screen. No new field on `VisibilityEntry` or `ReconcileEffects`.
+
+## Constraints
+
+- `npm run move-files -- <from> <to>` for every move, never `git mv`.
+- Named test files plus `npm run typecheck:fast` locally; CI runs the rest. No tests for looks.
+- Read `docs/superpowers/conventions/ui-ux.md`, `comments.md`, `testing.md` and the rules in `.claude/rules/` for the files touched.
+- One commit per task.
+
+## Lane A: the screens
+
+### Task 1: the logo in shared
+
+- [ ] Move `Wordmark/`, `data/wordmarkDrawing.ts` and `utils/wordmarkRingArc.ts` from `packages/website/src` to `packages/shared/src` (`components/Wordmark/`, `data/`, `utils/`). Website, desktop, `tools/site` and tests follow. `.word` reads `var(--weight-display, 600)`.
+
+### Task 2: `SceneText` and the welcome screen
+
+- [ ] `src/components/SceneText/SceneText.tsx`:
+
+```ts
+export type SceneTextProps = {
+  /** Ids or a plain name: a screen with a visible title passes `labelledBy`. */
+  readonly labelledBy?: string;
+  readonly label?: string;
+  readonly describedBy?: string;
+  /** Esc, or a click beside the text. */
+  readonly onDismiss: () => void;
+  /** Must be stable; see `useViewCover`. */
+  readonly onCover: (cover: ViewCover | null) => void;
+  /** Kept mounted but out of sight and out of reach, so another `SceneText` can stand in front. */
+  readonly covered?: boolean;
+  readonly className?: string;
+  readonly children: ReactNode;
+  /** Placed in the middle of what the text leaves free. */
+  readonly beside?: ReactNode;
+};
+```
+
+  It owns the dialog role, the focus trap and Esc (from `Splash.tsx`), the blur, the column and the cover (`left` on a desktop, `bottom` on a phone). Focus lands on the dialog itself, not on a link. The column scrolls when the window is shorter than it.
+  The fade sits on the text and on each blur layer, never on their parent: opacity on a parent cuts `backdrop-filter` off from the scene.
+- [ ] `Splash` becomes contents for it. The column box is 500 px high on a desktop and at least 516 px, 40 px from the bottom, on a phone: the same box as `#boot .boot-column`. Logo and title have no entrance, the rest one 300 ms fade. The error branch keeps its copy and its Reload. `data-splash-primary` stays on the main button (`loadMarksScript.ts` reads it).
+- [ ] `ActionPill` gets `size?: 'default' | 'large'` (large: 56 px high, 17 px text).
+- [ ] `SplashProgress` text in `--font-body`, 16 px.
+- [ ] `app/index.html`: the new loading screen (patch supplied). Its logo and title must land within half a pixel of the welcome screen's at 1728×1000 and 400×850.
+- [ ] `CoverId` gets `'welcome' | 'about'`.
+
+### Task 3: About
+
+- [ ] `ui.aboutOpen: boolean`, `setAboutOpen`, `selectAboutOpen`; `selectUiStackHidden` includes it. Test: opening About hides the stack and leaves `splash` alone.
+- [ ] `src/components/About/` (`About.tsx`, `AboutLinks.tsx`, `AboutKeys.tsx`) and `AboutContainer`. The version comes from the root `package.json`. The key rows are data; a test checks every key on the list is in `SHORTCUTS_BY_KEY`.
+- [ ] `AboutIcon`, `GlobeIcon`, `GitHubIcon` in `src/components/icons/`. `InfoIcon` stays for `ParamSlider`.
+- [ ] `AboutPill` moves to its own folder; pill and dock open About. `reopenSplash` stays for the version alert. `useSplash` loses `reopen` and `dismissTour`, which nothing needs.
+- [ ] Global shortcuts must not act underneath: with About open, Esc closes About and nothing else.
+- [ ] Credit line: "EOxCloudless" (linked to https://cloudless.eox.at) "by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2025)".
+- [ ] `ATTRIBUTIONS.md` and the website docs and facts that describe the welcome screen's buttons, credits or the About button say what is true now.
+
+## Lane B: the scene behind
+
+### Task 4: no names or rings behind the welcome screen
+
+- [ ] `applyVisibilityTarget` and `seedVisibilityFades` give target 0 to a hidden entry while `state.ui.splash.visible`. The rule is one util, `isHiddenBehindWelcome(entry)`: every `label` entry, and the shows `cosmicStructure` and `milkyWayStructure`.
+- [ ] `watchFadesSaga` also re-syncs on `dismissSplash` and `reopenSplash`.
+- [ ] Tests: with the splash visible a label and a ring target 0 and a plain layer keeps 1; dismissing re-syncs once.
+
+### Task 5: Earth turns
+
+- [ ] `EXHIBIT_SPIN_RATE` moves to a data file as `SLOW_SPIN_RATE`, used by the exhibits and by `src/hooks/useWelcomeSpin.ts`: `useWelcomeSpin(active: boolean): void`, which sets the turn while active and puts the earlier `autoRotate` back afterwards. Never on a phone or with reduced motion.
+
+### Task 6: the hint
+
+- [ ] `WelcomeHintContainer`: `GestureHint` with `['look', 'zoom']` once the welcome screen has closed, never once a tour has run. It sits where `SkyEntryButton` sits: bottom centre on a desktop, the `sky` slot of `BottomStack` on a phone.
+
+## Joining
+
+- [ ] `SplashContainer` calls `useWelcomeSpin(splashVisible && error === null)`; `App` mounts `AboutContainer` and `WelcomeHintContainer`.
+- [ ] Click through at 1728 and 400: Start exploring, tour, Read more and back, About button, Esc, click beside, hint.
+- [ ] Measure the welcome screen on the owner's phone: four blur layers while the data loads.

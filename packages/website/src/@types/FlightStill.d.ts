@@ -4,6 +4,4 @@ import type { FlightStillSources } from './FlightStillSources';
 export type FlightStill = {
   portrait: FlightStillSources;
   landscape: FlightStillSources;
-  /** The subject alone, for the stops that have one: an AVIF per shape, `scale` as in flightCutouts.ts. */
-  cutout?: { portrait: string; landscape: string; scale: number };
 };

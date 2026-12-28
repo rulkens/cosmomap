@@ -9,16 +9,17 @@
 import { useCallback, useEffect } from 'react';
 
 import type { FlightOptions } from '../../../../@types/FlightOptions';
+import { FLIGHT_STOPS } from '../../../../data/flightStops.ts';
 import { clamp } from '../../../../utils/clamp.ts';
 import { flightAt } from '../../../../utils/flightAt.ts';
 import { flightDistanceKm } from '../../../../utils/flightDistanceKm.ts';
 import { flightStillFrames } from '../../../../utils/flightStillFrames.ts';
 import { followDamped } from '../../../../utils/followDamped.ts';
 import { formatScale } from '../../../../utils/formatScale.ts';
+import { FILM_QUERY } from './filmQuery.ts';
 import { useFlightFilm } from './useFlightFilm.ts';
 import {
-  FEATHER_BOX,
-  STOP_CUTOUTS,
+  STILL_ZOOM,
   WORDS_PULL_BACK,
   CAPTION_LEAVES,
   CAPTION_ARRIVES,
@@ -43,7 +44,6 @@ export function useFlight({
     const count = knots.length - 1;
     const track = parts.track.current!;
     const pictures = parts.pictures.current;
-    const cutouts = parts.cutouts.current;
     const intro = parts.intro.current!;
     const arrive = parts.arrive.current!;
     const scale = parts.scale.current!;
@@ -53,6 +53,10 @@ export function useFlight({
     // The intro is the first stop's caption and the arrival block the last one's, so one rule fades all of them.
     const words = [intro, ...parts.captions.current.slice(1), arrive] as HTMLElement[];
     const still = matchMedia('(prefers-reduced-motion: reduce)');
+    // A screen that plays the film keeps the stills at full size, the film's own framing
+    // (Stops.module.css does the same before this script runs).
+    const filmPage = document.documentElement.hasAttribute('data-flight-film');
+    const filmFits = matchMedia(FILM_QUERY);
 
     let visible = false;
     let running = false;
@@ -66,7 +70,8 @@ export function useFlight({
 
     function draw(el: HTMLElement, opacity: number, scale: number, moving: boolean): void {
       el.style.opacity = String(opacity);
-      el.style.transform = scale === 1 ? '' : `scale(${scale.toFixed(4)})`;
+      // Written at 1 too: an empty value would give the first still its stylesheet zoom back.
+      el.style.transform = `scale(${scale.toFixed(4)})`;
       // A compositor layer costs a phone memory, so only the leg's pictures hold one.
       const hint = moving ? 'transform, opacity' : '';
       if (el.style.willChange !== hint) el.style.willChange = hint;
@@ -80,22 +85,14 @@ export function useFlight({
 
       // Under a film nobody sees the stills, so they switch like the reduced-motion ones.
       const travel = snap || film ? Math.round(pose.travel) : pose.travel;
-      const frames = flightStillFrames({ ...pose, travel }, timeline, STOP_CUTOUTS);
+      const zoom = snap || (filmPage && filmFits.matches) ? 1 : STILL_ZOOM;
+      const frames = flightStillFrames({ ...pose, travel }, FLIGHT_STOPS.length, zoom);
       pictures.forEach((el, k) => {
         if (!el) return;
-        const { opacity, scale, feather, cutout } = frames[k]!;
+        const { opacity, scale } = frames[k]!;
         // The leg's two stops are the only layers that move.
         const moving = travel > 0 && (k === pose.index || k === pose.index + 1);
-        const under = cutouts[k];
-        // A cut-out that has not arrived leaves the leg to the still, on the cut-out's later fade.
-        const ready = (under?.lastElementChild as HTMLImageElement | undefined)?.naturalWidth! > 1;
-        // The picture's box carries the rim, so it shrinks by less than the image until the rim is in;
-        // the image makes up the difference.
-        const rim = 1 - feather * (1 - 1 / FEATHER_BOX);
-        draw(el, cutout > 0 && !ready ? cutout : opacity, scale * rim, moving);
-        (el.lastElementChild as HTMLElement).style.transform =
-          rim === 1 ? '' : `scale(${(1 / rim).toFixed(4)})`;
-        if (under) draw(under, cutout, scale, moving);
+        draw(el, opacity, scale, moving);
       });
 
       const leaving = snap

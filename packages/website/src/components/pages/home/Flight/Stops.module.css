@@ -5,7 +5,7 @@
 .stops {
   composes: bare from '../../../../styles/layout.module.css';
 
-  /* Where the camera's target lies in every picture (flightCutouts.ts, set by Flight). */
+  /* Where the camera's target lies in every picture (flightTarget.ts, set by Flight). */
   --x: var(--wide-x);
   --y: var(--wide-y);
   --target: calc(var(--x) * 100%) calc(var(--y) * 100%);
@@ -55,7 +55,7 @@
   inset: 0;
 }
 
-/* The pictures cover the stage with the target at its own share of it, and shrink about that point. */
+/* The pictures cover the stage with the target at its own share of it, and zoom about that point. */
 :root[data-flight-live] .stop picture {
   position: absolute;
   inset: 0;
@@ -65,79 +65,27 @@
 
 :root[data-flight-live] .stop img {
   position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   aspect-ratio: auto;
   object-position: var(--target);
 }
 
-:root[data-flight-live] .stop:first-child picture:not(.cutout) {
+:root[data-flight-live] .stop:first-child picture {
   opacity: 1;
+}
+
+/* The first still's size before the script runs: what useFlight writes at the top of the flight. */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-flight-live]:not([data-flight-film]) .stop:first-child picture {
+    transform: scale(var(--still-zoom));
+  }
 }
 
 /* A still two stops away is not fetched yet: only the first is in the first load. */
 :root[data-flight-live] .stop:not(.near) picture {
   display: none;
-}
-
-/*
- * A still shrinks behind a soft oval rim: a box `--feather-box` stages wide, centred on the target and
- * as tall as the picture reaches evenly round it, with the picture at stage size inside. At rest the
- * rim lies outside the stage; the scroll brings it in (useFlight).
- */
-:root[data-flight-live] .stop picture:not(.cutout) {
-  --rise: calc(2 * min(var(--y), 1 - var(--y)));
-  inset: auto;
-  left: calc((var(--x) - var(--feather-box) / 2) * 100%);
-  top: calc((var(--y) - var(--feather-box) * var(--rise) / 2) * 100%);
-  width: calc(var(--feather-box) * 100%);
-  height: calc(var(--feather-box) * var(--rise) * 100%);
-  transform-origin: 50% 50%;
-  /* Eased, so neither end of the rim reads as a line. */
-  mask-image: radial-gradient(
-    closest-side,
-    #000 52%,
-    rgb(0 0 0 / 0.84) 64%,
-    rgb(0 0 0 / 0.5) 76%,
-    rgb(0 0 0 / 0.16) 88%,
-    transparent
-  );
-}
-
-:root[data-flight-live] .stop picture:not(.cutout) img {
-  left: calc(50% - var(--x) * 100% / var(--feather-box));
-  top: calc(50% - var(--y) * 100% / (var(--feather-box) * var(--rise)));
-  width: calc(100% / var(--feather-box));
-  height: calc(100% / (var(--feather-box) * var(--rise)));
-  transform-origin: var(--target);
-}
-
-/*
- * A cut-out's box is its still's cover box, `--scale` times as large about the target. The whole of it
- * is laid out, past the stage, so that no edge of the stage is cut into what shrinks.
- */
-.cutout {
-  display: none;
-}
-
-:root[data-flight-live] .near .cutout {
-  display: block;
-  container-type: size;
-}
-
-:root[data-flight-live] .stop .cutout img {
-  --cover: max(100cqw, 100cqh * 16 / 9);
-  --tall: calc(var(--cover) * 9 / 16);
-  left: calc(var(--x) * (100cqw - var(--scale) * var(--cover)));
-  top: calc(var(--y) * (100cqh - var(--scale) * var(--tall)));
-  width: calc(var(--scale) * var(--cover));
-  height: calc(var(--scale) * var(--tall));
-  max-width: none;
-}
-
-@media (orientation: portrait) {
-  :root[data-flight-live] .stop .cutout img {
-    --cover: max(100cqw, 100cqh * 9 / 20);
-    --tall: calc(var(--cover) * 20 / 9);
-  }
 }
 
 /* Every caption is set in the bottom left corner; only the scroll's opacity tells them apart. */

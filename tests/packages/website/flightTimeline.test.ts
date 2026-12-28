@@ -1,12 +1,12 @@
 /**
  * The scroll map is the one thing the stills, the captions and the film all
  * follow. A flat stretch in it is a picture that stops under a moving finger, a
- * change of speed at a stop is a lurch, a jump is a flash, and a see-through
- * next still under the leaving one is a double exposure.
+ * change of speed at a stop is a lurch, a jump is a flash, a still under full
+ * size shows its edges, and no solid still shows the black behind.
  */
 import { describe, expect, it } from 'vitest';
 
-import { FLIGHT_CUTOUTS } from '../../../packages/website/src/data/flightCutouts';
+import { STILL_ZOOM } from '../../../packages/website/src/components/pages/home/Flight/useFlight.constants';
 import { FLIGHT_STOPS } from '../../../packages/website/src/data/flightStops';
 import { flightAt } from '../../../packages/website/src/utils/flightAt';
 import { flightStillFrames } from '../../../packages/website/src/utils/flightStillFrames';
@@ -19,10 +19,7 @@ const timeline = flightTimeline(
   duration,
 );
 const stills = FLIGHT_STOPS.length;
-const cutouts = FLIGHT_STOPS.map((s) => s.id in FLIGHT_CUTOUTS.scale);
-const framesAt = (p: number) => flightStillFrames(flightAt(timeline, p), timeline, cutouts);
-// The leg a scroll fraction lies in, between two stops.
-const legAt = (p: number) => Math.min(flightAt(timeline, p).index, stills - 1);
+const framesAt = (p: number) => flightStillFrames(flightAt(timeline, p), stills, STILL_ZOOM);
 const STEPS = 4000;
 
 describe('flight timeline', () => {
@@ -67,84 +64,45 @@ describe('flight timeline', () => {
     }
   });
 
-  it('the next still lies solid under the leaving one at every point of a leg', () => {
+  it('no still is ever under full size, and one is always solid', () => {
     for (let k = 0; k <= STEPS; k++) {
-      const from = legAt(k / STEPS);
-      if (from + 1 === stills) continue;
       const frames = framesAt(k / STEPS);
-      expect(frames[from + 1]!.opacity).toBe(1);
-      expect(frames[from + 1]!.scale).toBeGreaterThanOrEqual(1);
-      // A shrunk picture's straight edges are inside the stage: by the time they show, its rim is in.
-      if (frames[from]!.scale < 0.9) expect(frames[from]!.feather).toBeGreaterThan(0.99);
+      expect(frames.every((f) => f.scale >= 1)).toBe(true);
+      expect(frames.some((f) => f.opacity === 1)).toBe(true);
     }
   });
 
-  // The last still settles into the arrival, so the last leg between stops is its own case.
-  it('the picture pulls back with every step of scroll, on screen at once, never at rest', () => {
-    for (let from = 0; from + 1 < stills; from++) {
-      const start = timeline.knots[from]!.at;
-      const width = timeline.knots[from + 1]!.at - start;
-      const at = (u: number) => framesAt(start + width * u)[from]!.scale;
-      expect(at(0.1), `leg ${from}`).toBeLessThan(0.93);
-      expect(at(0.2), `leg ${from}`).toBeLessThan(0.82);
-    }
-    const rest = timeline.knots[stills - 1]!.at;
-    for (let k = 0; (k + 1) / STEPS < rest; k++) {
-      const from = legAt(k / STEPS);
-      if (legAt((k + 1) / STEPS) !== from) continue;
-      for (const still of [from, from + 1]) {
-        // The last still slows into its stop, so only the leaving one is held to the floor.
-        const fall =
-          Math.log(framesAt(k / STEPS)[still]!.scale) -
-          Math.log(framesAt((k + 1) / STEPS)[still]!.scale);
-        const floor = still === from ? 1.5 / STEPS : 0;
-        expect(fall, `still ${still} at ${k / STEPS}`).toBeGreaterThan(floor);
-      }
+  it('the first still pulls back from the first step of scroll', () => {
+    expect(framesAt(1e-4)[0]!.scale).toBeLessThan(framesAt(0)[0]!.scale);
+  });
+
+  it('the last still is at exactly full size from its stop on', () => {
+    for (const p of [timeline.knots[stills - 1]!.at, 1]) {
+      expect(framesAt(p)[stills - 1]).toEqual({ opacity: 1, scale: 1 });
     }
   });
 
-  it('a picture passes through a stop without a change of speed', () => {
-    const step = 1e-7;
-    const speed = (p: number, still: number): number =>
-      Math.log(framesAt(p)[still]!.scale / framesAt(p + step)[still]!.scale) / step;
-    for (let stop = 1; stop + 1 < stills; stop++) {
-      const at = timeline.knots[stop]!.at;
-      expect(speed(at, stop) / speed(at - 2 * step, stop), `stop ${stop}`).toBeCloseTo(1, 2);
-    }
-  });
-
-  it('the picture on screen never jumps between scroll steps', () => {
-    // The pictures that show, top down, each still over its cut-out: a full-bleed solid still hides the rest.
+  it('nothing on screen jumps between scroll steps, stops included', () => {
+    // The stills that show, top down (earlier over later), down to the first solid one.
     const shown = (p: number) => {
-      const out = [];
-      for (const [still, frame] of framesAt(p).entries()) {
-        if (frame.opacity > 0) out.push({ ...frame, layer: `still ${still}` });
-        if (frame.opacity === 1 && frame.scale >= 1 && frame.feather === 0) break;
-        if (frame.cutout > 0)
-          out.push({ ...frame, opacity: frame.cutout, layer: `cutout ${still}` });
-      }
-      return out;
+      const frames = framesAt(p);
+      const solid = frames.findIndex((f) => f.opacity === 1);
+      return frames.slice(0, solid + 1).map((f, still) => ({ ...f, still }));
     };
     let last = shown(0);
     for (let k = 1; k <= STEPS; k++) {
       const now = shown(k / STEPS);
-      for (const layer of now) {
-        const before = last.find((f) => f.layer === layer.layer);
-        // A layer that comes into view was hidden under a solid one, or is still all but clear.
-        if (!before) continue;
-        expect(Math.abs(layer.opacity - before.opacity)).toBeLessThan(0.02);
-        expect(Math.abs(Math.log(layer.scale / before.scale))).toBeLessThan(0.03);
+      for (const still of now.filter((f) => f.opacity > 0)) {
+        const before = last[still.still];
+        // Absent or clear a step ago: it was under a solid still, or has just faded out.
+        if (!before || before.opacity === 0) continue;
+        expect(Math.abs(still.opacity - before.opacity)).toBeLessThan(0.02);
+        expect(Math.abs(Math.log(still.scale / before.scale))).toBeLessThan(0.001);
       }
-      expect(last.some((f) => f.layer === now[0]!.layer)).toBe(true);
+      // What was on top is still there, or had all but faded away.
+      const top = last.find((f) => f.opacity > 0)!;
+      expect(now[top.still]!.opacity).toBeGreaterThan(top.opacity - 0.02);
       last = now;
     }
-  });
-
-  it('each still is alone and full-bleed at its own stop', () => {
-    FLIGHT_STOPS.forEach((_, i) => {
-      const frames = framesAt(timeline.knots[i]!.at);
-      expect(frames.slice(0, i).every((f) => f.opacity === 0 && f.cutout === 0)).toBe(true);
-      expect(frames[i]).toMatchObject({ opacity: 1, scale: 1, feather: 0 });
-    });
   });
 });

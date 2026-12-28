@@ -11,17 +11,13 @@ describe('flightShotFrame', () => {
     focalPx: frame.canvas.height / 2 / Math.tan((frame.fovDeg * Math.PI) / 360),
   });
 
-  it('a cut-out keeps the still’s target and pixel scale, on a canvas `scale` times its size', () => {
-    const plain = flightShotFrame(still, [0.5, 0.4], 0.5);
-    const grown = flightShotFrame(still, [0.5, 0.4], 0.5, 2);
-    for (const frame of [plain, grown]) {
-      const { targetX, targetY, focalPx } = read(frame);
-      expect(targetX).toBeCloseTo(0.5);
-      expect(targetY).toBeCloseTo(0.4);
-      expect(focalPx).toBeCloseTo(1200);
-    }
-    expect(grown.crop.width).toBe(2 * plain.crop.width);
-    expect(grown.crop.height).toBe(2 * plain.crop.height);
+  it('an off-centre target lands where asked, and the lens keeps its pixel scale', () => {
+    const frame = flightShotFrame(still, [0.5, 0.4], 0.5);
+    const { targetX, targetY, focalPx } = read(frame);
+    expect(targetX).toBeCloseTo(0.5);
+    expect(targetY).toBeCloseTo(0.4);
+    expect(focalPx).toBeCloseTo(1200);
+    expect(frame.crop).toMatchObject(still);
   });
 
   it('a centred target needs no crop', () => {

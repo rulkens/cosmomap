@@ -3,20 +3,19 @@ import type { ImageMetadata } from 'astro';
 
 import type { FlightStill } from '../@types/FlightStill';
 import type { FlightStillSources } from '../@types/FlightStillSources';
-import { FLIGHT_CUTOUTS } from '../data/flightCutouts.ts';
 
 // Shot by `npm run site:flight-stills`, one pair per stop id.
 const FILES = import.meta.glob<{ default: ImageMetadata }>('../assets/flight/*.avif', {
   eager: true,
 });
 
-// The committed file is the large candidate, served untouched; the small one
-// and the WebP fallbacks are derived at build. `sizes` is the width a still
+// The committed file is the large candidate, served untouched; the smaller ones and the WebP
+// fallbacks are derived at build. Upright has none: a phone's screen needs more than 720 px. `sizes` is the width a still
 // really has once it covers a full-height stage, which is wider than the screen
 // whenever the screen is narrower than the picture's shape.
 const SHAPES = {
-  portrait: { small: 480, sizes: 'max(100vw, 45vh)' },
-  landscape: { small: 1600, sizes: 'max(100vw, 177.78vh)' },
+  portrait: { smaller: [], sizes: 'max(100vw, 45vh)' },
+  landscape: { smaller: [1600], sizes: 'max(100vw, 177.78vh)' },
 } as const;
 
 /** Responsive sources for each flight stop's stills; a stop with no committed still fails the build. */
@@ -28,15 +27,25 @@ export async function flightStills(ids: readonly string[]): Promise<FlightStill[
   };
   const sources = async (id: string, shape: keyof typeof SHAPES): Promise<FlightStillSources> => {
     const file = committed(`${id}-${shape}`);
-    const { small, sizes } = SHAPES[shape];
-    const [avifSmall, webpSmall, webpFull] = await Promise.all([
-      getImage({ src: file, width: small, format: 'avif', quality: 50 }),
-      getImage({ src: file, width: small, format: 'webp', quality: 72 }),
-      getImage({ src: file, width: file.width, format: 'webp', quality: 72 }),
+    const { smaller, sizes } = SHAPES[shape];
+    const webp = (width: number) => getImage({ src: file, width, format: 'webp', quality: 72 });
+    const [webpFull, candidates] = await Promise.all([
+      webp(file.width),
+      Promise.all(
+        smaller.map(async (width) => ({
+          width,
+          avif: await getImage({ src: file, width, format: 'avif', quality: 50 }),
+          webp: await webp(width),
+        })),
+      ),
     ]);
+    const srcSet = (format: 'avif' | 'webp', full: string): string =>
+      [...candidates.map((c) => `${c[format].src} ${c.width}w`), `${full} ${file.width}w`].join(
+        ', ',
+      );
     return {
-      avif: `${avifSmall.src} ${small}w, ${file.src} ${file.width}w`,
-      webp: `${webpSmall.src} ${small}w, ${webpFull.src} ${file.width}w`,
+      avif: srcSet('avif', file.src),
+      webp: srcSet('webp', webpFull.src),
       sizes,
       src: webpFull.src,
       width: file.width,
@@ -44,19 +53,9 @@ export async function flightStills(ids: readonly string[]): Promise<FlightStill[
     };
   };
   return Promise.all(
-    ids.map(async (id) => {
-      const scale = FLIGHT_CUTOUTS.scale[id];
-      return {
-        portrait: await sources(id, 'portrait'),
-        landscape: await sources(id, 'landscape'),
-        cutout: scale
-          ? {
-              portrait: committed(`${id}-cutout-portrait`).src,
-              landscape: committed(`${id}-cutout-landscape`).src,
-              scale,
-            }
-          : undefined,
-      };
-    }),
+    ids.map(async (id) => ({
+      portrait: await sources(id, 'portrait'),
+      landscape: await sources(id, 'landscape'),
+    })),
   );
 }

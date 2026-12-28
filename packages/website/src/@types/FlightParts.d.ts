@@ -13,6 +13,5 @@ export type FlightParts = {
   scale: RefObject<HTMLParagraphElement | null>;
   hint: RefObject<HTMLParagraphElement | null>;
   pictures: RefObject<(HTMLElement | null)[]>;
-  cutouts: RefObject<(HTMLElement | null)[]>;
   captions: RefObject<(HTMLElement | null)[]>;
 };

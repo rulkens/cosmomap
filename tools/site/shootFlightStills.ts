@@ -1,8 +1,7 @@
 /**
- * Shoot the Home flight's stills and cut-outs from a running app into
- * `packages/website/src/assets/flight/` (committed): per stop `<id>-<shape>.avif`, and
- * `<id>-cutout-<shape>.avif` for the stops with a cut-out (the subject alone, on transparency,
- * laid as `packages/website/src/data/flightCutouts.ts` says).
+ * Shoot the Home flight's stills from a running app into
+ * `packages/website/src/assets/flight/` (committed): per stop `<id>-<shape>.avif`, with the camera's
+ * target where `packages/website/src/data/flightTarget.ts` says.
  *
  *   npm run site:flight-stills -- --url http://localhost:5178 [--only id,id] [--from-masters]
  *
@@ -14,7 +13,7 @@ import { join } from 'node:path';
 import sharp from 'sharp';
 
 import type { FlightShape } from '../../packages/website/src/@types/FlightShape';
-import { FLIGHT_CUTOUTS } from '../../packages/website/src/data/flightCutouts';
+import { FLIGHT_TARGET } from '../../packages/website/src/data/flightTarget';
 import { FLIGHT_STOPS } from '../../packages/website/src/data/flightStops';
 import { heroFlight } from '../../src/compositions/clips/heroFlight';
 import { evaluateClip } from '../../src/services/engine/camera/clips/evaluateClip';
@@ -28,7 +27,6 @@ import { FLIGHT_SHOT_PLAN as PLAN } from './flightShotPlan';
 import { HERO_MEDIA } from './heroMediaPlan';
 import { SHOT_ENCODING } from './shotEncoding';
 import { captureSiteShot } from './utils/captureSiteShot';
-import { fadeEdges } from './utils/fadeEdges';
 import { flightShotFrame } from './utils/flightShotFrame';
 
 const MASTERS_DIR = 'data/shots/site/flight';
@@ -74,64 +72,35 @@ try {
       const width = PLAN.width[shape];
       const still = { width, height: Math.round(width / PLAN.aspect[shape]) };
       const focal = stop.focal?.[shape] ?? PLAN.focal[shape];
-      const takes = [{ name: `${id}-${shape}`, cutout: false, scale: 1 }];
-      const scale = FLIGHT_CUTOUTS.scale[id];
-      if (stop.cutout && scale) takes.push({ name: `${id}-cutout-${shape}`, cutout: true, scale });
-      for (const take of takes) {
-        // A cut-out is drawn at the still's own pixel scale: it is geometry, not dots, to match.
-        const over = take.cutout ? 1 : (stop.supersample?.[shape] ?? PLAN.supersample[shape]);
-        const frame = flightShotFrame(
-          { width: still.width * over, height: still.height * over },
-          FLIGHT_CUTOUTS.target[shape],
-          focal,
-          take.scale,
-        );
-        const master = join(MASTERS_DIR, `${take.name}.png`);
-        if (browser) {
-          const context = await browser.newContext({
-            viewport: frame.canvas,
-            deviceScaleFactor: 1,
+      const over = stop.supersample?.[shape] ?? PLAN.supersample[shape];
+      const frame = flightShotFrame(
+        { width: still.width * over, height: still.height * over },
+        FLIGHT_TARGET[shape],
+        focal,
+      );
+      const name = `${id}-${shape}`;
+      const master = join(MASTERS_DIR, `${name}.png`);
+      if (browser) {
+        const context = await browser.newContext({ viewport: frame.canvas, deviceScaleFactor: 1 });
+        try {
+          const page = await context.newPage();
+          const { master: png } = await captureSiteShot(page, base!, {
+            link,
+            size: frame.canvas,
+            settings: { fovDeg: frame.fovDeg, settleMs: stop.settleMs ?? PLAN.settleMs },
           });
-          try {
-            const page = await context.newPage();
-            const { master: png } = await captureSiteShot(page, base!, {
-              link,
-              size: frame.canvas,
-              settings: {
-                fovDeg: frame.fovDeg,
-                settleMs: stop.settleMs ?? PLAN.settleMs,
-                ...(take.cutout && {
-                  matte: stop.cutout!.matte,
-                  keepPasses: stop.cutout!.keepPasses,
-                }),
-              },
-            });
-            await sharp(png).extract(frame.crop).png().toFile(master);
-            if (warnCheckout) await warnIfWrongCheckout(page);
-            warnCheckout = false;
-          } finally {
-            await context.close();
-          }
+          await sharp(png).extract(frame.crop).png().toFile(master);
+          if (warnCheckout) await warnIfWrongCheckout(page);
+          warnCheckout = false;
+        } finally {
+          await context.close();
         }
-        const density = take.cutout ? (stop.cutout!.density ?? 1) : 1;
-        let picture = sharp(master).resize({
-          width: Math.round(still.width * take.scale * density),
-          kernel: 'lanczos3',
-        });
-        if (take.cutout) {
-          const { data, info } = await picture.ensureAlpha().raw().toBuffer({
-            resolveWithObject: true,
-          });
-          if (take.scale > 1) fadeEdges(data, info.width, info.height, PLAN.edgeFade);
-          picture = sharp(data, { raw: info });
-        }
-        const file = join(OUT_DIR, `${take.name}.avif`);
-        const quality = take.cutout
-          ? (stop.cutout!.quality ?? PLAN.cutoutQuality)
-          : (stop.quality?.[shape] ?? PLAN.quality);
-        writeFileSync(file, await picture.avif({ ...SHOT_ENCODING.avif, quality }).toBuffer());
-        console.log(`${take.name}  ${Math.round(statSync(file).size / 1024)} KB`);
       }
+      const picture = sharp(master).resize({ width: still.width, kernel: 'lanczos3' });
+      const file = join(OUT_DIR, `${name}.avif`);
+      const quality = stop.quality?.[shape] ?? PLAN.quality;
+      writeFileSync(file, await picture.avif({ ...SHOT_ENCODING.avif, quality }).toBuffer());
+      console.log(`${name}  ${Math.round(statSync(file).size / 1024)} KB`);
     }
   }
 } finally {

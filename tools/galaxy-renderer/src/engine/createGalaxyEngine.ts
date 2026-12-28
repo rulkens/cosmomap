@@ -14,15 +14,15 @@ import { createFrameTimer } from './timing/createFrameTimer';
 import { createReportThrottle } from './timing/createReportThrottle';
 import { TIMING_SLOTS } from './timing/timingSlots';
 import { createRafLoop } from './createRafLoop';
-import { createGalaxyFieldHost } from '../../../../src/layers/milkyWay/field/host/utils/createGalaxyFieldHost';
-import { FIELD_MODEL_ROW } from '../../../../src/layers/milkyWay/field/data/fieldModelRow.constants';
-import { destroyField } from '../../../../src/layers/milkyWay/field/stages/utils/destroyField';
+import { createGalaxyFieldHost } from '../../../../src/layers/milkyWay/models/field/host/utils/createGalaxyFieldHost';
+import { FIELD_MODEL_ROW } from '../../../../src/layers/milkyWay/models/field/data/fieldModelRow.constants';
+import { destroyField } from '../../../../src/layers/milkyWay/models/field/stages/utils/destroyField';
 import { sameRequest } from '../../../../src/utils/loading/sameRequest';
-import { createFieldOverlayRenderer } from '../../../../src/layers/milkyWay/field/overlay/render/fieldOverlayRenderer';
-import { drawFieldOverlay } from '../../../../src/layers/milkyWay/field/overlay/render/draw/drawFieldOverlay';
-import { readbackOrientation } from '../../../../src/layers/milkyWay/field/ismMap/render/jobs/readbackOrientation';
-import { ismTexture } from '../../../../src/layers/milkyWay/field/ismMap/resident/utils/ismTexture';
-import type { FieldHostTuning } from '../../../../src/layers/milkyWay/field/host/@types/FieldHostTuning';
+import { createFieldOverlayRenderer } from '../../../../src/layers/milkyWay/models/field/overlay/render/fieldOverlayRenderer';
+import { drawFieldOverlay } from '../../../../src/layers/milkyWay/models/field/overlay/render/draw/drawFieldOverlay';
+import { readbackOrientation } from '../../../../src/layers/milkyWay/models/field/ismMap/render/jobs/readbackOrientation';
+import { ismTexture } from '../../../../src/layers/milkyWay/models/field/ismMap/resident/utils/ismTexture';
+import type { FieldHostTuning } from '../../../../src/layers/milkyWay/models/field/host/@types/FieldHostTuning';
 import { createGalaxyRenderTargets } from './gpu/createGalaxyRenderTargets';
 import type { TargetDivisors } from '../../@types/engine/TargetDivisors';
 import { createOrbitCameraInput } from './camera/createOrbitCameraInput';
@@ -58,8 +58,8 @@ import { drawUpsample } from '../../../../src/services/gpu/renderers/upsample/re
 import type { ToolFrameView } from './frame/deriveFrameView';
 import { DEFAULT_RENDER_SETTINGS } from '../data/defaultRenderSettings';
 import { DEFAULT_LOD_SETTINGS } from '../data/defaultLodSettings';
-import { DUST_MAP_FORMAT } from '../../../../src/layers/milkyWay/field/host/data/dustMapFormat';
-import { FIELD_TARGET_IDS } from '../../../../src/layers/milkyWay/field/data/fieldTargetIds';
+import { DUST_MAP_FORMAT } from '../../../../src/layers/milkyWay/models/field/host/data/dustMapFormat';
+import { FIELD_TARGET_IDS } from '../../../../src/layers/milkyWay/models/field/data/fieldTargetIds';
 
 /** HDR working format for the scene + bloom pyramid — the runtime's `hdr` row. */
 const HDR: GPUTextureFormat = 'rgba16float';

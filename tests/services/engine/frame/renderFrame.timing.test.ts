@@ -22,10 +22,13 @@ vi.mock('../../../../src/services/gpu/renderers/compositor/render/draw/drawCompo
   drawComposite: vi.fn(),
 }));
 // The cloud's draws are tested with the renderer; here each forwards to the fixture's logged stub.
-vi.mock('../../../../src/layers/milkyWay/cloud/render/draw/drawMilkyWayCloudStars', () => ({
-  drawMilkyWayCloudStars: (_pass: unknown, cloud: { drawStars(): void }) => cloud.drawStars(),
-}));
-vi.mock('../../../../src/layers/milkyWay/cloud/render/draw/drawMilkyWayCloudDust', () => ({
+vi.mock(
+  '../../../../src/layers/milkyWay/models/sprites/render/draw/drawMilkyWayCloudStars',
+  () => ({
+    drawMilkyWayCloudStars: (_pass: unknown, cloud: { drawStars(): void }) => cloud.drawStars(),
+  }),
+);
+vi.mock('../../../../src/layers/milkyWay/models/sprites/render/draw/drawMilkyWayCloudDust', () => ({
   drawMilkyWayCloudDust: (_pass: unknown, cloud: { drawDust(): void }) => cloud.drawDust(),
 }));
 // The fixture's point renderer is a stub with a logged `draw`; the pass's draw function is a free

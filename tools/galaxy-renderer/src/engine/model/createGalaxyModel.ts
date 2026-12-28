@@ -13,26 +13,26 @@ import type { InstanceDraw } from '../../../@types/engine/InstanceDraw';
 import type { LodSettings } from '../../../@types/engine/LodSettings';
 import type { OrientationDiagnostics } from '../../../@types/engine/OrientationDiagnostics';
 import type { RenderSettings } from '../../../@types/engine/RenderSettings';
-import type { IsmMapSeedingLanes } from '../../../../../src/layers/milkyWay/field/header/@types/IsmMapSeedingLanes';
+import type { IsmMapSeedingLanes } from '../../../../../src/layers/milkyWay/splats/header/@types/IsmMapSeedingLanes';
 
 import type { ExtraGalaxySpec } from '../../../../../src/@types/galaxy/ExtraGalaxySpec';
 import type { GalaxyDescription } from '../../../../../src/@types/galaxy/GalaxyDescription';
-import type { GalaxyFieldTuning } from '../../../../../src/layers/milkyWay/field/mixture/@types/GalaxyFieldTuning';
+import type { GalaxyFieldTuning } from '../../../../../src/layers/milkyWay/models/field/mixture/@types/GalaxyFieldTuning';
 import type { GalaxyParams } from '../../../../../src/@types/galaxy/GalaxyParams';
 import type { GalaxyIsmMap } from '../../../../../src/@types/galaxy/GalaxyIsmMap';
-import type { GalaxyIsmMapOrientation } from '../../../../../src/layers/milkyWay/field/ismMap/@types/GalaxyIsmMapOrientation';
+import type { GalaxyIsmMapOrientation } from '../../../../../src/layers/milkyWay/models/field/ismMap/@types/GalaxyIsmMapOrientation';
 
 import { createGenerationPipelines } from '../../../../../src/services/engine/galaxyGenerator/v1/createGenerationPipelines';
 import { GENERATION_UNIFORMS } from '../../../../../src/services/engine/galaxyGenerator/shared/generationUniformsLayout';
-import { DEFAULT_GALAXY_FIELD_TUNING } from '../../../../../src/layers/milkyWay/field/mixture/utils/galaxyFieldMixture';
-import type { GalaxyIsmMapGridRadius } from '../../../../../src/layers/milkyWay/field/ismMap/@types/GalaxyIsmMapGridRadius';
+import { DEFAULT_GALAXY_FIELD_TUNING } from '../../../../../src/layers/milkyWay/models/field/mixture/utils/galaxyFieldMixture';
+import type { GalaxyIsmMapGridRadius } from '../../../../../src/layers/milkyWay/models/field/ismMap/@types/GalaxyIsmMapGridRadius';
 import { normalizeGenerationSeed } from '../../../../../src/utils/galaxy/normalizeGenerationSeed';
 import { ismMapRingMeans } from '../../../../../src/utils/galaxy/ismMapRingMeans';
 import { arrayMean } from '../../../../../src/utils/math/arrayMean';
 
 import { generateGalaxy } from '../sprites/generateGalaxy';
 import { orientationCoherenceStats } from '../ismMap/orientationCoherenceStats';
-import type { GalaxyFieldExtra } from '../../../../../src/layers/milkyWay/field/mixture/@types/GalaxyFieldExtra';
+import type { GalaxyFieldExtra } from '../../../../../src/layers/milkyWay/models/field/mixture/@types/GalaxyFieldExtra';
 
 /**
  * A single generated extra galaxy. The UBO is retained rather than destroyed

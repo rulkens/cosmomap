@@ -1,6 +1,6 @@
 import { destroyRenderer } from '../../services/gpu/destroyRenderer';
-import { destroyField } from './field/stages/utils/destroyField';
-import { releaseMilkyWayCloud } from './cloud/utils/releaseMilkyWayCloud';
+import { destroyField } from './models/field/stages/utils/destroyField';
+import { releaseMilkyWayCloud } from './models/sprites/utils/releaseMilkyWayCloud';
 import type { MilkyWayRuntime } from './@types/MilkyWayRuntime';
 
 /**

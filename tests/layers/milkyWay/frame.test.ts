@@ -6,18 +6,18 @@ import { fake } from '../../helpers/fake';
  * field's one plan.
  */
 import { describe, it, expect, vi } from 'vitest';
-import { reconcileMilkyWayCloud } from '../../../src/layers/milkyWay/cloud/utils/reconcileMilkyWayCloud';
+import { reconcileMilkyWayCloud } from '../../../src/layers/milkyWay/models/sprites/utils/reconcileMilkyWayCloud';
 import { milkyWayPlanner } from '../../../src/layers/milkyWay/frame';
 import type { MilkyWayRuntime } from '../../../src/layers/milkyWay/@types/MilkyWayRuntime';
 import type { MilkyWayRenderer } from '../../../src/layers/milkyWay/@types/MilkyWayRenderer';
-import type { FieldFramePlan } from '../../../src/layers/milkyWay/field/@types/FieldFramePlan';
+import type { FieldFramePlan } from '../../../src/layers/milkyWay/splats/@types/FieldFramePlan';
 import type { PassState } from '../../../src/@types/engine/frame/PassState';
 import type { ReadyFrameContext } from '../../../src/@types/engine/frame/ReadyFrameContext';
 import type { FrameView } from '../../../src/@types/engine/frame/FrameView';
-import { fieldDrawable } from '../../../src/layers/milkyWay/field/stages/utils/fieldDrawable';
-import { planField } from '../../../src/layers/milkyWay/field/utils/planField';
-import { syncField } from '../../../src/layers/milkyWay/field/stages/utils/syncField';
-import type { FieldHostTuning } from '../../../src/layers/milkyWay/field/host/@types/FieldHostTuning';
+import { fieldDrawable } from '../../../src/layers/milkyWay/models/field/stages/utils/fieldDrawable';
+import { planField } from '../../../src/layers/milkyWay/models/field/utils/planField';
+import { syncField } from '../../../src/layers/milkyWay/models/field/stages/utils/syncField';
+import type { FieldHostTuning } from '../../../src/layers/milkyWay/models/field/host/@types/FieldHostTuning';
 
 const PLAN: FieldFramePlan = {
   encodes: ['dustMap', 'field'],
@@ -29,13 +29,13 @@ const TUNING = {} as FieldHostTuning;
 const SLOT = { current: () => COMMITTED };
 const COMMITTED = { input: { seed: 1 }, model: {}, seq: 1 };
 
-vi.mock('../../../src/layers/milkyWay/field/stages/utils/syncField', () => ({
+vi.mock('../../../src/layers/milkyWay/models/field/stages/utils/syncField', () => ({
   syncField: vi.fn(() => ({ pending: false, rebuilt: {} })),
 }));
-vi.mock('../../../src/layers/milkyWay/field/stages/utils/fieldDrawable', () => ({
+vi.mock('../../../src/layers/milkyWay/models/field/stages/utils/fieldDrawable', () => ({
   fieldDrawable: vi.fn(() => true),
 }));
-vi.mock('../../../src/layers/milkyWay/field/utils/planField', () => ({
+vi.mock('../../../src/layers/milkyWay/models/field/utils/planField', () => ({
   planField: vi.fn(() => PLAN),
 }));
 
@@ -58,7 +58,7 @@ const snapshotStub = {} as ReadyFrameContext;
 // The world origin is the Sun.
 const viewsStub = [fake<FrameView>({ drawCamPos: [0, 0, 0] })];
 
-vi.mock('../../../src/layers/milkyWay/cloud/utils/reconcileMilkyWayCloud', () => ({
+vi.mock('../../../src/layers/milkyWay/models/sprites/utils/reconcileMilkyWayCloud', () => ({
   reconcileMilkyWayCloud: vi.fn(),
 }));
 const reconcile = vi.mocked(reconcileMilkyWayCloud);

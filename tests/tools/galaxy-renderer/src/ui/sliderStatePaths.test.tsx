@@ -28,7 +28,7 @@ import { DEFAULT_UI_STATE } from '../../../../../tools/galaxy-renderer/src/data/
 import { DEFAULT_GALAXY_PARAMS } from '../../../../../tools/galaxy-renderer/src/data/defaultGalaxyParams';
 import { DEFAULT_EXTRAS_STATE } from '../../../../../tools/galaxy-renderer/src/data/defaultExtrasState';
 import type { UiState } from '../../../../../tools/galaxy-renderer/@types/state/UiState';
-import type { GalaxyFieldTuning } from '../../../../../src/layers/milkyWay/field/mixture/@types/GalaxyFieldTuning';
+import type { GalaxyFieldTuning } from '../../../../../src/layers/milkyWay/models/field/mixture/@types/GalaxyFieldTuning';
 
 /** One per `classifyHubbleType` family — each adds or drops a slider group. */
 const HUBBLE_TYPES = ['SBb', 'Sb', 'S0', 'Irr', 'E0'];

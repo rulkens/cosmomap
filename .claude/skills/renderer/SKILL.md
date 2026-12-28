@@ -30,9 +30,9 @@ drawing is free functions, a row (`passDef`/`computeDef`) names the renderers it
 | Screen-space billboard/ring + pick twin | ring: `src/services/gpu/renderers/selectionRing/` + shaders `src/services/gpu/shaders/selectionRing/{io,vertex,fragment,fragmentOcclude}.wesl`; pick shader `src/services/gpu/shaders/satellites/points/pick.wesl` via `satellitePickPipeline.ts` | `services/engine/frame/passes/selectionRingPass.ts`, `passes/satellitesPass.ts` |
 | Data-driven count (columns that grow) | `src/layers/satellites/points/utils/uploadSatelliteSweep.ts` (`columnsFor`) | |
 | Growable GPU buffer (upload job) | `src/layers/asteroids/kepler/render/jobs/uploadAsteroidRows.ts` | |
-| Growable buffer a dispatch regrows | `src/layers/milkyWay/field/ismMap/render/dispatch/dispatchIsmMapFluid.ts` | |
+| Growable buffer a dispatch regrows | `src/layers/milkyWay/models/field/ismMap/render/dispatch/dispatchIsmMapFluid.ts` | |
 | Compute row + draw row | `src/layers/asteroids/kepler/` (`computes/asteroidKeplerCompute.ts`, `render/encode/`, `render/dispatch/`; the draw row is `src/layers/asteroids/points/passes/asteroidsPass.ts`) | |
-| Compute layouts per entry point | `src/layers/milkyWay/field/ismMap/render/layouts/` (`bindGroupLayoutOf(..., { entry })`) | |
+| Compute layouts per entry point | `src/layers/milkyWay/models/field/ismMap/render/layouts/` (`bindGroupLayoutOf(..., { entry })`) | |
 | Fullscreen | `src/services/gpu/renderers/upsample/` (rows call `drawFullscreen`) | |
 
 Before you add a layout/pipeline/uniform file, read the neighbour in the same `render/` subfolder: its shape is the template.

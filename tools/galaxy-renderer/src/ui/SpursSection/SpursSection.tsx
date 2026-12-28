@@ -1,6 +1,6 @@
 /**
  * SpursSection — interarm spurs/feathers
- * (`src/layers/milkyWay/field/arms/utils/buildArmSpurs.ts` +
+ * (`src/layers/milkyWay/models/field/arms/utils/buildArmSpurs.ts` +
  * `deriveArmSpurCloudCount.ts`): short sprite feathers rooted along each arm at
  * quasi-regular intervals, filling the interarm gap the ridge chain and the
  * arm cloud both leave empty at larger radii. Own section, own header pill
@@ -8,7 +8,7 @@
  * of the arm excess, not a settings drawer folded into ARM CLOUD's own body.
  */
 import type { ReactNode } from 'react';
-import type { GalaxyArmSpurTuning } from '../../../../../src/layers/milkyWay/field/arms/@types/GalaxyArmSpurTuning';
+import type { GalaxyArmSpurTuning } from '../../../../../src/layers/milkyWay/models/field/arms/@types/GalaxyArmSpurTuning';
 import { useAppDispatch, useAppSelector } from '../../state/hooks';
 import { fieldTuningPatched } from '../../state/slices/fieldTuningSlice';
 import { sectionToggled } from '../../state/slices/uiSlice';

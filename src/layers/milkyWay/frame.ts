@@ -1,11 +1,11 @@
 import type { FrameContentPlanner } from '../../@types/engine/frame/FrameContentPlanner';
 import type { MilkyWayRuntime } from './@types/MilkyWayRuntime';
-import type { FieldPlannerValue } from './field/host/@types/FieldPlannerValue';
-import { reconcileMilkyWayCloud } from './cloud/utils/reconcileMilkyWayCloud';
-import { milkyWayCamPosModel } from './cloud/render/milkyWayCamPosModel';
+import type { FieldPlannerValue } from './models/field/host/@types/FieldPlannerValue';
+import { reconcileMilkyWayCloud } from './models/sprites/utils/reconcileMilkyWayCloud';
+import { milkyWayCamPosModel } from './models/sprites/render/milkyWayCamPosModel';
 import { selectMilkyWayParts } from './state/milkyWay/selectors';
-import { APP_FIELD_TARGET_IDS } from './field/data/appFieldTargetIds';
-import { FIELD_MODEL_ROW } from './field/data/fieldModelRow.constants';
+import { APP_FIELD_TARGET_IDS } from './models/field/data/appFieldTargetIds';
+import { FIELD_MODEL_ROW } from './models/field/data/fieldModelRow.constants';
 
 /**
  * the once-per-frame reconcile: while v1 is the renderer,

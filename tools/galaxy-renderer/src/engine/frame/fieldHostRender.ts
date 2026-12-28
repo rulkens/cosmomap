@@ -3,8 +3,8 @@
  * knobs: every lane `FIELD_CALIBRATION.render` holds neutral, here set from
  * the tool's sliders, debug views and seeding view.
  */
-import type { FieldHostTuning } from '../../../../../src/layers/milkyWay/field/host/@types/FieldHostTuning';
-import type { IsmMapSeedingLanes } from '../../../../../src/layers/milkyWay/field/header/@types/IsmMapSeedingLanes';
+import type { FieldHostTuning } from '../../../../../src/layers/milkyWay/models/field/host/@types/FieldHostTuning';
+import type { IsmMapSeedingLanes } from '../../../../../src/layers/milkyWay/splats/header/@types/IsmMapSeedingLanes';
 import type { ToolFrameView } from './deriveFrameView';
 import type { RenderSettings } from '../../../@types/engine/RenderSettings';
 

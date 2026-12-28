@@ -49,9 +49,9 @@ Shaders: `gpu/shaders/milkyWay/sprites/{generate,generateStars,generateDust}.wes
 `milkyWayCalibration.ts` is the placement/LOD/look side rather than generation:
 per-tier star budget, the approach-fade band, and the boot values
 `settings.milkyWay.cloud` copies so the DebugPanel sliders can move them live.
-`milkyWayModelMatrix` / `milkyWayModelCached` (`src/layers/milkyWay/cloud/render/`)
+`milkyWayModelMatrix` / `milkyWayModelCached` (`src/layers/milkyWay/models/sprites/render/`)
 place the locally-generated cloud in world space; `milkyWayFadeAlpha`
-(`src/layers/milkyWay/cloud/present/`) fades it out by apparent disc diameter.
+(`src/layers/milkyWay/models/sprites/present/`) fades it out by apparent disc diameter.
 
 ## Landmines
 
@@ -80,7 +80,7 @@ This is not the multiple-writeBuffer-racing-one-shared-buffer trap.
 called with `extra = null`, placement is entirely draw-side. The tool's
 background extras do the opposite and fold their transform into the UBO.
 
-**`milkyWayCloud` (`src/layers/milkyWay/cloud/render/`) carries no notion of
+**`milkyWayCloud` (`src/layers/milkyWay/models/sprites/render/`) carries no notion of
 `Tier`.** `settings.milkyWay.cloud.starCount` is an absolute count;
 `reseedMilkyWayStarCountSaga` (`src/layers/milkyWay/tuning/sagas/`) re-seeds it from
 `milkyWayCalibration`'s per-tier table on an explicit tier change.

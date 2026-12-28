@@ -3,7 +3,7 @@
  * keyed by `AppFieldTargetId`, the targets the app allocates, so a divisor
  * resizes its target row with no name translation in between.
  */
-import type { AppFieldTargetId } from '../field/@types/AppFieldTargetId';
+import type { AppFieldTargetId } from '../splats/@types/AppFieldTargetId';
 
 export type MilkyWayFieldTuning = {
   /** Multiplier on the field's light; 1 is the calibration point. */

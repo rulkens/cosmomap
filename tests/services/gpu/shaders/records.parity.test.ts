@@ -12,8 +12,8 @@ import { describe, expect, it } from 'vitest';
 import {
   packFieldComponents,
   FIELD_COMPONENT_FLOATS,
-} from '../../../../src/layers/milkyWay/field/header/utils/packFieldUniforms';
-import type { GalaxyFieldComponent } from '../../../../src/layers/milkyWay/field/mixture/@types/GalaxyFieldComponent';
+} from '../../../../src/layers/milkyWay/splats/header/utils/packFieldUniforms';
+import type { GalaxyFieldComponent } from '../../../../src/layers/milkyWay/splats/@types/GalaxyFieldComponent';
 import PLACE_DUST from '../../../../src/services/gpu/shaders/milkyWay/ismMap/placeDust.wesl?static';
 
 // `FieldComponentRec` as the GPU compiles it (placeDust binds `comps` as `array<FieldComponentRec>`).

@@ -4,13 +4,13 @@ import type { MilkyWayRuntime } from './@types/MilkyWayRuntime';
 import { SLAB_REVERSED_Z, NEAR0 } from '../../services/engine/frame/slabs';
 import { HDR_TARGET_FORMAT } from '../../data/renderTargetFormats';
 import { createMilkyWayPickRenderer } from './picking/render/milkyWayPickRenderer';
-import { createMilkyWayCloudRenderer } from './cloud/render/milkyWayCloudRenderer';
+import { createMilkyWayCloudRenderer } from './models/sprites/render/milkyWayCloudRenderer';
 import { MILKY_WAY_ENTRY } from './sources/milky-way';
 import { createExtinctedUpsampleRenderer } from '../../services/gpu/renderers/upsample/render/extinctedUpsampleRenderer';
 import { createAdditiveUpsampleRenderer } from '../../services/gpu/renderers/upsample/render/additiveUpsampleRenderer';
-import { createGalaxyFieldHost } from './field/host/utils/createGalaxyFieldHost';
-import { milkyWayFieldHostTuningFor } from './field/host/utils/milkyWayFieldHostTuningFor';
-import { DUST_MAP_FORMAT } from './field/host/data/dustMapFormat';
+import { createGalaxyFieldHost } from './models/field/host/utils/createGalaxyFieldHost';
+import { milkyWayFieldHostTuningFor } from './models/field/host/utils/milkyWayFieldHostTuningFor';
+import { DUST_MAP_FORMAT } from './models/field/host/data/dustMapFormat';
 
 /**
  * the five handles, in construction order: the pick impostor, the

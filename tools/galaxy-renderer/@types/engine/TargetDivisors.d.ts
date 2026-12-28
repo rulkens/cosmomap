@@ -1,4 +1,4 @@
-import type { FieldTargetId } from '../../../../src/layers/milkyWay/field/@types/FieldTargetId';
+import type { FieldTargetId } from '../../../../src/layers/milkyWay/splats/@types/FieldTargetId';
 
 /**
  * The reduced targets' divisors, each its own live slider, keyed like the

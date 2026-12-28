@@ -10,7 +10,7 @@ import {
   MILKY_WAY_FADE_GONE_PX,
   MILKY_WAY_CLOUD_TUNING_DEFAULTS,
 } from '../../../../src/services/engine/galaxyGenerator/v1/milkyWayCalibration';
-import { FIELD_CALIBRATION } from '../../../../src/layers/milkyWay/field/data/fieldCalibration';
+import { FIELD_CALIBRATION } from '../../../../src/layers/milkyWay/models/field/data/fieldCalibration';
 
 /**
  * the tool's boot compositing knobs. Every knob the

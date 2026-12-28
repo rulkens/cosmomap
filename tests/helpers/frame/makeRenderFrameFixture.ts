@@ -21,10 +21,10 @@ import { texturedDisksPass } from '../../../src/layers/galaxyCatalog/disks/textu
 import { cosmicWebDensityPass } from '../../../src/layers/cosmicWebDensity/densityCubes/passes/cosmicWebDensityPass';
 import { cosmicWebDensityUpsamplePass } from '../../../src/layers/cosmicWebDensity/densityCubes/passes/cosmicWebDensityUpsamplePass';
 import { cosmicWebDensityAccumulationPlanner } from '../../../src/layers/cosmicWebDensity/frame';
-import { milkyWayAggregatePass } from '../../../src/layers/milkyWay/cloud/passes/milkyWayAggregatePass';
+import { milkyWayAggregatePass } from '../../../src/layers/milkyWay/models/sprites/passes/milkyWayAggregatePass';
 import { drawComposite } from '../../../src/services/gpu/renderers/compositor/render/draw/drawComposite';
-import { milkyWayUpsamplePass } from '../../../src/layers/milkyWay/cloud/passes/milkyWayUpsamplePass';
-import { milkyWayPass } from '../../../src/layers/milkyWay/cloud/passes/milkyWayPass';
+import { milkyWayUpsamplePass } from '../../../src/layers/milkyWay/models/sprites/passes/milkyWayUpsamplePass';
+import { milkyWayPass } from '../../../src/layers/milkyWay/models/sprites/passes/milkyWayPass';
 import { INITIAL_SETTINGS } from '../../../src/state/settings/initialSettings';
 import { symmetricFrustum } from '../../../src/utils/camera/frustum/symmetricFrustum';
 import { IDENTITY_MAT3 } from '../../../src/utils/math/identityMat3';

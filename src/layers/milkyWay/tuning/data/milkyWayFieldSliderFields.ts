@@ -4,7 +4,7 @@
  * construction; `milkyWayFieldSliderPatch` writes them.
  */
 import type { SliderField } from '../../../../../packages/shared/src/@types/data/SliderField';
-import { APP_FIELD_TARGET_IDS } from '../../field/data/appFieldTargetIds';
+import { APP_FIELD_TARGET_IDS } from '../../models/field/data/appFieldTargetIds';
 import type { MilkyWayFieldSliderKey } from '../@types/MilkyWayFieldSliderKey';
 
 export const MILKY_WAY_FIELD_SLIDER_FIELDS: readonly SliderField<MilkyWayFieldSliderKey>[] = [

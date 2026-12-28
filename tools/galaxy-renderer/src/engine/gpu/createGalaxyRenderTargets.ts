@@ -7,18 +7,18 @@
  * tool-only grade trailer reads. Each field target's view is made once per
  * allocation: the field module's bind-group cache keys on view identity.
  */
-import type { DustTransmitTarget } from '../../../../../src/layers/milkyWay/field/dust/@types/DustTransmitTarget';
+import type { DustTransmitTarget } from '../../../../../src/layers/milkyWay/splats/@types/DustTransmitTarget';
 import type { FieldRow } from '../../../@types/engine/FieldRow';
 import type { FieldRowKey } from '../../../@types/engine/FieldRowKey';
-import type { FieldTargetId } from '../../../../../src/layers/milkyWay/field/@types/FieldTargetId';
-import type { GalaxyFieldRenderTargets } from '../../../../../src/layers/milkyWay/field/@types/GalaxyFieldRenderTargets';
-import type { HiiTier } from '../../../../../src/layers/milkyWay/field/starFormation/@types/HiiTier';
+import type { FieldTargetId } from '../../../../../src/layers/milkyWay/splats/@types/FieldTargetId';
+import type { GalaxyFieldRenderTargets } from '../../../../../src/layers/milkyWay/splats/@types/GalaxyFieldRenderTargets';
+import type { HiiTier } from '../../../../../src/layers/milkyWay/splats/@types/HiiTier';
 import type { Vec2 } from '../../../../../packages/shared/src/@types/math/Vec2';
 
 import { BLOOM_LEVELS, bloomScale } from '../../../../../src/data/bloomConstants';
-import { mapHiiTiers } from '../../../../../src/layers/milkyWay/field/starFormation/data/hiiTiers';
-import { DUST_TRANSMIT_LAYER_COUNT } from '../../../../../src/layers/milkyWay/field/data/dustTransmitRow';
-import { FIELD_TARGET_IDS } from '../../../../../src/layers/milkyWay/field/data/fieldTargetIds';
+import { mapHiiTiers } from '../../../../../src/layers/milkyWay/splats/data/hiiTiers';
+import { DUST_TRANSMIT_LAYER_COUNT } from '../../../../../src/layers/milkyWay/models/field/data/dustTransmitRow';
+import { FIELD_TARGET_IDS } from '../../../../../src/layers/milkyWay/models/field/data/fieldTargetIds';
 import { reducedTargetSize } from '../../../../../src/utils/gpu/reducedTargetSize';
 import type { TargetDivisors } from '../../../@types/engine/TargetDivisors';
 import type { GalaxyRenderTargets } from '../../../@types/engine/GalaxyRenderTargets';

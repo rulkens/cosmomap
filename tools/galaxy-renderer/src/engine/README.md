@@ -19,8 +19,8 @@ createRafLoop.ts        the rAF driver
 sprites/   encodeStarPass, encodeTransmittanceDust, packCloudUniforms,
            toMilkyWayCloudTuning, generateGalaxy
 ismMap/    orientationCoherenceStats; the generator and its placement/orientation
-           chain are in src/layers/milkyWay/field/ismMap/, its readbacks and
-           decoders in src/layers/milkyWay/field/host/
+           chain are in src/layers/milkyWay/models/field/ismMap/, its readbacks and
+           decoders in src/layers/milkyWay/models/field/host/
 
 model/     createGalaxyModel — what a galaxy IS: the v1 sprites and
            readback diagnostics, plus what the field host is tuned from
@@ -36,7 +36,7 @@ probe/     the headless readback paths the matcher drives
 The v2 field/ISM orchestration — the field host the app shares
 (`field/host/`: tuning, plan, encode, readbacks, composite loop), pipelines,
 packers, encode passes, and `createKeyedRebuild` — lives in
-[`src/layers/milkyWay/field/`](../../../../src/layers/milkyWay/field/)
+[`src/layers/milkyWay/models/field/`](../../../../src/layers/milkyWay/models/field/)
 and [`src/services/gpu/lib/`](../../../../src/services/gpu/lib/); this
 tree keeps only what stayed tool-local (v1 sprites and the render targets).
 

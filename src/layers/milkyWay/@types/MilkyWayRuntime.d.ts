@@ -1,10 +1,10 @@
-import type { MilkyWayCloudGeneration } from '../cloud/@types/MilkyWayCloudGeneration';
-import type { MilkyWayCloudRenderer } from '../cloud/@types/MilkyWayCloudRenderer';
+import type { MilkyWayCloudGeneration } from '../models/sprites/@types/MilkyWayCloudGeneration';
+import type { MilkyWayCloudRenderer } from '../models/sprites/@types/MilkyWayCloudRenderer';
 import type { MilkyWayPickRenderer } from '../picking/@types/MilkyWayPickRenderer';
 import type { ExtinctedUpsampleRenderer } from '../../../@types/rendering/ExtinctedUpsampleRenderer';
 import type { UpsampleRenderer } from '../../../@types/rendering/UpsampleRenderer';
-import type { GalaxyFieldHost } from '../field/host/@types/GalaxyFieldHost';
-import type { FieldHostTuning } from '../field/host/@types/FieldHostTuning';
+import type { GalaxyFieldHost } from '../models/field/host/@types/GalaxyFieldHost';
+import type { FieldHostTuning } from '../models/field/host/@types/FieldHostTuning';
 
 /**
  * The milkyWay Layer's whole runtime: the generated point cloud, its

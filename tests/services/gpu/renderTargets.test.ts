@@ -14,7 +14,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { createRenderTargets, renderTargetRows } from '../../../src/services/gpu/renderTargets';
 import { composeRenderTargetRows } from '../../../src/services/engine/layer/composeRenderTargetRows';
 import { STAR_AGGREGATES_TARGET } from '../../../src/layers/starCatalog/survey/render/starAggregatesTarget';
-import { MILKY_WAY_AGGREGATE_TARGET } from '../../../src/layers/milkyWay/cloud/render/milkyWayAggregateTarget';
+import { MILKY_WAY_AGGREGATE_TARGET } from '../../../src/layers/milkyWay/models/sprites/render/milkyWayAggregateTarget';
 import { blackHolesLayer } from '../../../src/layers/blackHoles/layer';
 import { SGR_A_STAR_LENSING_BAND } from '../../../src/layers/blackHoles/lensing/data/sgrAStarLensingBand';
 import type { EngineState } from '../../../src/@types/engine/state/EngineState';

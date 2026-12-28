@@ -327,6 +327,7 @@ export const SCENE: FrameSection = {
       depth: { sample: 'foreground:0' },
       passes: [
         'orbit-trails',
+        'pole-axes',
         'sampled-trails',
         'satellite-orbits',
         'satellites',

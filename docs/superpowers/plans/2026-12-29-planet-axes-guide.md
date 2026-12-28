@@ -110,8 +110,8 @@ Instance input (offsets come from the generator): `south: vec3<f32>`, `north: ve
 - Pass `pole-axes`, `fade: 'poleAxes'`, in the post-composite `(hdr, NEAR0)` line right after `'orbit-trails'`.
   `enabled` is false when `poleAxesOf` is empty. The vp is `near0OverlayVpF32(rebaseViewProj(view.slab.vp, view.camPos), near0OverlayClipScale(view.slab.near))`.
 
-- [ ] `npm run wesl-types`, implement, wire, commit.
-- [ ] `npm run typecheck:fast`, the touched tests, `relativeImportsResolve`, `rendererFileHoldsOnlyFactory`,
+- [x] `npm run wesl-types`, implement, wire, commit.
+- [x] `npm run typecheck:fast`, the touched tests, `relativeImportsResolve`, `rendererFileHoldsOnlyFactory`,
       `constantsFileSuffix`, `concernFolderShape`, `serviceFilePurity`, eslint + prettier green.
 
 ### Task 4: Look

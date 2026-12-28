@@ -5,6 +5,7 @@ import { HDR_TARGET_FORMAT, FOREGROUND_DEPTH_FORMAT } from '../../data/renderTar
 import { SLAB_REVERSED_Z, NEAR0 } from '../../services/engine/frame/slabs';
 import { createBodyGlintRenderer } from '../../services/gpu/renderers/bodies/render/bodyGlintRenderer';
 import { createEarthRenderer } from './earth/render/earthRenderer';
+import { createPoleAxisRenderer } from './poleAxes/render/poleAxisRenderer';
 import { createSurfaceTileRenderer } from './surfaceTiles/patch/render/surfaceTileRenderer';
 import { createTerrainPickMarkerRenderer } from './terrainPick/render/terrainPickMarkerRenderer';
 import { createTerrainPickCursor } from './terrainPick/subsystems/terrainPickCursor';
@@ -65,6 +66,7 @@ export async function create(deps: LayerCoreDeps<BodyFacts>): Promise<BodyRuntim
     targetFormat: HDR_TARGET_FORMAT,
   });
   const bodyGlintRenderer = createBodyGlintRenderer(device, HDR_TARGET_FORMAT);
+  const poleAxisRenderer = createPoleAxisRenderer(device, HDR_TARGET_FORMAT);
   const renderers = {
     earthRenderer,
     surfaceTileRenderer,
@@ -75,6 +77,7 @@ export async function create(deps: LayerCoreDeps<BodyFacts>): Promise<BodyRuntim
     cloudShellRenderer,
     atmosphereRenderer,
     bodyGlintRenderer,
+    poleAxisRenderer,
   };
   return {
     ...renderers,

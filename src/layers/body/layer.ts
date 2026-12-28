@@ -2,7 +2,7 @@
  * The body Layer: owns the body settings clusters (`bodies`, `earth`, `orbitTrails`, `poleAxes`),
  * their visibility entries, the Planet orbits and Planet axes rows, the Earth, planet and moon
  * body rows with their source rows, the `body` selection kind and card, palette rows,
- * name captions, orbit trails, the Solar
+ * name captions, orbit trails, planet axes, the Solar
  * System exhibit and the Earth and planet slab rows. It draws Earth, the planets, moons
  * and rings: its own renderers, texture slots, passes and the two atmosphere computes. It
  * streams and plans the surface tiles, is the ground core's camera reads, and publishes the
@@ -20,6 +20,7 @@ import { create } from './create';
 import { destroy } from './destroy';
 import { earthPass } from './earth/passes/earthPass';
 import { surfaceTilesPass } from './surfaceTiles/patch/passes/surfaceTilesPass';
+import { poleAxesPass } from './poleAxes/passes/poleAxesPass';
 import { terrainPickMarkerPass } from './terrainPick/passes/terrainPickMarkerPass';
 import { cloudShellPass } from './clouds/passes/cloudShellPass';
 import { planetsPass } from './spheres/passes/planetsPass';
@@ -89,6 +90,7 @@ export const bodyLayer = defineLayer({
     ringsPass(runtime),
     bodyGlintsPass(runtime),
     bodyMeshesPass(runtime),
+    poleAxesPass(runtime),
   ],
   computes: (runtime) => [skyViewCompute(runtime), aerialPerspectiveCompute(runtime)],
   assets: (runtime) => [

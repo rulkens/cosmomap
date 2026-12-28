@@ -221,6 +221,18 @@ declare module '*/bodies/planet/vertex.wesl?static' {
   export default shader;
 }
 
+declare module '*/bodies/poleAxis/fragment.wesl?static' {
+  type L<V> = import('../../packages/shared/src/@types/rendering/pipelines/StructLayout').StructLayout<V>;
+  const shader: import('../../packages/shared/src/@types/rendering/pipelines/ShaderSource').ShaderSource & { readonly structs: { readonly OcclusionUniforms: { readonly uniform: L<{ readonly count: number; readonly spheres: readonly (readonly [number, number, number, number] | Float32Array)[]; readonly invMvp: readonly number[] | Float32Array; readonly camPosKm: readonly [number, number, number] | Float32Array; readonly viewportPx: readonly [number, number] | Float32Array }> } }; readonly bindings: { readonly 0: { readonly occ: { readonly binding: 0; readonly entries: "fs"; readonly kind: "uniform"; readonly type: "OcclusionUniforms" }; readonly sceneDepth: { readonly binding: 1; readonly entries: "fs"; readonly kind: "texture"; readonly viewDimension: "2d"; readonly sampleType: "depth"; readonly multisampled: false } } }; readonly vertexInputs: {  } };
+  export default shader;
+}
+
+declare module '*/bodies/poleAxis/vertex.wesl?static' {
+  type L<V> = import('../../packages/shared/src/@types/rendering/pipelines/StructLayout').StructLayout<V>;
+  const shader: import('../../packages/shared/src/@types/rendering/pipelines/ShaderSource').ShaderSource & { readonly structs: { readonly PoleAxisUniforms: { readonly uniform: L<{ readonly cam: { readonly viewProj: readonly number[] | Float32Array; readonly viewportPx: readonly [number, number] | Float32Array; readonly pxPerRad: number }; readonly widthPx: number }> } }; readonly bindings: { readonly 0: { readonly uniforms: { readonly binding: 2; readonly entries: "vs"; readonly kind: "uniform"; readonly type: "PoleAxisUniforms" } } }; readonly vertexInputs: { readonly vs: { readonly south: { readonly location: 0; readonly type: "vec3<f32>" }; readonly north: { readonly location: 1; readonly type: "vec3<f32>" }; readonly color: { readonly location: 2; readonly type: "vec3<f32>" }; readonly opacity: { readonly location: 3; readonly type: "f32" } } } };
+  export default shader;
+}
+
 declare module '*/bodies/ring/fragment.wesl?static' {
   type L<V> = import('../../packages/shared/src/@types/rendering/pipelines/StructLayout').StructLayout<V>;
   const shader: import('../../packages/shared/src/@types/rendering/pipelines/ShaderSource').ShaderSource & { readonly structs: { readonly RingUniforms: { readonly uniform: L<{ readonly mvp: readonly number[] | Float32Array; readonly sunDirLocal: readonly [number, number, number] | Float32Array; readonly planetRadiusRatio: number; readonly camPosLocal: readonly [number, number, number] | Float32Array; readonly innerRatio: number }> } }; readonly bindings: { readonly 0: { readonly uniforms: { readonly binding: 0; readonly entries: "fs"; readonly kind: "uniform"; readonly type: "RingUniforms" }; readonly ringSampler: { readonly binding: 1; readonly entries: "fs"; readonly kind: "sampler"; readonly type: "filtering" }; readonly ringTexture: { readonly binding: 2; readonly entries: "fs"; readonly kind: "texture"; readonly viewDimension: "2d"; readonly sampleType: "float"; readonly multisampled: false } } }; readonly vertexInputs: {  } };

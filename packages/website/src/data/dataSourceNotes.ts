@@ -217,7 +217,7 @@ export const DATA_SOURCE_NOTES: Readonly<Record<string, DataSourceNote>> = {
     facts: ['sci-structures', 'sci-markers'],
     shows: '“Clusters” switch under Clusters and voids.',
     scene: 'clusters-superclusters-and-voids',
-    setting: 'structures',
+    setting: 'clusters-and-voids',
   },
   mscc: {
     description: '601 superclusters of Abell clusters: the supercluster markers.',
@@ -226,7 +226,7 @@ export const DATA_SOURCE_NOTES: Readonly<Record<string, DataSourceNote>> = {
     facts: ['sci-structures', 'sci-markers'],
     shows: '“Superclusters” switch under Clusters and voids.',
     scene: 'clusters-superclusters-and-voids',
-    setting: 'structures',
+    setting: 'clusters-and-voids',
   },
   'seed-structures': {
     description:
@@ -235,7 +235,7 @@ export const DATA_SOURCE_NOTES: Readonly<Record<string, DataSourceNote>> = {
     facts: ['sci-structures', 'sci-markers'],
     shows: '“Clusters”, “Superclusters”, “Voids” and “Groups” switches under Clusters and voids.',
     scene: 'clusters-superclusters-and-voids',
-    setting: 'structures',
+    setting: 'clusters-and-voids',
     figure: 'void-bootes',
   },
   'seed-milky-way-structures': {
@@ -245,7 +245,7 @@ export const DATA_SOURCE_NOTES: Readonly<Record<string, DataSourceNote>> = {
     shows:
       '“Open clusters”, “Globular clusters”, “Nebulae” and “Galactic Centre” switches under Clusters and nebulae.',
     scene: 'the-milky-way',
-    setting: 'structures',
+    setting: 'clusters-and-nebulae',
   },
   'mcpm-vac': {
     description:
@@ -272,7 +272,7 @@ export const DATA_SOURCE_NOTES: Readonly<Record<string, DataSourceNote>> = {
       'CF4++ is a reconstruction built on the Cosmicflows-4 distances: where the matter around us is and how it moves apart from the expansion. We draw its mean velocity field.',
     facts: ['sci-flows'],
     shows: '“Galaxy flows” switch in the Settings panel.',
-    setting: 'flow',
+    setting: 'galaxy-flows',
     view: { to: 'exhibit=cosmicFlows', label: 'Open the Cosmic Flows exhibit' },
     figure: 'dome-exhibit',
   },

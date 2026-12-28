@@ -2,6 +2,8 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: superpowers:subagent-driven-development, under `docs/superpowers/conventions/sdd-execution.md`. Steps use checkbox (`- [ ]`) syntax.
 
+**Shipped 2026-12-28** (PR #1281). The three live sidecars carry `rotation` since that day.
+
 **Goal:** the shared volume code can carry a four-channel, tilted volume. Nothing on screen changes.
 
 **Architecture:** three refactors, one commit each: volume formats per channel kind; a sidecar's box apart from its value coding, with a rotation; `sampleVolume` returning the whole texel. The nebula Layer, bake and RGBA encoder come in the next PR.
@@ -142,7 +144,7 @@ type DustVolume = PlacedVolume & { readonly codeTop: number };
 **Files:** none in the repo.
 
 - [x] Before Task 1: from this worktree's own dev server, shots at `dust-sun-ophiuchus`, the same pose in the glow view, and one cosmic-web pose with the density on, plus `npm run perf -- --url <server>` at `dust-sun-ophiuchus`, `dust-radcliffe-500pc` and `full-survey`.
-- [ ] Owner, in the main checkout (the manifest builder refuses linked trees), after Task 2:
+- [x] Owner, in the main checkout (the manifest builder refuses linked trees), after Task 2:
 
 ```bash
 node -e 'const fs=require("fs"),d="public/data/volume-pyramid/v2/";for(const f of fs.readdirSync(d).filter(f=>f.endsWith(".json"))){const s=JSON.parse(fs.readFileSync(d+f,"utf8"));s.rotation??=[0,0,0,1];fs.writeFileSync(d+f.split(".")[0]+".json",JSON.stringify(s))}' && npm run build-data-manifest
@@ -150,7 +152,7 @@ node -e 'const fs=require("fs"),d="public/data/volume-pyramid/v2/";for(const f o
 
   Three sidecars get a new hash; every other file keeps its name. Older branches ignore the extra field.
 - [x] Repeat the shots and the perf run. Images must match apart from per-frame noise; GPU ms within run-to-run noise. A slower march halts the landing.
-- [ ] Owner syncs R2 (`npm run sync-r2-secure`) **before** the merge, since `main` deploys on merge. The running site ignores the extra field.
+- [x] Owner syncs R2 (`npm run sync-r2-secure`) **before** the merge, since `main` deploys on merge. The running site ignores the extra field.
 
 ## Definition of Done
 

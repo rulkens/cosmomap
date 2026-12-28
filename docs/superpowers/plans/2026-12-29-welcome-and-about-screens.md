@@ -11,7 +11,7 @@
 - Text in Jost (`--font-body`) weight 200, `--letter-spacing-tight`; titles in Cormorant. No leading lines, arrows or short underlines.
 - Text column left and vertically centred on a desktop, at the bottom on a phone. The view is centred in what the text leaves free (`useViewCover`).
 - The scene is blurred only beneath the text and sharpens gradually; four blur layers, 0.75 / 1.25 / 2.5 / 4 px.
-- Welcome: "Start exploring" is an `ActionPill` on Earth, "Take the tour" one in the text. Clicking beside the text also starts exploring.
+- Welcome: two `ActionPill`s with icons on Earth, "Start exploring" (`RocketIcon`), a small "or", and below it a slightly smaller "Take the tour" (`TourIcon`). The text column has no buttons, except Reload after an error. Clicking beside the text also starts exploring.
 - About: logo, one sentence, four links with icons, "Keyboard shortcuts" (none on a phone), the EOX image credit, maker, version. No tour button, no list of datasets.
 - Behind the welcome screen: no names, no structure rings; Earth turns slowly, except on a phone and with reduced motion.
 - After exploring starts, the exhibits' `GestureHint` shows until each gesture has been made. Not after the tour.
@@ -62,8 +62,8 @@ export type SceneTextProps = {
 
   It owns the dialog role, the focus trap and Esc (from `Splash.tsx`), the blur, the column and the cover (`left` on a desktop, `bottom` on a phone). Focus lands on the dialog itself, not on a link. The column scrolls when the window is shorter than it.
   The fade sits on the text and on each blur layer, never on their parent: opacity on a parent cuts `backdrop-filter` off from the scene.
-- [ ] `Splash` becomes contents for it. The column box is 500 px high on a desktop and at least 516 px, 40 px from the bottom, on a phone: the same box as `#boot .boot-column`. Logo and title have no entrance, the rest one 300 ms fade. The error branch keeps its copy and its Reload. `data-splash-primary` stays on the main button (`loadMarksScript.ts` reads it).
-- [ ] `ActionPill` gets `size?: 'default' | 'large'` (large: 56 px high, 17 px text).
+- [ ] `Splash` becomes contents for it. The column box is 460 px high on a desktop and at least 444 px, 40 px from the bottom, on a phone: the same box as `#boot .boot-column`. Logo and title have no entrance, the rest one 300 ms fade. The error branch keeps its copy and its Reload. `data-splash-primary` stays on the main button (`loadMarksScript.ts` reads it).
+- [ ] `ActionPill` gets `size?: 'default' | 'large' | 'larger'`: large is 46 px high with 14 px text (tour), larger 54 px with 16 px (explore). Icons 20 and 22 px.
 - [ ] `SplashProgress` text in `--font-body`, 16 px.
 - [ ] `app/index.html`: the new loading screen (patch supplied). Its logo and title must land within half a pixel of the welcome screen's at 1728×1000 and 400×850.
 - [ ] `CoverId` gets `'welcome' | 'about'`.

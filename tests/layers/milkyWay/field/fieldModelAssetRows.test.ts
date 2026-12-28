@@ -1,6 +1,6 @@
 import { fake } from '../../../helpers/fake';
 /**
- * fieldModelAssetRows — the field model loads once the camera has left the Sun's neighbourhood and
+ * fieldModelAssetRows — the field model loads once the camera has left the Solar System and
  * not at the home view (the boot freeze), and a dust toggle reloads it in place: the committed
  * model keeps serving until the new one lands.
  */
@@ -48,6 +48,11 @@ describe('fieldModelAssetRows', () => {
   it('the field model slot loads when milkyWayDisk becomes visible and not before', () => {
     expect(verdict([0, 0, 0]).demand).toBe(false);
     expect(verdict([0.01, 0, 0]).demand).toBe(true);
+  });
+
+  it('starts building just outside the Solar System, ahead of a fast zoom, and not near Earth', () => {
+    expect(verdict([3e-7, 0, 0]).demand).toBe(true);
+    expect(verdict([4.8e-12, 0, 0]).demand).toBe(false);
   });
 
   it('with the v1 renderer selected the field model never loads and the v1 disk fades in without waiting', async () => {

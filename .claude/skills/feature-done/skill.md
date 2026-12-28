@@ -49,7 +49,8 @@ where the checks are independent.
 
 ### 1. Baseline green
 
-- `npm test` — full suite must pass. Note pass/fail and test count.
+- `gh pr checks <n>` — green on the pushed head (`git rev-parse HEAD` equals the PR's
+  `headRefOid`); CI's run is the full suite. No PR yet: push a draft one. Note the sha.
 - `npm run typecheck` — zero errors required.
 - If either fails, **everything else still runs** — but mark the audit
   as `BLOCKED` and surface the failure first.
@@ -151,7 +152,7 @@ in user-facing text; collect findings and present them together.
 ```
 DoD audit — <plan filename>
 
-  Tests:       <PASS / FAIL>  (N tests, baseline was M)
+  Tests:       <PASS / FAIL / PENDING>  (CI on <sha>)
   Typecheck:   <PASS / FAIL>
   Checkboxes:  <X/Y ticked>   (DoD section: <PRESENT / MISSING>)
   Modified files vs plan:
@@ -246,7 +247,7 @@ move anything until READY.
 - **Don't** rerun the audit until findings are addressed. If the user
   asks again with no intervening change, the report will be the same
   — say so and skip the re-run.
-- **Don't** trust the plan's "all tasks done" without running tests.
+- **Don't** trust the plan's "all tasks done" without a green CI run.
   Checkbox-driven plans are aspirational; the audit is the reality
   check.
 - **Don't** treat tests + typecheck green as sufficient. The

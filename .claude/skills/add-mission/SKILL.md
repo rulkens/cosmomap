@@ -198,7 +198,8 @@ external check per orbit row in `tests/data/bodies/`: the body's position
 relative to its focus at the fetch epoch against Horizons `VECTORS`
 (`REF_PLANE='FRAME'` for an orbiter, ECLIPTIC range for a probe) — that is the
 one test that fails on a frame, phase or node-convention slip nothing in the
-repo can detect. Then `npm test`, `npm run typecheck`.
+repo can detect. Then run those suites and
+your new test by name (`npm test -- <file> <file>`), and `npm run typecheck`.
 
 **Look.** `/dev`, search the label, engage the follow: dish at the target,
 lander upright and on the ground, orbiter over the right hemisphere. Ask the

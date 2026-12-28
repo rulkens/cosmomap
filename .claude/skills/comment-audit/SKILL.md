@@ -67,9 +67,9 @@ pass touches comments and blank lines only.
 
 ### 5. Gates
 
-`npm run typecheck` then full `npm test` — comment edits can still
+`npm run typecheck` plus any test files you touched, by name. Comment edits can still
 break parsing (an unterminated block comment, a stray `//` inside a
-template literal).
+template literal), so push and see CI's full suite green.
 
 ### 6. Commit
 

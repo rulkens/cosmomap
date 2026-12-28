@@ -128,7 +128,7 @@ Feature-specific only:
 - **The deferral boundary** — what is explicitly out of scope, so a reviewer
   doesn't chase it.
 
-**Prohibited:** restating the standing gates — `npm test`, `npm run
+**Prohibited:** restating the standing gates — the test suite, `npm run
 typecheck`, TODO scans. `/feature-done` runs those against every plan
 regardless; a DoD line that mirrors the audit is noise, not a checklist.
 

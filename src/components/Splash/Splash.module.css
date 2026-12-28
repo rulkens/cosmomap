@@ -58,6 +58,22 @@
   font-size: 16px;
 }
 
+.readMore {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--color-accent);
+  text-decoration: underline 1px color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+}
+
+.readMore:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}
+
 .error {
   padding: var(--space-6) var(--space-8);
   border: 1px solid rgba(255, 120, 120, 0.4);

@@ -23,7 +23,7 @@
  * writes both `visible: false` and `dismissedVersion` in a single atomic
  * update so neither field can lag the other. `reopenSplash` only sets
  * `visible: true` and leaves `dismissedVersion` alone: reopening the splash
- * (e.g. via Help) is an informational display, not a first-time-seen event,
+ * (the version-mismatch alert) is an informational display, not a first-time-seen event,
  * and resetting the version would cause the dismiss logic to treat a returning
  * user as new.
  */
@@ -78,6 +78,11 @@ const uiSlice = createSlice({
       state.splash.visible = true;
     },
 
+    // ── about ────────────────────────────────────────────────────────────────
+    setAboutOpen: (state, action: PayloadAction<boolean>) => {
+      state.aboutOpen = action.payload;
+    },
+
     // ── gesture hint ─────────────────────────────────────────────────────────
     gestureLearned: (state, action: PayloadAction<CameraGesture>) => {
       state.learnedGestures[action.payload] = true;
@@ -94,6 +99,7 @@ export const {
   toggleDebugPanelOpen,
   dismissSplash,
   reopenSplash,
+  setAboutOpen,
   gestureLearned,
 } = uiSlice.actions;
 

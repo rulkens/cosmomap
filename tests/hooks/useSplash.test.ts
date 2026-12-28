@@ -12,7 +12,7 @@
  *
  * Visibility init (first-visit / deep-link / seenVersion gates) is covered by
  * `buildInitialUiState.test.ts`.  These tests assert that `splashVisible`
- * follows the store and that dismiss/reopen dispatch the correct actions.
+ * follows the store and that dismiss dispatches the correct action.
  * Blocked state and error mapping are tested here end-to-end with
  * appropriate store seeds.
  */
@@ -60,6 +60,7 @@ describe('useSplash — slice-backed visibility', () => {
       debugPanelOpen: false,
       paletteTab: 'highlights',
       splash: { visible: true, dismissedVersion: null },
+      aboutOpen: false,
       learnedGestures: { look: false, zoom: false },
     };
     const { store, result } = renderSplash(ui);
@@ -78,7 +79,7 @@ describe('useSplash — slice-backed visibility', () => {
   });
 });
 
-describe('useSplash — dispatch on dismiss + reopen', () => {
+describe('useSplash — dispatch on dismiss', () => {
   beforeEach(() => {
     window.localStorage.clear();
     window.history.replaceState(null, '', '/');
@@ -91,6 +92,7 @@ describe('useSplash — dispatch on dismiss + reopen', () => {
       debugPanelOpen: false,
       paletteTab: 'highlights',
       splash: { visible: true, dismissedVersion: null },
+      aboutOpen: false,
       learnedGestures: { look: false, zoom: false },
     };
     const { store, result } = renderSplash(ui);
@@ -100,25 +102,6 @@ describe('useSplash — dispatch on dismiss + reopen', () => {
     });
 
     expect(selectSplashVisible(store.getState())).toBe(false);
-    expect(selectSplashDismissedVersion(store.getState())).toBe(CURRENT_SPLASH_VERSION);
-  });
-
-  it('reopen dispatches reopenSplash — sets visible:true, dismissedVersion unchanged', () => {
-    const ui: UiState = {
-      paletteOpen: false,
-      uiHidden: false,
-      debugPanelOpen: false,
-      paletteTab: 'highlights',
-      splash: { visible: false, dismissedVersion: CURRENT_SPLASH_VERSION },
-      learnedGestures: { look: false, zoom: false },
-    };
-    const { store, result } = renderSplash(ui);
-
-    act(() => {
-      result.current.reopen();
-    });
-
-    expect(selectSplashVisible(store.getState())).toBe(true);
     expect(selectSplashDismissedVersion(store.getState())).toBe(CURRENT_SPLASH_VERSION);
   });
 });
@@ -138,6 +121,7 @@ describe('useSplash — blocked state', () => {
       debugPanelOpen: false,
       paletteTab: 'highlights',
       splash: { visible: true, dismissedVersion: null },
+      aboutOpen: false,
       learnedGestures: { look: false, zoom: false },
     };
     const { store, result } = renderSplash(ui);
@@ -166,6 +150,7 @@ describe('useSplash error mapping', () => {
     debugPanelOpen: false,
     paletteTab: 'highlights',
     splash: { visible: true, dismissedVersion: null },
+    aboutOpen: false,
     learnedGestures: { look: false, zoom: false },
   };
 

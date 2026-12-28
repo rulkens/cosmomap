@@ -1941,6 +1941,7 @@ The surface tile manifests under `public/data/images/earth-tiles/` and
   "The attribution shall be displayed legibly and in proximity to the usage,
   in on-line publications (social-networks etc.) it shall include the links
   and show the text as described below."
+- **Shown:** on the app's About screen.
 - **Upstream:** <https://cloudless.eox.at>; tiles from `tiles.maps.eox.at`.
 - **Enters CosmoMap:** `npm run fetch-eox` → `data/raw/eox/` →
   `build-surface-tiles` → `earth-tiles/…/albedo/`.

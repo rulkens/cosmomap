@@ -22,6 +22,8 @@ import { selectLoadProgress } from '../../state/engine/selectors';
 import { viewCoverSet } from '../../state/viewCover/viewCoverSlice';
 import type { ViewCover } from '../../@types/layout/ViewCover';
 import { startTour } from '../../state/tour/tourActions';
+import { selectAboutOpen } from '../../state/ui/selectors';
+import { setAboutOpen } from '../../state/ui/uiSlice';
 
 function SplashContainer(): ReactNode {
   const splash = useSplash();
@@ -33,8 +35,11 @@ function SplashContainer(): ReactNode {
     [dispatch],
   );
 
+  const aboutOpen = useAppSelector(selectAboutOpen);
+  const onReadMore = useCallback(() => dispatch(setAboutOpen(true)), [dispatch]);
+
   const onTour = useCallback(() => {
-    splash.dismissTour();
+    splash.dismissExplore();
     dispatch(startTour('grandTour'));
   }, [splash, dispatch]);
 
@@ -49,6 +54,8 @@ function SplashContainer(): ReactNode {
       onTour={onTour}
       onReload={() => window.location.reload()}
       onCover={onCover}
+      onReadMore={onReadMore}
+      covered={aboutOpen}
     />
   );
 }

@@ -1,0 +1,73 @@
+.column {
+  width: 420px;
+  gap: calc(var(--space-12) + var(--space-4));
+  font-size: 18px;
+  line-height: 1.5;
+  animation: fadeIn 200ms ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+.logo {
+  font-size: 72px;
+}
+
+.say {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.foot {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.credit,
+.maker {
+  margin: 0;
+  color: var(--color-fg-tertiary);
+}
+
+.credit {
+  font-size: 16px;
+}
+
+.maker {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.version {
+  margin-left: auto;
+}
+
+.heart {
+  display: inline-block;
+  vertical-align: -0.1em;
+  color: var(--color-heart);
+}
+
+.heart svg {
+  display: block;
+}
+
+.link {
+  composes: link from './link.module.css';
+}
+
+@media (max-width: 768px) {
+  .column {
+    width: auto;
+    gap: var(--space-10);
+  }
+
+  .logo {
+    font-size: 56px;
+  }
+}

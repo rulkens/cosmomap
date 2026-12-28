@@ -8,13 +8,13 @@
 import { memo, useCallback } from 'react';
 import SearchTrigger from '../SearchTrigger/SearchTrigger';
 import HomeButton from '../HomeButton/HomeButton';
-import AboutPill from '../Splash/AboutPill';
+import AboutPill from '../AboutPill/AboutPill';
 import AutoRotateToggleContainer from './AutoRotateToggleContainer';
 import FullscreenToggleContainer from './FullscreenToggleContainer';
 import TourDebugPillContainer from './TourDebugPillContainer';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { selectPaletteOpen, selectSplashVisible } from '../../state/ui/selectors';
-import { setPaletteOpen, reopenSplash } from '../../state/ui/uiSlice';
+import { setPaletteOpen, setAboutOpen } from '../../state/ui/uiSlice';
 import { goHome } from '../../state/selection/goHome';
 import { useIsMobile } from '../../hooks/useIsMobile';
 import { hasUrlGate } from '../../../packages/shared/src/utils/url/hasUrlGate';
@@ -41,7 +41,7 @@ function TopBarContainer(): React.ReactElement {
   // galaxy. The Home pill dispatches the one `goHome` intent, shared with the
   // `h`/`e` keys.
   const goHomeCb = useCallback(() => dispatch(goHome()), [dispatch]);
-  const reopenSplashScreen = useCallback(() => dispatch(reopenSplash()), [dispatch]);
+  const openAbout = useCallback(() => dispatch(setAboutOpen(true)), [dispatch]);
 
   return (
     <div className={styles.root}>
@@ -49,7 +49,7 @@ function TopBarContainer(): React.ReactElement {
       {!isMobile && <HomeButton onClick={goHomeCb} hidden={hidden} />}
       <AutoRotateToggleContainer hidden={hidden} />
       <FullscreenToggleContainer hidden={hidden} />
-      {!isMobile && <AboutPill onClick={reopenSplashScreen} hidden={hidden} />}
+      {!isMobile && <AboutPill onClick={openAbout} hidden={hidden} />}
       {TOUR_DEBUG_GATE && <TourDebugPillContainer hidden={hidden} />}
     </div>
   );

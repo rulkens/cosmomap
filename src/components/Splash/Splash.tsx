@@ -30,6 +30,9 @@ export type SplashProps = {
   readonly onExplore: () => void;
   readonly onTour: () => void;
   readonly onReload: () => void;
+  readonly onReadMore: () => void;
+  /** About stands in front. */
+  readonly covered: boolean;
   readonly onCover: (cover: ViewCover | null) => void;
 };
 
@@ -45,6 +48,8 @@ function Splash({
   onExplore,
   onTour,
   onReload,
+  onReadMore,
+  covered,
   onCover,
 }: SplashProps): ReactNode {
   const hardError = error !== null;
@@ -55,6 +60,7 @@ function Splash({
       describedBy={DESCRIBED_BY}
       onDismiss={onExplore}
       onCover={onCover}
+      covered={covered}
       className={styles.column}
     >
       <LogoLink className={styles.logo} />
@@ -83,7 +89,10 @@ function Splash({
 
       <p className={styles.credits}>
         CosmoMap aims to accurately represent data from galaxy surveys, star catalogues, satellites
-        and more.
+        and more.{' '}
+        <button type="button" className={styles.readMore} onClick={onReadMore}>
+          Read more
+        </button>
       </p>
 
       {/* Last, so on a phone it is the row under the text; a desktop lifts it under Earth. */}
@@ -112,7 +121,10 @@ function Splash({
       </div>
 
       {!hardError ? (
-        <SplashProgress progress={loadProgress ?? (blocked ? ENGINE_STARTING : null)} />
+        <SplashProgress
+          progress={loadProgress ?? (blocked ? ENGINE_STARTING : null)}
+          buttonRow={blocked ? 'waiting' : 'filled'}
+        />
       ) : null}
     </SceneText>
   );

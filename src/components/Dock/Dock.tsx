@@ -9,7 +9,7 @@ import type { ReactNode, Ref } from 'react';
 import type { DockTimeLabel } from '../../@types/time/DockTimeLabel';
 import DockItem from './DockItem';
 import HomeIcon from '../icons/HomeIcon/HomeIcon';
-import InfoIcon from '../../../packages/shared/src/components/icons/InfoIcon/InfoIcon';
+import AboutIcon from '../icons/AboutIcon/AboutIcon';
 import LayersIcon from '../icons/LayersIcon/LayersIcon';
 import SearchIcon from '../icons/SearchIcon/SearchIcon';
 import TimeIcon from '../icons/TimeIcon/TimeIcon';
@@ -59,7 +59,7 @@ function Dock({
         onClick={onLayers}
         buttonRef={layersRef}
       />
-      <DockItem icon={InfoIcon} label="About" name="About CosmoMap" onClick={onAbout} />
+      <DockItem icon={AboutIcon} label="About" name="About CosmoMap" onClick={onAbout} />
     </nav>
   );
 }

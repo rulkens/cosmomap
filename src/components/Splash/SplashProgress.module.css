@@ -59,3 +59,21 @@
     animation: none;
   }
 }
+
+/* A phone's bottom edge is the welcome screen's button row. */
+@media (max-width: 768px) {
+  .filled {
+    padding-bottom: 0;
+  }
+
+  .filled .text {
+    display: none;
+  }
+
+  /* The row's own box, as `.column` places it in Splash.module.css. */
+  .waiting {
+    bottom: var(--space-12);
+    height: var(--touch-target);
+    justify-content: center;
+  }
+}

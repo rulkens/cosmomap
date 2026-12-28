@@ -22,6 +22,7 @@ import TopBarContainer from '../containers/TopBarContainer';
 import TimeBarContainer from '../containers/TimeBarContainer';
 import PhoneHudContainer from '../containers/PhoneHudContainer';
 import SplashContainer from '../containers/SplashContainer';
+import AboutContainer from '../containers/AboutContainer';
 import LazyInfoCardContainer from '../containers/LazyInfoCardContainer';
 import LazyHudRailContainer from '../containers/LazyHudRailContainer';
 import LazyCommandPaletteContainer from '../containers/LazyCommandPaletteContainer';
@@ -124,6 +125,7 @@ export function App(): React.ReactElement {
       {/* Progress chrome: interactive session only, never the cinema frames. */}
       {tourActive && <TourBeatRailContainer />}
       <SplashContainer />
+      <AboutContainer />
       <ArrivalVeilContainer />
       <PairingOverlayContainer />
     </>

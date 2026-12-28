@@ -50,6 +50,8 @@
   /* ── Accent (interactive highlights) ─────────────────────────────────── */
 
   --color-accent: #a8d0ff;
+  /* The About screen's "made with love". */
+  --color-heart: #e5647a;
 
   --color-accent-control: rgba(180, 220, 255, 0.85);
 

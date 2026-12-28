@@ -830,7 +830,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     id: 'welcome-screen',
     term: 'Welcome screen',
-    text: 'The screen the app opens on at a first visit, with two buttons: Explore and Tour.',
+    text: 'The screen the app opens on at a first visit, with two buttons: Start exploring and Take the tour.',
     facts: ['start-welcome'],
     more: { label: 'First flight', path: '/docs/start/first-flight/' },
   },

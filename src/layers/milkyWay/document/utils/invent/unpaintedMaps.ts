@@ -24,5 +24,6 @@ export function unpaintedMaps(curves: readonly GalaxyArmCurve[]): GalaxyMaps {
     // As a measured galaxy's: the painted maps state their own edge.
     edge: { radius: LIGHT_MAP_MEASURED_TO, beyond: 'continues' },
     curves,
+    file: null,
   };
 }

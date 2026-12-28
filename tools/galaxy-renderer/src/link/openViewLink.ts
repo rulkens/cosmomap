@@ -1,6 +1,7 @@
+import { fetchGalaxyDocument } from '../../../../src/layers/milkyWay/document/utils/fetchGalaxyDocument';
 import { GALAXY_PRESETS } from '../data/galaxyPresets';
 import { galaxyPresetOfUrl } from '../presets/galaxyPresetOfUrl';
-import { openGalaxyFile } from '../state/document/openGalaxyFile';
+import { openGalaxyDocument } from '../state/document/openGalaxyDocument';
 import type { AppStore } from '../state/createStore';
 import type { Invention } from '../../@types/link/Invention';
 import { openInventedGalaxy } from '../state/invent/openInventedGalaxy';
@@ -36,11 +37,8 @@ export async function openViewLink(link: string, store: AppStore): Promise<void>
   let problem = '';
   try {
     if (url) {
-      const response = await fetch(url);
-      if (!response.ok) throw new Error(`status ${response.status}`);
-      const text = await response.text();
-      const error = openGalaxyFile(text, store.dispatch, url);
-      if (error) throw new Error(error);
+      const { document, text } = await fetchGalaxyDocument(url);
+      openGalaxyDocument(document, store.dispatch, { url, json: text });
       const hash = params.get('h');
       fileChanged = !!hash && hash !== contentHash(text);
       if (fileChanged) {

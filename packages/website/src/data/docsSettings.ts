@@ -904,9 +904,9 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
         control: 'list',
         does: 'Chooses how the camera flies to something you focus on. Eased keeps every part of the move on one curve over a fixed time. Geodesic flies the zoom and the pan together at an even pace, and takes longer for longer journeys.',
         values: 'Eased, Geodesic',
-        first: 'Eased',
+        first: 'Geodesic',
         state: 'focusMoves.style',
-        firstValue: 'eased',
+        firstValue: 'geodesic',
       },
       {
         name: 'Orbit friction',

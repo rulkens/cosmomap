@@ -43,14 +43,14 @@ describe('galaxy map codec', () => {
     expect(decoded.every((v) => v === 0)).toBe(true);
   });
 
-  it.each([POLAR, SQUARE])('bytes survive a round trip on a $kind grid', (grid) => {
-    const bytes = btoa(String.fromCharCode(...Array.from({ length: 256 }, (_, i) => i)));
+  it.each([POLAR, SQUARE])('codes survive a round trip on a $kind grid', (grid) => {
+    const codes = Uint8Array.from({ length: 256 }, (_, i) => i);
     for (const kind of ['light', 'colour'] as const) {
-      const values = decodeGalaxyMap({ grid, bytes }, kind);
+      const values = decodeGalaxyMap({ grid, codes }, kind);
       // The mean is not stored: put back any one that keeps every value in range.
       const restored =
         kind === 'light' ? values : values.map((v) => v + (-0.2 - Math.min(...values)));
-      expect(encodeGalaxyMap(restored, grid, kind).bytes).toBe(bytes);
+      expect(encodeGalaxyMap(restored, grid, kind).codes).toEqual(codes);
     }
   });
 });
@@ -68,19 +68,19 @@ const worstStep = (map: GalaxyMap) => {
 describe('a galaxy map in 16 bits', () => {
   it('keeps a disc under a nucleus 200 times its median within 1 %', () => {
     expect(worstStep(encodeGalaxyMap(PEAKED, POLAR, 'light'))).toBeGreaterThan(0.02);
-    expect(worstStep(encodeGalaxyMap(PEAKED, POLAR, 'light', 16))).toBeLessThan(0.001);
+    expect(worstStep(encodeGalaxyMap(PEAKED, POLAR, 'light', true))).toBeLessThan(0.001);
   });
 
   it('says so, and its codes survive a round trip', () => {
-    const map = encodeGalaxyMap(PEAKED, POLAR, 'light', 16);
-    expect(map.bits).toBe(16);
-    expect(atob(map.bytes)).toHaveLength(512);
+    const map = encodeGalaxyMap(PEAKED, POLAR, 'light', true);
+    expect(map.codes).toBeInstanceOf(Uint16Array);
+    expect(map.codes).toHaveLength(256);
     expect(galaxyMapOfCodes(galaxyMapCodesOf(map), POLAR)).toEqual(map);
   });
 
   it('stays in 8 bits while its codes are whole', () => {
     const map = galaxyMapOfCodes([0, 128, 255], { kind: 'square', size: 1 });
-    expect(map.bits).toBeUndefined();
+    expect(map.codes).toBeInstanceOf(Uint8Array);
     expect(Array.from(galaxyMapCodesOf(map))).toEqual([0, 128, 255]);
   });
 });

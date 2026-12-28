@@ -74,10 +74,25 @@ renders a match report (dominant arm count, axis ratio, dust index —
 photo vs. render). The Milky Way has no reference photo, so its auto-fit
 button stays disabled.
 
-Presets are JSON, not browser storage: **Download** saves the current
-galaxy + render + LOD settings as `galaxy-<type>-<timestamp>.json`,
-**Upload** restores a previously downloaded file, and **Copy** puts the
-same JSON on the clipboard for pasting elsewhere.
+Galaxies are files, not browser storage: **Download** saves the current
+galaxy and its look as `galaxy-<type>-<timestamp>.json`, **Open** reads one
+back, and **Copy** puts the same JSON on the clipboard.
+
+## Galaxy files
+
+`data/raw/galaxy-dust/documents/<id>.json` (version 7) holds a galaxy and its
+look. Its five maps are in `<id>.maps.bin` beside it (`packGalaxyMaps` has the
+layout), built from the pictures in `data/raw/galaxy-dust/maps/<id>/`:
+greyscale PNGs, one pixel a cell, ring 0 at the top, to open in Finder and,
+keeping size and depth, to edit. After an edit run
+`npm run build-galaxy-maps -- [id…]`; `galaxy:assemble` writes JSON, pictures
+and binary itself.
+
+Download and Copy write the JSON only, which keeps naming the maps it came
+from: **Open** takes that file from the ones chosen with the JSON, else from
+this checkout's documents. A painted galaxy names none (`file: null`). An
+invented galaxy that is not painted (irregular, lenticular, elliptical) has no
+maps file yet: Download saves one beside the JSON; choose both to open it again.
 
 ## Generation
 

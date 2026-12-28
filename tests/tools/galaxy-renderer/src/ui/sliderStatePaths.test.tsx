@@ -34,7 +34,7 @@ import type { GalaxyDocument } from '../../../../../src/layers/milkyWay/document
 import type { UiState } from '../../../../../tools/galaxy-renderer/@types/state/UiState';
 
 const DOCUMENT: GalaxyDocument = {
-  version: 6,
+  version: 7,
   galaxy: barredGalaxy,
   look: DEFAULT_GALAXY_LOOK,
 };

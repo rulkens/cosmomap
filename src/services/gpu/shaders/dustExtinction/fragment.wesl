@@ -91,7 +91,7 @@ fn fs(in: FullscreenOut) -> @location(0) vec4<u32> {
                                    region.texScale, region.fadeW, origin + dir * sampleDistance,
                                    sampleDistance, lodOffset, maxLod);
     // Filtered codes, then decoded: what the bake integrates too.
-    let code = fieldSample.value;
+    let code = fieldSample.value.r;
     let rho = uniforms.codeTop * code * code * code;
     // An edge inside this step takes the running τ plus its share of the step.
     let stepEnd = stepStart + stepMpc;

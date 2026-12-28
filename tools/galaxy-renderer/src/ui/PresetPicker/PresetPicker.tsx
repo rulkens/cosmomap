@@ -3,10 +3,11 @@ import Select from '../../../../../src/components/common/Select/Select';
 import ToolButton from '../../../../../packages/shared/src/components/common/ToolButton/ToolButton';
 import ChevronLeftIcon from '../../../../../packages/shared/src/components/icons/ChevronLeftIcon/ChevronLeftIcon';
 import ChevronRightIcon from '../../../../../packages/shared/src/components/icons/ChevronRightIcon/ChevronRightIcon';
+import { fetchGalaxyDocument } from '../../../../../src/layers/milkyWay/document/utils/fetchGalaxyDocument';
 import type { GalaxyPresetEntry } from '../../../@types/data/GalaxyPresetEntry';
 import { GALAXY_PRESETS } from '../../data/galaxyPresets';
 import { claimOpen } from '../../state/document/claimOpen';
-import { openGalaxyFile } from '../../state/document/openGalaxyFile';
+import { openGalaxyDocument } from '../../state/document/openGalaxyDocument';
 import { useAppDispatch, useAppSelector } from '../../state/hooks';
 import { openProblemSet, presetSelected } from '../../state/slices/uiSlice';
 import styles from './PresetPicker.module.css';
@@ -30,20 +31,18 @@ function PresetPicker(): ReactNode {
   const pick = async (preset: GalaxyPresetEntry): Promise<void> => {
     const current = claimOpen();
     dispatch(presetSelected(preset.id));
-    let why: string | null;
     try {
       const url = await preset.url();
-      const response = await fetch(url);
-      const text = await response.text();
+      const { document, text } = await fetchGalaxyDocument(url);
       // Stepping faster than the files arrive: only the last pick may land.
       if (!current()) return;
-      why = response.ok ? openGalaxyFile(text, dispatch, url) : `status ${response.status}`;
+      openGalaxyDocument(document, dispatch, { url, json: text });
+      dispatch(presetSelected(preset.id));
     } catch (error) {
       if (!current()) return;
-      why = String(error instanceof Error ? error.message : error);
+      const why = error instanceof Error ? error.message : String(error);
+      dispatch(openProblemSet(`${preset.label} could not be opened: ${why}`));
     }
-    if (why) dispatch(openProblemSet(`${preset.label} could not be opened: ${why}`));
-    else dispatch(presetSelected(preset.id));
   };
 
   const step = (by: 1 | -1): void => {

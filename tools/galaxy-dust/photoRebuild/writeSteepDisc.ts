@@ -75,7 +75,7 @@ for (const id of ids) {
     map((r) => Math.exp(-r / steep.scaleKpc)),
     GRID,
     'light',
-    16,
+    true,
   );
   const { ring } = steep;
   const dust = map((r) =>

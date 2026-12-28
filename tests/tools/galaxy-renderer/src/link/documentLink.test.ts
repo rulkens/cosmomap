@@ -1,4 +1,5 @@
 /** Risk: a link to an edited document opens as the unedited one, or closes the document. */
+import { packGalaxyMaps } from '../../../../../src/layers/milkyWay/document/utils/maps/packGalaxyMaps';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { DEFAULT_GALAXY_LOOK } from '../../../../../src/layers/milkyWay/document/data/defaultGalaxyLook.constants';
 import { GALAXY_MEASURES } from '../../../../../src/layers/milkyWay/document/data/galaxyMeasures.constants';
@@ -24,7 +25,7 @@ const stored = {
   ),
 } as typeof barredGalaxy;
 const FILE = serializeGalaxyDocument({
-  version: 6,
+  version: 7,
   galaxy: stored,
   look: DEFAULT_GALAXY_LOOK,
 });
@@ -33,7 +34,10 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe('a link to an open document', () => {
   it('carries the edited values and Map settings over the file', async () => {
-    vi.stubGlobal('fetch', async () => new Response(FILE));
+    const packed = await packGalaxyMaps(stored.maps);
+    vi.stubGlobal('fetch', async (url: string) =>
+      url.endsWith('.maps.bin') ? new Response(packed as BufferSource) : new Response(FILE),
+    );
     const store = createGalaxyStore();
     await openViewLink(`?preset=${URL_OF}`, store);
     const edited = GALAXY_MEASURES['dust.meanAv'].write!(stored, 1.5);

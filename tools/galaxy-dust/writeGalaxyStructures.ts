@@ -23,6 +23,7 @@ import { fullStructure } from './utils/fullStructure';
 import { handStructureCurves } from './utils/handStructureCurves';
 import { measuredGalaxyIds } from './utils/measuredGalaxyIds';
 import { outlineMeasurements } from './utils/outlineMeasurements';
+import { reviveGalaxyMaps } from './utils/reviveGalaxyMaps';
 import { writeMeasurements } from './utils/writeMeasurements';
 import { padOuterRings } from './padOuterRings';
 
@@ -61,7 +62,8 @@ for (const id of measuredGalaxyIds(dustDir)) {
   const measured = join(dustDir, id, 'measured');
   const read = (file: string): GalaxyMeasurements | null => {
     const path = join(measured, `${file}.json`);
-    return existsSync(path) ? (JSON.parse(readFileSync(path, 'utf8')) as GalaxyMeasurements) : null;
+    if (!existsSync(path)) return null;
+    return JSON.parse(readFileSync(path, 'utf8'), reviveGalaxyMaps) as GalaxyMeasurements;
   };
   const radiusKpc = read('extent')?.radiusKpc?.value as number | undefined;
   if (!radiusKpc) {

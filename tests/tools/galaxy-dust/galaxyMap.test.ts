@@ -4,6 +4,8 @@ import { describe, expect, it } from 'vitest';
 import type { GalaxyMap } from '../../../src/@types/galaxy/GalaxyMap';
 import { galaxyMapCodesOf } from '../../../src/utils/galaxy/galaxyMapCodesOf';
 import { galaxyMapOfCodes } from '../../../src/utils/galaxy/galaxyMapOfCodes';
+import { reviveGalaxyMaps } from '../../../tools/galaxy-dust/utils/reviveGalaxyMaps';
+import { storeGalaxyMaps } from '../../../tools/galaxy-dust/utils/storeGalaxyMaps';
 
 // galaxyMap.py needs numpy, which only uv brings: without it (CI) there is nothing to run.
 const python = (code: string) =>
@@ -29,10 +31,10 @@ describe.skipIf(!ready)('galaxyMap.py', { timeout: 60_000 }, () => {
     const run = python(`
 import json, galaxyMap
 theirs = galaxyMap.stored(${JSON.stringify(codes)}, ${JSON.stringify(GRID)})
-print(json.dumps([theirs, galaxyMap.codes(json.loads('${JSON.stringify(ours)}')).tolist()]))
+print(json.dumps([theirs, galaxyMap.codes(json.loads('${JSON.stringify(ours, storeGalaxyMaps)}')).tolist()]))
 `);
     expect(run.stderr).toBe('');
-    const [theirs, read] = JSON.parse(run.stdout) as [GalaxyMap, number[]];
+    const [theirs, read] = JSON.parse(run.stdout, reviveGalaxyMaps) as [GalaxyMap, number[]];
     expect(theirs).toEqual(ours);
     galaxyMapCodesOf(ours).forEach((code, i) => expect(read[i]).toBeCloseTo(code, 4));
   });

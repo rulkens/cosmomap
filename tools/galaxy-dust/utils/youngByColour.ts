@@ -49,8 +49,8 @@ export function youngByColour(
   return {
     disc: { youngShare: youngMean / (youngMean + galaxyMapAreaMean(nextOld, grid)) },
     maps: {
-      old: encodeGalaxyMap(nextOld, grid, 'light', maps.old.bits),
-      young: encodeGalaxyMap(nextYoung, grid, 'light', maps.young.bits),
+      old: encodeGalaxyMap(nextOld, grid, 'light', maps.old.codes instanceof Uint16Array),
+      young: encodeGalaxyMap(nextYoung, grid, 'light', maps.young.codes instanceof Uint16Array),
       colour: colourMap,
     },
   };

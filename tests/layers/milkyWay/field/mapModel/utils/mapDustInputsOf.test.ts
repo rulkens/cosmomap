@@ -9,7 +9,7 @@ import type { Galaxy } from '../../../../../../src/layers/milkyWay/@types/galaxy
 const galaxy = {
   seed: 3,
   radiusKpc: 17.5,
-  maps: { dust: { grid: { kind: 'square', size: 1 }, bytes: '' }, curves: [] },
+  maps: { dust: { grid: { kind: 'square', size: 1 }, codes: new Uint8Array(1) }, curves: [] },
   disc: { light: 1, height: 0.02, warp: { height: 0.1, start: 0.6, twist: 0 } },
   bulge: { light: 0.2, radius: 0.05 },
   bar: { light: 0 },

@@ -7,7 +7,7 @@ import { milkyWayFieldHostTuningFor } from '../../../../../../src/layers/milkyWa
 import type { MapHostTuning } from '../../../../../../src/layers/milkyWay/field/host/@types/MapHostTuning';
 import { barredGalaxy } from '../../../document/barredGalaxy';
 
-const document: GalaxyDocument = { version: 6, galaxy: barredGalaxy, look: DEFAULT_GALAXY_LOOK };
+const document: GalaxyDocument = { version: 7, galaxy: barredGalaxy, look: DEFAULT_GALAXY_LOOK };
 
 describe('milkyWayFieldHostTuningFor', () => {
   afterEach(() => {

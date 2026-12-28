@@ -8,8 +8,11 @@ import type { RenderSettings } from '../engine/RenderSettings';
 export type BenchPageApi = {
   /** Applies the patches over the tool's defaults; returns how long the settle took. */
   apply(state: BenchState): Promise<number>;
-  /** Loads a preset file's text through a store; the page is that galaxy's until it is reloaded. */
-  preset(json: string): Promise<void>;
+  /**
+   * Loads a preset file's text through a store, its maps from beside `path`; the page is that
+   * galaxy's until it is reloaded.
+   */
+  preset(json: string, path: string): Promise<void>;
   /** Render settings over the loaded preset's. */
   patchRender(patch: Partial<RenderSettings>): Promise<void>;
   /** Draws each pose on a square canvas of `size` px and uploads RGBA8 as `<name>`. */

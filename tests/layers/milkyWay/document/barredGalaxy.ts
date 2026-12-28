@@ -70,6 +70,7 @@ export const barredGalaxy: Galaxy = {
     colour: map,
     regions: [],
     edge: { radius: 1, beyond: 'fades' },
+    file: { name: 'barred.maps.bin', wideBits: 12 },
     curves: arms,
   },
   sources: {} as Galaxy['sources'],

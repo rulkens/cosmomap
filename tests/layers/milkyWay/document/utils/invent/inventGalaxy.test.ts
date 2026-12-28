@@ -1,4 +1,6 @@
 /** Risk: an invented galaxy misses a value, or ignores what was drawn for it. */
+import { packGalaxyMaps } from '../../../../../../src/layers/milkyWay/document/utils/maps/packGalaxyMaps';
+import { areUnpaintedMaps } from '../../../../../../src/layers/milkyWay/document/utils/invent/areUnpaintedMaps';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
@@ -33,11 +35,14 @@ describe('inventGalaxy', () => {
     expect(inventGalaxy('SBb', 7, {}, library)).toEqual(inventGalaxy('SBb', 7, {}, library));
   });
 
-  it('gives a document the parser accepts for every type', () => {
+  it('gives a document the parser accepts for every type', async () => {
     for (const type of GALAXY_TYPES) {
-      const galaxy = inventGalaxy(type, 3, {}, library);
-      const text = serializeGalaxyDocument({ version: 6, galaxy, look: DEFAULT_GALAXY_LOOK });
-      expect(parseGalaxyDocument(text).galaxy.hubbleType).toBe(type);
+      const found = inventGalaxy(type, 3, {}, library);
+      const file = areUnpaintedMaps(found.maps) ? null : { name: 'x.maps.bin', wideBits: 12 };
+      const galaxy = { ...found, maps: { ...found.maps, file } };
+      const text = serializeGalaxyDocument({ version: 7, galaxy, look: DEFAULT_GALAXY_LOOK });
+      const packed = file && (await packGalaxyMaps(galaxy.maps));
+      expect((await parseGalaxyDocument(text, packed)).galaxy.hubbleType).toBe(type);
     }
   }, 30_000);
 

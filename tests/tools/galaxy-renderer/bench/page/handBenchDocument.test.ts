@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { packGalaxyMaps } from '../../../../../src/layers/milkyWay/document/utils/maps/packGalaxyMaps';
 import { handBenchDocument } from '../../../../../tools/galaxy-renderer/bench/page/handBenchDocument';
 import { barredGalaxy } from '../../../../layers/milkyWay/document/barredGalaxy';
 import { galaxyValueNames } from '../../../../../src/layers/milkyWay/document/utils/galaxyValueNames';
@@ -33,8 +34,8 @@ describe('handBenchDocument', () => {
 
   it('hands the engine the named file', async () => {
     const setDocument = vi.fn();
-    const json = serializeGalaxyDocument({ version: 6, galaxy: stored, look: DEFAULT_GALAXY_LOOK });
-    await handBenchDocument({ setDocument }, json);
+    const json = serializeGalaxyDocument({ version: 7, galaxy: stored, look: DEFAULT_GALAXY_LOOK });
+    await handBenchDocument({ setDocument }, json, await packGalaxyMaps(stored.maps));
     expect(setDocument.mock.lastCall![0]).toMatchObject({ seed: 77 });
   });
 

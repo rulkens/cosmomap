@@ -40,7 +40,7 @@ function mixed(
   codeOf: (value: number) => number,
 ) {
   const codes = galaxyMapCodesOf(map);
-  const fine = map.bits === 16 ? 257 : 1;
+  const fine = map.codes instanceof Uint16Array ? 257 : 1;
   for (let cell = 0; cell < codes.length; cell++) {
     const value = at(cell, weights[cell]!);
     if (value !== null) codes[cell] = Math.round(fine * codeOf(value)) / fine;

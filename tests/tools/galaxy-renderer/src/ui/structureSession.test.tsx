@@ -19,7 +19,7 @@ import { useStructureSession } from '../../../../../tools/galaxy-renderer/src/ui
 import { useWidthWheel } from '../../../../../tools/galaxy-renderer/src/ui/StructureSvg/hooks/useWidthWheel';
 import { barredGalaxy } from '../../../../layers/milkyWay/document/barredGalaxy';
 
-const first: GalaxyDocument = { version: 6, galaxy: barredGalaxy, look: DEFAULT_GALAXY_LOOK };
+const first: GalaxyDocument = { version: 7, galaxy: barredGalaxy, look: DEFAULT_GALAXY_LOOK };
 const second: GalaxyDocument = { ...first, galaxy: { ...barredGalaxy, id: 'second' } };
 const held = { type: 'curve', id: 'arm-1', node: 2 } as const;
 

@@ -1,6 +1,6 @@
 """
-galaxyMap.py: a map's cells as `src/utils/galaxy/galaxyMapCodesOf.ts` reads them. Codes 0..255,
-one byte a cell, or two (low first, over 257) under `bits` 16 where a code has a fraction.
+galaxyMap.py: a map as a measurement file holds it (`utils/storeGalaxyMaps.ts`): base64 of codes
+0..255, one byte a cell, or two (low first, over 257) under `bits` 16 where a code has a fraction.
 """
 
 import base64

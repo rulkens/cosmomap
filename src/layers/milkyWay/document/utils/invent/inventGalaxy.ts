@@ -181,6 +181,7 @@ export function inventGalaxy(
       // As a measured galaxy's: from further out, the flat disc ends in a round outline.
       edge: { radius: LIGHT_MAP_MEASURED_TO, beyond: 'continues' },
       curves: arms,
+      file: null,
     };
     mark(from, ...MAP_NAMES, 'maps.curves', 'dust.meanAv');
     mark(from + held, 'maps.old');

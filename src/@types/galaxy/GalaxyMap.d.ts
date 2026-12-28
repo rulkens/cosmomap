@@ -1,11 +1,11 @@
 import type { GalaxyMapGrid } from './GalaxyMapGrid';
 
 /**
- * `bytes` is base64, row (ring) major, one byte a cell or two with `bits` 16; `galaxyMapCodesOf`
- * reads them and `decodeGalaxyMap` says what a code means.
+ * `codes` are row (ring) major, one a cell. A `Uint16Array` holds them 257 to one 8-bit step;
+ * `galaxyMapCodesOf` reads either and `decodeGalaxyMap` says what a code means. A galaxy document
+ * does not hold them: they are in the maps file beside it (`packGalaxyMaps`).
  */
 export type GalaxyMap = {
   readonly grid: GalaxyMapGrid;
-  readonly bytes: string;
-  readonly bits?: 16;
+  readonly codes: Uint8Array | Uint16Array;
 };

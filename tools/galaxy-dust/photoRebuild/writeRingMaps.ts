@@ -15,6 +15,7 @@ import type { GalaxyMeasurements } from '../@types/GalaxyMeasurements';
 import { rawDataPath } from '../../utils/io/rawDataRegistry';
 import type { GalaxyDustSeedEntry } from '../@types/GalaxyDustSeedEntry';
 import { majorAxisProfile } from '../utils/majorAxisProfile';
+import { reviveGalaxyMaps } from '../utils/reviveGalaxyMaps';
 import { writeMeasurements } from '../utils/writeMeasurements';
 
 /** Below this the maps keep the minor axis well enough to stand as read (the photo route's bound). */
@@ -25,6 +26,7 @@ const [dustDir, id, degrees] = process.argv.slice(2) as [string, string, string]
 const measuredOf = (file: string) =>
   JSON.parse(
     readFileSync(join(dustDir, id, 'measured', `${file}.json`), 'utf8'),
+    reviveGalaxyMaps,
   ) as GalaxyMeasurements;
 
 const ringed = (file: string, names: readonly (keyof GalaxyMeasurements)[]) => {
@@ -40,7 +42,12 @@ const ringed = (file: string, names: readonly (keyof GalaxyMeasurements)[]) => {
     const profile = majorAxisProfile(decodeGalaxyMap(map, role), grid);
     Object.assign(out, {
       [name]: {
-        value: encodeGalaxyMap(profile, { ...grid, columns: 1 }, role, map.bits),
+        value: encodeGalaxyMap(
+          profile,
+          { ...grid, columns: 1 },
+          role,
+          map.codes instanceof Uint16Array,
+        ),
         source: { ...source, from: `${source.from}; by radius, along the major axis` },
       },
     });

@@ -1,5 +1,4 @@
-import { parseGalaxyDocument } from '../../../../src/layers/milkyWay/document/utils/parseGalaxyDocument';
-import { serializeGalaxyDocument } from '../../../../src/layers/milkyWay/document/utils/serializeGalaxyDocument';
+import { checkGalaxyDocument } from '../../../../src/layers/milkyWay/document/utils/checkGalaxyDocument';
 import { fieldParamsOf } from '../../../../src/layers/milkyWay/document/utils/fieldParamsOf';
 import type { GalaxyDocument } from '../../../../src/layers/milkyWay/document/@types/GalaxyDocument';
 import { PICTURE_LINK_RULES } from '../data/pictureLinkRules.constants';
@@ -26,8 +25,8 @@ import { isPlainObject } from './isPlainObject';
 import { mergeWire } from './mergeWire';
 
 /** Throws what is wrong with a galaxy and look a link would leave in the store. */
-const readable = ({ galaxy, look }: Pick<GalaxyDocument, 'galaxy' | 'look'>) =>
-  parseGalaxyDocument(serializeGalaxyDocument({ version: 6, galaxy, look }));
+const readable = ({ galaxy, look }: Pick<GalaxyDocument, 'galaxy' | 'look'>): void =>
+  checkGalaxyDocument({ version: 7, galaxy, look });
 
 /**
  * A link's `set`, laid once over what the link's galaxy opened as. Over other arms than it was
@@ -81,14 +80,14 @@ export function applyLinkSet(set: string, store: AppStore, fileChanged: boolean)
   }
   const now = store.getState().document.galaxy!.now;
 
-  // Through the parser: a look a link made wrong must not reach the panel.
+  // Checked first: a look a link made wrong must not reach the panel.
   try {
     const look = mergeWire(document.look, bag('k')) as typeof document.look;
-    const parsed = readable({ galaxy: now, look }).look;
-    ignored.push(...ignoredKeys(bag('k'), parsed, 'k'));
+    readable({ galaxy: now, look });
+    ignored.push(...ignoredKeys(bag('k'), look, 'k'));
     // As a choice of model: its opening bloom goes on, under whatever `v` says below.
-    store.dispatch(lookModelSet(parsed.model));
-    store.dispatch(lookPatched(parsed));
+    store.dispatch(lookModelSet(look.model));
+    store.dispatch(lookPatched(look));
   } catch (error) {
     refused.push(`k (${why(error)})`);
   }

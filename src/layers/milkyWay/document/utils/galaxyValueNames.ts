@@ -9,6 +9,9 @@ export function galaxyValueNames(galaxy: Pick<Galaxy, (typeof PARTS)[number]>): 
     'hubbleType',
     'radiusKpc',
     'arms',
-    ...PARTS.flatMap((part) => Object.keys(galaxy[part]).map((key) => `${part}.${key}`)),
+    ...PARTS.flatMap((part) => Object.keys(galaxy[part]).map((key) => `${part}.${key}`)).filter(
+      // Not a value of the galaxy: where its maps are kept.
+      (name) => name !== 'maps.file',
+    ),
   ] as GalaxyValueName[];
 }

@@ -13,7 +13,7 @@ import { createGalaxyEngine } from '../../src/engine/createGalaxyEngine';
 import { createGalaxyStore } from '../../src/state/createStore';
 import { connectEngineBridge } from '../../src/state/engineBridge';
 import { withoutSpriteDust } from '../../src/state/document/withoutSpriteDust';
-import { openGalaxyFile } from '../../src/state/document/openGalaxyFile';
+import { openGalaxyDocument } from '../../src/state/document/openGalaxyDocument';
 import { mapRenderOf } from '../../src/state/document/mapRenderOf';
 import { renderForEngine } from '../../src/state/document/renderForEngine';
 import type { RenderSettings } from '../../@types/engine/RenderSettings';
@@ -26,6 +26,8 @@ import { FRAME_MS_PAGE_FUNCTION } from '../../perf/frameMsPageFunction';
 import { mergeTuning } from '../utils/mergeTuning';
 import { isBlackFrame } from '../utils/isBlackFrame';
 import { handBenchDocument } from './handBenchDocument';
+import { galaxyMapsFileNameOf } from '../../../../src/layers/milkyWay/document/utils/maps/galaxyMapsFileNameOf';
+import { parseGalaxyDocument } from '../../../../src/layers/milkyWay/document/utils/parseGalaxyDocument';
 
 // A preset's dust network is built over frames: most of a minute on a loaded machine.
 const SETTLE_TIMEOUT_MS = 180_000;
@@ -87,7 +89,8 @@ async function apply(state: BenchState): Promise<number> {
   const start = performance.now();
   if (state.preset !== handed) {
     const json = state.preset && (await (await benchFile(state.preset)).text());
-    look = await handBenchDocument(engine, json);
+    const packed = json ? await benchMaps(json, state.preset!) : null;
+    look = await handBenchDocument(engine, json, packed);
     handed = state.preset;
   }
 
@@ -136,6 +139,14 @@ async function benchFile(path: string): Promise<Response> {
   return reply;
 }
 
+/** The maps file the document `json`, read from `path`, names; null for none. */
+async function benchMaps(json: string, path: string): Promise<Uint8Array | null> {
+  const name = galaxyMapsFileNameOf(json);
+  if (name === null) return null;
+  const reply = await benchFile(path.replace(/[^/]*$/, name));
+  return new Uint8Array(await reply.arrayBuffer());
+}
+
 async function grab(name: string, pose: ViewPose, size: number): Promise<void> {
   await show(pose, size);
   const { data } = await engine.grab(size);
@@ -145,13 +156,13 @@ async function grab(name: string, pose: ViewPose, size: number): Promise<void> {
 let opened: ReturnType<typeof createGalaxyStore> | null = null;
 
 /** The workbench's own way in: a store, the bridge to the engine, and the document loader. */
-async function preset(json: string): Promise<void> {
+async function preset(json: string, path: string): Promise<void> {
   const store = (opened = createGalaxyStore());
   let built = Promise.resolve();
   const setParams = (params: GalaxyParams): Promise<void> => (built = engine.setParams(params));
   connectEngineBridge(store, { ...engine, setParams });
-  const error = openGalaxyFile(json, store.dispatch);
-  if (error) throw new Error(`not a galaxy document: ${error}`);
+  const document = await parseGalaxyDocument(json, await benchMaps(json, path));
+  openGalaxyDocument(document, store.dispatch);
   // The bridge insets for panels this page does not have.
   engine.setInsets(0, 0);
   engine.setAutoRotate(false);

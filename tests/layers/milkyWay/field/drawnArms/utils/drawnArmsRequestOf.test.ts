@@ -10,7 +10,7 @@ describe('drawnArmsRequestOf', () => {
     const galaxy = invented('Sb');
     const old = {
       grid: { kind: 'polar', columns: 2, rings: 2, rMin: 0.02 },
-      bytes: btoa(String.fromCharCode(255, 255, 128, 128)),
+      codes: Uint8Array.of(255, 255, 128, 128),
     } as const;
     const measured = {
       ...galaxy,
@@ -38,7 +38,7 @@ describe('drawnArmsRequestOf', () => {
     const galaxy = invented('Sb');
     const map = {
       grid: { kind: 'polar', columns: 1, rings: 2, rMin: 0.02 },
-      bytes: btoa(String.fromCharCode(255, 128)),
+      codes: Uint8Array.of(255, 128),
     } as const;
     const request = drawnArmsRequestOf({
       ...galaxy,
@@ -52,7 +52,7 @@ describe('drawnArmsRequestOf', () => {
     const galaxy = invented('Sb');
     const map = {
       grid: { kind: 'polar', columns: 1, rings: 2, rMin: 0.02 },
-      bytes: btoa(String.fromCharCode(255, 128)),
+      codes: Uint8Array.of(255, 128),
     } as const;
     const ringed = {
       ...galaxy,

@@ -5,18 +5,18 @@ import { galaxyMapOfCodes } from './galaxyMapOfCodes';
 
 /**
  * A map's cells as codes. `light`: `(code / 255)^2` of the brightest cell, so only the shape is
- * kept. `colour`: g-r over -0.2..1.4 mag. `bits` 16 for a picture's light: in 8 a bright nucleus
- * leaves the disc steps that draw as rings.
+ * kept. `colour`: g-r over -0.2..1.4 mag. `wide` (16 bits) for a picture's light: in 8 a bright
+ * nucleus leaves the disc steps that draw as rings.
  */
 export function encodeGalaxyMap(
   values: Float32Array,
   grid: GalaxyMapGrid,
   kind: GalaxyMapKind,
-  bits?: 16,
+  wide = false,
 ): GalaxyMap {
   let max = 0;
   for (const value of values) if (value > max) max = value;
-  const fine = bits === 16 ? 257 : 1;
+  const fine = wide ? 257 : 1;
   const codes = Float64Array.from(values, (value) => {
     const unit =
       kind === 'colour' ? (value + 0.2) / 1.6 : max > 0 ? Math.sqrt(Math.max(0, value) / max) : 0;

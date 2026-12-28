@@ -1,4 +1,5 @@
 /** Risk: a shared link shows another galaxy than the one edited, or wrecks one whose file moved on. */
+import { packGalaxyMaps } from '../../../../../src/layers/milkyWay/document/utils/maps/packGalaxyMaps';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { GalaxyArmCurve } from '../../../../../src/@types/galaxy/GalaxyArmCurve';
 import type { Galaxy } from '../../../../../src/layers/milkyWay/@types/galaxy/Galaxy';
@@ -43,10 +44,13 @@ const stored: Galaxy = {
     galaxyValueNames(barredGalaxy).map((name) => [name, { kind: 'typical', from: 'a test' }]),
   ) as Galaxy['sources'],
 };
-const FILE = serializeGalaxyDocument({ version: 6, galaxy: stored, look: DEFAULT_GALAXY_LOOK });
+const FILE = serializeGalaxyDocument({ version: 7, galaxy: stored, look: DEFAULT_GALAXY_LOOK });
 
 async function open(link: string, file = FILE) {
-  vi.stubGlobal('fetch', async () => new Response(file));
+  const packed = await packGalaxyMaps(stored.maps);
+  vi.stubGlobal('fetch', async (url: string) =>
+    url.endsWith('.maps.bin') ? new Response(packed as BufferSource) : new Response(file),
+  );
   const store = createGalaxyStore();
   await openViewLink(link, store);
   return store;
@@ -190,7 +194,7 @@ describe('a link to edited arms', () => {
 
   /** `link` opened over the file as rebuilt from `galaxy`. */
   const reopen = async (link: string, galaxy: Galaxy) => {
-    const rebuilt = serializeGalaxyDocument({ version: 6, galaxy, look: DEFAULT_GALAXY_LOOK });
+    const rebuilt = serializeGalaxyDocument({ version: 7, galaxy, look: DEFAULT_GALAXY_LOOK });
     expect(contentHash(rebuilt)).not.toBe(contentHash(FILE));
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const store = await open(link, rebuilt);

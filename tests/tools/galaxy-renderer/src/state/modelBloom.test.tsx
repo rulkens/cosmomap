@@ -23,7 +23,7 @@ import { barredGalaxy } from '../../../../layers/milkyWay/document/barredGalaxy'
 const SOURCE = { kind: 'typical', from: 'a test' } as const;
 const sources = Object.fromEntries(galaxyValueNames(barredGalaxy).map((name) => [name, SOURCE]));
 const map: GalaxyDocument = {
-  version: 6,
+  version: 7,
   galaxy: { ...barredGalaxy, sources } as typeof barredGalaxy,
   look: DEFAULT_GALAXY_LOOK,
 };

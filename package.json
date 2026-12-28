@@ -87,6 +87,7 @@
     "flow-workbench:build": "vite build --config tools/flow-workbench/vite.config.ts",
     "galaxy:magnitudes": "tsx tools/galaxy-dust/writeGalaxyMagnitudes.ts",
     "galaxy:assemble": "tsx tools/galaxy-dust/assembleGalaxies.ts",
+    "build-galaxy-maps": "tsx tools/galaxy-dust/buildGalaxyMaps.ts",
     "galaxy-renderer": "vite --config tools/galaxy-renderer/vite.config.ts",
     "galaxy-renderer:build": "vite build --config tools/galaxy-renderer/vite.config.ts",
     "galaxy-renderer:bench": "tsx tools/galaxy-renderer/bench/bench.ts",

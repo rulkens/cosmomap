@@ -2,13 +2,15 @@
  * Risk: something of the galaxy opened before stays on, or a slider, reset or drawn picture takes
  * more (or less) than the open galaxy's own values.
  */
+import { parseGalaxyDocument } from '../../../../../src/layers/milkyWay/document/utils/parseGalaxyDocument';
+import { packGalaxyMaps } from '../../../../../src/layers/milkyWay/document/utils/maps/packGalaxyMaps';
 import { describe, expect, it, vi } from 'vitest';
 import type { GalaxyDocument } from '../../../../../src/layers/milkyWay/document/@types/GalaxyDocument';
 import { DEFAULT_GALAXY_LOOK } from '../../../../../src/layers/milkyWay/document/data/defaultGalaxyLook.constants';
 import { GALAXY_MEASURES } from '../../../../../src/layers/milkyWay/document/data/galaxyMeasures.constants';
 import { changedValues } from '../../../../../tools/galaxy-renderer/src/state/document/changedValues';
 import { documentChanges } from '../../../../../tools/galaxy-renderer/src/state/document/documentChanges';
-import { openGalaxyFile } from '../../../../../tools/galaxy-renderer/src/state/document/openGalaxyFile';
+import { openGalaxyDocument } from '../../../../../tools/galaxy-renderer/src/state/document/openGalaxyDocument';
 import { renderForEngine } from '../../../../../tools/galaxy-renderer/src/state/document/renderForEngine';
 import { withLoadedValues } from '../../../../../tools/galaxy-renderer/src/state/document/withLoadedValues';
 import { createGalaxyStore } from '../../../../../tools/galaxy-renderer/src/state/createStore';
@@ -27,9 +29,9 @@ import { serializeGalaxyDocument } from '../../../../../src/layers/milkyWay/docu
 import { galaxyValueNames } from '../../../../../src/layers/milkyWay/document/utils/galaxyValueNames';
 import { barredGalaxy } from '../../../../layers/milkyWay/document/barredGalaxy';
 
-const a: GalaxyDocument = { version: 6, galaxy: barredGalaxy, look: DEFAULT_GALAXY_LOOK };
+const a: GalaxyDocument = { version: 7, galaxy: barredGalaxy, look: DEFAULT_GALAXY_LOOK };
 const b: GalaxyDocument = {
-  version: 6,
+  version: 7,
   galaxy: { ...barredGalaxy, id: 'b', radiusKpc: barredGalaxy.radiusKpc * 2 },
   look: { ...DEFAULT_GALAXY_LOOK, model: 'field' },
   view: { colourStrength: 2 },
@@ -144,7 +146,7 @@ describe('an open galaxy document', () => {
     expect(renderForEngine(store.getState())).toMatchObject(on);
   });
 
-  it('opens a downloaded file as it was, and says what is wrong with another', () => {
+  it('opens a downloaded file as it was', async () => {
     const source = { kind: 'typical', from: 'a test' };
     const sources = Object.fromEntries(
       galaxyValueNames(barredGalaxy).map((name) => [name, source]),
@@ -154,13 +156,10 @@ describe('an open galaxy document', () => {
       galaxy: { ...b.galaxy, sources },
     });
     const store = createGalaxyStore();
-    expect(openGalaxyFile(json, store.dispatch)).toBeNull();
+    const packed = await packGalaxyMaps(barredGalaxy.maps);
+    openGalaxyDocument(await parseGalaxyDocument(json, packed), store.dispatch);
     expect(store.getState().document.look).toEqual(b.look);
-    const { document } = store.getState();
-
-    expect(openGalaxyFile('{"type":"galaxy-preset"}', store.dispatch)).toMatch(/version|galaxy/);
-    expect(openGalaxyFile('nope', store.dispatch)).toBeTruthy();
-    expect(store.getState().document).toBe(document);
+    expect(store.getState().document.galaxy!.now.maps).toEqual(barredGalaxy.maps);
   });
 
   it('leaves the arms as they were on an edit of anything else', () => {

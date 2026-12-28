@@ -78,8 +78,7 @@ const at = (bytes: Galaxy['maps']['old'], angle: number) => {
   const grain = cells.slice(1).reduce((sum, v, i) => sum + Math.abs(v - cells[i]!), 0) / 5 / mean;
   return { mean, grain };
 };
-const byteAt = (maps: Galaxy['maps'], angle: number) =>
-  atob(maps.old.bytes).charCodeAt(cellAt(node.radius, angle));
+const codeAt = (maps: Galaxy['maps'], angle: number) => maps.old.codes[cellAt(node.radius, angle)];
 
 describe('mapsForArms', () => {
   it('gives the very maps for the curves they were measured with, cut or not', () => {
@@ -94,7 +93,7 @@ describe('mapsForArms', () => {
     expect(is.mean / was.mean).toBeGreaterThan(0.75);
     expect(is.mean / was.mean).toBeLessThan(1.25);
     expect(is.grain).toBeGreaterThan(0.6 * was.grain);
-    expect(byteAt(made, node.angle)).toBe(byteAt(galaxy.maps, node.angle));
+    expect(codeAt(made, node.angle)).toBe(codeAt(galaxy.maps, node.angle));
     expect(made.curves.at(-1)).toBe(added);
   });
 
@@ -104,7 +103,7 @@ describe('mapsForArms', () => {
     const gone = at(made.old, node.angle);
     expect(gone.mean / between.mean).toBeLessThan(1.5);
     expect(gone.grain).toBeGreaterThan(0.6 * between.grain);
-    expect(byteAt(made, node.angle + Math.PI)).toBe(byteAt(galaxy.maps, node.angle + Math.PI));
+    expect(codeAt(made, node.angle + Math.PI)).toBe(codeAt(galaxy.maps, node.angle + Math.PI));
   });
 
   it('redraws a generated picture, on its square grid, the same way', () => {

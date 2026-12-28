@@ -64,7 +64,7 @@ describe('fieldModelAssetRows', () => {
     const [row] = fieldModelAssetRows({
       fieldHost: { modelSlot: slot, map: { modelSlot: mapSlot } },
       fieldTuningFor: milkyWayFieldHostTuningFor({
-        version: 6,
+        version: 7,
         galaxy: barredGalaxy,
         look: DEFAULT_GALAXY_LOOK,
       }),

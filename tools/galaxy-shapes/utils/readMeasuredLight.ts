@@ -25,6 +25,7 @@ export function readMeasuredLight(root: string): readonly MeasuredLight[] {
   const seeds = readJson(rawDataPath('galaxy-dust.seed')) as GalaxyDustSeedEntry[];
   const held = new Set(seeds.filter((entry) => entry.heldOut).map((entry) => entry.id));
   return readdirSync(join(root, 'documents')).flatMap((file) => {
+    if (!file.endsWith('.json')) return [];
     const id = file.replace(/\.json$/, '');
     if (id === 'milky-way' || held.has(id)) return [];
     const { galaxy } = readJson(join(root, 'documents', file)) as {

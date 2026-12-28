@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { packGalaxyMaps } from '../../../../../src/layers/milkyWay/document/utils/maps/packGalaxyMaps';
 import { contentHash } from '../../../../../tools/galaxy-renderer/src/link/contentHash';
 import { composeViewLink } from '../../../../../tools/galaxy-renderer/src/link/composeViewLink';
 import { openViewLink } from '../../../../../tools/galaxy-renderer/src/link/openViewLink';
@@ -44,7 +45,7 @@ const stored = {
   sources: Object.fromEntries(galaxyValueNames(barredGalaxy).map((name) => [name, SOURCE])),
 } as typeof barredGalaxy;
 const FILE = serializeGalaxyDocument({
-  version: 6,
+  version: 7,
   galaxy: stored,
   look: DEFAULT_GALAXY_LOOK,
   view: { exposure: 1.7 },
@@ -87,9 +88,12 @@ function link(store: AppStore, camera = CAMERA): string {
 }
 
 async function open(search: string): Promise<AppStore> {
-  vi.stubGlobal('fetch', async (url: string) =>
-    url === FILE_URL ? new Response(FILE) : new Response('', { status: 404 }),
-  );
+  const packed = await packGalaxyMaps(stored.maps);
+  vi.stubGlobal('fetch', async (url: string) => {
+    if (url === FILE_URL) return new Response(FILE);
+    if (url.endsWith('/barred.maps.bin')) return new Response(packed as BufferSource);
+    return new Response('', { status: 404 });
+  });
   const store = createGalaxyStore();
   await openViewLink(search, store);
   return store;

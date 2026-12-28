@@ -9,12 +9,10 @@ import type { GalaxyMapGrid } from '../../@types/galaxy/GalaxyMapGrid';
 export function galaxyMapOfCodes(codes: ArrayLike<number>, grid: GalaxyMapGrid): GalaxyMap {
   let wide = false;
   for (let i = 0; i < codes.length && !wide; i++) wide = !Number.isInteger(codes[i]!);
-  let text = '';
-  for (let i = 0; i < codes.length; i++) {
-    if (wide) {
-      const word = Math.round(257 * codes[i]!);
-      text += String.fromCharCode(word & 255, word >> 8);
-    } else text += String.fromCharCode(codes[i]!);
-  }
-  return wide ? { grid, bytes: btoa(text), bits: 16 } : { grid, bytes: btoa(text) };
+  return {
+    grid,
+    codes: wide
+      ? Uint16Array.from(codes, (code) => Math.round(257 * code))
+      : Uint8Array.from(codes),
+  };
 }

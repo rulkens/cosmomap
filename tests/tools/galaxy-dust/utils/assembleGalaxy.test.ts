@@ -51,7 +51,7 @@ describe('assembleGalaxy', () => {
 
   it('a galaxy nothing mapped holds no light or dust, marked invented', () => {
     const galaxy = assemble({});
-    expect(galaxy.maps.dust.bytes).toMatch(/^[A=]+$/);
+    expect(galaxy.maps.dust.codes.every((code) => code === 0)).toBe(true);
     expect(galaxy.sources['maps.dust']!.kind).toBe('invented');
   });
 

@@ -15,4 +15,4 @@ export type GalaxyValueName =
   | `bar.${Extract<keyof GalaxyBar, string>}`
   | `halo.${Extract<keyof GalaxyHalo, string>}`
   | `dust.${Extract<keyof GalaxyDust, string>}`
-  | `maps.${Extract<keyof GalaxyMaps, string>}`;
+  | `maps.${Exclude<Extract<keyof GalaxyMaps, string>, 'file'>}`;

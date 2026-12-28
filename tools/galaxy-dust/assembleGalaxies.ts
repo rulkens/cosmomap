@@ -1,6 +1,7 @@
 /**
- * assembleGalaxies — each galaxy's measurement files into `<dir>/documents/<id>.json`, and what
- * each one had to guess. The only writer of a measured galaxy's document.
+ * assembleGalaxies — each galaxy's measurement files into `<dir>/documents/<id>.json`, its map
+ * pictures and maps file, and what each one had to guess. The only writer of a measured galaxy's
+ * document.
  * Usage: npm run galaxy:assemble -- [--dir <galaxy-dust>] [id…]
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -12,7 +13,9 @@ import {
   LIGHT_MAP_REACH,
   LIGHT_MAP_SIZE,
 } from '../../src/layers/milkyWay/field/lightGuide/data/lightMap.constants';
-import { parseGalaxyDocument } from '../../src/layers/milkyWay/document/utils/parseGalaxyDocument';
+import { GALAXY_MAP_WIDE_BITS } from '../../src/layers/milkyWay/document/data/maps/galaxyMapWideBits.constants';
+import { checkGalaxyDocument } from '../../src/layers/milkyWay/document/utils/checkGalaxyDocument';
+import { areUnpaintedMaps } from '../../src/layers/milkyWay/document/utils/invent/areUnpaintedMaps';
 import { serializeGalaxyDocument } from '../../src/layers/milkyWay/document/utils/serializeGalaxyDocument';
 import type { GalaxyLightGuide } from '../../src/layers/milkyWay/field/lightGuide/@types/GalaxyLightGuide';
 import type { GalaxyDonor } from '../../src/layers/milkyWay/field/guideDonor/@types/GalaxyDonor';
@@ -22,7 +25,10 @@ import type { StatedYoungShare } from './@types/StatedYoungShare';
 import type { GalaxyDustSeedEntry } from './@types/GalaxyDustSeedEntry';
 import type { GalaxyMeasurements } from './@types/GalaxyMeasurements';
 import { assembleGalaxy } from './utils/assembleGalaxy';
+import { buildGalaxyMapsFile } from './utils/buildGalaxyMapsFile';
 import { measuredGalaxyIds } from './utils/measuredGalaxyIds';
+import { reviveGalaxyMaps } from './utils/reviveGalaxyMaps';
+import { writeMapPictures } from './utils/writeMapPictures';
 
 /** The files of the plan's table: anything else in `measured/` is not read. */
 const FILES = [
@@ -80,7 +86,9 @@ for (const id of named.length > 0 ? named : measuredGalaxyIds(dustDir)) {
   const files: Record<string, GalaxyMeasurements> = {};
   for (const file of FILES) {
     const path = join(dustDir, id, 'measured', `${file}.json`);
-    if (existsSync(path)) files[`${file}.json`] = JSON.parse(readFileSync(path, 'utf8'));
+    if (existsSync(path)) {
+      files[`${file}.json`] = JSON.parse(readFileSync(path, 'utf8'), reviveGalaxyMaps);
+    }
   }
   const dust = seeds.find((entry) => entry.id === (id === 'milky-way' ? 'owner-milky-way' : id));
   const listed = famous.find((entry) => entry.id === id);
@@ -105,9 +113,19 @@ for (const id of named.length > 0 ? named : measuredGalaxyIds(dustDir)) {
     const quality = { ...DEFAULT_GALAXY_LOOK.map.quality };
     if (coarse) quality.lightMapSize = 2 * LIGHT_MAP_SIZE;
     const look = { ...DEFAULT_GALAXY_LOOK, map: { ...DEFAULT_GALAXY_LOOK.map, quality, ...map } };
-    const text = serializeGalaxyDocument({ version: 6, galaxy, look });
-    parseGalaxyDocument(text);
-    writeFileSync(join(dustDir, 'documents', `${id}.json`), text);
+    const file = areUnpaintedMaps(galaxy.maps)
+      ? null
+      : { name: `${id}.maps.bin`, wideBits: GALAXY_MAP_WIDE_BITS };
+    const maps = { ...galaxy.maps, file };
+    const document = { version: 7, galaxy: { ...galaxy, maps }, look } as const;
+    checkGalaxyDocument(document);
+    const path = join(dustDir, 'documents', `${id}.json`);
+    writeFileSync(path, serializeGalaxyDocument(document));
+    if (file) {
+      const pictures = join(dustDir, 'maps', id);
+      await writeMapPictures(pictures, maps);
+      await buildGalaxyMapsFile(path, pictures);
+    }
     written++;
     const off = Math.abs(centre - 1) > CENTRE_TOLERANCE;
     if (off) process.exitCode = 1;

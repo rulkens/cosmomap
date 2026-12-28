@@ -79,7 +79,7 @@ describe('connectEngineBridge', () => {
 
   beforeEach(() => {
     store = createGalaxyStore();
-    store.dispatch(documentOpened({ version: 6, galaxy: barredGalaxy, look: DEFAULT_GALAXY_LOOK }));
+    store.dispatch(documentOpened({ version: 7, galaxy: barredGalaxy, look: DEFAULT_GALAXY_LOOK }));
   });
 
   const arm = (armCount: number) =>
@@ -227,7 +227,7 @@ describe('connectEngineBridge', () => {
     const open = (radiusKpc: number) =>
       store.dispatch(
         documentOpened({
-          version: 6,
+          version: 7,
           galaxy: { ...barredGalaxy, radiusKpc },
           look: DEFAULT_GALAXY_LOOK,
         }),

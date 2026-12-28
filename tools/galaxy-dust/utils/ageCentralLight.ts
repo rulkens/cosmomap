@@ -47,8 +47,8 @@ export function ageCentralLight(
     },
     maps: {
       ...maps,
-      old: encodeGalaxyMap(nextOld, grid, 'light', maps.old.bits),
-      young: encodeGalaxyMap(nextYoung, grid, 'light', maps.young.bits),
+      old: encodeGalaxyMap(nextOld, grid, 'light', maps.old.codes instanceof Uint16Array),
+      young: encodeGalaxyMap(nextYoung, grid, 'light', maps.young.codes instanceof Uint16Array),
       colour: encodeGalaxyMap(tint, grid, 'colour'),
     },
   };

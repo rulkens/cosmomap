@@ -27,7 +27,7 @@ export async function openInventedGalaxy(
   const galaxy = await runTask('inventGalaxy', hubbleType, seed, draw, { donors, irregulars });
   if (!current()) return false;
   const document = withFieldKnobs(
-    { version: 6, galaxy, look: { ...DEFAULT_GALAXY_LOOK, model } },
+    { version: 7, galaxy, look: { ...DEFAULT_GALAXY_LOOK, model } },
     invention.random,
   );
   dispatch(presetSelected(''));

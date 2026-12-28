@@ -280,7 +280,8 @@ async function same(args: BenchArgs): Promise<object> {
     // A page per preset, so nothing one leaves behind reaches the next.
     stale = true;
     await ensurePage();
-    await call('preset', readFileSync(resolve(String(args.presets), `${preset}.json`), 'utf8'));
+    const path = resolve(String(args.presets), `${preset}.json`);
+    await call('preset', readFileSync(path, 'utf8'), path);
     await call('shots', list, SHOT_SIZE);
     for (const { name } of list) {
       await writePng(name, SHOT_SIZE, resolve(dir, `${preset}-${name}.png`));
@@ -308,7 +309,7 @@ async function transmit(args: BenchArgs): Promise<object> {
     stale = true;
     await ensurePage();
     doc.galaxy.dust.meanAv = av;
-    await call('preset', JSON.stringify(doc));
+    await call('preset', JSON.stringify(doc), resolve(String(args.doc)));
     outerRadius ||= (await call('ismMapGrid')).outerRadius;
     // The disc fills the frame.
     pose = { ...pose, dist: (outerRadius / TAN_HALF_FOV) * 1.04 };

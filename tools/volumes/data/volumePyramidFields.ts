@@ -32,6 +32,7 @@ export const VOLUME_PYRAMID_FIELDS: Readonly<Record<string, VolumePyramidFieldRo
       (a) => MCPM_CENTRE_MPC[a]! - 0.5 * MCPM_GRID[a]! * MCPM_VOXEL_MPC,
     ) as Vec3,
     frame: 'equatorial-cartesian',
+    rotation: [0, 0, 0, 1],
     dataBox: { originVox: [40, 40, 40], dims: [672, 1152, 648] },
     codeCurve: 'log1p',
     zeroBelowRaw: 0,
@@ -46,6 +47,7 @@ export const VOLUME_PYRAMID_FIELDS: Readonly<Record<string, VolumePyramidFieldRo
     voxelSize: 0.75,
     origin: TWOMRS_ORIGIN_MPC,
     frame: 'equatorial-cartesian',
+    rotation: [0, 0, 0, 1],
     dataBox: { originVox: [0, 0, 0], dims: TWOMRS_GRID },
     codeCurve: 'log1p',
     // Codes below a fifth of the log scale: near-empty voxels that cost size without showing.
@@ -62,6 +64,7 @@ export const VOLUME_PYRAMID_FIELDS: Readonly<Record<string, VolumePyramidFieldRo
     voxelSize: 2,
     origin: [-1248, -1248, -1248],
     frame: 'galactic',
+    rotation: [0, 0, 0, 1],
     dataBox: { originVox: [0, 0, 0], dims: [1248, 1248, 1248] },
     codeCurve: DUST_CODE_CURVE,
     zeroBelowRaw: DUST_ZERO_BELOW_RAW,

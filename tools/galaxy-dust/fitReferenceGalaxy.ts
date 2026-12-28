@@ -24,6 +24,7 @@ import type { ReferenceFitJob } from './@types/ReferenceFitJob';
 import { MEASURED_WARPS } from './measuredWarps.constants';
 import { discSquare } from './utils/discSquare';
 import { guideLightValues } from './utils/guideLightValues';
+import { storeGalaxyMaps } from './utils/storeGalaxyMaps';
 import { presetRadius } from './utils/presetRadius';
 
 const job = JSON.parse(readFileSync(process.argv[2]!, 'utf8')) as ReferenceFitJob;
@@ -410,5 +411,8 @@ function writeLight(path: string, guide: GalaxyLightGuide): void {
     name,
     { ...file[name as keyof typeof values]!, value },
   ]);
-  writeFileSync(path, JSON.stringify({ ...file, ...Object.fromEntries(replaced) }));
+  writeFileSync(
+    path,
+    JSON.stringify({ ...file, ...Object.fromEntries(replaced) }, storeGalaxyMaps),
+  );
 }

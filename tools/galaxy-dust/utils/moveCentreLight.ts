@@ -69,7 +69,7 @@ export function moveCentreLight(
   return {
     maps: {
       ...maps,
-      old: encodeGalaxyMap(moved, grid, 'light', maps.old.bits),
+      old: encodeGalaxyMap(moved, grid, 'light', maps.old.codes instanceof Uint16Array),
       colour: encodeGalaxyMap(tint, grid, 'colour'),
     },
     gr: galaxyMapAreaMean(tint, grid),

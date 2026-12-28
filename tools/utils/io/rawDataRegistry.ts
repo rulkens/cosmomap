@@ -2320,7 +2320,7 @@ export const RAW_DATA = {
     kind: 'directory',
     source: 'gitignored',
     description:
-      'Galaxy images (JWST F770W, Legacy Surveys grz, Gaia DR3 stars) per galaxy id, with the extracted column maps under <id>/derived/, full-disc maps under <id>/full/, measurement files under <id>/measured/ and assembled galaxies under documents/.',
+      'Galaxy images (JWST F770W, Legacy Surveys grz, Gaia DR3 stars) per galaxy id, with the extracted column maps under <id>/derived/, full-disc maps under <id>/full/, measurement files under <id>/measured/, assembled galaxies under documents/ (JSON, and the maps file npm run build-galaxy-maps makes) and their maps as pictures, the source of those files, under maps/<id>/.',
     fetcher: 'tools/galaxy-dust/fetchGalaxyDust.ts',
   },
   // ─── Arm and type truth sets (tools/galaxy-truth) ─────────────────────

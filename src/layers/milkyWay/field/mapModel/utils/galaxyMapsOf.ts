@@ -53,6 +53,7 @@ export function galaxyMapsOf(
     regions: lines.regions,
     edge: { radius: LIGHT_MAP_MEASURED_TO, beyond: 'continues' },
     curves,
+    file: null,
   };
   built.set(light, [key, maps]);
   return maps;

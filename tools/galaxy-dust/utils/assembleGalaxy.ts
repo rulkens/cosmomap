@@ -150,8 +150,9 @@ export function assembleGalaxy(
 
   sources['maps.curves'] = sources.arms;
 
-  const measuredMap = <K extends keyof Galaxy['maps']>(key: K): Galaxy['maps'][K] =>
-    (taken(`maps.${key}`) as Galaxy['maps'][K] | undefined) ?? base.maps[key];
+  const measuredMap = <K extends Exclude<keyof Galaxy['maps'], 'file'>>(
+    key: K,
+  ): Galaxy['maps'][K] => (taken(`maps.${key}`) as Galaxy['maps'][K] | undefined) ?? base.maps[key];
   const maps = {
     dust: measuredMap('dust'),
     old: measuredMap('old'),
@@ -161,6 +162,7 @@ export function assembleGalaxy(
     regions: measuredMap('regions'),
     edge: measuredMap('edge'),
     curves: arms,
+    file: null,
   };
   if (!merged.has('maps.lineLight') && merged.has('maps.young')) {
     const lines = lineLightFromMaps(maps.young, maps.dust, SEED, radiusKpc);

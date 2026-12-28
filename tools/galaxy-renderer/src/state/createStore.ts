@@ -10,7 +10,7 @@
  * the opposite drift.
  */
 
-import { combineReducers, configureStore } from '@reduxjs/toolkit';
+import { combineReducers, configureStore, isPlain } from '@reduxjs/toolkit';
 
 import viewReducer from './slices/viewSlice';
 import debugReducer from './slices/debugSlice';
@@ -48,6 +48,18 @@ export function createGalaxyStore(preloaded?: Partial<AppState>) {
   return configureStore({
     reducer: rootReducer,
     preloadedState: preloaded,
+    // A galaxy's maps are typed arrays: the dev checks would report each, and walk it cell by cell.
+    middleware: (defaults) =>
+      defaults({
+        immutableCheck: {
+          isImmutable: (value: unknown) =>
+            typeof value !== 'object' || value === null || ArrayBuffer.isView(value),
+        },
+        serializableCheck: {
+          isSerializable: (value: unknown) => ArrayBuffer.isView(value) || isPlain(value),
+          getEntries: (value: object) => (ArrayBuffer.isView(value) ? [] : Object.entries(value)),
+        },
+      }),
   });
 }
 

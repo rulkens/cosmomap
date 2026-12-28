@@ -220,6 +220,11 @@ export const DOCS_COMMANDS: readonly DocsCommandGroup[] = [
         does: 'Writes one galaxy document for each measured galaxy from its measurement files, and notes what had to be guessed.',
         manual: 'tools/galaxy-dust/assembleGalaxies.ts',
       },
+      {
+        scripts: ['build-galaxy-maps'],
+        does: 'Makes each galaxy document’s maps file from the pictures of its maps, after one has been edited.',
+        manual: 'tools/galaxy-renderer/README.md',
+      },
     ],
   },
   {

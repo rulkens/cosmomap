@@ -6,17 +6,9 @@
  * No Redux Provider: `StarsSection` imports nothing from `store/` or `state/`.
  * Props drive rendering; typed `vi.fn()` spies capture callbacks.
  *
- * The Stars master differs from the Galaxies master: it reflects the real
- * `starCatalogs.enabled` gate (a boolean prop), and derives an `indeterminate`
- * visual only when the gate is on while not every catalog row is enabled
- * ("mixed") — reached here as gate-on with `gaiaStars` off.
- *
  * Tests cover:
  *  - Per-catalog checkbox reflects `items[id].enabled`.
  *  - Clicking a per-catalog checkbox fires `onToggleCatalog('gaiaStars', false)`.
- *  - Master reflects allOn (checked, not indeterminate) / mixed (checked +
- *    indeterminate) / noneOn (unchecked), and clicking it fires `onToggleMaster`
- *    with the flipped gate value.
  *
  * The Advanced sliders are driven end-to-end (prop echo + stepped callback) by
  * StarsSectionContainer.test.ts, which renders this same section behind the store.
@@ -40,12 +32,9 @@ function items(gaiaEnabled: boolean): Record<StarCatalogId, StarCatalogItemSetti
 
 function baseProps() {
   return {
-    title: 'Stars',
-    enabled: true,
     items: items(true),
     sizePx: 2.5,
     brightness: 1.0,
-    onToggleMaster: vi.fn<(enabled: boolean) => void>(),
     onToggleCatalog: vi.fn<(id: StarCatalogId, enabled: boolean) => void>(),
     onSizeChange: vi.fn<(v: number) => void>(),
     onBrightnessChange: vi.fn<(v: number) => void>(),
@@ -81,27 +70,6 @@ describe('StarsSection', () => {
       const { container } = render(createElement(StarsSection, baseProps()));
       const label = container.querySelector('label[for="toggle-star-catalog-gaiaStars"]')!;
       expect(label.querySelector('span')).toBeNull();
-    });
-  });
-
-  describe('master tri-state', () => {
-    it('is checked and indeterminate when the gate is on but a catalog is disabled (mixed)', () => {
-      const { container } = render(
-        createElement(StarsSection, { ...baseProps(), enabled: true, items: items(false) }),
-      );
-      const header = container.querySelectorAll<HTMLInputElement>('input[type=checkbox]')[0]!;
-      expect(header.indeterminate).toBe(true);
-    });
-
-    it('fires onToggleMaster(false) when the checked master is clicked', () => {
-      const onToggleMaster = vi.fn<(enabled: boolean) => void>();
-      const { container } = render(
-        createElement(StarsSection, { ...baseProps(), enabled: true, onToggleMaster }),
-      );
-      const header = container.querySelectorAll<HTMLInputElement>('input[type=checkbox]')[0]!;
-      fireEvent.click(header);
-      expect(onToggleMaster).toHaveBeenCalledOnce();
-      expect(onToggleMaster).toHaveBeenCalledWith(false);
     });
   });
 });

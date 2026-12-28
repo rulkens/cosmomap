@@ -101,24 +101,16 @@ if (typeof navigator === 'undefined' || typeof navigator.gpu === 'undefined') {
   // Loaded on demand: a static import here pulls every Layer into the entry chunk.
   if (hasUrlGate('remote')) {
     void Promise.all([
-      import('./compositions/appLabelsAndGuidesRows'),
-      import('./compositions/appLayerSwitchRows'),
+      import('./compositions/appLayerRows'),
       import('./services/remote/createLocalTransport'),
       import('./state/remote/remoteReceiverSaga'),
     ]).then(
       ([
-        { APP_LABELS_AND_GUIDES_REGISTRY },
-        { APP_LAYER_SWITCH_ROWS },
+        { APP_GUIDE_ROWS, APP_SECTION_ROWS },
         { createLocalTransport },
         { remoteReceiverSaga },
       ]) => {
-        runSaga(() =>
-          remoteReceiverSaga(
-            createLocalTransport(),
-            APP_LABELS_AND_GUIDES_REGISTRY,
-            APP_LAYER_SWITCH_ROWS,
-          ),
-        );
+        runSaga(() => remoteReceiverSaga(createLocalTransport(), APP_GUIDE_ROWS, APP_SECTION_ROWS));
       },
     );
   }

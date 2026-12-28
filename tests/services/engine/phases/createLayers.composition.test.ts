@@ -407,7 +407,7 @@ describe('createLayers composition', () => {
       create: async () => ({}),
       destroy: () => {},
       passes: () => [],
-      guides: () => ({ screenLabels: [{ slab: 2, toggle: 'structure' }] }),
+      guides: () => ({ screenLabels: [{ slab: 2, toggle: 'cosmicStructure' }] }),
     });
 
     await expect(createLayers(makeState(), makeDeps([bodySlabLayer], store))).rejects.toThrow(

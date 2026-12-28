@@ -52,7 +52,7 @@ export function* watchSelectionRevealSaga() {
       if (!entry || (yield* select(selectTakeoverSource)) !== null) return;
       const settings = yield* select(selectSettings);
       if (settingsClusterOf(settings, visibilityClusterOf(entry)).enabled !== false) return;
-      for (const write of setVisibilityActionsFor(settings, visibilityAddressOf(entry), true)) {
+      for (const write of setVisibilityActionsFor(visibilityAddressOf(entry), true)) {
         yield* put(write);
       }
     }),

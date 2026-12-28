@@ -1,4 +1,5 @@
 import type { ContentPass } from '../../../../@types/engine/frame/ContentPass';
+import type { StructureShowKey } from '../@types/StructureShowKey';
 import type { StructureRuntime } from '../../@types/StructureRuntime';
 import { createStructureMarkersPass } from '../render/createStructureMarkersPass';
 import { structureMarkersPlanner } from '../../frame';
@@ -8,12 +9,14 @@ import { structureMarkersPlanner } from '../../frame';
  * into the hdr layer (additive halos tone-map alongside the point sprites), after the
  * cosmic-web-density upsample; see `createStructureMarkersPass`.
  */
-export function structureMarkersCosmoPass(runtime: StructureRuntime): ContentPass<'structureRing'> {
+export function structureMarkersCosmoPass(
+  runtime: StructureRuntime,
+): ContentPass<StructureShowKey> {
   return createStructureMarkersPass({
     name: 'structure-markers-cosmo',
-    scale: 'cosmic',
+    fade: 'cosmicStructure',
     renderer: runtime.cosmoRenderer,
     batch: runtime.cosmoBatch,
-    planner: structureMarkersPlanner(runtime),
+    planner: structureMarkersPlanner(runtime, 'cosmicStructure'),
   });
 }

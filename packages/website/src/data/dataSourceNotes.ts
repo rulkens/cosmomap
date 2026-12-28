@@ -215,27 +215,27 @@ export const DATA_SOURCE_NOTES: Readonly<Record<string, DataSourceNote>> = {
     about:
       'MCXC is a catalogue of galaxy clusters detected in X-rays, compiled from earlier catalogues. We keep the most massive and draw a marker for each, unless a cluster we placed by hand stands at the same spot.',
     facts: ['sci-structures', 'sci-markers'],
-    shows: '“Clusters” switch under Structures.',
+    shows: '“Clusters” switch under Clusters and voids.',
     scene: 'clusters-superclusters-and-voids',
-    setting: 'structures',
+    setting: 'clusters-and-voids',
   },
   mscc: {
     description: '601 superclusters of Abell clusters: the supercluster markers.',
     about:
       'MSCC is a catalogue of superclusters, each a group of the clusters of the Abell catalogue. We keep the richest and draw a marker for each, unless a supercluster we placed by hand stands at the same spot.',
     facts: ['sci-structures', 'sci-markers'],
-    shows: '“Superclusters” switch under Structures.',
+    shows: '“Superclusters” switch under Clusters and voids.',
     scene: 'clusters-superclusters-and-voids',
-    setting: 'structures',
+    setting: 'clusters-and-voids',
   },
   'seed-structures': {
     description:
       '42 clusters, groups, superclusters and voids placed by hand, each with a paragraph on its card.',
     title: 'Featured structures, placed by hand',
     facts: ['sci-structures', 'sci-markers'],
-    shows: '“Clusters”, “Superclusters”, “Voids” and “Groups” switches under Structures.',
+    shows: '“Clusters”, “Superclusters”, “Voids” and “Groups” switches under Clusters and voids.',
     scene: 'clusters-superclusters-and-voids',
-    setting: 'structures',
+    setting: 'clusters-and-voids',
     figure: 'void-bootes',
   },
   'seed-milky-way-structures': {
@@ -243,9 +243,9 @@ export const DATA_SOURCE_NOTES: Readonly<Record<string, DataSourceNote>> = {
       '71 star clusters and nebulae of the Milky Way placed by hand, each with the paper or catalogue its distance and size come from.',
     title: 'Milky Way structures, placed by hand',
     shows:
-      '“Open clusters”, “Globular clusters”, “Nebulae” and “Galactic Centre” switches under Structures.',
+      '“Open clusters”, “Globular clusters”, “Nebulae” and “Galactic Centre” switches under Clusters and nebulae.',
     scene: 'the-milky-way',
-    setting: 'structures',
+    setting: 'clusters-and-nebulae',
   },
   'mcpm-vac': {
     description:
@@ -271,8 +271,8 @@ export const DATA_SOURCE_NOTES: Readonly<Record<string, DataSourceNote>> = {
     about:
       'CF4++ is a reconstruction built on the Cosmicflows-4 distances: where the matter around us is and how it moves apart from the expansion. We draw its mean velocity field.',
     facts: ['sci-flows'],
-    shows: '“Flow” switch in the Settings panel.',
-    setting: 'flow',
+    shows: '“Galaxy flows” switch in the Settings panel.',
+    setting: 'galaxy-flows',
     view: { to: 'exhibit=cosmicFlows', label: 'Open the Cosmic Flows exhibit' },
     figure: 'dome-exhibit',
   },

@@ -34,7 +34,7 @@ function SwitchesSection({ data }: SwitchesSectionProps): ReactNode {
             onClick={() => {
               // No `overMs`: the default fade, as the settings panel's switches use.
               for (const address of sw.addresses) {
-                for (const action of setVisibilityActionsFor(settings, address, !on)) {
+                for (const action of setVisibilityActionsFor(address, !on)) {
                   dispatch(action);
                 }
               }

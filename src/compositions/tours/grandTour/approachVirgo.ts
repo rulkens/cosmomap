@@ -43,8 +43,8 @@ export const approachVirgo: ClipData = {
   start: 'live',
   timeline: [
     scene(setLabelsFocusedOnly(true)),
-    hide(['structureRing:galaxy-group'], 1),
-    show(['survey:glade', 'survey:sdss', 'structureRing:galaxy-cluster'], 2),
+    hide(['cosmicStructure:galaxy-group'], 1),
+    show(['survey:glade', 'survey:sdss', 'cosmicStructure:galaxy-cluster'], 2),
     all([lookAtId(VIRGO, 3), strafeId(VIRGO, 10, 3)]),
     focus(VIRGO),
     hold(1),

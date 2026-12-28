@@ -60,7 +60,7 @@ export const laniakea: ClipData = {
     dollyTo(MANY_CLUSTERS_MPC, 6),
     hold(2),
     // Stage 2 — they form superclusters.
-    show(['structureRing:supercluster'], 2),
+    show(['cosmicStructure:supercluster'], 2),
     focus(LANIAKEA),
     hold(1),
     all([moveTargetId(LANIAKEA, 8), dollyToId(LANIAKEA, 8, { scale: 2.75 })]),

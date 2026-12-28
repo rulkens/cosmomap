@@ -10,15 +10,10 @@ import { selectAsteroids } from '../../state/asteroids/selectors';
 import { setAsteroidBrightness } from '../../state/asteroids/slice';
 import { setVisibility } from '../../../../state/settings/setVisibilityAction';
 import type { AsteroidClass } from '../../../../@types/asteroids/AsteroidClass';
-import type { LayerMainSectionProps } from '../../../../@types/engine/layer/LayerMainSectionProps';
 
-function AsteroidsSectionContainer({ title }: LayerMainSectionProps): React.ReactElement {
+function AsteroidsSectionContainer(): React.ReactElement {
   const dispatch = useAppDispatch();
-  const { enabled, items, brightness } = useAppSelector(selectAsteroids);
-  const onToggleMaster = useCallback(
-    (on: boolean) => dispatch(setVisibility({ cluster: 'asteroids', field: 'enabled', on })),
-    [dispatch],
-  );
+  const { items, brightness } = useAppSelector(selectAsteroids);
   const onToggleClass = useCallback(
     (item: AsteroidClass, on: boolean) =>
       dispatch(setVisibility({ cluster: 'asteroids', item, field: 'enabled', on })),
@@ -30,11 +25,8 @@ function AsteroidsSectionContainer({ title }: LayerMainSectionProps): React.Reac
   );
   return (
     <AsteroidsSection
-      title={title}
-      enabled={enabled}
       items={items}
       brightness={brightness}
-      onToggleMaster={onToggleMaster}
       onToggleClass={onToggleClass}
       onBrightnessChange={onBrightnessChange}
     />

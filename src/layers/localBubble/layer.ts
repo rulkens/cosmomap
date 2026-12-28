@@ -4,6 +4,7 @@
  * "Labels & guides" and a DebugPanel tuning section.
  */
 
+import BubbleIcon from '../../components/icons/BubbleIcon/BubbleIcon';
 import { defineLayer } from '../../services/engine/layer/defineLayer';
 import { localBubbleLayerSettings } from './state/slices';
 import { localBubbleVisibility } from './visibility';
@@ -22,7 +23,10 @@ export const localBubbleLayer = defineLayer({
   passes: (runtime) => [localBubblePass(runtime)],
   assets: localBubbleAssetRows,
   ui: [
-    { slot: 'labelsAndGuides', content: { toggle: 'localBubble', label: 'Local Bubble' } },
+    {
+      slot: 'layerRow',
+      content: { toggle: 'localBubble', title: 'Local Bubble', Icon: BubbleIcon },
+    },
     { slot: 'debug', content: LocalBubbleTuningSectionContainer },
   ],
 });

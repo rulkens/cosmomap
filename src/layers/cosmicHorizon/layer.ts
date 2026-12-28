@@ -3,6 +3,7 @@
  * fades in with pull-back, and the Observable Universe exhibit that frames it.
  */
 
+import CosmicHorizonIcon from '../../components/icons/CosmicHorizonIcon/CosmicHorizonIcon';
 import { defineLayer } from '../../services/engine/layer/defineLayer';
 import { cosmicHorizonLayerSettings } from './state/slices';
 import { cosmicHorizonVisibility } from './visibility';
@@ -20,6 +21,9 @@ export const cosmicHorizonLayer = defineLayer({
   passes: (runtime) => [horizonShellPass(runtime)],
   exhibits: cosmicHorizonLayerExhibits,
   ui: [
-    { slot: 'labelsAndGuides', content: { toggle: 'cosmicHorizon', label: 'Universe horizon' } },
+    {
+      slot: 'layerRow',
+      content: { toggle: 'cosmicHorizon', title: 'Universe horizon', Icon: CosmicHorizonIcon },
+    },
   ],
 });

@@ -365,7 +365,7 @@ export function fork(child: Effect): Effect & { kind: 'fork' } {
  * seconds (`undefined` → default fade duration; `0` → instant).
  *
  * `args` mixes atomic addresses (`'flow'`, `'label:milkyWay'`), one item of a
- * per-item entry (`'survey:milliquas'`, `'label:structure:void'`) and the
+ * per-item entry (`'survey:milliquas'`, `'label:cosmicStructure:void'`) and the
  * `'labels'` aggregate, expanded here. Every arg takes the same write at fire
  * time and honours `over`.
  */

@@ -3,35 +3,32 @@ import { passDef } from '../../../../services/engine/frame/passDef';
 import { drawStructureMarkerPick } from './draw/drawStructureMarkerPick';
 import { drawStructureMarkers } from './draw/drawStructureMarkers';
 import type { StructureMarkersPassSpec } from '../@types/StructureMarkersPassSpec';
-import { STRUCTURE_IDS_BY_SCALE } from '../../../../data/structure/structureIdsByScale';
+import type { StructureShowKey } from '../@types/StructureShowKey';
 
 /**
  * createStructureMarkersPass — shared factory behind the cosmic and Milky Way
  * marker passes: halo + ring draws into the hdr layer for one scale's structure
- * categories, plus their ring pick. The slabs differ only in which categories (scale)
+ * categories, plus their ring pick. The slabs differ only in which categories (show key)
  * gate the pass and which renderer handle it drives.
  */
 export function createStructureMarkersPass(
   spec: StructureMarkersPassSpec,
-): ContentPass<'structureRing'> {
+): ContentPass<StructureShowKey> {
   const { renderer, planner, batch } = spec;
-  const ids = STRUCTURE_IDS_BY_SCALE[spec.scale];
-  // Core skips the pass only when every category is 0; this pass owns one scale's, so it
-  // drops out once its own are all 0 (the other scale's rings may still be live).
-  const live = (fade: Readonly<Record<string, number>>) => ids.some((id) => fade[id] !== 0);
+  const live = (fade: Readonly<Record<string, number>>) => Object.values(fade).some((v) => v !== 0);
 
   return passDef({
     name: spec.name,
-    fade: 'structureRing',
+    fade: spec.fade,
 
     drawRenderers: () => ({ markers: renderer }),
 
     pickRenderers: () => ({ markers: renderer }),
 
     enabled({ ctx, fade }) {
-      // Value before plan: the (hdr, NEAR0) group must empty from the handed value alone,
-      // without reading this frame's plans. The PLANNED list, never the renderer's marker
-      // count: `draw` uploads the instances.
+      // Value before plan: the group must empty from the handed value alone, without reading
+      // this frame's plans. The PLANNED list, never the renderer's marker count: `draw` uploads
+      // the instances.
       if (!live(fade)) return false;
       return ctx.snapshot.plans.get(planner, ctx).length > 0;
     },

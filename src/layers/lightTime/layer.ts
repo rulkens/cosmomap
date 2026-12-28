@@ -2,6 +2,7 @@
  * The lightTime Layer: faint Earth-centred spheres at light-travel distances.
  */
 
+import LightTimeIcon from '../../components/icons/LightTimeIcon/LightTimeIcon';
 import { defineLayer } from '../../services/engine/layer/defineLayer';
 import { lightTimeLayerSettings } from './state/slices';
 import { lightTimeVisibility } from './visibility';
@@ -18,5 +19,10 @@ export const lightTimeLayer = defineLayer({
   destroy,
   passes: (runtime) => [lightTimeSpheresPass(runtime)],
   guides: () => ({ screenLabels: [lightTimeLabelSource()] }),
-  ui: [{ slot: 'labelsAndGuides', content: { toggle: 'lightTime', label: 'Light-time spheres' } }],
+  ui: [
+    {
+      slot: 'layerRow',
+      content: { toggle: 'lightTime', title: 'Light-time spheres', Icon: LightTimeIcon },
+    },
+  ],
 });

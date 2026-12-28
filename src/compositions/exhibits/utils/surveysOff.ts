@@ -7,8 +7,7 @@
 
 import { initialState as galaxyCatalogsInitialState } from '../../../layers/galaxyCatalog/state/galaxyCatalogs/initialState';
 
-// `galaxyCatalogs` has no cluster-level master gate (GalaxyCatalogSettings.d.ts),
-// so "surveys off" means every survey row disabled, not a single flag.
+// Survey rows off one by one: the section switch stays on for the famous galaxies.
 export const SURVEYS_OFF = {
   ...galaxyCatalogsInitialState,
   items: Object.fromEntries(

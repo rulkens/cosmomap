@@ -9,6 +9,8 @@ import type { GalaxyCatalogItemSettings } from './GalaxyCatalogItemSettings';
 import type { GalaxyProvenanceSettings } from './GalaxyProvenanceSettings';
 
 export type GalaxyCatalogSettings = {
+  /** Section switch, ANDed with `items[id].enabled` by core: consumers read the handed value. */
+  enabled: boolean;
   sizePx: number;
   brightness: number;
   depthFade: boolean;

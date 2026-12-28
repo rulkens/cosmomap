@@ -3,6 +3,7 @@
  * tracks and an N-body Sagittarius), as additive streak particles around the Milky Way.
  */
 
+import StreamIcon from '../../components/icons/StreamIcon/StreamIcon';
 import { defineLayer } from '../../services/engine/layer/defineLayer';
 import { stellarStreamsLayerSettings } from './state/slices';
 import { stellarStreamsVisibility } from './visibility';
@@ -45,7 +46,10 @@ export const stellarStreamsLayer = defineLayer({
     screenLabels: [stellarStreamLabelSource(runtime)],
   }),
   ui: [
-    { slot: 'labelsAndGuides', content: { toggle: 'stellarStreams', label: 'Stellar streams' } },
+    {
+      slot: 'layerRow',
+      content: { toggle: 'stellarStreams', title: 'Stellar streams', Icon: StreamIcon },
+    },
     { slot: 'debug', content: StellarStreamsTuningSectionContainer },
     {
       slot: 'detailCard',

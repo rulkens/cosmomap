@@ -1,5 +1,5 @@
 /**
- * selectToggleRows — every Labels & Guides checkbox, in panel order: one row per label category
+ * selectToggleRows — every label and guide switch, in a fixed order: one row per label category
  * (`LABEL_CATEGORIES`, registry-code order), then each Layer row in composition order. Every row reads and writes
  * through its entry: a category through the label entry that lists it, a Layer row through the show entry it names.
  *
@@ -18,7 +18,7 @@ import { visibilitySwitchOf } from '../../utils/visibility/visibilitySwitchOf';
 import { setVisibility } from './setVisibilityAction';
 import { APP_VISIBILITY_REGISTRY } from '../../compositions/appVisibility';
 import type { ToggleRow } from '../../@types/settings/ToggleRow';
-import type { LayerToggleRow } from '../../@types/engine/layer/LayerToggleRow';
+import type { LayerRow } from '../../@types/engine/layer/LayerRow';
 import type { ShowEntry } from '../../@types/engine/layer/ShowEntry';
 import type { RootState } from '../../store/types';
 
@@ -33,7 +33,7 @@ const rowsMemo = memoizeLastByKeys<readonly ToggleRow[]>();
 
 export function selectToggleRows(
   state: RootState,
-  layerRows: readonly LayerToggleRow[],
+  layerRows: readonly LayerRow[],
 ): readonly ToggleRow[] {
   const labelValues = LABEL_ROWS.map(({ entry, item }) =>
     visibilitySwitchOf(state.settings, entry, item),
@@ -58,7 +58,7 @@ export function selectToggleRows(
     })),
     ...layerRows.map((row, index) => ({
       id: `toggle-${row.toggle}`,
-      label: row.label,
+      label: row.title,
       enabled: layerValues[index]!,
       set: (on: boolean) => [
         setVisibility({ cluster: visibilityClusterOf(entries[index]!), field: 'enabled', on }),

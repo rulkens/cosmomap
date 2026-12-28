@@ -21,12 +21,12 @@ import type { EngineSettingsState } from '../../@types/settings/EngineSettingsSt
 import type { SettingsSnapshot } from '../../@types/engine/settings/SettingsSnapshot';
 
 /** Settings actions a single effect node contributes (empty for non-scene nodes). */
-function actionsOf(effect: Effect, settings: EngineSettingsState): readonly Action[] {
+function actionsOf(effect: Effect): readonly Action[] {
   switch (effect.kind) {
     case 'show':
     case 'hide': {
       const on = effect.kind === 'show';
-      return effect.args.flatMap((arg) => setVisibilityActionsFor(settings, arg, on));
+      return effect.args.flatMap((arg) => setVisibilityActionsFor(arg, on));
     }
     case 'scene':
       return [effect.action];
@@ -40,7 +40,7 @@ function foldClip(state: EngineSettingsState, clip: ClipData): EngineSettingsSta
   const walk = (effects: readonly Effect[], acc: EngineSettingsState): EngineSettingsState => {
     let s = acc;
     for (const e of effects) {
-      for (const action of actionsOf(e, s)) s = settingsReducer(s, action);
+      for (const action of actionsOf(e)) s = settingsReducer(s, action);
       if (e.kind === 'seq' || e.kind === 'all') s = walk(e.children, s);
       else if (e.kind === 'fork') s = walk([e.child], s);
     }

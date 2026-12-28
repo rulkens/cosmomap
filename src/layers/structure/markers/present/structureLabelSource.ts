@@ -6,21 +6,21 @@
  */
 
 import type { StructureRuntime } from '../../@types/StructureRuntime';
-import type { StructureScale } from '../../../../@types/data/structure/StructureScale';
+import type { StructureShowKey } from '../@types/StructureShowKey';
+import type { StructureId } from '../../../../@types/data/structure/StructureId';
 import { labelSource } from '../../../../utils/labels/labelSource';
-import { COSMO, NEAR0 } from '../../../../services/engine/frame/slabs';
-import { STRUCTURE_IDS_BY_SCALE } from '../../../../data/structure/structureIdsByScale';
 import { STRUCTURE_LABEL_STYLES } from '../data/structureLabelStyles';
 import { wrapLabelName } from '../utils/wrapLabelName';
 
 export function structureLabelSource(
   runtime: Pick<StructureRuntime, 'store' | 'pickCodes'>,
-  scale: StructureScale,
+  slab: number,
+  toggle: StructureShowKey,
+  categories: readonly StructureId[],
 ) {
-  const categories = STRUCTURE_IDS_BY_SCALE[scale];
   return labelSource({
-    slab: scale === 'milkyWay' ? NEAR0 : COSMO,
-    toggle: 'structure',
+    slab,
+    toggle,
     style: 'galaxyCluster',
     changes: () => runtime.store.all(),
     items: () => runtime.store.all().filter((p) => p.featured && categories.includes(p.category)),

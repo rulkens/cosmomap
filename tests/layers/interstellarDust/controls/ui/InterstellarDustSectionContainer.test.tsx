@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-/** The SettingsPanel's dust switch and view select, driven through the store (fireEvent.click:
+/** The dust row's view select, driven through the store (fireEvent.click:
  *  jsdom's change event leaves a controlled checkbox's `checked` alone). */
 
 import { describe, it, expect } from 'vitest';
@@ -15,26 +15,13 @@ const renderSection = () => {
   const { store } = createTestStore();
   const view = render(
     <Provider store={store}>
-      <InterstellarDustSectionContainer title="Interstellar dust" />
+      <InterstellarDustSectionContainer />
     </Provider>,
   );
   return { store, ...view };
 };
 
 describe('InterstellarDustSectionContainer', () => {
-  it('the header switch turns the Layer on and off', () => {
-    const { store, container } = renderSection();
-    const header = container.querySelector<HTMLInputElement>('input[type=checkbox]')!;
-    expect(selectInterstellarDust(store.getState()).enabled).toBe(false);
-
-    fireEvent.click(header);
-    expect(selectInterstellarDust(store.getState()).enabled).toBe(true);
-    expect(header.checked).toBe(true);
-
-    fireEvent.click(header);
-    expect(selectInterstellarDust(store.getState()).enabled).toBe(false);
-  });
-
   // The DebugPanel's select writes the same setting: this one must follow it, not hold its own.
   it('the View select writes the view and follows it when it changes elsewhere', () => {
     const { store, getByLabelText } = renderSection();

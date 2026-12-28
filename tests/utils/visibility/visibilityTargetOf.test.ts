@@ -58,13 +58,13 @@ describe('visibilityTargetOf', () => {
 
   it('a per-item of label follows its own item', () => {
     const settings = write(
-      { cluster: 'structures', item: 'void', field: 'enabled', on: false },
-      { cluster: 'structures', item: 'supercluster', field: 'enabled', on: true },
-      { cluster: 'structures', item: 'void', field: 'labelEnabled', on: true },
-      { cluster: 'structures', item: 'supercluster', field: 'labelEnabled', on: true },
+      { cluster: 'cosmicStructures', item: 'void', field: 'enabled', on: false },
+      { cluster: 'cosmicStructures', item: 'supercluster', field: 'enabled', on: true },
+      { cluster: 'cosmicStructures', item: 'void', field: 'labelEnabled', on: true },
+      { cluster: 'cosmicStructures', item: 'supercluster', field: 'labelEnabled', on: true },
     );
     const target = (item: string) =>
-      visibilityTargetOf(settings, ENTRIES, label('structure'), item, gates({}));
+      visibilityTargetOf(settings, ENTRIES, label('cosmicStructure'), item, gates({}));
     expect(target('void')).toBe(0);
     expect(target('supercluster')).toBe(1);
   });

@@ -43,8 +43,8 @@ Branch: `grand-tour`, draft PR #400. Full suite must stay green.
 Focus ids: structures are `${category}-${seedId}` (`galaxy-cluster-virgo-m87`,
 `galaxy-group-m81-group`, `void-bootes-void`); famous galaxies are bare (`m31`,
 `m87`); the Milky Way is `milkyWay` (resolves with no catalog loaded).
-Scoped visibility: `'survey:<catalogId>'`, `'structureRing:<category>'`,
-`'label:milkyWay'|'label:survey'|'label:structure'|'label:<category>'`.
+Scoped visibility: `'survey:<catalogId>'`, `'cosmicStructure:<category>'`, `'milkyWayStructure:<category>'`,
+`'label:milkyWay'|'label:survey'|'label:cosmicStructure'|'label:milkyWayStructure'|'label:<category>'`.
 
 ## flyPath plumbing chains
 

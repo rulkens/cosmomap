@@ -26,7 +26,6 @@ import { setLabelsFocusedOnly } from '../../../src/state/settings/core/labelsSli
 import { dwellDrift } from '../../../src/state/tour/dwellDrift';
 import type { BeatData } from '../../../src/@types/animation/tour/BeatData';
 import type { ClipData } from '../../../src/@types/animation/ClipData';
-import { itemAddressesOf } from '../../../src/utils/visibility/itemAddressesOf';
 
 const clip = (timeline: ClipData['timeline']): ClipData => ({ start: 'live', timeline });
 
@@ -37,7 +36,7 @@ const BEATS: readonly BeatData[] = [
   {
     caption: { title: 'strip', lines: ['x'] },
     enterClip: clip([
-      hide(['cosmicWebDensity', 'cosmicWebFilaments', ...itemAddressesOf('survey')], 0),
+      hide(['cosmicWebDensity', 'cosmicWebFilaments', 'survey'], 0),
       scene(setLabelsFocusedOnly(true)),
     ]),
     dwellClip: dwellDrift(1),
@@ -68,9 +67,8 @@ describe('computeSceneEntering', () => {
     expect(result.cosmicWebDensity.enabled).toBe(false);
     expect(result.cosmicWebFilaments.enabled).toBe(false);
     expect(result.labels.focusedOnly).toBe(true);
-    for (const item of Object.values(result.galaxyCatalogs.items)) {
-      expect(item.enabled).toBe(false);
-    }
+    // The bare 'survey' key is the section switch: the items keep their own.
+    expect(result.galaxyCatalogs.enabled).toBe(false);
   });
 
   it('applies scoped entries to exactly one item', () => {

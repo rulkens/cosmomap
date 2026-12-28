@@ -1,8 +1,9 @@
 /**
  * `setVisibility`'s write: one boolean field, at a cluster's root or in one item row, copied
  * on write so untouched clusters and rows keep their references. It sets a field and never
- * replaces a row. Every record is complete, so a missing cluster, row or switch throws
- * rather than minting one (a new root `enabled` would read as a section switch).
+ * replaces a row; a `reveal` also writes the section and the sibling rows. Every record is
+ * complete, so a missing cluster, row or switch throws rather than minting one (a new root
+ * `enabled` would read as a section switch).
  */
 
 import type { EngineSettingsState } from '../../@types/settings/EngineSettingsState';
@@ -11,7 +12,7 @@ import { settingsClusterOf } from '../../utils/visibility/settingsClusterOf';
 
 export function writeVisibilitySwitch(
   settings: EngineSettingsState,
-  { cluster, item, field, on }: SetVisibilityPayload,
+  { cluster, item, field, on, reveal }: SetVisibilityPayload,
 ): EngineSettingsState {
   const current = settingsClusterOf(settings, cluster);
   const row = item === undefined ? current : current.items?.[item];
@@ -19,6 +20,12 @@ export function writeVisibilitySwitch(
     throw new Error(
       `setVisibility: no '${field}' switch at ${cluster}${item ? `.items.${item}` : ''}`,
     );
+  }
+  if (reveal && item !== undefined && current.enabled === false) {
+    const items = Object.fromEntries(
+      Object.entries(current.items!).map(([id, other]) => [id, { ...other, enabled: id === item }]),
+    );
+    return { ...settings, [cluster]: { ...current, enabled: true, items } } as EngineSettingsState;
   }
   const next =
     item === undefined

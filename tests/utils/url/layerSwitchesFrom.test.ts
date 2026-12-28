@@ -4,6 +4,7 @@ import { layerSwitchesFrom } from '../../../src/utils/url/layerSwitchesFrom';
 import { encodeLayerSwitches } from '../../../src/utils/url/encodeLayerSwitches';
 import { parseLayerSwitches } from '../../../src/utils/url/parseLayerSwitches';
 import { setVisibilityActionsFor } from '../../../src/utils/visibility/setVisibilityActionsFor';
+import { setVisibility } from '../../../src/state/settings/setVisibilityAction';
 import { INITIAL_SETTINGS } from '../../../src/state/settings/initialSettings';
 import settingsReducer from '../../../src/state/settings/settingsReducer';
 import type { EngineSettingsState } from '../../../src/@types/settings/EngineSettingsState';
@@ -36,8 +37,7 @@ describe('layerSwitchesFrom', () => {
     expect(layerSwitchesFrom(opened, INITIAL_SETTINGS)).toEqual(original);
   });
 
-  it('a section switched off with an item turned on inside it comes back switched off', () => {
-    // The item first: replaying its "on" switches the section on.
+  it('a layer switched off is written as its switch alone', () => {
     const shared = applied(INITIAL_SETTINGS, [
       { address: 'survey:desiDeep', on: true },
       { address: 'survey', on: false },
@@ -45,7 +45,23 @@ describe('layerSwitchesFrom', () => {
     const link = encodeLayerSwitches(layerSwitchesFrom(shared, INITIAL_SETTINGS));
     const opened = applied(INITIAL_SETTINGS, parseLayerSwitches(link).switches);
 
-    expect(link).toBe('survey:desiDeep,-survey');
-    expect(opened.galaxyCatalogs).toEqual(shared.galaxyCatalogs);
+    expect(link).toBe('-survey');
+    expect(opened.galaxyCatalogs.enabled).toBe(false);
+  });
+
+  it.each([
+    ['on', true, 'satellites,-satellites:debris'],
+    ['off', false, ''],
+  ])('a layer that boots off, one item changed, switched %s', (_name, on, expected) => {
+    const changed = settingsReducer(
+      applied(INITIAL_SETTINGS, [{ address: 'satellites', on }]),
+      setVisibility({ cluster: 'satellites', item: 'debris', field: 'enabled', on: false }),
+    );
+    const link = encodeLayerSwitches(layerSwitchesFrom(changed, INITIAL_SETTINGS));
+    const opened = applied(INITIAL_SETTINGS, parseLayerSwitches(link).switches);
+
+    expect(link).toBe(expected);
+    expect(opened.satellites.enabled).toBe(on);
+    if (on) expect(opened.satellites.items).toEqual(changed.satellites.items);
   });
 });

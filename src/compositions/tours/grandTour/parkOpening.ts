@@ -26,7 +26,6 @@ import {
 import { setLabelsFocusedOnly } from '../../../state/settings/core/labelsSlice';
 import { clockTo } from '../../../state/tour/clockTo';
 import { skyPoseOfBodyAt } from '../../../utils/geo/skyPoseOfBodyAt';
-import { itemAddressesOf } from '../../../utils/visibility/itemAddressesOf';
 import { wrapRad } from '../../../utils/math/wrapRad';
 import { OPENING_HIDDEN_LABELS } from './openingHiddenLabels';
 import { OPENING_HIDDEN_LAYERS } from './openingHiddenLayers';
@@ -121,12 +120,11 @@ export const parkOpening: ClipData = {
         'cosmicWebDensity',
         'cosmicWebFilaments', // hidden for the whole tour: the web beats show the volume
         'flow',
-        // Item by item: later beats reveal them one at a time (`itemAddressesOf`).
-        ...itemAddressesOf('structureRing'),
-        ...itemAddressesOf('milkyWayStructureRing'),
+        'structureRing', // shown per category as beats reach them
+        'milkyWayStructureRing',
         'label:milkyWay', // named by the Milky Way beat
         'missionTrails', // Voyager and kin: back with the Milky Way beat
-        ...itemAddressesOf('survey'), // revealed one at a time on the way out
+        'survey', // catalogs revealed one at a time on the way out
         'zoneOfAvoidance', // hidden for the whole tour: too much to explain in passing
         ...OPENING_HIDDEN_LAYERS, // beat 01 shows them again
         ...OPENING_HIDDEN_LABELS, // named by later beats

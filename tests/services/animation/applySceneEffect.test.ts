@@ -125,8 +125,13 @@ describe('applySceneEffect — show / hide', () => {
   it('writes each arg through setVisibility, scoped args to their one item', () => {
     expect(run(show(['flow', 'survey:milliquas']))).toEqual([
       setVisibility({ cluster: 'flow', field: 'enabled', on: true }),
-      setVisibility({ cluster: 'galaxyCatalogs', field: 'enabled', on: true }),
-      setVisibility({ cluster: 'galaxyCatalogs', item: 'milliquas', field: 'enabled', on: true }),
+      setVisibility({
+        cluster: 'galaxyCatalogs',
+        item: 'milliquas',
+        field: 'enabled',
+        on: true,
+        reveal: true,
+      }),
     ]);
   });
 

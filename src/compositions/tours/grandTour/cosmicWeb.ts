@@ -41,7 +41,6 @@ import {
 } from '../../../services/engine/animation/effectHelpers';
 import { focusId } from '../../../utils/animation/focusId';
 import { setLabelsFocusedOnly } from '../../../state/settings/core/labelsSlice';
-import { itemAddressesOf } from '../../../utils/visibility/itemAddressesOf';
 import { dwellDrift } from '../../../state/tour/dwellDrift';
 
 const COMA_SC = focusId('supercluster-coma-sc');
@@ -90,7 +89,7 @@ export const cosmicWebDwell: ClipData = {
   timeline: [
     all([
       ...dwellDrift(22, { cruiseRate: (Math.PI * 2) / 30 }).timeline,
-      seq([wait(4), focus(null), hide(itemAddressesOf('survey'), 8), dollyTo(FIT_WEB_MPC, 8)]),
+      seq([wait(4), focus(null), hide(['survey'], 8), dollyTo(FIT_WEB_MPC, 8)]),
     ]),
   ],
 };

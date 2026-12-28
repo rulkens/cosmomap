@@ -30,12 +30,10 @@ export function setVisibilityActionsFor(
       field,
       on,
       ...(item !== undefined ? { item } : {}),
+      ...(item !== undefined && scopedItem !== undefined && on && !isLabel ? { reveal: true } : {}),
       ...(overMs !== undefined ? { overMs } : {}),
     });
-  // A switched-off section would swallow the item.
-  if (scopedItem !== undefined) {
-    return on && !isLabel ? [write(), write(scopedItem)] : [write(scopedItem)];
-  }
+  if (scopedItem !== undefined) return [write(scopedItem)];
   if (!isLabel || entry.items === undefined) return [write()];
   return entry.items.map((item) => write(item));
 }

@@ -3,7 +3,8 @@
  * the RAW stored switches, not `visibilitySwitchOf`: that ANDs the section switch in, so one
  * section difference would come out as one per item. The cluster-level switch is compared
  * where `setVisibilityActionsFor` writes one for a bare address (a show entry, or a label
- * without items), so each emitted switch replays as exactly the write it stands for.
+ * without items), so each emitted switch replays as exactly the write it stands for. A layer
+ * that is off is its switch alone: replaying one of its items "on" would reveal it.
  */
 
 import type { ScopedVisibilityAddress } from '../../@types/animation/ScopedVisibilityAddress';
@@ -29,6 +30,11 @@ export function layerSwitchesFrom(
     const field = isShow ? 'enabled' : 'labelEnabled';
     const current = settingsClusterOf(settings, name);
     const base = settingsClusterOf(baseline, name);
+    // Before the items: replayed under a section still off, an item "on" would hide the rest.
+    if (isShow || entry.items === undefined) {
+      if (current[field] !== base[field]) switches.push({ address, on: current[field] === true });
+    }
+    if (isShow && current.enabled !== true) continue;
     for (const item of entry.items ?? []) {
       const own = current.items?.[item]?.[field];
       if (own === base.items?.[item]?.[field]) continue;
@@ -36,10 +42,6 @@ export function layerSwitchesFrom(
         address: `${address}:${item}` as ScopedVisibilityAddress,
         on: own === true,
       });
-    }
-    // After the items: replaying an item "on" would switch a section back on.
-    if (isShow || entry.items === undefined) {
-      if (current[field] !== base[field]) switches.push({ address, on: current[field] === true });
     }
   }
   return switches;

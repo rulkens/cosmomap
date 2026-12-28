@@ -48,10 +48,12 @@ if (!base && !fromMasters) {
 const clip = heroFlight(unixMsToJulianDays(Date.parse(PLAN.simTime))).data;
 // What the clip's own `hide` cue takes out of the film.
 const layers = encodeLayerSwitches(
-  expandVisibilityLayers(['labels', 'structureRing', 'zoneOfAvoidance']).map((address) => ({
-    address,
-    on: false,
-  })),
+  expandVisibilityLayers(['labels', 'cosmicStructure', 'milkyWayStructure', 'zoneOfAvoidance']).map(
+    (address) => ({
+      address,
+      on: false,
+    }),
+  ),
 );
 
 mkdirSync(MASTERS_DIR, { recursive: true });

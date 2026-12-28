@@ -67,7 +67,7 @@ export function heroFlight(simDays: number): Clip {
     data: {
       start: earthDaysideStart(simDays),
       timeline: [
-        hide(['labels', 'structureRing', 'zoneOfAvoidance'], 0),
+        hide(['labels', 'cosmicStructure', 'milkyWayStructure', 'zoneOfAvoidance'], 0),
         all([
           seq(
             LEGS.map((leg) => dollyTo(leg.toMpc, leg.sec)),

@@ -6,22 +6,17 @@
 
 import type { EngineState } from '../../../@types/engine/state/EngineState';
 import { fadeIdentitiesOf } from '../../../utils/visibility/fadeIdentitiesOf';
-import { visibilityTargetOf } from '../../../utils/visibility/visibilityTargetOf';
+import { fadeTargetOf } from './fadeTargetOf';
 
 export function seedVisibilityFades(
-  state: Pick<EngineState, 'settings' | 'subsystems' | 'visibilityEntries' | 'visibilityGates'>,
+  state: Pick<
+    EngineState,
+    'settings' | 'ui' | 'subsystems' | 'visibilityEntries' | 'visibilityGates'
+  >,
 ): void {
-  const { settings, visibilityEntries, visibilityGates } = state;
-  for (const entry of visibilityEntries) {
+  for (const entry of state.visibilityEntries) {
     for (const id of fadeIdentitiesOf(entry)) {
-      const target = visibilityTargetOf(
-        settings,
-        visibilityEntries,
-        entry,
-        id.item,
-        visibilityGates,
-      );
-      state.subsystems.fades.register(id, target);
+      state.subsystems.fades.register(id, fadeTargetOf(state, entry, id.item));
     }
   }
 }

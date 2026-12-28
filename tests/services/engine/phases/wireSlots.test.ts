@@ -216,7 +216,7 @@ function makeState(
   }
   const state = fake<EngineState>({
     tier: 'medium',
-    ui: { paletteOpen: false },
+    ui: { paletteOpen: false, splash: { visible: false } },
     // The real settings root, so every demand predicate and fade seed resolves
     // whatever Layers exist; the two deviations are what the cases below turn on.
     settings: {

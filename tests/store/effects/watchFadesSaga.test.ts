@@ -14,6 +14,7 @@ import { writeCosmicWebDensityField } from '../../../src/layers/cosmicWebDensity
 import { setZoneOfAvoidanceEnabled } from '../../../src/layers/zoneOfAvoidance/state/zoneOfAvoidance/slice';
 import { mergeSnapshot } from '../../../src/state/settings/mergeSnapshotAction';
 import { setAutoRotate } from '../../../src/state/camera/cameraIntentSlice';
+import { dismissSplash, reopenSplash } from '../../../src/state/ui/uiSlice';
 
 describe('watchFadesSaga', () => {
   let store: ReturnType<typeof buildStore>['store'];
@@ -42,6 +43,13 @@ describe('watchFadesSaga', () => {
 
     store.dispatch(mergeSnapshot({}));
     expect(reconcile.syncFades).toHaveBeenCalledTimes(4);
+  });
+
+  it('the welcome screen closing or reopening re-syncs once', () => {
+    store.dispatch(dismissSplash(1));
+    expect(reconcile.syncFades).toHaveBeenCalledTimes(1);
+    store.dispatch(reopenSplash());
+    expect(reconcile.syncFades).toHaveBeenCalledTimes(2);
   });
 
   it('a non-settings write does not call syncFades', () => {

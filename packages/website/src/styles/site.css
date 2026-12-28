@@ -158,6 +158,11 @@ body {
   overflow-wrap: break-word;
 }
 
+/* Clip, not hidden: it makes no scroll container, so sticky and view() timelines keep working. */
+main {
+  overflow-x: clip;
+}
+
 h1,
 h2,
 h3 {

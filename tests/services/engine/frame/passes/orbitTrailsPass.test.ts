@@ -308,7 +308,9 @@ function makeState(
         overlays: { 'orbit-trail-impostor': opts.impostorOn ?? false },
       },
     },
-    orbitTrailGroups: opts.groups ?? [{ show: 'orbitTrails', rows: TRAIL_ROWS, fade: () => 1 }],
+    orbitTrailGroups: opts.groups ?? [
+      { show: 'orbitTrails', rows: TRAIL_ROWS, pickIds: new Map(), fade: () => 1 },
+    ],
   });
 }
 
@@ -324,6 +326,7 @@ describe('orbitTrailsPass.enabled', () => {
     const group = (fade: number) => ({
       show: 'orbitTrails' as const,
       rows: TRAIL_ROWS,
+      pickIds: new Map(),
       fade: () => fade,
     });
     const near = makeCtx(FOREGROUND_MAX_DISTANCE_MPC / 2);
@@ -355,7 +358,12 @@ describe('orbitTrailsPass.enabled', () => {
       visibilityEntries: APP_VISIBILITY_REGISTRY,
       subsystems: { fades: { opacityOf: () => 1 }, clipPlayer: { clipOpacityOf: () => 1 } },
     });
-    const groups = [gateTrailGroup({ show: 'orbitTrails', rows: BODY_TRAIL_ELEMENTS }, gateState)];
+    const groups = [
+      gateTrailGroup(
+        { show: 'orbitTrails', rows: BODY_TRAIL_ELEMENTS, pickIds: new Map() },
+        gateState,
+      ),
+    ];
     const state = makeState(makeRendererSpy(), { groups });
     const atEye = (distance: number): FrameView =>
       fake<FrameView>({ ...makeCtx(distance), drawCamPos: [0, 0, distance] });
@@ -636,8 +644,8 @@ describe('orbitTrailsPass.draw', () => {
     // exactly its group's fade. The same row in two groups tells the records apart by order.
     const mercury = BODY_TRAIL_ELEMENTS.find((e) => e.id === 'mercury')!;
     const groups = [
-      { show: 'orbitTrails' as const, rows: [mercury], fade: () => 0.5 },
-      { show: 'sStarTrails' as const, rows: [mercury], fade: () => 0.25 },
+      { show: 'orbitTrails' as const, rows: [mercury], pickIds: new Map(), fade: () => 0.5 },
+      { show: 'sStarTrails' as const, rows: [mercury], pickIds: new Map(), fade: () => 0.25 },
     ];
     const renderer = makeRendererSpy();
     orbitTrailsPass.draw({
@@ -671,6 +679,7 @@ describe('orbitTrailsPass.draw', () => {
         {
           show: 'orbitTrails' as const,
           rows: [mercury, venus],
+          pickIds: new Map(),
           selectedOnly: [venus.id],
           fade: () => 1,
         },
@@ -803,7 +812,7 @@ describe('orbitTrailsPass.draw', () => {
         view: makeNear0View(),
         ctx,
         state: makeState(renderer, {
-          groups: [{ show: 'orbitTrails', rows: [moonEl], fade: () => 1 }],
+          groups: [{ show: 'orbitTrails', rows: [moonEl], pickIds: new Map(), fade: () => 1 }],
         }),
         renderers: { orbits: renderer } as never,
         sampled: {},
@@ -870,7 +879,7 @@ describe('orbitTrailsPass.draw', () => {
         view: makeNear0View(),
         ctx,
         state: makeState(renderer, {
-          groups: [{ show: 'orbitTrails', rows: [moonEl], fade: () => 1 }],
+          groups: [{ show: 'orbitTrails', rows: [moonEl], pickIds: new Map(), fade: () => 1 }],
         }),
         renderers: { orbits: renderer } as never,
         sampled: {},
@@ -915,7 +924,7 @@ describe('orbitTrailsPass.draw', () => {
         view: makeNear0View(),
         ctx,
         state: makeState(renderer, {
-          groups: [{ show: 'orbitTrails', rows: [el], fade: () => 1 }],
+          groups: [{ show: 'orbitTrails', rows: [el], pickIds: new Map(), fade: () => 1 }],
         }),
         renderers: { orbits: renderer } as never,
         sampled: {},

@@ -31,6 +31,7 @@ import { starSearch } from './selection/present/starSearch';
 import { starLabelSource } from './captions/present/starLabelSource';
 import { STAR_AGGREGATES_TARGET } from './survey/render/starAggregatesTarget';
 import { S_STAR_ORBITAL_ELEMENTS } from './bodies/sStarOrbitalElements';
+import { sStarTrailPickIds } from './orbitTrails/utils/sStarTrailPickIds';
 import StarsSectionContainer from './controls/ui/StarsSectionContainer';
 import StarCatalogTuningSectionContainer from './controls/ui/StarCatalogTuningSectionContainer';
 import StarDetailCardContainer from './card/ui/StarDetailCardContainer';
@@ -60,7 +61,11 @@ export const starCatalogLayer = defineLayer({
   sourceCounts: starCatalogSourceCounts,
   guides: (runtime) => ({
     screenLabels: [starLabelSource(runtime)],
-    orbitTrails: { show: 'sStarTrails', rows: S_STAR_ORBITAL_ELEMENTS },
+    orbitTrails: {
+      show: 'sStarTrails',
+      rows: S_STAR_ORBITAL_ELEMENTS,
+      pickIds: sStarTrailPickIds(runtime.pickCodes),
+    },
   }),
   selection: {
     kinds: starCatalogSelectionKinds,

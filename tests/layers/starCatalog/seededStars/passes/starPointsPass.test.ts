@@ -293,7 +293,9 @@ describe('the (hdr, NEAR0) render group above the foreground gate', () => {
         constellations: { enabled: false, intensity: 1 },
         orbitTrails: { enabled: true },
       },
-      orbitTrailGroups: [gateTrailGroup({ show: 'orbitTrails', rows: [] }, gateState)],
+      orbitTrailGroups: [
+        gateTrailGroup({ show: 'orbitTrails', rows: [], pickIds: new Map() }, gateState),
+      ],
       sampledTrailGroups: [],
       subsystems: { fades: { opacityOf: () => 0 } },
     });

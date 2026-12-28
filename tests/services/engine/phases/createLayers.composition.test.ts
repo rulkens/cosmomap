@@ -185,8 +185,8 @@ describe('createLayers composition', () => {
     const aRows = [aRow];
     const bRows = [bRow];
     const layers = [
-      guidesLayer('a', { orbitTrails: { show: 'sStarTrails', rows: aRows } }),
-      guidesLayer('b', { orbitTrails: { show: 'orbitTrails', rows: bRows } }),
+      guidesLayer('a', { orbitTrails: { show: 'sStarTrails', rows: aRows, pickIds: new Map() } }),
+      guidesLayer('b', { orbitTrails: { show: 'orbitTrails', rows: bRows, pickIds: new Map() } }),
     ];
 
     await createLayers(state, makeDeps(layers, store));

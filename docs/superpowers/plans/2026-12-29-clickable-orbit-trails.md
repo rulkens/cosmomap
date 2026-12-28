@@ -32,7 +32,7 @@ export function visibleOrbitTrails(state: PassState, ctx: FrameView): VisibleOrb
   snapshot position), moved, not copied.
 - Body Layer: `sceneBodyPickId` with `bodyCodeOf(runtime.pickCodes)`. Star Layer: `packPickWord` of the `sStar` code
   and the star's index in its seed table (`SEEDED_STAR_CATALOGS.sStar`, through `seedIndexOfBody`).
-- [ ] Test, per Layer: every trail row has a pick id, and the Layer's own selection row resolves it (through
+- [x] Test, per Layer: every trail row has a pick id, and the Layer's own selection row resolves it (through
       `unpackPick`) back to that body.
 
 ## Task 2: the trail pick

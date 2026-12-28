@@ -11,8 +11,8 @@
 - Text in Jost (`--font-body`) weight 200, `--letter-spacing-tight`; titles in Cormorant. No leading lines, arrows or short underlines.
 - Text column left and vertically centred on a desktop, at the bottom on a phone. The view is centred in what the text leaves free (`useViewCover`).
 - The scene is blurred only beneath the text and sharpens gradually; four blur layers, 0.75 / 1.25 / 2.5 / 4 px.
-- Welcome: two `ActionPill`s with icons on Earth, "Start exploring" (`RocketIcon`), a small "or", and below it a slightly smaller "Take the tour" (`TourIcon`). The text column has no buttons, except Reload after an error. Clicking beside the text also starts exploring.
-- About: logo, one sentence, four links with icons, "Keyboard shortcuts" (none on a phone), the EOX image credit, maker, version. No tour button, no list of datasets.
+- Welcome: two `ActionPill`s of one size with icons, "Start exploring" (`RocketIcon`) and "Take the tour" (`TourIcon`). On a desktop stacked under Earth, 24 px off its edge; on a phone one row at the bottom of the page, right after the text. The text column has no other buttons, except Reload after an error. Clicking beside the text also starts exploring.
+- About: logo, one sentence, four links with icons, "Keyboard shortcuts" (none on a phone), the EOX image credit, "Made by Alexander Rulkens with ♥", version. No tour button, no list of datasets.
 - Behind the welcome screen: no names, no structure rings; Earth turns slowly, except on a phone and with reduced motion.
 - After exploring starts, the exhibits' `GestureHint` shows until each gesture has been made. Not after the tour.
 - The About icon is a plain i.
@@ -22,7 +22,8 @@
 
 - `Wordmark` lives in `packages/website` and the desktop app already reaches into it. The app would be the third user, so it moves to `packages/shared` first, as its own commit.
 - Both screens are the same thing with other contents: a dialog of text over the live scene. That is one component, `SceneText`, not two copies of a focus trap, a blur and a cover.
-- Names and rings are hidden where a visibility target is decided, so they fade and nothing downstream knows about the welcome screen. No new field on `VisibilityEntry` or `ReconcileEffects`.
+- Names and rings are switched off and back on by a saga, through the ordinary visibility switches, as an exhibit does [owner: no such logic in the engine's fade code]. A switch the viewer had off stays off. No new field on `VisibilityEntry` or `ReconcileEffects`.
+- Jost is a file in `public/fonts/` with an `@font-face` in `tokens.css`, like Cormorant; no npm font package [owner].
 
 ## Constraints
 
@@ -62,8 +63,8 @@ export type SceneTextProps = {
 
   It owns the dialog role, the focus trap and Esc (from `Splash.tsx`), the blur, the column and the cover (`left` on a desktop, `bottom` on a phone). Focus lands on the dialog itself, not on a link. The column scrolls when the window is shorter than it.
   The fade sits on the text and on each blur layer, never on their parent: opacity on a parent cuts `backdrop-filter` off from the scene.
-- [ ] `Splash` becomes contents for it. The column box is 460 px high on a desktop and at least 444 px, 40 px from the bottom, on a phone: the same box as `#boot .boot-column`. Logo and title have no entrance, the rest one 300 ms fade. The error branch keeps its copy and its Reload. `data-splash-primary` stays on the main button (`loadMarksScript.ts` reads it).
-- [ ] `ActionPill` gets `size?: 'default' | 'large' | 'larger'`: large is 46 px high with 14 px text (tour), larger 54 px with 16 px (explore). Icons 20 and 22 px.
+- [ ] `Splash` becomes contents for it. The column box is 460 px high on a desktop and at least 468 px (text plus button row), 24 px from the bottom, on a phone: the same box as `#boot .boot-column`. Logo and title have no entrance, the rest one 300 ms fade. The error branch keeps its copy and its Reload. `data-splash-primary` stays on the main button (`loadMarksScript.ts` reads it).
+- [ ] `ActionPill` gets `size?: 'default' | 'large'`: large is 46 px high with 14 px text and a 20 px icon.
 - [ ] `SplashProgress` text in `--font-body`, 16 px.
 - [ ] `app/index.html`: the new loading screen (patch supplied). Its logo and title must land within half a pixel of the welcome screen's at 1728×1000 and 400×850.
 - [ ] `CoverId` gets `'welcome' | 'about'`.
@@ -82,7 +83,7 @@ export type SceneTextProps = {
 
 ### Task 4: no names or rings behind the welcome screen
 
-- [ ] `applyVisibilityTarget` and `seedVisibilityFades` give target 0 to a hidden entry while `state.ui.splash.visible`. The rule is one util, `isHiddenBehindWelcome(entry)`: every `label` entry, and the shows `cosmicStructure` and `milkyWayStructure`.
+- [ ] `watchWelcomeBackdropSaga` (`src/state/ui/`): after `sagaContextRegistered`, while the welcome screen is up, every label entry and `cosmicStructure` and `milkyWayStructure` are off; `dismissSplash` puts back the ones that were on.
 - [ ] `watchFadesSaga` also re-syncs on `dismissSplash` and `reopenSplash`.
 - [ ] Tests: with the splash visible a label and a ring target 0 and a plain layer keeps 1; dismissing re-syncs once.
 
@@ -92,7 +93,7 @@ export type SceneTextProps = {
 
 ### Task 6: the hint
 
-- [ ] `WelcomeHintContainer`: `GestureHint` with `['look', 'zoom']` once the welcome screen has closed, never once a tour has run. It sits where `SkyEntryButton` sits: bottom centre on a desktop, the `sky` slot of `BottomStack` on a phone.
+- [x] `WelcomeHintContainer`: `GestureHint` with `['look', 'zoom']` once the welcome screen has closed, never once a tour has run. Bottom centre on a desktop; on a phone 8 px above the drawer, in `BottomStack`'s `sky` slot, so an opened drawer covers it.
 
 ## Joining
 

@@ -54,7 +54,7 @@ None needed, because the Layer contract already takes a new pass, show entry, se
 
 ### Task 2: The records
 
-**Files:** `src/layers/body/poleAxes/@types/PoleAxis.d.ts`, `.../@types/PoleAxisRow.d.ts`, `.../data/poleAxisRows.ts`,
+**Files:** `src/layers/body/poleAxes/@types/PoleAxis.d.ts`, `.../@types/PoleAxisRow.d.ts`, `.../data/poleAxisRows.constants.ts`,
 `.../data/poleAxis.constants.ts`-style constants files, `.../present/poleAxesOf.ts`,
 `tests/layers/body/poleAxes/present/poleAxesOf.test.ts`
 
@@ -84,12 +84,12 @@ poleAxesOf(input: {
 
 Subtract the eye in f64 before the tips are narrowed. Rows with opacity 0 are left out.
 
-- [ ] Test `earth's tips lie 2 radii from its centre along the celestial pole`: at J2000, north − south is
+- [x] Test `earth's tips lie 2 radii from its centre along the celestial pole`: at J2000, north − south is
       4 × 6371-odd km long (Earth's datum) and points along +Z.
-- [ ] Test `uranus lies on its side`: the angle between its axis and its orbit normal at J2000 is
+- [x] Test `uranus lies on its side`: the angle between its axis and its orbit normal at J2000 is
       97.8° or 82.2° within 1° (the published tilt; not computed with `rotationFromIau`).
-- [ ] Test `a body under the size gate has no axis`: from 1 AU away, Phobos is absent.
-- [ ] Implement; commit.
+- [x] Test `a body under the size gate has no axis`: from 1 AU away, Phobos is absent.
+- [x] Implement; commit.
 
 ### Task 3: The renderer and pass
 

@@ -4,36 +4,42 @@ import type { ImageMetadata } from 'astro';
 import type { FlightStill } from '../@types/FlightStill';
 import type { FlightStillSources } from '../@types/FlightStillSources';
 
-// Cut by `npm run site:media`, one pair per stop id.
+// Shot by `npm run site:flight-stills`, one pair per stop id.
 const FILES = import.meta.glob<{ default: ImageMetadata }>('../assets/flight/*.avif', {
   eager: true,
 });
 
-// The committed file is the large candidate, served untouched; the small one
-// and the WebP fallbacks are derived at build. `sizes` is the width a still
+// The committed file is the large candidate, served untouched; the smaller ones and the WebP
+// fallbacks are derived at build. Upright has none: a phone's screen needs more than 720 px. `sizes` is the width a still
 // really has once it covers a full-height stage, which is wider than the screen
 // whenever the screen is narrower than the picture's shape.
 const SHAPES = {
-  portrait: { small: 480, sizes: 'max(100vw, 56.25vh)' },
-  landscape: { small: 960, sizes: 'max(100vw, 177.78vh)' },
+  portrait: { widths: [], sizes: 'max(100vw, 45vh)' },
+  landscape: { widths: [1600, 2560], sizes: 'max(100vw, 177.78vh)' },
 } as const;
 
 /** Responsive sources for each flight stop's stills; a stop with no committed still fails the build. */
 export async function flightStills(ids: readonly string[]): Promise<FlightStill[]> {
   const sources = async (id: string, shape: keyof typeof SHAPES): Promise<FlightStillSources> => {
-    const file = FILES[`../assets/flight/${id}-${shape}.avif`]?.default;
-    if (!file) throw new Error(`No ${shape} still for flight stop "${id}": run npm run site:media`);
-    const { small, sizes } = SHAPES[shape];
-    const [avifSmall, webpSmall, webpFull] = await Promise.all([
-      getImage({ src: file, width: small, format: 'avif', quality: 50 }),
-      getImage({ src: file, width: small, format: 'webp', quality: 72 }),
-      getImage({ src: file, width: file.width, format: 'webp', quality: 72 }),
-    ]);
+    const name = `${id}-${shape}`;
+    const file = FILES[`../assets/flight/${name}.avif`]?.default;
+    if (!file) throw new Error(`No flight picture "${name}": run npm run site:flight-stills`);
+    const { widths, sizes } = SHAPES[shape];
+    const derive = (width: number, format: 'avif' | 'webp', quality: number) =>
+      getImage({ src: file, width, format, quality });
+    // The derived widths, then the full-size picture.
+    const srcSet = async (format: 'avif' | 'webp', quality: number, full: string) => {
+      const smaller = widths
+        .filter((width) => width < file.width)
+        .map(async (width) => `${(await derive(width, format, quality)).src} ${width}w`);
+      return [...(await Promise.all(smaller)), `${full} ${file.width}w`].join(', ');
+    };
+    const full = (await derive(file.width, 'webp', 72)).src;
     return {
-      avif: `${avifSmall.src} ${small}w, ${file.src} ${file.width}w`,
-      webp: `${webpSmall.src} ${small}w, ${webpFull.src} ${file.width}w`,
+      avif: await srcSet('avif', 50, file.src),
+      webp: await srcSet('webp', 72, full),
       sizes,
-      src: webpFull.src,
+      src: full,
       width: file.width,
       height: file.height,
     };

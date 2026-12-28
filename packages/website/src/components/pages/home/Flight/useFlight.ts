@@ -12,12 +12,13 @@ import type { FlightOptions } from '../../../../@types/FlightOptions';
 import { clamp } from '../../../../utils/clamp.ts';
 import { flightAt } from '../../../../utils/flightAt.ts';
 import { flightDistanceKm } from '../../../../utils/flightDistanceKm.ts';
-import { flightStillWeights } from '../../../../utils/flightStillWeights.ts';
+import { flightStillFrames } from '../../../../utils/flightStillFrames.ts';
 import { followDamped } from '../../../../utils/followDamped.ts';
 import { formatScale } from '../../../../utils/formatScale.ts';
+import { FILM_QUERY } from './filmQuery.ts';
 import { useFlightFilm } from './useFlightFilm.ts';
 import {
-  PULL_BACK,
+  STILL_ZOOM,
   WORDS_PULL_BACK,
   CAPTION_LEAVES,
   CAPTION_ARRIVES,
@@ -51,6 +52,10 @@ export function useFlight({
     // The intro is the first stop's caption and the arrival block the last one's, so one rule fades all of them.
     const words = [intro, ...parts.captions.current.slice(1), arrive] as HTMLElement[];
     const still = matchMedia('(prefers-reduced-motion: reduce)');
+    // A screen that plays the film keeps the stills at full size, the film's own framing
+    // (Stops.module.css does the same before this script runs).
+    const filmPage = document.documentElement.hasAttribute('data-flight-film');
+    const filmFits = matchMedia(FILM_QUERY);
 
     let visible = false;
     let running = false;
@@ -62,25 +67,31 @@ export function useFlight({
     let ground = -1;
     let handle = 0;
 
+    function draw(el: HTMLElement, opacity: number, scale: number, moving: boolean): void {
+      el.style.opacity = String(opacity);
+      // Written at 1 too: an empty value would give the first still its stylesheet zoom back.
+      el.style.transform = `scale(${scale.toFixed(4)})`;
+      // A compositor layer costs a phone memory, so only the leg's pictures hold one.
+      const hint = moving ? 'transform, opacity' : '';
+      if (el.style.willChange !== hint) el.style.willChange = hint;
+    }
+
     function render(p: number): void {
       const pose = flightAt(timeline, p);
       const snap = still.matches;
       const film = showFilm(pose.sec, knots[count]!.sec);
       const at = pose.index + pose.travel;
 
-      const weights = flightStillWeights(pose, count);
-      const under = Math.min(pose.index, count - 1);
+      // Under a film nobody sees the stills, so they switch like the reduced-motion ones.
+      const travel = snap || film ? Math.round(pose.travel) : pose.travel;
+      const zoom = snap || (filmPage && filmFits.matches) ? 1 : STILL_ZOOM;
+      const frames = flightStillFrames({ ...pose, travel }, count, zoom);
       pictures.forEach((el, k) => {
         if (!el) return;
-        const weight = snap ? Math.round(weights[k]!) : weights[k]!;
-        // The earlier still stays solid under the later one, so the pair never thins to the black behind.
-        el.style.opacity = String(k === under && !snap ? 1 : weight);
-        if (weight === 0 || film || snap) {
-          el.style.transform = '';
-          return;
-        }
-        // On screen from the stop before its own to the one after, shrinking all the way.
-        el.style.transform = `scale(${(1 + (PULL_BACK * (k + 1 - at)) / 2).toFixed(4)})`;
+        const { opacity, scale } = frames[k]!;
+        // The leg's two stops are the only layers that move.
+        const moving = travel > 0 && (k === pose.index || k === pose.index + 1);
+        draw(el, opacity, scale, moving);
       });
 
       const leaving = snap

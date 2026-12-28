@@ -1,5 +1,5 @@
 /**
- * deriveFieldView — one frame view's camera, carried into the galaxy frame.
+ * deriveGalaxyCamera — one frame view's camera, carried into the galaxy frame.
  * The world basis is rebuilt as `computeViewProj` builds its view matrix
  * (decoded forward, roll about the frame pole), then `toGalaxy` maps the eye
  * as a point and each axis as a direction. A placement is a rotation plus a

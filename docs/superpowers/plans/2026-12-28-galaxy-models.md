@@ -90,10 +90,11 @@ Shaders stay under `src/services/gpu/shaders/milkyWay/` and are not moved here (
   `milky-way-upsample` and samples the extinction row. Each model states its own target rows, allocated while it is on.
   `isMilkyWayCloudLive` and `milkyWayFieldAlpha` become one gate. Comments in `frameSections.ts` and names in timing
   titles, perf scenarios and tests follow.
-- [ ] **7. Loading.** Only Field has a CPU build to load. The disc's fade-in waits for the active model: with Sprites
+- [x] **7. Loading.** Only Field has a CPU build to load. The disc's fade-in waits for the active model: with Sprites
   on it opens at once, without a request that says "nothing". Switching Field, Sprites, Field loads Field again (the
   test from the first version of #1300 stays, on the new shape). No change to the Layer contract; if this cannot be done
-  without one, stop and report.
+  without one, stop and report. Done, except that the request stays: the fade's gate waits for the slot, and dropping
+  it needs a Layer contract change.
 - [x] **8. Docs.** `docs/RENDERER.md`, `layer.ts` header, `models/README.md` (max 40 lines: the shape, how to add a
   model), a short ADR: one Layer with models inside, why not a Layer per model (the workbench runs no Layers; one Milky
   Way; a Layer is made once at boot, a model can be made per galaxy), and that shared passes for many galaxies are a

@@ -51,8 +51,6 @@ export const milkyWayLayer = defineLayer({
     },
   ],
   planners: (runtime) => [milkyWayPlanner(runtime)],
-  // A second `milkyWayPlanner(runtime)` (here and in `passes`) is only a typed
-  // handle: the result store keys by planner name, so it reads the one above's value.
   // A second `milkyWayPlanner(runtime)` (here and in `passes`) is only a typed handle: the result
   // store keys by planner name, so both read the one `planners` value.
   computes: (runtime) => [milkyWayEncodeCompute(runtime, milkyWayPlanner(runtime))],

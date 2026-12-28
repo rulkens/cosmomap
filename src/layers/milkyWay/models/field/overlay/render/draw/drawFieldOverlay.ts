@@ -3,7 +3,7 @@ import type { DrawFn } from '../../../../../../../@types/rendering/DrawFn';
 import { bindGroupLayout } from '../../../../../../../../packages/shared/src/services/gpu/pipelines/bindGroupLayout';
 import type { Renderer } from '../../../../../../../@types/rendering/Renderer';
 import type { GalaxyFieldOverlays } from '../../../@types/GalaxyFieldOverlays';
-import type { GalaxyFieldDef } from '../../../@types/GalaxyFieldDef';
+import type { GalaxyFieldDef } from '../../../../../splats/@types/GalaxyFieldDef';
 import type { IsmMapDef } from '../../../ismMap/@types/IsmMapDef';
 import { ismTexture } from '../../../ismMap/resident/utils/ismTexture';
 import type { FieldOverlayDef } from '../../@types/FieldOverlayDef';

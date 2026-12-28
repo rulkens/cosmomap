@@ -12,14 +12,12 @@
 import { describe, expect, it } from 'vitest';
 import { describeGalaxy } from '../../../../../../../src/services/engine/galaxyGenerator/shared/describeGalaxy';
 import { DEFAULT_GALAXY_STAR_FORMATION_PARAMS } from '../../../../../../../src/layers/milkyWay/models/field/starFormation/data/defaultGalaxyStarFormationParams';
-import {
-  DEFAULT_GALAXY_FIELD_TUNING,
-  buildGalaxyFieldMixture,
-} from '../../../../../../../src/layers/milkyWay/models/field/mixture/utils/galaxyFieldMixture';
+import { buildGalaxyFieldMixture } from '../../../../../../../src/layers/milkyWay/models/field/mixture/utils/galaxyFieldMixture';
 import { buildHiiRegions } from '../../../../../../../src/layers/milkyWay/models/field/starFormation/utils/buildHiiRegions';
 import { REFERENCE_GALAXIES } from '../../../../../../../tools/galaxy-renderer/src/data/referenceGalaxies';
 import type { GalaxyFieldComponent } from '../../../../../../../src/layers/milkyWay/splats/@types/GalaxyFieldComponent';
 import type { GalaxyParams } from '../../../../../../../src/@types/galaxy/GalaxyParams';
+import { DEFAULT_GALAXY_FIELD_TUNING } from '../../../../../../../src/layers/milkyWay/models/field/mixture/data/defaultGalaxyFieldTuning.constants';
 
 /** A Gaussian's 3D integral from its packed INVERSE covariance — as in the flux ledger. */
 function componentFlux(component: GalaxyFieldComponent): number {

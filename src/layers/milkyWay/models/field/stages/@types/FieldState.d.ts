@@ -1,7 +1,8 @@
+import type { GalaxyFieldStageName } from './GalaxyFieldStageName';
 import type { AssetSlot } from '../../../../../../../packages/shared/src/@types/loading/AssetSlot';
 import type { GalaxyIsmMap } from '../../../../../../@types/galaxy/GalaxyIsmMap';
 import type { GalaxyIsmMapGridRadius } from '../../ismMap/@types/GalaxyIsmMapGridRadius';
-import type { FieldStageLedger } from '../../../build/@types/FieldStageLedger';
+import type { BuildLedger } from '../../../build/@types/BuildLedger';
 import type { IsmMapFluidRequest } from '../../ismMap/render/@types/IsmMapFluidRequest';
 import type { FieldModelAsset } from '../../@types/FieldModelAsset';
 
@@ -13,7 +14,7 @@ import type { FieldModelAsset } from '../../@types/FieldModelAsset';
 export type FieldState = {
   /** The committed model with its input, as `syncField` last settled on it; null before the model commits and after the field goes off. */
   committed: FieldModelAsset | null;
-  readonly ledger: FieldStageLedger;
+  readonly ledger: BuildLedger<GalaxyFieldStageName>;
   /** True between the field's on edge and its off edge; the edge itself is the trigger for allocation and release. */
   active: boolean;
   /** The noise bake: running while its job is in flight; `abort` cancels a bake whose field went off. */

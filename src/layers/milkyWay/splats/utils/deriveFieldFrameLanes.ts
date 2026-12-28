@@ -6,7 +6,7 @@
  * measured from the galaxy (`camera.eye`, galaxy frame), never an orbit target.
  */
 import type { FieldHeaderFrameLanes } from '../header/@types/FieldHeaderFrameLanes';
-import type { FieldHostTuning } from '../../models/field/host/@types/FieldHostTuning';
+import type { FieldHeaderRenderLanes } from '../header/@types/FieldHeaderRenderLanes';
 import type { FieldView } from '../@types/FieldView';
 
 import { FIELD_EXPOSURE_GAUGE } from '../data/fieldExposureGauge';
@@ -34,7 +34,7 @@ export function deriveFieldFrameLanes(input: {
   /** `FieldFramePlan.youngDiscFade`: the plan gated the young pass on it, so every view's header agrees. */
   readonly youngDiscFade: number;
   readonly render: Pick<
-    FieldHostTuning['render'],
+    FieldHeaderRenderLanes,
     'cutFloor' | 'starGrainFeatureScaleNear' | 'starGrainFeatureScaleFar'
   >;
 }): FieldHeaderFrameLanes {

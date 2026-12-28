@@ -1,6 +1,6 @@
 import type { FrameView } from '../../../../../@types/engine/frame/FrameView';
 import type { PassState } from '../../../../../@types/engine/frame/PassState';
-import { deriveMilkyWayCloudAlpha } from './deriveMilkyWayCloudAlpha';
+import { deriveMilkyWayCloudAlpha } from '../../utils/deriveMilkyWayCloudAlpha';
 import { selectMilkyWayParts } from '../../../state/milkyWay/selectors';
 
 /**

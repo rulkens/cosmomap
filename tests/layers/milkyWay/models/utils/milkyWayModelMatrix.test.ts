@@ -20,21 +20,21 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-import type { Mat3 } from '../../../../../../src/@types/math/Mat3';
-import type { Vec3 } from '../../../../../../packages/shared/src/@types/math/Vec3';
-import { MILKY_WAY_CENTER_WORLD } from '../../../../../../src/data/milkyWay/galacticCenter';
-import { MILKY_WAY_GALAXY_PARAMS } from '../../../../../../src/data/milkyWay/milkyWayGalaxyParams';
+import type { Mat3 } from '../../../../../src/@types/math/Mat3';
+import type { Vec3 } from '../../../../../packages/shared/src/@types/math/Vec3';
+import { MILKY_WAY_CENTER_WORLD } from '../../../../../src/data/milkyWay/galacticCenter';
+import { MILKY_WAY_GALAXY_PARAMS } from '../../../../../src/data/milkyWay/milkyWayGalaxyParams';
 import {
   GAL_X_EQ,
   GAL_Y_EQ,
   GAL_Z_EQ,
   ORIENTATION_FRAMES,
-} from '../../../../../../src/data/orientation/orientationFrames';
-import { MILKY_WAY_MODEL_SCALE } from '../../../../../../src/data/milkyWay/milkyWayModelScale';
-import { milkyWayModelMatrix } from '../../../../../../src/layers/milkyWay/models/sprites/render/milkyWayModelMatrix';
-import { armRidgeCurvePoint } from '../../../../../../src/layers/milkyWay/models/field/arms/utils/armRidgeCurvePoint';
-import { warpHeight } from '../../../../../../src/layers/milkyWay/models/field/mixture/utils/warpHeight';
-import { describeGalaxy } from '../../../../../../src/services/engine/galaxyGenerator/shared/describeGalaxy';
+} from '../../../../../src/data/orientation/orientationFrames';
+import { MILKY_WAY_MODEL_SCALE } from '../../../../../src/data/milkyWay/milkyWayModelScale';
+import { milkyWayModelMatrix } from '../../../../../src/layers/milkyWay/models/utils/milkyWayModelMatrix';
+import { armRidgeCurvePoint } from '../../../../../src/layers/milkyWay/models/field/arms/utils/armRidgeCurvePoint';
+import { warpHeight } from '../../../../../src/layers/milkyWay/models/field/mixture/utils/warpHeight';
+import { describeGalaxy } from '../../../../../src/services/engine/galaxyGenerator/shared/describeGalaxy';
 
 /**
  * Scrape the three galactic basis vectors from `util.wesl`. Each is declared

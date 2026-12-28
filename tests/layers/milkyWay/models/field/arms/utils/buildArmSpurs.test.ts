@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { describeGalaxy } from '../../../../../../../src/services/engine/galaxyGenerator/shared/describeGalaxy';
 import { buildArmSpurs } from '../../../../../../../src/layers/milkyWay/models/field/arms/utils/buildArmSpurs';
-import { DEFAULT_GALAXY_FIELD_TUNING } from '../../../../../../../src/layers/milkyWay/models/field/mixture/utils/galaxyFieldMixture';
+import { DEFAULT_GALAXY_FIELD_TUNING } from '../../../../../../../src/layers/milkyWay/models/field/mixture/data/defaultGalaxyFieldTuning.constants';
 import type { GalaxyParams } from '../../../../../../../src/@types/galaxy/GalaxyParams';
 
 const PARAMS: GalaxyParams = {

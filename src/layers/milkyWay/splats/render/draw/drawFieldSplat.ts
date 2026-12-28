@@ -3,15 +3,15 @@ import { ensureBufferBytes } from '../../../../../services/gpu/resources/ensureB
 import type { DrawFn } from '../../../../../@types/rendering/DrawFn';
 import type { Renderer } from '../../../../../@types/rendering/Renderer';
 import { bindGroup } from '../../../../../../packages/shared/src/services/gpu/pipelines/bindGroup';
-import type { GalaxyFieldDef } from '../../../models/field/@types/GalaxyFieldDef';
-import type { IsmMapDef } from '../../../models/field/ismMap/@types/IsmMapDef';
+import type { GalaxyFieldDef } from '../../@types/GalaxyFieldDef';
+import type { SplatIsmDef } from '../../@types/SplatIsmDef';
 import type { FieldFrameTextures } from '../@types/FieldFrameTextures';
 import { FIELD_SPLAT_LAYOUT } from '../layouts/fieldSplatLayout';
 
 /** One instanced quad per emission component of the primary field. */
 export const drawFieldSplat: DrawFn<
   GalaxyFieldDef,
-  [ism: Resourced<IsmMapDef>, textures: FieldFrameTextures, count: number]
+  [ism: Resourced<SplatIsmDef>, textures: FieldFrameTextures, count: number]
 > = (pass, field, ism, textures, count) => {
   const { device, resources } = field;
   pass.setPipeline(field.pipelines.fieldSplat);

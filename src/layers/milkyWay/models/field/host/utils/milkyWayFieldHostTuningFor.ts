@@ -2,7 +2,7 @@ import type { FieldHostTuning } from '../@types/FieldHostTuning';
 import { describeGalaxy } from '../../../../../../services/engine/galaxyGenerator/shared/describeGalaxy';
 import { MILKY_WAY_GALAXY_PARAMS } from '../../../../../../data/milkyWay/milkyWayGalaxyParams';
 import { normalizeGenerationSeed } from '../../../../../../utils/galaxy/normalizeGenerationSeed';
-import { DEFAULT_GALAXY_FIELD_TUNING } from '../../mixture/utils/galaxyFieldMixture';
+import { DEFAULT_GALAXY_FIELD_TUNING } from '../../mixture/data/defaultGalaxyFieldTuning.constants';
 import { withoutDustCloud } from '../../dust/utils/withoutDustCloud';
 import { FIELD_CALIBRATION } from '../../data/fieldCalibration';
 

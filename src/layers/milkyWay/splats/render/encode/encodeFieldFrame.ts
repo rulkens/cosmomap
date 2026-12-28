@@ -1,7 +1,7 @@
 import type { EncodeFn } from '../../../../../@types/rendering/EncodeFn';
 import { beginClearPass } from '../../../../../services/gpu/lib/beginClearPass';
 import type { FieldFrameEncodeArgs } from '../@types/FieldFrameEncodeArgs';
-import type { GalaxyFieldDef } from '../../../models/field/@types/GalaxyFieldDef';
+import type { GalaxyFieldDef } from '../../@types/GalaxyFieldDef';
 import { HII_TIER_KINDS } from '../../data/hiiTiers';
 import { findHiiSegment } from '../../utils/findHiiSegment';
 import { fieldTargetOf } from '../../utils/fieldTargetOf';

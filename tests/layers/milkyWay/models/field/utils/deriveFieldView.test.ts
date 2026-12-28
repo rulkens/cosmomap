@@ -5,8 +5,8 @@ import type { Vec3 } from '../../../../../../packages/shared/src/@types/math/Vec
 import type { FieldView } from '../../../../../../src/layers/milkyWay/splats/@types/FieldView';
 import { deriveFieldView } from '../../../../../../src/layers/milkyWay/models/field/utils/deriveFieldView';
 import { milkyWayCamPosModel } from '../../../../../../src/layers/milkyWay/models/sprites/render/milkyWayCamPosModel';
-import { milkyWayInverseModelCached } from '../../../../../../src/layers/milkyWay/models/sprites/render/milkyWayInverseModelCached';
-import { milkyWayModelCached } from '../../../../../../src/layers/milkyWay/models/sprites/render/milkyWayModelCached';
+import { milkyWayInverseModelCached } from '../../../../../../src/layers/milkyWay/models/utils/milkyWayInverseModelCached';
+import { milkyWayModelCached } from '../../../../../../src/layers/milkyWay/models/utils/milkyWayModelCached';
 import { shiftedFrustum } from '../../../../../../src/services/engine/camera/lens/utils/shiftedFrustum';
 import { computeViewProj } from '../../../../../../src/utils/camera/projection/computeViewProj';
 import { createOrbitCamera } from '../../../../../../src/utils/camera/orbitCamera/createOrbitCamera';

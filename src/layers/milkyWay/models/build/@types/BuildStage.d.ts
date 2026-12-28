@@ -1,9 +1,5 @@
-import type { FieldRebuilt } from '../../field/stages/@types/FieldRebuilt';
-import type { FieldStageContext } from '../../field/stages/@types/FieldStageContext';
-import type { GalaxyFieldStageName } from '../../field/stages/@types/GalaxyFieldStageName';
-
-/** One row of the field's effect table. The runner owns the encoder and the submit; a row only records into it. */
-export type FieldStage<Context = FieldStageContext, Name extends string = GalaxyFieldStageName> = {
+/** One row of a model's effect table. The runner owns the encoder and the submit; a row only records into it. */
+export type BuildStage<Context, Name extends string, Rebuilt extends object> = {
   readonly name: Name;
   readonly phase: 'sync' | 'step';
   /**
@@ -23,5 +19,5 @@ export type FieldStage<Context = FieldStageContext, Name extends string = Galaxy
     ctx: Context,
     encoder: GPUCommandEncoder,
     key: readonly unknown[],
-  ) => FieldRebuilt | 'pending' | void;
+  ) => Rebuilt | 'pending' | void;
 };

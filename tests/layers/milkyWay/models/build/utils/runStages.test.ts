@@ -1,10 +1,12 @@
 import { fake } from '../../../../../helpers/fake';
 import { describe, expect, it } from 'vitest';
 
-import type { FieldStage } from '../../../../../../src/layers/milkyWay/models/build/@types/FieldStage';
+import type { BuildStage } from '../../../../../../src/layers/milkyWay/models/build/@types/BuildStage';
 import type { FieldStageContext } from '../../../../../../src/layers/milkyWay/models/field/stages/@types/FieldStageContext';
-import type { FieldStageLedger } from '../../../../../../src/layers/milkyWay/models/build/@types/FieldStageLedger';
-import { runFieldStages } from '../../../../../../src/layers/milkyWay/models/build/utils/runFieldStages';
+import type { BuildLedger } from '../../../../../../src/layers/milkyWay/models/build/@types/BuildLedger';
+import type { FieldRebuilt } from '../../../../../../src/layers/milkyWay/models/field/stages/@types/FieldRebuilt';
+import type { GalaxyFieldStageName } from '../../../../../../src/layers/milkyWay/models/field/stages/@types/GalaxyFieldStageName';
+import { runStages } from '../../../../../../src/layers/milkyWay/models/build/utils/runStages';
 
 const submits: unknown[] = [];
 const ctx = fake<FieldStageContext>({
@@ -13,8 +15,9 @@ const ctx = fake<FieldStageContext>({
     queue: { submit: (buffers) => void submits.push(buffers) },
   },
 });
-const ledger = (): FieldStageLedger => ({ keys: new Map(), tokens: new Map() });
-const row = (patch: Partial<FieldStage> & Pick<FieldStage, 'name'>): FieldStage => ({
+type Stage = BuildStage<FieldStageContext, GalaxyFieldStageName, FieldRebuilt>;
+const ledger = (): BuildLedger<GalaxyFieldStageName> => ({ keys: new Map(), tokens: new Map() });
+const row = (patch: Partial<Stage> & Pick<Stage, 'name'>): Stage => ({
   phase: 'sync',
   after: [],
   key: () => [],
@@ -22,26 +25,26 @@ const row = (patch: Partial<FieldStage> & Pick<FieldStage, 'name'>): FieldStage 
   ...patch,
 });
 
-describe('runFieldStages', () => {
+describe('runStages', () => {
   it('runs a row once per key move, not once per run', () => {
     let key = 1;
     let runs = 0;
     const stages = [row({ name: 'ismMap', key: () => [key], run: () => void runs++ })];
     const l = ledger();
-    runFieldStages(stages, l, ctx, 'sync');
-    runFieldStages(stages, l, ctx, 'sync');
+    runStages(stages, l, ctx, 'sync');
+    runStages(stages, l, ctx, 'sync');
     expect(runs).toBe(1);
     key = 2;
-    runFieldStages(stages, l, ctx, 'sync');
+    runStages(stages, l, ctx, 'sync');
     expect(runs).toBe(2);
   });
 
   it('skips a row of another phase', () => {
     let runs = 0;
     const stages = [row({ name: 'ismMap', phase: 'step', run: () => void runs++ })];
-    runFieldStages(stages, ledger(), ctx, 'sync');
+    runStages(stages, ledger(), ctx, 'sync');
     expect(runs).toBe(0);
-    runFieldStages(stages, ledger(), ctx, 'step');
+    runStages(stages, ledger(), ctx, 'step');
     expect(runs).toBe(1);
   });
 
@@ -50,11 +53,11 @@ describe('runFieldStages', () => {
     let runs = 0;
     const stages = [row({ name: 'ismMap', wanted: () => wanted, run: () => void runs++ })];
     const l = ledger();
-    runFieldStages(stages, l, ctx, 'sync');
+    runStages(stages, l, ctx, 'sync');
     expect(runs).toBe(0);
     wanted = true;
-    runFieldStages(stages, l, ctx, 'sync');
-    runFieldStages(stages, l, ctx, 'sync');
+    runStages(stages, l, ctx, 'sync');
+    runStages(stages, l, ctx, 'sync');
     expect(runs).toBe(1);
   });
 
@@ -66,11 +69,11 @@ describe('runFieldStages', () => {
       row({ name: 'scan:dust', after: ['ismMap'], run: () => void downstreamRuns++ }),
     ];
     const l = ledger();
-    runFieldStages(stages, l, ctx, 'sync');
-    runFieldStages(stages, l, ctx, 'sync');
+    runStages(stages, l, ctx, 'sync');
+    runStages(stages, l, ctx, 'sync');
     expect(downstreamRuns).toBe(1);
     upstreamKey = 2;
-    runFieldStages(stages, l, ctx, 'sync');
+    runStages(stages, l, ctx, 'sync');
     expect(downstreamRuns).toBe(2);
   });
 
@@ -88,10 +91,10 @@ describe('runFieldStages', () => {
       row({ name: 'scan:dust', after: ['ismMap'], run: () => void downstreamRuns++ }),
     ];
     const l = ledger();
-    expect(() => runFieldStages(stages, l, ctx, 'sync')).toThrow('boom');
+    expect(() => runStages(stages, l, ctx, 'sync')).toThrow('boom');
     expect(downstreamRuns).toBe(0);
     shouldThrow = false;
-    runFieldStages(stages, l, ctx, 'sync');
+    runStages(stages, l, ctx, 'sync');
     expect(downstreamRuns).toBe(1);
   });
 
@@ -110,14 +113,14 @@ describe('runFieldStages', () => {
       row({ name: 'scan:dust', after: ['ismMap'], run: () => void downstreamRuns++ }),
     ];
     const l = ledger();
-    runFieldStages(stages, l, ctx, 'sync');
-    runFieldStages(stages, l, ctx, 'sync');
+    runStages(stages, l, ctx, 'sync');
+    runStages(stages, l, ctx, 'sync');
     expect(upstreamRuns).toBe(2);
     expect(l.keys.has('ismMap')).toBe(false);
     expect(downstreamRuns).toBe(0);
     done = true;
-    runFieldStages(stages, l, ctx, 'sync');
-    runFieldStages(stages, l, ctx, 'sync');
+    runStages(stages, l, ctx, 'sync');
+    runStages(stages, l, ctx, 'sync');
     expect(upstreamRuns).toBe(3);
     expect(downstreamRuns).toBe(1);
   });
@@ -135,13 +138,13 @@ describe('runFieldStages', () => {
       row({ name: 'scan:dust', after: ['ismMap'], run: () => void downstreamRuns++ }),
     ];
     const l = ledger();
-    runFieldStages(stages, l, ctx, 'sync');
+    runStages(stages, l, ctx, 'sync');
     upstreamKey = 2;
     pending = true;
-    runFieldStages(stages, l, ctx, 'sync');
+    runStages(stages, l, ctx, 'sync');
     expect(downstreamRuns).toBe(1);
     pending = false;
-    runFieldStages(stages, l, ctx, 'sync');
+    runStages(stages, l, ctx, 'sync');
     expect(downstreamRuns).toBe(2);
   });
 
@@ -152,7 +155,7 @@ describe('runFieldStages', () => {
       row({ name: 'ismMap', run: () => ({ ismMapGrid: grid }) }),
       row({ name: 'scan:dust' }),
     ];
-    const rebuilt = runFieldStages(stages, ledger(), ctx, 'sync');
+    const rebuilt = runStages(stages, ledger(), ctx, 'sync');
     expect(submits).toHaveLength(2);
     expect(rebuilt.ismMapGrid).toBe(grid);
   });

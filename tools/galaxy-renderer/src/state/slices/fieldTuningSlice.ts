@@ -9,7 +9,7 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
 import type { GalaxyFieldTuning } from '../../../../../src/layers/milkyWay/models/field/mixture/@types/GalaxyFieldTuning';
-import { DEFAULT_GALAXY_FIELD_TUNING } from '../../../../../src/layers/milkyWay/models/field/mixture/utils/galaxyFieldMixture';
+import { DEFAULT_GALAXY_FIELD_TUNING } from '../../../../../src/layers/milkyWay/models/field/mixture/data/defaultGalaxyFieldTuning.constants';
 
 const fieldTuningSlice = createSlice({
   name: 'fieldTuning',

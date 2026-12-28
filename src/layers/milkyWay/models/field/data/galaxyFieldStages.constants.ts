@@ -1,4 +1,7 @@
-import type { FieldStage } from '../../build/@types/FieldStage';
+import type { FieldRebuilt } from '../stages/@types/FieldRebuilt';
+import type { GalaxyFieldStageName } from '../stages/@types/GalaxyFieldStageName';
+import type { FieldStageContext } from '../stages/@types/FieldStageContext';
+import type { BuildStage } from '../../build/@types/BuildStage';
 import { ISM_MAP_RINGS } from '../ismMap/data/ismMapRings';
 import { ISM_MAP_AMBIENT_DUST } from '../ismMap/data/ismMapAmbientDust';
 import { buildDigArmEnvelopeTable } from '../dustCdf/utils/buildDigArmEnvelopeTable';
@@ -8,8 +11,8 @@ import { buildDustDispatchInput } from '../placement/utils/buildDustDispatchInpu
 import { buildSpurCloudDispatchInput } from '../placement/utils/buildSpurCloudDispatchInput';
 import { ismMapGridRadiusOrDefault } from '../ismMap/utils/ismMapGridRadiusOrDefault';
 import { ISM_MAP_AZ } from '../ismMap/data/ismMapAz';
-import { sameFieldKey } from '../../build/utils/sameFieldKey';
-import { uploadFieldComps } from '../../../splats/utils/uploadFieldComps';
+import { sameKey } from '../../build/utils/sameKey';
+import { uploadSplats } from '../../../splats/utils/uploadSplats';
 import { clearIsmMapOutput } from '../ismMap/utils/clearIsmMapOutput';
 import { ismTexture } from '../ismMap/resident/utils/ismTexture';
 import { writeIsmMapGrid } from '../ismMap/utils/writeIsmMapGrid';
@@ -32,7 +35,11 @@ import { dispatchPlaceSpurCloud } from '../placement/render/dispatch/dispatchPla
  * encoder and a submit of its own, in table order, which is what lets `ismMap`'s ring means
  * (written in its submit) be read by the later scan and placement rows.
  */
-export const GALAXY_FIELD_STAGES: readonly FieldStage[] = [
+export const GALAXY_FIELD_STAGES: readonly BuildStage<
+  FieldStageContext,
+  GalaxyFieldStageName,
+  FieldRebuilt
+>[] = [
   {
     name: 'ismMap',
     phase: 'sync',
@@ -51,7 +58,7 @@ export const GALAXY_FIELD_STAGES: readonly FieldStage[] = [
       const grid = ismMapGridRadiusOrDefault(geometry);
       const off =
         !geometry || fieldTuning.ismMap.generator === 'none' || fieldTuning.ismMapFluid.steps <= 0;
-      if (!ismMap.lastRequest() || !sameFieldKey(ismMap.lastRequest()!.key, key)) {
+      if (!ismMap.lastRequest() || !sameKey(ismMap.lastRequest()!.key, key)) {
         if (off) {
           // No generator (or no galaxy yet): leave nothing stale for the ismMap view to show.
           writeIsmMapGrid(ism, grid);
@@ -69,7 +76,7 @@ export const GALAXY_FIELD_STAGES: readonly FieldStage[] = [
       }
       // The slot still serves the previous map until this request lands.
       const landed = ismMap.committed();
-      if (!landed || !sameFieldKey(landed.req.key, key)) return 'pending';
+      if (!landed || !sameKey(landed.req.key, key)) return 'pending';
       if (fieldTuning.ismMap.generator === 'fluid') {
         const pass = encoder.beginComputePass({ label: 'galaxy:ismMapRingMeans' });
         dispatchRingMeans(pass, ism);
@@ -153,7 +160,7 @@ export const GALAXY_FIELD_STAGES: readonly FieldStage[] = [
     after: [],
     key: (ctx) => [ctx.model.fieldPack],
     run: (ctx) => {
-      uploadFieldComps(ctx, ctx.field.resources.fieldComps, ctx.model.fieldPack.packed);
+      uploadSplats(ctx, ctx.field.resources.fieldComps, ctx.model.fieldPack.packed);
     },
   },
   {
@@ -162,7 +169,7 @@ export const GALAXY_FIELD_STAGES: readonly FieldStage[] = [
     after: [],
     key: (ctx) => [ctx.model.hiiPack],
     run: (ctx) => {
-      uploadFieldComps(ctx, ctx.field.resources.hiiComps, ctx.model.hiiPack.packed);
+      uploadSplats(ctx, ctx.field.resources.hiiComps, ctx.model.hiiPack.packed);
     },
   },
   {

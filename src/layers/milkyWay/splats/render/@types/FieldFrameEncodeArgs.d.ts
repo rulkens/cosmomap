@@ -2,7 +2,7 @@ import type { Resourced } from '../../../../../@types/rendering/Resourced';
 import type { FieldHeaderInput } from '../../header/@types/FieldHeaderInput';
 import type { HiiTier } from '../../@types/HiiTier';
 import type { Renderer } from '../../../../../@types/rendering/Renderer';
-import type { IsmMapDef } from '../../../models/field/ismMap/@types/IsmMapDef';
+import type { SplatIsmDef } from '../../@types/SplatIsmDef';
 import type { FieldFrameTextures } from './FieldFrameTextures';
 import type { FieldFramePlan } from '../../@types/FieldFramePlan';
 import type { FieldSliceCounts } from '../../@types/FieldSliceCounts';
@@ -14,7 +14,7 @@ import type { HiiSegment } from '../../@types/HiiSegment';
 export type FieldFrameEncodeArgs = {
   readonly plan: FieldFramePlan;
   readonly targets: GalaxyFieldRenderTargets;
-  readonly ism: Resourced<IsmMapDef>;
+  readonly ism: Resourced<SplatIsmDef>;
   readonly textures: FieldFrameTextures;
   readonly headers: {
     readonly field: FieldHeaderInput;

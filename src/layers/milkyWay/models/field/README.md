@@ -58,7 +58,7 @@ fact, never a flag. `create.ts` allocates nothing large and compiles nothing.
 
 `data/galaxyFieldStages.ts` is the effect table. `stages/utils/syncField.ts` runs it once a
 frame from the planner: it asks each renderer for `ready()` (so pipelines compile in
-parallel), and runs the rows through `models/build/`'s `runFieldStages` only once the ISM and placement
+parallel), and runs the rows through `models/build/`'s `runStages` only once the ISM and placement
 renderers are compiled. No row records a key before that, so a row skipped while unready runs
 exactly once when ready. `FieldState` (on the Milky Way runtime) holds the ledger, the bake's
 progress and the CPU copy of the ISM map (an asset slot, read by `youngStars.invMeanNorm`).

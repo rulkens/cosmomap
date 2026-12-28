@@ -6,7 +6,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { describeGalaxy } from '../../../../../../../src/services/engine/galaxyGenerator/shared/describeGalaxy';
-import { DEFAULT_GALAXY_FIELD_TUNING } from '../../../../../../../src/layers/milkyWay/models/field/mixture/utils/galaxyFieldMixture';
+import { DEFAULT_GALAXY_FIELD_TUNING } from '../../../../../../../src/layers/milkyWay/models/field/mixture/data/defaultGalaxyFieldTuning.constants';
 import { buildYoungStarChain } from '../../../../../../../src/layers/milkyWay/models/field/starFormation/utils/youngStarChain';
 import type { GalaxyFieldComponent } from '../../../../../../../src/layers/milkyWay/splats/@types/GalaxyFieldComponent';
 import type { GalaxyFieldTuning } from '../../../../../../../src/layers/milkyWay/models/field/mixture/@types/GalaxyFieldTuning';

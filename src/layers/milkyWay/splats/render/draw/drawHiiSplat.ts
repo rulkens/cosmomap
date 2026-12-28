@@ -4,9 +4,9 @@ import type { DrawFn } from '../../../../../@types/rendering/DrawFn';
 import type { Renderer } from '../../../../../@types/rendering/Renderer';
 import { bindGroup } from '../../../../../../packages/shared/src/services/gpu/pipelines/bindGroup';
 import { sampler } from '../../../../../services/gpu/resources/sampler';
-import type { GalaxyFieldDef } from '../../../models/field/@types/GalaxyFieldDef';
+import type { GalaxyFieldDef } from '../../@types/GalaxyFieldDef';
 import { HII_TARGET_PIPELINE } from '../../data/hiiTierDraw.constants';
-import type { IsmMapDef } from '../../../models/field/ismMap/@types/IsmMapDef';
+import type { SplatIsmDef } from '../../@types/SplatIsmDef';
 import { FIELD_VOLUME_SAMPLER } from '../../volumes/render/samplers/fieldVolumeSampler';
 import type { FieldFrameTextures } from '../@types/FieldFrameTextures';
 import type { HiiSplatDraw } from '../@types/HiiSplatDraw';
@@ -21,7 +21,7 @@ import { HII_YOUNG_LAYOUT } from '../layouts/hiiYoungLayout';
  */
 export const drawHiiSplat: DrawFn<
   GalaxyFieldDef,
-  [ism: Resourced<IsmMapDef>, textures: FieldFrameTextures, draw: HiiSplatDraw]
+  [ism: Resourced<SplatIsmDef>, textures: FieldFrameTextures, draw: HiiSplatDraw]
 > = (pass, field, ism, textures, { id, first, count }) => {
   const { device, resources } = field;
   const volumeSampler = sampler(device, FIELD_VOLUME_SAMPLER);

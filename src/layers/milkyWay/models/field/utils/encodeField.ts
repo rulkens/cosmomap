@@ -2,7 +2,7 @@ import type { Ready } from '../../../../../@types/rendering/Ready';
 import type { FieldEncodeArgs } from '../render/@types/FieldEncodeArgs';
 import type { FieldRig } from '../stages/@types/FieldRig';
 import type { FieldState } from '../stages/@types/FieldState';
-import type { GalaxyFieldDef } from '../@types/GalaxyFieldDef';
+import type { GalaxyFieldDef } from '../../../splats/@types/GalaxyFieldDef';
 import type { IsmMapDef } from '../ismMap/@types/IsmMapDef';
 import { FIELD_COMPONENT_FLOATS } from '../../../splats/header/utils/packFieldUniforms';
 import { buildFieldHeaderInputs } from '../../../splats/header/utils/buildFieldHeaderInputs';

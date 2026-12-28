@@ -15,7 +15,7 @@ import { MILKY_WAY_GALAXY_PARAMS } from '../../../../../../../src/data/milkyWay/
 import { armRidgeAngle } from '../../../../../../../src/layers/milkyWay/models/field/arms/utils/armRidgeAngle';
 import { buildArmSpurs } from '../../../../../../../src/layers/milkyWay/models/field/arms/utils/buildArmSpurs';
 import { describeGalaxy } from '../../../../../../../src/services/engine/galaxyGenerator/shared/describeGalaxy';
-import { DEFAULT_GALAXY_FIELD_TUNING } from '../../../../../../../src/layers/milkyWay/models/field/mixture/utils/galaxyFieldMixture';
+import { DEFAULT_GALAXY_FIELD_TUNING } from '../../../../../../../src/layers/milkyWay/models/field/mixture/data/defaultGalaxyFieldTuning.constants';
 import { buildGalaxyIsmMapArmForcing } from '../../../../../../../src/layers/milkyWay/models/field/ismMap/utils/buildGalaxyIsmMapArmForcing';
 import { ismMapRingIndexForRadius } from '../../../../../../../src/utils/galaxy/ismMapRingIndexForRadius';
 import { ismMapRingRadius } from '../../../../../../../src/utils/galaxy/ismMapRingRadius';

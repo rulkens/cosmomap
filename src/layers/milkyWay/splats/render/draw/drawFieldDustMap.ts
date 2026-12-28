@@ -4,8 +4,8 @@ import type { DrawFn } from '../../../../../@types/rendering/DrawFn';
 import type { Renderer } from '../../../../../@types/rendering/Renderer';
 import { bindGroup } from '../../../../../../packages/shared/src/services/gpu/pipelines/bindGroup';
 import { sampler } from '../../../../../services/gpu/resources/sampler';
-import type { GalaxyFieldDef } from '../../../models/field/@types/GalaxyFieldDef';
-import type { IsmMapDef } from '../../../models/field/ismMap/@types/IsmMapDef';
+import type { GalaxyFieldDef } from '../../@types/GalaxyFieldDef';
+import type { SplatIsmDef } from '../../@types/SplatIsmDef';
 import { FIELD_VOLUME_SAMPLER } from '../../volumes/render/samplers/fieldVolumeSampler';
 import type { FieldFrameTextures } from '../@types/FieldFrameTextures';
 import { DUST_MAP_LAYOUT } from '../layouts/dustMapLayout';
@@ -13,7 +13,7 @@ import { DUST_MAP_LAYOUT } from '../layouts/dustMapLayout';
 /** The primary's dust slice into the dust map, additive. Zero instances only clear: Chrome warns on an empty draw, so it is skipped. */
 export const drawFieldDustMap: DrawFn<
   GalaxyFieldDef,
-  [ism: Resourced<IsmMapDef>, textures: FieldFrameTextures, count: number]
+  [ism: Resourced<SplatIsmDef>, textures: FieldFrameTextures, count: number]
 > = (pass, field, ism, textures, count) => {
   if (count <= 0) return;
   const { device, resources } = field;

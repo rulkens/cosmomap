@@ -7,7 +7,7 @@ import { milkyWayFieldAlpha } from '../present/milkyWayFieldAlpha';
 import { deriveFieldView } from '../utils/deriveFieldView';
 import { fieldRenderTargetsOf } from '../utils/fieldRenderTargetsOf';
 import { spanTimestampWrites } from '../utils/spanTimestampWrites';
-import { milkyWayInverseModelCached } from '../../sprites/render/milkyWayInverseModelCached';
+import { milkyWayInverseModelCached } from '../../utils/milkyWayInverseModelCached';
 import { MILKY_WAY_FIELD_COMPUTE_NAME } from '../data/milkyWayFieldComputeName';
 import { fieldRenderersFor } from '../utils/fieldRenderersFor';
 import { FIELD_MODEL_ROW } from '../data/fieldModelRow.constants';

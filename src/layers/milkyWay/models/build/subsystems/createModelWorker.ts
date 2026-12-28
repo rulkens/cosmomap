@@ -1,4 +1,4 @@
-import type { FieldModelReply } from '../@types/FieldModelReply';
+import type { ModelReply } from '../@types/ModelReply';
 import { reuseEqualInput } from '../utils/reuseEqualInput';
 
 /**
@@ -10,7 +10,7 @@ import { reuseEqualInput } from '../utils/reuseEqualInput';
  */
 export function createModelWorker<Input, Model extends object>(
   graph: (input: Input) => Model,
-): (input: Input, base: number) => FieldModelReply<Model> {
+): (input: Input, base: number) => ModelReply<Model> {
   // A random base: a respawned worker restarts here, so a base minted by its predecessor cannot
   // match a seq of its own and is answered in full.
   const epoch = Math.floor(Math.random() * 2 ** 30);

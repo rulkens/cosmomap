@@ -2,9 +2,9 @@ import type { ContentPass } from '../../../../../@types/engine/frame/ContentPass
 import { passDef } from '../../../../../services/engine/frame/passDef';
 import { drawMilkyWayCloudStars } from '../render/draw/drawMilkyWayCloudStars';
 import type { MilkyWayRuntime } from '../../../@types/MilkyWayRuntime';
-import { deriveMilkyWayCloudAlpha } from '../present/deriveMilkyWayCloudAlpha';
+import { deriveMilkyWayCloudAlpha } from '../../utils/deriveMilkyWayCloudAlpha';
 import { milkyWayCamPosModel } from '../render/milkyWayCamPosModel';
-import { milkyWayModelCached } from '../render/milkyWayModelCached';
+import { milkyWayModelCached } from '../../utils/milkyWayModelCached';
 import { isMilkyWayCloudLive } from '../present/isMilkyWayCloudLive';
 
 /**

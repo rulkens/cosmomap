@@ -8,7 +8,7 @@ import { MILKY_WAY_GALAXY_PARAMS } from '../../../../../../../src/data/milkyWay/
 import { describeGalaxy } from '../../../../../../../src/services/engine/galaxyGenerator/shared/describeGalaxy';
 import { armRidgeAngle } from '../../../../../../../src/layers/milkyWay/models/field/arms/utils/armRidgeAngle';
 import { DEFAULT_GALAXY_STAR_FORMATION_PARAMS } from '../../../../../../../src/layers/milkyWay/models/field/starFormation/data/defaultGalaxyStarFormationParams';
-import { DEFAULT_GALAXY_FIELD_TUNING } from '../../../../../../../src/layers/milkyWay/models/field/mixture/utils/galaxyFieldMixture';
+import { DEFAULT_GALAXY_FIELD_TUNING } from '../../../../../../../src/layers/milkyWay/models/field/mixture/data/defaultGalaxyFieldTuning.constants';
 import { buildHiiRegions } from '../../../../../../../src/layers/milkyWay/models/field/starFormation/utils/buildHiiRegions';
 import { buildHiiRegionsWithSegments } from '../../../../../../../src/layers/milkyWay/models/field/starFormation/utils/buildHiiRegionsWithSegments';
 import type { GalaxyIsmMap } from '../../../../../../../src/@types/galaxy/GalaxyIsmMap';

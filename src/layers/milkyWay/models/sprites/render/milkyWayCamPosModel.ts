@@ -5,7 +5,7 @@
  */
 import { vec3 } from 'wgpu-matrix';
 import type { Vec3 } from '../../../../../../packages/shared/src/@types/math/Vec3';
-import { milkyWayInverseModelCached } from './milkyWayInverseModelCached';
+import { milkyWayInverseModelCached } from '../../utils/milkyWayInverseModelCached';
 
 export function milkyWayCamPosModel(camPosWorld: Readonly<Vec3>): Vec3 {
   // A POINT, not a direction: `transformMat4` divides through by w, so the

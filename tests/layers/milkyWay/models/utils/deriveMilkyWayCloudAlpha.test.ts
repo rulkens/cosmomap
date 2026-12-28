@@ -1,4 +1,4 @@
-import { fake } from '../../../../../helpers/fake';
+import { fake } from '../../../../helpers/fake';
 /**
  * deriveMilkyWayCloudAlpha — the apparent-size fade and focus emphasis. The distance
  * bands are core's (`tests/layers/milkyWay/visibility.test.ts`).
@@ -7,17 +7,17 @@ import { fake } from '../../../../../helpers/fake';
 import { describe, it, expect } from 'vitest';
 import type { Mat4 } from 'wgpu-matrix';
 
-import { deriveMilkyWayCloudAlpha } from '../../../../../../src/layers/milkyWay/models/sprites/present/deriveMilkyWayCloudAlpha';
-import { deriveBodyStates } from '../../../../../../src/services/engine/frame/deriveBodyStates';
-import { CONST_J2000 } from '../../../../../../src/data/time/constJ2000';
-import { STRONG_RECESSION } from '../../../../../../src/data/strongRecession';
-import { milkyWayPickId } from '../../../../../../src/layers/milkyWay/picking/present/milkyWayPickId';
-import { FOCUS_DIM_FLOOR } from '../../../../../../src/data/focusDimFloor';
-import { RECEDE_ALL_FOCUS_SPHERE } from '../../../../../../src/data/selection/recedeAllFocusSphere';
-import { ZERO_FOCUS } from '../../../../../../src/services/engine/subsystems/recedingFocusSubsystem';
-import type { FocusUniformsValue } from '../../../../../../src/@types/rendering/FocusUniformsValue';
-import type { FrameView } from '../../../../../../src/@types/engine/frame/FrameView';
-import type { Vec3 } from '../../../../../../packages/shared/src/@types/math/Vec3';
+import { deriveMilkyWayCloudAlpha } from '../../../../../src/layers/milkyWay/models/utils/deriveMilkyWayCloudAlpha';
+import { deriveBodyStates } from '../../../../../src/services/engine/frame/deriveBodyStates';
+import { CONST_J2000 } from '../../../../../src/data/time/constJ2000';
+import { STRONG_RECESSION } from '../../../../../src/data/strongRecession';
+import { milkyWayPickId } from '../../../../../src/layers/milkyWay/picking/present/milkyWayPickId';
+import { FOCUS_DIM_FLOOR } from '../../../../../src/data/focusDimFloor';
+import { RECEDE_ALL_FOCUS_SPHERE } from '../../../../../src/data/selection/recedeAllFocusSphere';
+import { ZERO_FOCUS } from '../../../../../src/services/engine/subsystems/recedingFocusSubsystem';
+import type { FocusUniformsValue } from '../../../../../src/@types/rendering/FocusUniformsValue';
+import type { FrameView } from '../../../../../src/@types/engine/frame/FrameView';
+import type { Vec3 } from '../../../../../packages/shared/src/@types/math/Vec3';
 
 // Not a catalog value: the emphasis key must follow the code the caller passes.
 const PICK_CODE = 37;

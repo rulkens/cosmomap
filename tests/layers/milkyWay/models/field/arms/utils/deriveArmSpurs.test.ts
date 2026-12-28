@@ -7,7 +7,7 @@
 import { describe, expect, it } from 'vitest';
 import { describeGalaxy } from '../../../../../../../src/services/engine/galaxyGenerator/shared/describeGalaxy';
 import { armRidgeAngle } from '../../../../../../../src/layers/milkyWay/models/field/arms/utils/armRidgeAngle';
-import { DEFAULT_GALAXY_FIELD_TUNING } from '../../../../../../../src/layers/milkyWay/models/field/mixture/utils/galaxyFieldMixture';
+import { DEFAULT_GALAXY_FIELD_TUNING } from '../../../../../../../src/layers/milkyWay/models/field/mixture/data/defaultGalaxyFieldTuning.constants';
 import { mulberry32 } from '../../../../../../../packages/shared/src/utils/random/mulberry32';
 import type { GalaxyParams } from '../../../../../../../src/@types/galaxy/GalaxyParams';
 import { armRidgeCurvePoint } from '../../../../../../../src/layers/milkyWay/models/field/arms/utils/armRidgeCurvePoint';

@@ -1,10 +1,9 @@
 import type { BufferSlot } from '../../../../@types/rendering/resources/BufferSlot';
 import { ensureBufferBytes } from '../../../../services/gpu/resources/ensureBufferBytes';
-import type { FieldStageContext } from '../../models/field/stages/@types/FieldStageContext';
 
 /** Rewrites a component buffer whole, growing it first. An empty list still ensures the buffer exists: a galaxy with no dust or HII tier binds it anyway. */
-export function uploadFieldComps(
-  ctx: Pick<FieldStageContext, 'device'>,
+export function uploadSplats(
+  ctx: { readonly device: GPUDevice },
   slot: BufferSlot,
   data: Float32Array,
 ): void {

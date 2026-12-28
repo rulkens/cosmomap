@@ -10,7 +10,7 @@ import { ismMapGridRadiusOrDefault } from '../../ismMap/utils/ismMapGridRadiusOr
 import type { AssetSlot } from '../../../../../../../packages/shared/src/@types/loading/AssetSlot';
 import type { FieldModelAsset } from '../../@types/FieldModelAsset';
 import { fieldStageContext } from './fieldStageContext';
-import { runFieldStages } from '../../../build/utils/runFieldStages';
+import { runStages } from '../../../build/utils/runStages';
 import { startFieldVolumeBake } from './startFieldVolumeBake';
 import { startStarGrainBake } from './startStarGrainBake';
 
@@ -60,8 +60,8 @@ export function syncField(
   if (volumes === null || ism === null || placement === null) return { pending: true, rebuilt: {} };
 
   const ctx = fieldStageContext(rig, state)!;
-  const sync = runFieldStages(GALAXY_FIELD_STAGES, state.ledger, ctx, 'sync');
-  const step = runFieldStages(GALAXY_FIELD_STAGES, state.ledger, ctx, 'step');
+  const sync = runStages(GALAXY_FIELD_STAGES, state.ledger, ctx, 'sync');
+  const step = runStages(GALAXY_FIELD_STAGES, state.ledger, ctx, 'step');
   const rebuilt: FieldRebuilt = { ...sync, ...step };
   if (rebuilt.ismMapGrid) void state.ismCopy.load(rebuilt.ismMapGrid);
   // A fluid run under way (the slot loading) holds the loading vote, so capture waits for the map.

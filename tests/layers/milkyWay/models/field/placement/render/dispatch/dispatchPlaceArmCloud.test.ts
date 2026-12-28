@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { MILKY_WAY_GALAXY_PARAMS } from '../../../../../../../../src/data/milkyWay/milkyWayGalaxyParams';
 import { dispatchPlaceArmCloud } from '../../../../../../../../src/layers/milkyWay/models/field/placement/render/dispatch/dispatchPlaceArmCloud';
 import { PLACE_ARM_CLOUD_UNIFORMS } from '../../../../../../../../src/layers/milkyWay/models/field/placement/render/uniforms/placeArmCloudUniforms';
-import { DEFAULT_GALAXY_FIELD_TUNING } from '../../../../../../../../src/layers/milkyWay/models/field/mixture/utils/galaxyFieldMixture';
+import { DEFAULT_GALAXY_FIELD_TUNING } from '../../../../../../../../src/layers/milkyWay/models/field/mixture/data/defaultGalaxyFieldTuning.constants';
 import { describeGalaxy } from '../../../../../../../../src/services/engine/galaxyGenerator/shared/describeGalaxy';
 import { lastWrittenField } from '../../../../../../../helpers/placement/lastWrittenField';
 import { readyPlacement } from '../../../../../../../helpers/placement/readyPlacement';

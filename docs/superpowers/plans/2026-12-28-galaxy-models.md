@@ -65,13 +65,13 @@ Shaders stay under `src/services/gpu/shaders/milkyWay/` and are not moved here (
 
 ### Phase 1: move, change nothing
 
-- [ ] **1. Moves.** With `npm run move-files -- <from> <to>` (`--dry` first), tests along: `cloud/` to
+- [x] **1. Moves.** With `npm run move-files -- <from> <to>` (`--dry` first), tests along: `cloud/` to
   `models/sprites/`, `field/` to `models/field/`, then out of `models/field/` to `splats/` and `models/build/`.
   `shared-with-map.txt` lists what Map runs of Field's code: a file goes to `splats/` when it is on that list, is a
   drawing tool, and needs nothing from `models/field/`. Not tools: `armClouds`, `arms`, `galaxyFieldMixture`,
   `ismMap`, `placement`, default tunings. One commit holding only moves and import paths, so git shows renames.
   Paths in docs, `.wesl` comments, `.astro` and strings follow in the same commit.
-- [ ] **2. Files that mix two things.** `DEFAULT_GALAXY_FIELD_TUNING` leaves `galaxyFieldMixture.ts` for its own
+- [x] **2. Files that mix two things.** `DEFAULT_GALAXY_FIELD_TUNING` leaves `galaxyFieldMixture.ts` for its own
   `data/` file. Names that would lie after the move change with `npm run refactor`: `runFieldStages` to `runStages`,
   `FieldStage` to `BuildStage`, `FieldStageLedger` to `BuildLedger`, `sameFieldKey` to `sameKey`, `FieldModelReply` to
   `ModelReply`, `uploadFieldComps` to `uploadSplats`. Draw functions in `splats/` are typed on what they read, not on

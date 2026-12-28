@@ -1,6 +1,6 @@
 import type { DrawFn } from '../../../../../@types/rendering/DrawFn';
 import { bindGroup } from '../../../../../../packages/shared/src/services/gpu/pipelines/bindGroup';
-import type { GalaxyFieldDef } from '../../../models/field/@types/GalaxyFieldDef';
+import type { GalaxyFieldDef } from '../../@types/GalaxyFieldDef';
 import type { FieldFrameTextures } from '../@types/FieldFrameTextures';
 import { DUST_MAP_READER_LAYOUT } from '../layouts/dustMapReaderLayout';
 

@@ -1,5 +1,5 @@
 /**
- * `runFieldStages` trusts the table's order: an after-edge must point at an earlier row, and a
+ * `runStages` trusts the table's order: an after-edge must point at an earlier row, and a
  * sync row never waits on a step row (sync runs first, so it would read a stale token). Nothing
  * else checks the real table without a GPU device; this does.
  */

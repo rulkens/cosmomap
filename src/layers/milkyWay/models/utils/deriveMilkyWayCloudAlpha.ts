@@ -10,14 +10,14 @@
  * renders into a FRACTION of the canvas, so `view.viewportPx` would split the gates.
  */
 
-import type { FrameView } from '../../../../../@types/engine/frame/FrameView';
+import type { FrameView } from '../../../../@types/engine/frame/FrameView';
 import { milkyWayFadeAlpha } from './milkyWayFadeAlpha';
-import { visibilityEntryOf } from '../../../../../utils/visibility/visibilityEntryOf';
-import { emphasisOf } from '../../../../../services/engine/presentation/emphasisOf';
-import { milkyWayVisibility } from '../../../visibility';
-import { milkyWayPickId } from '../../../picking/present/milkyWayPickId';
-import { focusAlphaMultiplier } from '../../../../../utils/structure/focusAlphaMultiplier';
-import { MILKY_WAY_CENTER_WORLD } from '../../../../../data/milkyWay/galacticCenter';
+import { visibilityEntryOf } from '../../../../utils/visibility/visibilityEntryOf';
+import { emphasisOf } from '../../../../services/engine/presentation/emphasisOf';
+import { milkyWayVisibility } from '../../visibility';
+import { milkyWayPickId } from '../../picking/present/milkyWayPickId';
+import { focusAlphaMultiplier } from '../../../../utils/structure/focusAlphaMultiplier';
+import { MILKY_WAY_CENTER_WORLD } from '../../../../data/milkyWay/galacticCenter';
 
 const DISK_ENTRY = visibilityEntryOf(milkyWayVisibility, 'milkyWayDisk');
 

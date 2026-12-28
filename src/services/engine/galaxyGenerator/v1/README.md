@@ -49,9 +49,9 @@ Shaders: `gpu/shaders/milkyWay/sprites/{generate,generateStars,generateDust}.wes
 `milkyWayCalibration.ts` is the placement/LOD/look side rather than generation:
 per-tier star budget, the approach-fade band, and the boot values
 `settings.milkyWay.cloud` copies so the DebugPanel sliders can move them live.
-`milkyWayModelMatrix` / `milkyWayModelCached` (`src/layers/milkyWay/models/sprites/render/`)
+`milkyWayModelMatrix` / `milkyWayModelCached` (`src/layers/milkyWay/models/utils/`)
 place the locally-generated cloud in world space; `milkyWayFadeAlpha`
-(`src/layers/milkyWay/models/sprites/present/`) fades it out by apparent disc diameter.
+(`src/layers/milkyWay/models/utils/`) fades it out by apparent disc diameter.
 
 ## Landmines
 

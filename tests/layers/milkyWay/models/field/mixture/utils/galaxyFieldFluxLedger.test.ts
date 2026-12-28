@@ -12,16 +12,14 @@
  */
 import { describe, expect, it } from 'vitest';
 import { describeGalaxy } from '../../../../../../../src/services/engine/galaxyGenerator/shared/describeGalaxy';
-import {
-  DEFAULT_GALAXY_FIELD_TUNING,
-  buildGalaxyFieldMixture,
-} from '../../../../../../../src/layers/milkyWay/models/field/mixture/utils/galaxyFieldMixture';
+import { buildGalaxyFieldMixture } from '../../../../../../../src/layers/milkyWay/models/field/mixture/utils/galaxyFieldMixture';
 import { REFERENCE_GALAXIES } from '../../../../../../../tools/galaxy-renderer/src/data/referenceGalaxies';
 import type { ReferenceGalaxy } from '../../../../../../../tools/galaxy-renderer/@types/data/ReferenceGalaxy';
 import type { GalaxyFieldComponent } from '../../../../../../../src/layers/milkyWay/splats/@types/GalaxyFieldComponent';
 import type { GalaxyFieldMixtureResult } from '../../../../../../../src/layers/milkyWay/models/field/mixture/@types/GalaxyFieldMixtureResult';
 import type { GalaxyDescription } from '../../../../../../../src/@types/galaxy/GalaxyDescription';
 import type { GalaxyArmTuning } from '../../../../../../../src/layers/milkyWay/models/field/arms/@types/GalaxyArmTuning';
+import { DEFAULT_GALAXY_FIELD_TUNING } from '../../../../../../../src/layers/milkyWay/models/field/mixture/data/defaultGalaxyFieldTuning.constants';
 
 /**
  * A Gaussian's 3D integral from the components' packed INVERSE covariance:

@@ -10,7 +10,7 @@ import type { YoungStarsLanes } from '../@types/YoungStarsLanes';
 
 import { mapHiiTiers } from '../../data/hiiTiers';
 import type { FieldHeaderFrameLanes } from '../@types/FieldHeaderFrameLanes';
-import type { FieldHostTuning } from '../../../models/field/host/@types/FieldHostTuning';
+import type { FieldHeaderRenderLanes } from '../@types/FieldHeaderRenderLanes';
 
 /**
  * The lanes no `render`/`frame` value can supply — one snapshot per frame.
@@ -31,7 +31,7 @@ type FieldHeaderModelLanes = {
 type FieldHeaderInputsDeps = {
   readonly camera: FieldView;
   readonly frame: FieldHeaderFrameLanes;
-  readonly render: FieldHostTuning['render'];
+  readonly render: FieldHeaderRenderLanes;
   readonly model: FieldHeaderModelLanes;
   /** Each target's own resolution, off its `sizePx` at `encode` time (this module never touches a texture). */
   readonly targetSizes: Readonly<Record<FieldTargetId, Vec2>>;

@@ -28,7 +28,9 @@ import { computeDescriptor } from '../matcher/computeDescriptor';
 import { dominantArms } from '../matcher/dominantArms';
 import { loadImageDescriptor } from '../matcher/loadImageDescriptor';
 import { fitFinished, fitProgressed, fitReportSet, fitStarted } from './slices/compareSlice';
-import { paramsPatched } from './slices/galaxySlice';
+import { nextEditStep } from './document/nextEditStep';
+import { paramsForEngine } from './document/paramsForEngine';
+import { galaxyParamsApplied } from './slices/documentSlice';
 
 const DESCRIPTOR_SIZE = 116; // same size for the reference load and the post-fit grab
 const WARMUP_STEPS = 40;
@@ -69,6 +71,8 @@ export async function runCompareFit(args: {
   // a stop request during the reference-photo load or the warm-up should
   // still short-circuit the fit once it reaches `autoFit`.
   const signal = { stop: false };
+  // One fit is one undo entry.
+  const step = nextEditStep('fit');
   const unsubscribeStop = store.subscribe(() => {
     if (store.getState().compare.stopRequested) signal.stop = true;
   });
@@ -107,22 +111,24 @@ export async function runCompareFit(args: {
       passes: 3,
       size: 112,
       signal,
-      onStep: (step) => {
+      onStep: (fitted) => {
         evaluated++;
-        store.dispatch(paramsPatched(step.params));
+        store.dispatch(galaxyParamsApplied({ patch: fitted.params, step }));
         store.dispatch(
           fitProgressed({
             progress: Math.min(0.98, evaluated / estimate),
-            score: scoreFromLoss(step.loss),
-            note: step.note || 'iterating',
+            score: scoreFromLoss(fitted.loss),
+            note: fitted.note || 'iterating',
           }),
         );
       },
     });
 
-    store.dispatch(paramsPatched(result.params));
+    store.dispatch(galaxyParamsApplied({ patch: result.params, step }));
     store.dispatch(fitProgressed({ progress: 1, score: scoreFromLoss(result.loss), note: 'done' }));
-    await engine.setParams(result.params);
+    const { galaxy, look } = store.getState().document;
+    // The search drove the engine by itself; put it back on what the document now says.
+    await engine.setParams(galaxy ? paramsForEngine(galaxy.now, look) : result.params);
 
     const settleT0 = performance.now();
     for (let i = 0; i < SETTLE_STEPS; i++) engine.step(settleT0 + i * FRAME_MS);

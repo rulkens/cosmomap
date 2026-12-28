@@ -7,6 +7,8 @@ import type { GalaxyArmCurve } from '../../../../../src/@types/galaxy/GalaxyArmC
 import { copyCurve } from '../../../../../tools/galaxy-editor/curves/copyCurve';
 import { joinCurves } from '../../../../../src/utils/galaxy/structure/curves/joinCurves';
 import { splitCurve } from '../../../../../src/utils/galaxy/structure/curves/splitCurve';
+import { moveCurvePoint } from '../../../../../tools/galaxy-editor/curves/moveCurvePoint';
+import { nearestOnCurve } from '../../../../../src/utils/galaxy/structure/curves/nearestOnCurve';
 import { insertNode } from '../../../../../src/utils/galaxy/structure/curves/nodes/insertNode';
 import { removeCurve } from '../../../../../src/utils/galaxy/structure/curves/removeCurve';
 import { reshapeCurve } from '../../../../../tools/galaxy-editor/curves/reshapeCurve';
@@ -41,7 +43,44 @@ const spur = (parent: GalaxyArmCurve): GalaxyArmCurve => {
   };
 };
 
+const turned = (arms: readonly GalaxyArmCurve[], id: string, i: number, by: number) => {
+  const from = arms.find((curve) => curve.id === id)!.nodes[i]!;
+  return moveCurvePoint(arms, id, i, { angle: from.angle + by, radius: from.radius });
+};
+
+/** How far a spur's first point sits from its parent's line. */
+const off = (parent: GalaxyArmCurve, child: GalaxyArmCurve): number => {
+  const root = child.nodes[0]!;
+  const on = nearestOnCurve(parent.nodes, root);
+  return Math.hypot(
+    on.radius * Math.cos(on.angle) - root.radius * Math.cos(root.angle),
+    on.radius * Math.sin(on.angle) - root.radius * Math.sin(root.angle),
+  );
+};
+
 describe('curve edits', () => {
+  it('a drag moves the one point', () => {
+    const before = [arm('arm-1', 0)];
+    const after = turned(before, 'arm-1', 30, 0.3);
+    after[0]!.nodes.forEach((node, i) => {
+      if (i !== 30) expect(node).toBe(before[0]!.nodes[i]);
+    });
+    expect(after[0]!.nodes[30]!.angle - before[0]!.nodes[30]!.angle).toBeCloseTo(0.3, 9);
+  });
+
+  it('a spur follows its arm', () => {
+    const parent = arm('arm-1', 0);
+    const before = [parent, spur(parent)];
+    const [moved, child] = turned(before, 'arm-1', 20, 0.3);
+    expect(off(moved!, child!)).toBeLessThan(0.002);
+    const root = child!.nodes[0]!;
+    expect(root.angle).not.toBeCloseTo(before[1]!.nodes[0]!.angle, 2);
+    child!.nodes.forEach((node, i) => {
+      expect(node.angle - root.angle).toBeCloseTo(0.02 * i, 9);
+      expect(Math.log(node.radius / root.radius)).toBeCloseTo(0.04 * i, 9);
+    });
+  });
+
   it('a point added to an arm leaves its spurs where they are', () => {
     const parent = arm('arm-1', 0);
     const curves = [parent, spur(parent)];
@@ -50,6 +89,23 @@ describe('curve edits', () => {
       expect(node.angle).toBeCloseTo(curves[1]!.nodes[i]!.angle, 3);
       expect(node.radius).toBeCloseTo(curves[1]!.nodes[i]!.radius, 3);
     });
+  });
+
+  it('a spur cannot be pulled off its arm', () => {
+    const parent = arm('arm-1', 0);
+    const [, child] = moveCurvePoint([parent, spur(parent)], 'spur-1', 0, {
+      angle: parent.nodes[24]!.angle + 0.5,
+      radius: parent.nodes[24]!.radius,
+    });
+    expect(off(parent, child!)).toBeLessThan(0.002);
+  });
+
+  it('a drag across the ±π line does not jump', () => {
+    const before = [arm('arm-1', 0)];
+    const from = before[0]!.nodes[20]!;
+    const wrapped = Math.atan2(Math.sin(from.angle + 3.3), Math.cos(from.angle + 3.3));
+    const near = moveCurvePoint(before, 'arm-1', 20, { angle: wrapped - 3, radius: from.radius });
+    expect(near[0]!.nodes[20]!.angle - from.angle).toBeCloseTo(0.3, 9);
   });
 
   const short = (id: string, angles: number[], parent: string | null = null): GalaxyArmCurve => ({
@@ -74,6 +130,8 @@ describe('curve edits', () => {
       ['spur-2', 'arm-2', [2.5, 2.7]],
       ['arm-2', null, [2, 3]],
     ]);
+    const moved = moveCurvePoint(out, 'arm-2', 0, { angle: 2.2, radius: 0.4 });
+    expect(moved[0]!.nodes[2]).toBe(out[0]!.nodes[2]);
     expect(splitCurve(arms, 'arm-1', 0)).toBe(arms);
   });
 

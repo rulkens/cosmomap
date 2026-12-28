@@ -1,0 +1,45 @@
+{
+  "version": 3,
+  "id": "dust-owner-sim",
+  "disc": {
+    "sourceWidth": 1079,
+    "sourceHeight": 1079,
+    "centerPx": [540, 540],
+    "radiusPx": 539,
+    "paDeg": 0,
+    "axisRatio": 1
+  },
+  "alignment": { "rotationDeg": 0, "scale": 1 },
+  "tracer": null,
+  "arms": [
+    {
+      "kind": "filament",
+      "parent": null,
+      "significance": 1,
+      "nodes": [
+        { "angle": 5.25344, "radius": 0.11007, "width": 0.0048, "contrast": 19.88285, "unsure": true },
+        { "angle": 5.86431, "radius": 0.43026, "width": 0.0058, "contrast": 5.17244, "unsure": true }
+      ],
+      "id": "filament-1",
+      "look": null
+    },
+    {
+      "kind": "filament",
+      "parent": null,
+      "significance": 1,
+      "nodes": [
+        { "angle": 2.14675, "radius": 0.11007, "width": 0.00169, "contrast": 6.84658, "unsure": true },
+        { "angle": 2.26737, "radius": 0.16147, "width": 0.00514, "contrast": 8.33193, "unsure": true },
+        { "angle": 2.38907, "radius": 0.19042, "width": 0.00709, "contrast": 8.55656, "unsure": true },
+        { "angle": 2.49339, "radius": 0.23012, "width": 0.00671, "contrast": 9.47931, "unsure": true },
+        { "angle": 2.74017, "radius": 0.48029, "width": 0.00871, "contrast": 4.47755, "unsure": true }
+      ],
+      "id": "filament-2",
+      "look": null
+    }
+  ],
+  "centre": [
+    { "a": 0.05, "b": 0.05, "angle": 0 },
+    { "a": 0.46, "b": 0.17, "angle": -0.34907 }
+  ]
+}

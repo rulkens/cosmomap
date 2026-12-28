@@ -21,6 +21,7 @@ import type { OrientationDiagnostics } from '../../../@types/engine/OrientationD
 import type { PerfReport } from '../../../@types/engine/PerfReport';
 import { useAppDispatch, useAppSelector, useAppStore } from '../../state/hooks';
 import { connectEngineBridge } from '../../state/engineBridge';
+import { parseViewParam } from '../../engine/camera/utils/parseViewParam';
 import { comparePanelToggled } from '../../state/slices/compareSlice';
 import { autoRotateSet } from '../../state/slices/uiSlice';
 import AutoRotateToggle from '../../../../../src/components/AutoRotateToggle/AutoRotateToggle';
@@ -28,18 +29,30 @@ import Viewport from '../Viewport/Viewport';
 import Hud from '../Hud/Hud';
 import ComparePanel from '../ComparePanel/ComparePanel';
 import ControlsPanel from '../ControlsPanel/ControlsPanel';
+import StructureModeContainer from '../StructureModeContainer/StructureModeContainer';
+import { useUndoKeys } from '../../state/useUndoKeys';
 import styles from './App.module.css';
 
 const NO_STATS: EngineStats = { stars: 0, dust: 0 };
 // Pre-first-report placeholder. `timingEnabled: false` here only means "no
 // report yet"; the engine's first `onPerf` carries the real gate state.
-const NO_PERF: PerfReport = { frameMs: 0, fps: 0, passes: [], timingEnabled: false };
+const NO_PERF: PerfReport = {
+  frameMs: 0,
+  fps: 0,
+  passes: [],
+  timingEnabled: false,
+  readout: { light: 0, dust: null, pending: false },
+};
 
 function App(): ReactNode {
   const dispatch = useAppDispatch();
   const store = useAppStore();
   const compareOpen = useAppSelector((state) => state.compare.open);
   const autoRotate = useAppSelector((state) => state.ui.autoRotate);
+  // The photo matcher fits Field's and Sprites' knobs.
+  const matcher = useAppSelector((state) => state.document.look.model !== 'map');
+
+  useUndoKeys();
 
   const [engine, setEngine] = useState<GalaxyEngineHandle | null>(null);
   const [perf, setPerf] = useState<PerfReport>(NO_PERF);
@@ -55,7 +68,8 @@ function App(): ReactNode {
 
   const handleEngine = (next: GalaxyEngineHandle | null): void => {
     disconnectRef.current?.();
-    disconnectRef.current = next ? connectEngineBridge(store, next) : null;
+    const linkedView = parseViewParam(window.location.search) !== null;
+    disconnectRef.current = next ? connectEngineBridge(store, next, { linkedView }) : null;
     setEngine(next);
   };
 
@@ -68,6 +82,7 @@ function App(): ReactNode {
         onFade={setFade}
         onOrientationDiagnostics={setOrientationDiagnostics}
       />
+      <StructureModeContainer engine={engine} pending={perf.readout.pending} />
       <Hud perf={perf} stars={stats.stars} dust={stats.dust} />
       <div className={styles.autoRotatePill}>
         <AutoRotateToggle
@@ -75,15 +90,23 @@ function App(): ReactNode {
           onToggle={() => dispatch(autoRotateSet(!autoRotate))}
         />
       </div>
-      <button
-        type="button"
-        className={cx(styles.compareToggle, compareOpen && styles.compareToggleActive)}
-        onClick={() => dispatch(comparePanelToggled())}
-      >
-        <span aria-hidden>◧</span> {compareOpen ? 'Hide reference' : 'Compare vs. real'}
-      </button>
-      {compareOpen && <ComparePanel engine={engine} />}
-      <ControlsPanel fade={fade} orientationDiagnostics={orientationDiagnostics} />
+      {matcher && (
+        <>
+          <button
+            type="button"
+            className={cx(styles.compareToggle, compareOpen && styles.compareToggleActive)}
+            onClick={() => dispatch(comparePanelToggled())}
+          >
+            <span aria-hidden>◧</span> {compareOpen ? 'Hide reference' : 'Compare vs. real'}
+          </button>
+          {compareOpen && <ComparePanel engine={engine} />}
+        </>
+      )}
+      <ControlsPanel
+        getCamera={engine?.getCamera ?? null}
+        fade={fade}
+        orientationDiagnostics={orientationDiagnostics}
+      />
     </div>
   );
 }

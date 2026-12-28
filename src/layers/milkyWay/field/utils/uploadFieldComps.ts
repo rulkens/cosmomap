@@ -4,7 +4,7 @@ import type { FieldStageContext } from '../stages/@types/FieldStageContext';
 
 /** Rewrites a component buffer whole, growing it first. An empty list still ensures the buffer exists: a galaxy with no dust or HII tier binds it anyway. */
 export function uploadFieldComps(
-  ctx: FieldStageContext,
+  ctx: Pick<FieldStageContext, 'device'>,
   slot: BufferSlot,
   data: Float32Array,
 ): void {

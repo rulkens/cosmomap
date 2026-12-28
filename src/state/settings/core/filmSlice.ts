@@ -26,6 +26,9 @@ export const filmSlice = createSlice({
     setFilmLetterboxAspect: (film, action: PayloadAction<number>) => {
       film.letterboxAspect = action.payload;
     },
+    setFilmColourStrength: (film, action: PayloadAction<number>) => {
+      film.colourStrength = action.payload;
+    },
     tuneFilmGrade: (film, action: PayloadAction<Partial<FilmGrade>>) => {
       Object.assign(film.grade, action.payload);
     },
@@ -39,6 +42,7 @@ export const {
   setFilmEnabled,
   setFilmLetterbox,
   setFilmLetterboxAspect,
+  setFilmColourStrength,
   tuneFilmGrade,
   tuneFilmGlow,
 } = filmSlice.actions;

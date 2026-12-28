@@ -189,7 +189,7 @@ export const RAW_DATA = {
     kind: 'directory',
     source: 'committed',
     description:
-      "Judged and corrected galaxy structure, one <id>.json per galaxy, edited in the curator's trace view.",
+      "Judged and corrected galaxy structure, one <id>.json per galaxy, edited in the curator's trace view. The dust-* files started as an AI annotator's by-eye truth, which tools/galaxy-dust/scoreGalaxyTraces.ts scores tracers against.",
   },
   'famous-stars.seed': {
     path: 'data/seeds/famous_stars.seed.json',
@@ -2281,6 +2281,33 @@ export const RAW_DATA = {
   },
   // ─── Galaxy dust database (tools/galaxy-dust) ─────────────────────────
 
+  'galaxy-extents.seed': {
+    path: 'data/seeds/galaxy_extents.seed.json',
+    kind: 'file',
+    source: 'committed',
+    description:
+      'Full-extent radius (arcsec and kpc) of each galaxy whose preset reaches beyond its JWST image.',
+  },
+  'galaxy-magnitudes.seed': {
+    path: 'data/seeds/galaxy_magnitudes.seed.json',
+    kind: 'file',
+    source: 'committed',
+    description:
+      'Total magnitude, distance, extinction and source of each galaxy with a galaxy document: what sets its light.',
+  },
+  'galaxy-bars.seed': {
+    path: 'data/seeds/galaxy_bars.seed.json',
+    kind: 'file',
+    source: 'committed',
+    description:
+      'Published bars of galaxies whose own picture cannot give one: size, angle, light.',
+  },
+  'galaxy-young-shares.seed': {
+    path: 'data/seeds/galaxy_young_shares.seed.json',
+    kind: 'file',
+    source: 'committed',
+    description: 'Young share of the disc light held for galaxies without light maps of their own.',
+  },
   'galaxy-dust.seed': {
     path: 'data/seeds/galaxy_dust.seed.json',
     kind: 'file',
@@ -2293,7 +2320,33 @@ export const RAW_DATA = {
     kind: 'directory',
     source: 'gitignored',
     description:
-      'Galaxy images (JWST F770W, Legacy Surveys grz, Gaia DR3 stars) per galaxy id, with the extracted column maps under <id>/derived/ and full-disc maps under <id>/full/.',
+      'Galaxy images (JWST F770W, Legacy Surveys grz, Gaia DR3 stars) per galaxy id, with the extracted column maps under <id>/derived/, full-disc maps under <id>/full/, measurement files under <id>/measured/, assembled galaxies under documents/ (JSON, and the maps file npm run build-galaxy-maps makes) and their maps as pictures, the source of those files, under maps/<id>/.',
+    fetcher: 'tools/galaxy-dust/fetchGalaxyDust.ts',
+  },
+  // ─── Arm and type truth sets (tools/galaxy-truth) ─────────────────────
+  'galaxy-truth.seed': {
+    path: 'data/seeds/galaxy_truth.seed.json',
+    kind: 'file',
+    source: 'committed',
+    description:
+      'Galaxy truth sets: Galaxy Zoo: 3D files with disc geometry, and EFIGI galaxy numbers.',
+  },
+  'galaxy-truth.dir': {
+    path: 'data/raw/galaxy-truth',
+    kind: 'directory',
+    source: 'gitignored',
+    description:
+      'Galaxy Zoo: 3D files, type cutouts and, under truth/, the arm curves and type index built from them.',
+    fetcher: 'tools/galaxy-truth/fetchGalaxyTruth.py',
+  },
+  // ─── Galaxy shape and size tables (tools/galaxy-shapes) ───────────────
+  'galaxy-shapes.dir': {
+    path: 'data/raw/galaxy-shapes',
+    kind: 'directory',
+    source: 'gitignored',
+    description:
+      'VizieR tables (S4G, ATLAS3D, Harris globular clusters) the galaxy workbench takes its shape distributions from.',
+    fetcher: 'tools/galaxy-shapes/fetchShapeTables.ts',
   },
 } as const satisfies Record<string, RawDataEntry>;
 

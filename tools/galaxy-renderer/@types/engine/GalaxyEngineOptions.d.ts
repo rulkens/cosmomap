@@ -10,6 +10,8 @@ import type { PerfReport } from './PerfReport';
 
 export type GalaxyEngineOptions = {
   readonly autoRotate?: boolean; // default true, as in the spike
+  // No rAF loop: frames happen only on `step`, `sample` and `grab`, so an idle page costs no GPU.
+  readonly manualFrames?: boolean;
   readonly onPerf?: (report: PerfReport) => void; // every 0.5 s from the rAF loop
   readonly onStats?: (stats: EngineStats) => void; // after each setParams
   // Faster than the perf cadence: the fade tracks the camera, so at 0.5 s a

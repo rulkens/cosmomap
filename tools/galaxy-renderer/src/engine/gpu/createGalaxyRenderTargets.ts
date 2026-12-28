@@ -3,8 +3,8 @@
  * The runtime keeps its equivalents in a `renderTargets` table carrying volume
  * / foreground rows this tool never draws, so the tool allocates its own `hdr`,
  * `mw-aggregate` and `bloom0..4` rows at the same formats and divisors.
- * `ldrTex` has no runtime counterpart: it is only the intermediate the
- * tool-only grade trailer reads. Each field target's view is made once per
+ * `balancedTex` and `ldrTex` have no runtime counterpart: they are only the
+ * intermediates of the tool-only grade. Each field target's view is made once per
  * allocation: the field module's bind-group cache keys on view identity.
  */
 import type { DustTransmitTarget } from '../../../../../src/layers/milkyWay/field/dust/@types/DustTransmitTarget';
@@ -34,10 +34,11 @@ export function createGalaxyRenderTargets(
 ): GalaxyRenderTargets {
   let sceneTex: GPUTexture;
   let ldrTex: GPUTexture;
+  let balancedTex: GPUTexture;
   let aggregateTex: GPUTexture;
   /**
    * Every field target, keyed by `FieldTargetId` plus the debug `dustView`:
-   * the texture and the ONE view the field
+   * the texture (the bench copies the dust one) and the ONE view the field
    * module binds. A reallocation replaces both, which is what tells the
    * module's bind-group cache to rebuild.
    */
@@ -48,6 +49,7 @@ export function createGalaxyRenderTargets(
   let dustTransmit: DustTransmitTarget;
   let bloomMips: GPUTexture[] = [];
   const RA_TB = GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.TEXTURE_BINDING;
+  const COPY_SRC = GPUTextureUsage.COPY_SRC;
 
   /**
    * This is also the number the star pass writes into `viewportPx`, which is
@@ -107,10 +109,11 @@ export function createGalaxyRenderTargets(
    * on one divisor, finer than the field's, since thin lanes decimate into
    * beads at the field's resolution. The field's componentEmission samples
    * the transmit array through a linear sampler instead (see field/io.wesl's
-   * DUST TRANSMIT doc for that trade).
+   * DUST TRANSMIT doc for that trade). COPY_SRC: the bench
+   * reads the whole map back.
    */
   function allocateDust(w: number, h: number): void {
-    allocateFieldRow('dustMap', 'galaxy:dustMapTex', w, h, formats.dustMap, RA_TB);
+    allocateFieldRow('dustMap', 'galaxy:dustMapTex', w, h, formats.dustMap, RA_TB | COPY_SRC);
     allocateFieldRow('dustView', 'galaxy:dustViewTex', w, h, formats.hdr, RA_TB);
     dustTransmitTex?.destroy();
     const texture = device.createTexture({
@@ -187,6 +190,7 @@ export function createGalaxyRenderTargets(
     const h = canvas.height;
     if (sceneTex) sceneTex.destroy();
     if (ldrTex) ldrTex.destroy();
+    balancedTex?.destroy();
     for (const m of bloomMips) m.destroy();
     sceneTex = device.createTexture({
       label: 'galaxy:sceneTex',
@@ -198,6 +202,12 @@ export function createGalaxyRenderTargets(
       label: 'galaxy:ldrTex',
       size: [w, h],
       format: formats.swap,
+      usage: RA_TB,
+    });
+    balancedTex = device.createTexture({
+      label: 'galaxy:balancedTex',
+      size: [w, h],
+      format: formats.hdr,
       usage: RA_TB,
     });
     // The reduced targets go through the same size comparison as a divisor
@@ -224,6 +234,9 @@ export function createGalaxyRenderTargets(
     get ldrTex(): GPUTexture {
       return ldrTex;
     },
+    get balancedTex(): GPUTexture {
+      return balancedTex;
+    },
     get aggregateTex(): GPUTexture {
       return aggregateTex;
     },
@@ -232,10 +245,14 @@ export function createGalaxyRenderTargets(
         field: row('field').target,
         dustMap: row('dustMap').target,
         dustTransmit,
+        screenPx: { width: canvas.width, height: canvas.height },
         extras: row('extras').target,
         ...mapHiiTiers((kind) => row(kind).target),
         dustView: row('dustView').target,
       };
+    },
+    get dustMapTex(): GPUTexture {
+      return row('dustMap').texture;
     },
     get bloomMips(): readonly GPUTexture[] {
       return bloomMips;
@@ -261,6 +278,7 @@ export function createGalaxyRenderTargets(
     destroy(): void {
       if (sceneTex) sceneTex.destroy();
       if (ldrTex) ldrTex.destroy();
+      balancedTex?.destroy();
       if (aggregateTex) aggregateTex.destroy();
       for (const { texture } of fieldRows.values()) texture.destroy();
       dustTransmitTex?.destroy();

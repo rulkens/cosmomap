@@ -20,6 +20,7 @@ function renderSection(letterboxAspect: number) {
       onEnabledChange={vi.fn()}
       onLetterboxChange={vi.fn()}
       onLetterboxAspectChange={onLetterboxAspectChange}
+      onColourStrengthChange={vi.fn()}
       onGradeChange={vi.fn()}
       onGlowChange={vi.fn()}
     />,

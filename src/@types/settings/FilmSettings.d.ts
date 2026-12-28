@@ -12,6 +12,8 @@ export type FilmSettings = {
   letterbox: boolean;
   /** Width over height of the picture the bars leave. */
   letterboxAspect: number;
+  /** Galaxy colour while the look is on; off, galaxies draw at 1 (`filmColourStrength`). */
+  colourStrength: number;
   grade: FilmGrade;
   glow: FilmGlow;
 };

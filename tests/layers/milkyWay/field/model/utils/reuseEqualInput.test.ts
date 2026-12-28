@@ -1,10 +1,13 @@
 import { expect, it } from 'vitest';
 import { reuseEqualInput } from '../../../../../../src/layers/milkyWay/field/model/utils/reuseEqualInput';
 import { fieldMixtureInputOf } from '../../../../../../src/layers/milkyWay/field/stages/utils/fieldMixtureInputOf';
+import type { FieldHostTuning } from '../../../../../../src/layers/milkyWay/field/host/@types/FieldHostTuning';
 import { milkyWayFieldHostTuningFor } from '../../../../../../src/layers/milkyWay/field/host/utils/milkyWayFieldHostTuningFor';
 
 it('reuses the previous object for every deep-equal sub-object and only the moved path is new', () => {
-  const prev = structuredClone(fieldMixtureInputOf(milkyWayFieldHostTuningFor()(true)));
+  const prev = structuredClone(
+    fieldMixtureInputOf(milkyWayFieldHostTuningFor()(true) as FieldHostTuning),
+  );
   const next = structuredClone(prev) as { -readonly [K in keyof typeof prev]: (typeof prev)[K] };
   next.fieldTuning = {
     ...next.fieldTuning,

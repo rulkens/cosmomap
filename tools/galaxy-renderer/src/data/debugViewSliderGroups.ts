@@ -1,6 +1,5 @@
 import type { DebugViewKind } from '../../../../src/layers/milkyWay/field/header/@types/DebugViewKind';
 import type { RenderSliderGroup } from '../../@types/data/RenderSliderGroup';
-import type { RenderSliderKey } from '../../@types/data/RenderSliderKey';
 import type { RenderSliderSpec } from '../../@types/data/RenderSliderSpec';
 import { DEBUG_VIEWS } from './debugViews';
 
@@ -8,8 +7,12 @@ const twoDecimals = (v: number): string => v.toFixed(2);
 const oneDecimal = (v: number): string => v.toFixed(1);
 
 /** A 0..1 weight row: a view's crossfade (0 pure galaxy, 1 the debug layer alone) or an ISM-map channel isolation. */
-const weightSlider = (key: RenderSliderKey, label: string, info: string): RenderSliderSpec => ({
-  bag: 'render',
+const weightSlider = (
+  key: Extract<RenderSliderSpec, { bag: 'debug' }>['key'],
+  label: string,
+  info: string,
+): RenderSliderSpec => ({
+  bag: 'debug',
   key,
   label,
   min: 0,
@@ -67,7 +70,7 @@ export const DEBUG_VIEW_SLIDER_GROUPS: readonly RenderSliderGroup[] = [
     sliders: [
       viewSlider('orientation'),
       {
-        bag: 'render',
+        bag: 'debug',
         key: 'orientationSigmaDerivTexels',
         label: 'Orientation sigma (deriv)',
         min: 0.5,
@@ -77,7 +80,7 @@ export const DEBUG_VIEW_SLIDER_GROUPS: readonly RenderSliderGroup[] = [
         info: "Gaussian sigma (ismMap grid texels) for the pass chain's field-smoothing stage, before the central-difference gradient. Moving it re-runs the pass chain — and the dust rebuild, if seeding is on.",
       },
       {
-        bag: 'render',
+        bag: 'debug',
         key: 'orientationSigmaIntegTexels',
         label: 'Orientation sigma (integ)',
         min: 0.5,

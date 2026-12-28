@@ -115,7 +115,7 @@ describe('Settings page', () => {
     /^zoneOfAvoidance\.(intensity|radialFalloff|edgeSharpness|color|labelColor)$/,
     /^probeSpheres\./,
     /^interstellarDust\.(extinction|glow|density)\.\w+$/,
-    /^film\.(letterbox|letterboxAspect|grade\.\w+|glow\.\w+)$/,
+    /^film\.(letterbox|letterboxAspect|colourStrength|grade\.\w+|glow\.\w+)$/,
   ];
 
   it('starts every setting where the app does', () => {

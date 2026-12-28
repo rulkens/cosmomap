@@ -16,6 +16,7 @@ export function toBloomPassInputs(
     readonly threshold: number;
     readonly strength: number;
     readonly timestamps: GPURenderPassTimestampWrites | undefined;
+    readonly drawGlow: BloomPassInputs['drawGlow'];
   },
 ): BloomPassInputs {
   const levelOf = (id: string): number => {

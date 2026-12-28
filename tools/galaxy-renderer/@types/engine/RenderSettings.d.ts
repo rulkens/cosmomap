@@ -9,18 +9,27 @@
  * app's `MilkyWayCloudTuning`; `starIntensity` and `sizeScale` are renamed.
  */
 
+import type { GalaxyModelName } from '../../../../src/layers/milkyWay/@types/GalaxyModelName';
 import type { ToneMapCurve } from '../../../../src/@types/data/ToneMapCurve';
 import type { FadeAnchor } from './FadeAnchor';
 
 export type RenderSettings = {
+  /** The one model that draws; presets and view links carry it. */
+  readonly model: GalaxyModelName;
   /** Linear multiplier applied before the tone curve. Seeded from the app's DEFAULT_EXPOSURE. */
   readonly exposure: number;
   /** Bloom strength — the app's `settings.bloom.strength`. */
   readonly bloom: number;
   /** Bloom prefilter threshold — the app's `settings.bloom.threshold`. */
   readonly bloomThreshold: number;
-  /** Tool-only grade: 1 = identity (app parity). */
+  /** Tool-only: the light shown as white, K; `AS_RENDERED_WHITE_K` = identity, lower = cooler. */
+  readonly whiteBalanceK: number;
+  /** Tool-only: -1 greener, 1 more magenta, 0 = identity. Linear light. */
+  readonly tint: number;
+  /** Tool-only grade: 1 = identity (app parity). Linear light. */
   readonly saturation: number;
+  /** Tool-only: slope about mid grey after the tone curve; 1 = identity. */
+  readonly contrast: number;
   /** Tool-only grade: 0 = identity (app parity). */
   readonly vignette: number;
   /** Tool-only: apply pow(c, 1/2.2) after the tone curve. false = app parity. */
@@ -85,6 +94,13 @@ export type RenderSettings = {
    * drawn to `SPLAT_CUT` sigma.
    */
   readonly cutFloor: number;
+  /** The map model's camera window of near detail. */
+  readonly dustWindow: boolean;
+  /** `FieldHostTuning.render`'s map sizes. */
+  readonly dustShapeSize: number;
+  readonly dustWindowSize: number;
+  /** The map model's full-resolution sharpening of the field target. */
+  readonly dustSharpen: boolean;
   /**
    * The young-stars tier is not drawn while the eye is within this distance of
    * the disc, a fraction of the galaxy's outer radius (`youngDiscFade`): the
@@ -94,10 +110,6 @@ export type RenderSettings = {
   /** Eye distance from the disc, same unit, from which the young tier is at full exposure. */
   readonly youngDiscFadeFull: number;
 
-  /** SPIKE, tool-only: draw the sprite star field. Off isolates the analytic field. */
-  readonly spriteField: boolean;
-  /** SPIKE, tool-only: draw the analytic Gaussian-mixture field into the same target. */
-  readonly analyticField: boolean;
   /**
    * SPIKE, tool-only: whole-field intensity multiplier for the analytic pass.
    * 1.0 is the calibration point the field was tuned at by eye against the
@@ -105,10 +117,12 @@ export type RenderSettings = {
    * sprite field; absolute flux is anchored on `GalaxyDescription.luminosity`.
    */
   readonly analyticExposure: number;
+  /** The field's colour dial: 1 = measured colour, about 2 = a processed photo. */
+  readonly colourStrength: number;
   /**
    * "JWST" view crossfade weight: 0 = pure galaxy, 1 = the primary galaxy's
    * dust-column map alone (a hot MIRI-ish palette), values between blend the
-   * two additively. Requires `analyticField`.
+   * two additively. Field and map models only.
    */
   readonly dustViewIntensity: number;
   /**
@@ -166,15 +180,6 @@ export type RenderSettings = {
    * weigh more than they glow here.
    */
   readonly ismMapSeedingViewWeight: number;
-  /**
-   * DUST (LEGACY) header pill: off forces the sprite generator's dust knobs
-   * (`spriteDust`, `dustRingStrength`) to 0 in the copy handed to the engine,
-   * leaving the stored `galaxy` params (and the sliders showing them)
-   * untouched — see the gate in `engineBridge.ts`.
-   */
-  readonly legacyDustEnabled: boolean;
-  /** DUST CLOUD header pill: off forces `dust.cloud.count` to 0 in the copy handed to the engine, as `legacyDustEnabled` does (`engineBridge.ts`). */
-  readonly dustCloudEnabled: boolean;
 
   /**
    * The app's Milky-Way visibility fade, so the cloud can be tuned in the

@@ -13,6 +13,7 @@
 import type { ReactNode } from 'react';
 import cx from 'classnames';
 import type { PerfReport } from '../../../@types/engine/PerfReport';
+import HudPills from '../HudPills/HudPills';
 import PassTimings from '../PassTimings/PassTimings';
 import styles from './Hud.module.css';
 
@@ -24,24 +25,19 @@ export type HudProps = {
 
 const FRAME_MS_GOOD_THRESHOLD = 1000 / 55; // matches the spike's fps-good threshold (55 fps), in ms
 
-function formatCount(n: number): string {
-  return n >= 1000 ? `${Math.round(n / 1000)}k` : String(n);
-}
-
 function Hud({ perf, stars, dust }: HudProps): ReactNode {
   // A zero frameMs means the median has no samples yet (first half-second);
   // treat that as good rather than flashing the warn colour on boot.
   const frameGood = perf.frameMs === 0 || perf.frameMs <= FRAME_MS_GOOD_THRESHOLD;
   return (
     <div className={styles.root}>
-      <div className={styles.eyebrow}>COSMOMAP · WEBGPU</div>
+      <div className={styles.eyebrow}>COSMOMAP</div>
       <div className={styles.title}>Galaxy Explorer</div>
       <div className={styles.badges}>
         <span className={cx(styles.fpsPill, frameGood ? styles.fpsGood : styles.fpsWarn)}>
           {perf.frameMs.toFixed(2)} ms · {Math.round(perf.fps)} fps
         </span>
-        <span className={styles.badge}>{formatCount(stars)} stars</span>
-        <span className={styles.badge}>{formatCount(dust)} dust</span>
+        <HudPills readout={perf.readout} stars={stars} dust={dust} />
       </div>
       <PassTimings passes={perf.passes} enabled={perf.timingEnabled} />
     </div>

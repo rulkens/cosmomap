@@ -1,141 +1,125 @@
+import type { GalaxyModelName } from '../../../../src/layers/milkyWay/@types/GalaxyModelName';
 import type { RenderSliderGroup } from '../../@types/data/RenderSliderGroup';
+import type { RenderSliderSpec } from '../../@types/data/RenderSliderSpec';
 
-const roundedCount = (v: number): string => String(Math.round(v));
+const whole = {
+  bag: 'fieldQuality',
+  min: 1,
+  max: 8,
+  step: 1,
+  format: (v: number) => `1/${v}`,
+} as const;
+
+// Costs: m51 whole on screen, Apple silicon. They scale with the pixels the galaxy covers.
+const LIGHT: RenderSliderSpec = {
+  ...whole,
+  key: 'fieldDivisor',
+  label: 'Galaxy light resolution',
+  info: 'Share of the screen resolution the disc, arm and bulge light is drawn at; dust has its own row. 1/6 blurs arm detail; 1/3 costs 1 to 3 ms more, 1/2 4 to 6 ms. Zoomed far out, coarse cores can sparkle.',
+};
+const DUST: RenderSliderSpec = {
+  ...whole,
+  key: 'dustDivisor',
+  label: 'Dust resolution',
+  info: 'Share of the screen resolution the dust is drawn at. Full costs about 2.5 ms (more close in), 1/8 about 0.4 ms. Coarse breaks thin lanes into beads.',
+};
+const SHELLS: RenderSliderSpec = {
+  ...whole,
+  key: 'shellsDivisor',
+  label: 'Gas shell resolution',
+  info: 'Resolution of the glowing gas shells. Coarser saves a few tenths of a ms; very coarse can sparkle.',
+};
+
+// Map's rows write the open look, under its own names.
+const MAP_LIGHT: RenderSliderSpec = { ...LIGHT, bag: 'mapQuality', key: 'light' };
+const MAP_DUST: RenderSliderSpec = { ...DUST, bag: 'mapQuality', key: 'dust' };
+const MAP_SHELLS: RenderSliderSpec = { ...SHELLS, bag: 'mapQuality', key: 'glow' };
+
+// The map-read layer's map sizes, doubled per step.
+const SHAPE_SIZE: RenderSliderSpec = {
+  bag: 'mapQuality',
+  key: 'cloudShapeSize',
+  label: 'Cloud shape map',
+  log2: true,
+  min: 8,
+  max: 10,
+  step: 1,
+  format: (v) => `${v} x ${v}`,
+  info: 'Columns of the map that gives the dust its height and billows. 512 is about 80 pc each. Memory: about 11, 45 and 180 MB at 256, 512 and 1024.',
+};
+const WINDOW_SIZE: RenderSliderSpec = {
+  bag: 'mapQuality',
+  key: 'nearWindowSize',
+  label: 'Near dust detail',
+  log2: true,
+  min: 7,
+  max: 9,
+  step: 1,
+  format: (v) => `${2048 / v} pc`,
+  info: 'Voxel of the dust baked round the camera. Finer costs GPU time close in and fills more slowly in flight. Memory: about 2, 19 and 77 MB at 16, 8 and 4 pc.',
+};
 
 /**
- * The PERFORMANCE section's sliders, grouped by the render target or tier each
- * knob drives. `bag` picks the store slice, so the sprites' `lod` row sits
- * beside the `render.*` ones.
+ * Each model's PERFORMANCE rows: only knobs that change its own cost. `bag` picks the part of
+ * the look a row writes.
  */
-export const PERF_SLIDER_GROUPS: readonly RenderSliderGroup[] = [
-  {
-    title: 'Sprites',
-    sliders: [
-      {
-        bag: 'lod',
-        key: 'lodApparent',
-        label: 'LOD · min on-screen size',
-        min: 0,
-        max: 0.2,
-        step: 0.001,
-        format: (v) => v.toFixed(3),
-        info: "View-dependent: hides sprites smaller than the threshold on screen right now, and brightens the survivors so the field's total light holds. Higher = faster, especially with many galaxies. Fly in and they reappear. 0 disables the cull.",
-      },
-      {
-        bag: 'render',
-        key: 'aggregateDivisor',
-        label: 'Star target divisor',
-        min: 1,
-        max: 6,
-        step: 1,
-        format: roundedCount,
-        info: 'Stars render into an offscreen at 1/N the canvas and are bilinearly added back into HDR, so their fragment cost — the actual wall — falls as N². 1 is full resolution, the reference the reconstruction has to be judged against. Moving it reallocates that target and rescales the two px knobs above, which clamp in its pixels.',
-      },
-    ],
-  },
-  {
-    title: 'Analytic field',
-    sliders: [
-      {
-        bag: 'render',
-        key: 'fieldDivisor',
-        label: 'Field target divisor',
-        min: 1,
-        max: 8,
-        step: 1,
-        format: roundedCount,
-        info: 'The same trade for the ANALYTIC field, on its own target. It goes coarser than the sprites can: the field is a sum of wide Gaussians with no point-like detail to lose, and it is fill-bound, so cost falls as N². The ceiling is bloom fireflies zoomed out, not blur — the ray integral is a POINT sample with no pixel-footprint filtering, so a core narrower than a texel aliases into a value that crosses the bloom threshold.',
-      },
-      {
-        bag: 'render',
-        key: 'cutFloor',
-        label: 'Cut floor',
-        min: 0,
-        max: 0.002,
-        step: 0.00005,
-        format: (v) => v.toExponential(1),
-        info: 'A field or HII component is drawn only out to where its own light falls under this level (target units, after exposure). Higher is faster and drops more faint light; 0 draws every component to 4.5 sigma.',
-      },
-    ],
-  },
-  {
-    title: 'Dust',
-    sliders: [
-      {
-        bag: 'render',
-        key: 'dustDivisor',
-        label: 'Dust divisor',
-        min: 1,
-        max: 8,
-        step: 1,
-        format: roundedCount,
-        info: "Its own divisor, separate from the field's: the dust splat is much higher-frequency than the smooth emission field, so it needs a finer target to avoid decimating thin lanes into beads.",
-      },
-    ],
-  },
-  {
-    title: 'HII',
-    sliders: [
-      {
-        bag: 'render',
-        key: 'extrasDivisor',
-        label: 'Extras divisor',
-        min: 1,
-        max: 8,
-        step: 1,
-        format: roundedCount,
-        info: "hiiTex's own divisor — now home to background extras' whole HII contribution alone. An embedded shell is still small and bright by construction, so sharing a coarser target collapses it under a texel and bloom turns the spike into a firefly. 1 (full canvas) is the default for exactly that reason.",
-      },
-      {
-        bag: 'render',
-        key: 'shellsDivisor',
-        label: 'Shells divisor',
-        min: 1,
-        max: 8,
-        step: 1,
-        format: roundedCount,
-        info: "The central galaxy's HII shells, split onto their own target/divisor — same firefly reasoning as HII target divisor above, now isolated so shells can be tuned without moving DIG or young stars.",
-      },
-      {
-        bag: 'render',
-        key: 'digDivisor',
-        label: 'DIG divisor',
-        min: 1,
-        max: 8,
-        step: 1,
-        format: roundedCount,
-        info: "The diffuse ionized gas veil's own divisor, split off the HII tier's target: DIG is the biggest, softest quads in the tier and the worst overdraw contributor at close zoom, but it is also low-frequency, so it tolerates a much coarser target than shells/young stars do — the opposite trade from Shells/Young divisor.",
-      },
-      {
-        bag: 'render',
-        key: 'youngDivisor',
-        label: 'Young divisor',
-        min: 1,
-        max: 8,
-        step: 1,
-        format: roundedCount,
-        info: "The central galaxy's young-stars chain, split onto its own target/divisor — same firefly reasoning as Shells divisor above: a young-stars association is small and bright, not a candidate for a coarser shared target.",
-      },
-      {
-        bag: 'render',
-        key: 'hiiNearFadeStart',
-        label: 'Near fade start',
-        min: 0,
-        max: 24,
-        step: 0.1,
-        format: (v) => v.toFixed(1),
-        info: "boundRadius multiple where a component the eye is approaching starts fading, instead of shading its fullscreen-fallback quad at full cost. A different perf lever from the divisors above: it removes whole components' fragment cost near the camera rather than cutting resolution everywhere.",
-      },
-      {
-        bag: 'render',
-        key: 'hiiNearFadeEnd',
-        label: 'Near fade end',
-        min: 0,
-        max: 16,
-        step: 0.1,
-        format: (v) => v.toFixed(1),
-        info: "boundRadius multiple where the component has fully collapsed — the physical read past this point is an unresolved wash. End >= start disables the fade. Reach is end times each component's own bound radius, so the big DIG blobs react first.",
-      },
-    ],
-  },
-];
+export const PERF_SLIDER_GROUPS: Readonly<Record<GalaxyModelName, readonly RenderSliderGroup[]>> = {
+  map: [{ title: 'Drawing', sliders: [MAP_LIGHT, MAP_DUST, MAP_SHELLS, SHAPE_SIZE, WINDOW_SIZE] }],
+  field: [
+    {
+      title: 'Drawing',
+      sliders: [
+        LIGHT,
+        DUST,
+        SHELLS,
+        {
+          ...whole,
+          key: 'youngDivisor',
+          label: 'Young star resolution',
+          info: 'Coarser saves up to 1 ms.',
+        },
+        {
+          ...whole,
+          key: 'digDivisor',
+          label: 'Diffuse gas resolution',
+          info: 'The broad soft gas: it tolerates coarse well. Saves up to 0.5 ms.',
+        },
+        {
+          bag: 'fieldQuality',
+          key: 'cutFloor',
+          label: 'Faint light cut-off',
+          min: 0,
+          max: 0.002,
+          step: 0.00005,
+          format: (v) => v.toExponential(1),
+          info: 'Each component is drawn only out to where its light falls under this level. Higher is about 1 ms faster and dims the far arms a little.',
+        },
+      ],
+    },
+  ],
+  sprites: [
+    {
+      title: 'Drawing',
+      sliders: [
+        {
+          bag: 'spriteCloud',
+          key: 'lodApparent',
+          label: 'Smallest sprite shown',
+          min: 0,
+          max: 0.2,
+          step: 0.001,
+          format: (v) => v.toFixed(3),
+          info: 'Hides sprites smaller than this on screen and brightens the rest to match. Higher is faster; 0 keeps all.',
+        },
+        {
+          ...whole,
+          bag: 'spriteCloud',
+          key: 'aggregateDivisor',
+          max: 6,
+          label: 'Star resolution',
+          info: 'Share of the screen resolution the stars are drawn at: cost falls with its square.',
+        },
+      ],
+    },
+  ],
+};

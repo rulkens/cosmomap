@@ -1,4 +1,6 @@
 import type { FrameStep } from '../../../@types/engine/frame/FrameStep';
+import { HIGHLIGHT_SHOULDER } from '../../../data/toneMapCurve';
+import { milkyWayPresetUrl } from '../../../utils/url/milkyWayPresetUrl';
 import type { FrameStepSpec } from '../../../@types/engine/frame/FrameStepSpec';
 import type { FrameView } from '../../../@types/engine/frame/FrameView';
 import type { RenderFrameInput } from '../../../@types/engine/frame/RenderFrameInput';
@@ -54,6 +56,8 @@ export function renderFrame(input: RenderFrameInput): boolean {
     curve: state.settings.tonemap.curve,
     hdrKnee: hdrOn ? state.settings.hdr.knee : 0,
     hdrHeadroom: hdrOn ? state.settings.hdr.headroom : 0,
+    // Only a galaxy document, which only a dev URL draws here, is made for the shoulder.
+    shoulder: import.meta.env.DEV && milkyWayPresetUrl() !== null ? HIGHLIGHT_SHOULDER : 0,
     film: state.settings.film.enabled
       ? { grade: state.settings.film.grade, seed: state.frameIndex >>> 0 }
       : null,

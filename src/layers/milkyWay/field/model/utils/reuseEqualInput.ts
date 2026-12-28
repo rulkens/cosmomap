@@ -1,14 +1,9 @@
-import type { GalaxyFieldMixtureInput } from '../../mixture/@types/GalaxyFieldMixtureInput';
-
 /**
  * The previous input's objects wherever `next` is deep-equal, at every depth: a structured clone
  * gives every call fresh objects, and the model's nodes key on sub-object identity (`input.geometry`,
  * `fieldTuning.arms`, ...), so without this every call would recompute every node.
  */
-export function reuseEqualInput(
-  prev: GalaxyFieldMixtureInput | null,
-  next: GalaxyFieldMixtureInput,
-): GalaxyFieldMixtureInput {
+export function reuseEqualInput<Input>(prev: Input | null, next: Input): Input {
   const share = (a: unknown, b: unknown): unknown => {
     if (Object.is(a, b) || a === null || b === null) return b;
     if (typeof a !== 'object' || typeof b !== 'object') return b;
@@ -30,5 +25,5 @@ export function reuseEqualInput(
     if (same) return a;
     return Array.isArray(b) ? merged.map(([, v]) => v) : Object.fromEntries(merged);
   };
-  return prev === null ? next : (share(prev, next) as GalaxyFieldMixtureInput);
+  return prev === null ? next : (share(prev, next) as Input);
 }

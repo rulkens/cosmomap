@@ -10,11 +10,12 @@
 import type { ReactNode } from 'react';
 import type { GalaxyArmCloudTuning } from '../../../../../src/layers/milkyWay/field/arms/@types/GalaxyArmCloudTuning';
 import { useAppDispatch, useAppSelector } from '../../state/hooks';
-import { fieldTuningPatched } from '../../state/slices/fieldTuningSlice';
+import { fieldTuningPatched } from '../../state/slices/documentSlice';
 import { sectionToggled } from '../../state/slices/uiSlice';
-import CollapsibleSection from '../../../../../src/components/common/CollapsibleSection/CollapsibleSection';
-import ParamSlider from '../../../../../packages/shared/src/components/common/ParamSlider/ParamSlider';
-import styles from './ArmCloudSection.module.css';
+import PanelSection from '../PanelSection/PanelSection';
+import PanelSlider from '../PanelSlider/PanelSlider';
+import { useRestore } from '../../state/useRestore';
+import SpiralIcon from '../../../../../src/components/icons/SpiralIcon/SpiralIcon';
 
 type ArmCloudSliderKey = Exclude<keyof GalaxyArmCloudTuning, 'enabled'>;
 
@@ -87,7 +88,7 @@ const ARM_CLOUD_SLIDERS: readonly ArmCloudSliderSpec[] = [
 
 function ArmCloudSection(): ReactNode {
   const dispatch = useAppDispatch();
-  const arms = useAppSelector((state) => state.fieldTuning.arms);
+  const arms = useAppSelector((state) => state.document.look.field.tuning.arms);
   const open = useAppSelector((state) => state.ui.openSections.armCloud);
   const cloud = arms.cloud;
 
@@ -96,7 +97,7 @@ function ArmCloudSection(): ReactNode {
   };
 
   const renderArmCloudSlider = (spec: ArmCloudSliderSpec): ReactNode => (
-    <ParamSlider
+    <PanelSlider
       key={spec.key}
       label={spec.label}
       value={cloud[spec.key]}
@@ -105,22 +106,27 @@ function ArmCloudSection(): ReactNode {
       step={spec.step}
       format={spec.format}
       onChange={(v) => patchCloud({ [spec.key]: v })}
-      path={`fieldTuning.arms.cloud.${spec.key}`}
+      path={`document.look.field.tuning.arms.cloud.${spec.key}`}
       info={spec.info}
     />
   );
 
+  const onReset = useRestore(['document.look.field.tuning.arms.cloud']);
+
   return (
-    <CollapsibleSection
+    <PanelSection
       title="ARM CLOUD"
+      icon={<SpiralIcon size={14} />}
+      onReset={onReset}
+      variant="nested"
       open={open}
       onToggle={() => dispatch(sectionToggled('armCloud'))}
       headerToggle={cloud.enabled}
       onHeaderToggleChange={(value) => patchCloud({ enabled: value })}
       copyPayload={{ fieldTuning: { arms: { cloud } } }}
     >
-      <div className={styles.root}>{ARM_CLOUD_SLIDERS.map(renderArmCloudSlider)}</div>
-    </CollapsibleSection>
+      {ARM_CLOUD_SLIDERS.map(renderArmCloudSlider)}
+    </PanelSection>
   );
 }
 

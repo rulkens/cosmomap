@@ -1,0 +1,62 @@
+[
+ {
+  "id": "ngc4254",
+  "fullRadiusArcsec": 219,
+  "radiusKpc": 13.9,
+  "note": "young light ends here in the Legacy grz cutout, checked by eye"
+ },
+ {
+  "id": "m51",
+  "fullRadiusArcsec": 340,
+  "radiusKpc": 14.2,
+  "note": "young light ends here in the Legacy grz cutout, checked by eye"
+ },
+ {
+  "id": "ngc4535",
+  "fullRadiusArcsec": 330,
+  "radiusKpc": 25.2,
+  "note": "young light ends here in the Legacy grz cutout, checked by eye"
+ },
+ {
+  "id": "ngc0628",
+  "fullRadiusArcsec": 420,
+  "radiusKpc": 20.0,
+  "note": "young light ends here in the Legacy grz cutout, checked by eye"
+ },
+ {
+  "id": "ngc3351",
+  "fullRadiusArcsec": 293,
+  "radiusKpc": 14.1,
+  "note": "young light ends here in the Legacy grz cutout, checked by eye"
+ },
+ {
+  "id": "ngc5248",
+  "fullRadiusArcsec": 238,
+  "radiusKpc": 17.2,
+  "note": "young light ends here in the Legacy grz cutout, checked by eye"
+ },
+ {
+  "id": "ngc1300",
+  "fullRadiusArcsec": 258,
+  "radiusKpc": 23.8,
+  "note": "young light ends here in the Legacy grz cutout, checked by eye"
+ },
+ {
+  "id": "ngc1365",
+  "fullRadiusArcsec": 450,
+  "radiusKpc": 42.7,
+  "note": "young light ends here in the Legacy grz cutout, checked by eye"
+ },
+ {
+  "id": "ic5332",
+  "fullRadiusArcsec": 320,
+  "radiusKpc": 14.0,
+  "note": "young light ends here in the Legacy grz cutout, checked by eye"
+ },
+ {
+  "id": "ngc4321",
+  "fullRadiusArcsec": 300,
+  "radiusKpc": 22.1,
+  "note": "young light ends here in the Legacy grz cutout, checked by eye"
+ }
+]

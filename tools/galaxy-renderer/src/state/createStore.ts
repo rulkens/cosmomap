@@ -10,25 +10,25 @@
  * the opposite drift.
  */
 
-import { combineReducers, configureStore } from '@reduxjs/toolkit';
+import { combineReducers, configureStore, isPlain } from '@reduxjs/toolkit';
 
-import galaxyReducer from './slices/galaxySlice';
-import renderReducer from './slices/renderSlice';
-import lodReducer from './slices/lodSlice';
-import fieldTuningReducer from './slices/fieldTuningSlice';
+import viewReducer from './slices/viewSlice';
+import debugReducer from './slices/debugSlice';
 import compareReducer from './slices/compareSlice';
 import extrasReducer from './slices/extrasSlice';
+import structureReducer from './slices/structureSlice';
 import uiReducer from './slices/uiSlice';
+import documentReducer from './slices/documentSlice';
 import type { AppState } from '../../@types/state/AppState';
 
 const rootReducer = combineReducers({
-  galaxy: galaxyReducer,
-  render: renderReducer,
-  lod: lodReducer,
-  fieldTuning: fieldTuningReducer,
+  document: documentReducer,
+  view: viewReducer,
+  debug: debugReducer,
   compare: compareReducer,
   extras: extrasReducer,
   ui: uiReducer,
+  structure: structureReducer,
 });
 
 // Compile-time trip-wire: the reducer map's combined state and `AppState`
@@ -48,6 +48,18 @@ export function createGalaxyStore(preloaded?: Partial<AppState>) {
   return configureStore({
     reducer: rootReducer,
     preloadedState: preloaded,
+    // A galaxy's maps are typed arrays: the dev checks would report each, and walk it cell by cell.
+    middleware: (defaults) =>
+      defaults({
+        immutableCheck: {
+          isImmutable: (value: unknown) =>
+            typeof value !== 'object' || value === null || ArrayBuffer.isView(value),
+        },
+        serializableCheck: {
+          isSerializable: (value: unknown) => ArrayBuffer.isView(value) || isPlain(value),
+          getEntries: (value: object) => (ArrayBuffer.isView(value) ? [] : Object.entries(value)),
+        },
+      }),
   });
 }
 

@@ -10,9 +10,13 @@ import type { TargetDivisors } from './TargetDivisors';
 export type GalaxyRenderTargets = {
   readonly sceneTex: GPUTexture;
   readonly ldrTex: GPUTexture;
+  /** The scene after the pre-tone grade, at its size. */
+  readonly balancedTex: GPUTexture;
   readonly aggregateTex: GPUTexture;
   /** The field module's targets, `dustView` included. Rebuilt per read; each view is stable until its reallocation. */
   readonly fieldTargets: Required<GalaxyFieldRenderTargets>;
+  /** The texture behind `fieldTargets.dustMap`, for the bench's readback. */
+  readonly dustMapTex: GPUTexture;
   readonly bloomMips: readonly GPUTexture[];
   /** Pixel size of a target at `divisor` — also what the passes pack as `viewportPx`. */
   reducedSize(divisor: number): Vec2;

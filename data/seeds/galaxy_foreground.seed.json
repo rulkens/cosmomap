@@ -1,0 +1,94 @@
+{
+  "m96": [
+    {
+      "raDeg": 161.66193,
+      "decDeg": 11.76515,
+      "radiusArcsec": 28.5,
+      "why": "galaxy at z 0.055 (SDSS DR12; PGC 83335)"
+    },
+    {
+      "raDeg": 161.71987,
+      "decDeg": 11.83358,
+      "radiusArcsec": 11.4,
+      "why": "edge-on background galaxy, photo"
+    },
+    {
+      "raDeg": 161.7174,
+      "decDeg": 11.83873,
+      "radiusArcsec": 12.8,
+      "why": "edge-on background galaxy, photo"
+    },
+    {
+      "raDeg": 161.71479,
+      "decDeg": 11.84389,
+      "radiusArcsec": 11.4,
+      "why": "edge-on background galaxy, photo"
+    },
+    {
+      "raDeg": 161.68473,
+      "decDeg": 11.78181,
+      "radiusArcsec": 12.8,
+      "why": "background galaxy, photo"
+    }
+  ],
+  "m77": [
+    {
+      "raDeg": 40.67025,
+      "decDeg": -0.0575,
+      "radiusArcsec": 10.7,
+      "why": "background galaxy, photo"
+    },
+    {
+      "raDeg": 40.61976,
+      "decDeg": -0.03659,
+      "radiusArcsec": 14.3,
+      "why": "background galaxy, photo (SDSS galaxy, no redshift)"
+    }
+  ],
+  "m88": [
+    {
+      "raDeg": 188.02164,
+      "decDeg": 14.3928,
+      "radiusArcsec": 8.9,
+      "why": "G 14.0 point, Gaia DR3 gives no astrometry: taken for a star"
+    }
+  ],
+  "m63": [
+    {
+      "raDeg": 198.91433,
+      "decDeg": 42.09435,
+      "radiusArcsec": 17.3,
+      "why": "star: SDSS DR12 redshift 0.00004"
+    }
+  ],
+  "m90": [
+    {
+      "raDeg": 189.16516,
+      "decDeg": 13.13168,
+      "radiusArcsec": 16.4,
+      "why": "background galaxy, photo"
+    },
+    {
+      "raDeg": 189.17089,
+      "decDeg": 13.14638,
+      "radiusArcsec": 16.4,
+      "why": "background galaxy, photo"
+    }
+  ],
+  "c62": [
+    {
+      "raDeg": 11.83446,
+      "decDeg": -20.87993,
+      "radiusArcsec": 25.1,
+      "why": "background galaxy, photo"
+    }
+  ],
+  "c101": [
+    {
+      "raDeg": 287.50715,
+      "decDeg": -63.74886,
+      "radiusArcsec": 15.3,
+      "why": "background galaxy, photo"
+    }
+  ]
+}

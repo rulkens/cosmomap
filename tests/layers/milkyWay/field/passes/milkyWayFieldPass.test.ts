@@ -23,11 +23,16 @@ vi.mock('../../../../../src/services/gpu/renderers/upsample/render/draw/drawUpsa
   drawUpsample: plainDraw,
 }));
 
+// No device: the row asks for compiled renderers, and only the composites are under test.
+vi.mock('../../../../../src/services/gpu/ready', () => ({ ready: () => ({}) }));
+
 describe('milkyWayFieldPass', () => {
-  const runtime = fake<MilkyWayRuntime>({});
+  // Nothing committed, so no target takes the Map sharpen path.
+  const runtime = fake<MilkyWayRuntime>({
+    fieldHost: { rig: { field: {}, ism: {}, map: { current: null } }, field: { committed: null } },
+  });
   const value: FieldPlannerValue = {
     tuning: {} as never,
-    input: {} as never,
     plan: {
       encodes: ['dustMap', 'field', 'shells'],
       composites: ['field', 'shells'],

@@ -1,0 +1,30 @@
+import type { StructureRules } from '../../../galaxy-editor/@types/StructureRules';
+import { CURVE_RADIUS_LIMITS } from '../../../../src/data/galaxy/curveLimits.constants';
+import type { Galaxy } from '../../../../src/layers/milkyWay/@types/galaxy/Galaxy';
+import { armStrengthOf } from '../../../galaxy-document/utils/armStrengthOf';
+import { armWidthOf } from '../../../galaxy-document/utils/armWidthOf';
+import { inventedMissingSpurs } from '../../../galaxy-editor/spurs/inventedMissingSpurs';
+import { inventedSpur } from '../../../galaxy-editor/spurs/inventedSpur';
+import { DRAWN_ARMS_USUAL_CONTRAST } from '../../../../src/layers/milkyWay/document/data/usualArmContrast.constants';
+
+/** An arm's width, outer radii, on a galaxy with none to copy it from. */
+const WIDTH = 0.06;
+
+/**
+ * How `galaxy` is edited. A drawn arm takes the other arms' width and strength, and on a measured
+ * galaxy the first mapped arm's strength as read off its light.
+ */
+export function structureRulesOf({ arms, maps }: Galaxy): StructureRules {
+  return {
+    spursFollow: true,
+    radius: CURVE_RADIUS_LIMITS,
+    outlineAxis: [0.01, 1],
+    mapCurveIds: maps.curves.map((curve) => curve.id),
+    newArm: {
+      width: armWidthOf(arms) ?? WIDTH,
+      contrast: armStrengthOf(arms) ?? DRAWN_ARMS_USUAL_CONTRAST,
+      look: maps.curves.find((curve) => curve.kind === 'arm')?.id ?? null,
+    },
+    spurs: { one: inventedSpur, missing: inventedMissingSpurs },
+  };
+}

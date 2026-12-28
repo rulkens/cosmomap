@@ -18,7 +18,7 @@ import { createElement, type ReactNode } from 'react';
 import { Provider } from 'react-redux';
 import ArmFieldSection from '../../../../../tools/galaxy-renderer/src/ui/ArmFieldSection/ArmFieldSection';
 import { createGalaxyStore } from '../../../../../tools/galaxy-renderer/src/state/createStore';
-import { fieldTuningPatched } from '../../../../../tools/galaxy-renderer/src/state/slices/fieldTuningSlice';
+import { fieldTuningPatched } from '../../../../../tools/galaxy-renderer/src/state/slices/documentSlice';
 import { DEFAULT_GALAXY_FIELD_TUNING } from '../../../../../src/layers/milkyWay/field/mixture/utils/galaxyFieldMixture';
 
 function mount(store: ReturnType<typeof createGalaxyStore>) {
@@ -30,7 +30,7 @@ function mount(store: ReturnType<typeof createGalaxyStore>) {
   const wrapper = ({ children }: { children: ReactNode }) =>
     createElement(Provider, { store, children });
   const { container } = render(createElement(ArmFieldSection), { wrapper });
-  const button = container.querySelector<HTMLButtonElement>('button[title^="Copy"]');
+  const button = container.querySelector<HTMLButtonElement>('button[aria-label^="Copy"]');
   if (button === null) throw new Error('no copy button in the section header');
   return { writeText, button };
 }
@@ -47,7 +47,11 @@ describe('section copy control', () => {
 
     expect(writeText).toHaveBeenCalledTimes(1);
     const payload: unknown = JSON.parse(writeText.mock.calls[0]![0]);
-    const { cloud: _cloud, spurs: _spurs, ...ridge } = store.getState().fieldTuning.arms;
+    const {
+      cloud: _cloud,
+      spurs: _spurs,
+      ...ridge
+    } = store.getState().document.look.field.tuning.arms;
     expect(payload).toEqual({ fieldTuning: { arms: { ...ridge, contrast: 3.14 } } });
   });
 

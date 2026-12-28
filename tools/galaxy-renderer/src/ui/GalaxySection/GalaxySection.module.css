@@ -1,0 +1,22 @@
+.root {
+  composes: row from '../../../../../packages/shared/src/components/common/panelGrid.module.css';
+  margin-top: calc(var(--group-gap) - var(--row-gap));
+}
+
+.type {
+  color: var(--color-fg);
+  font-weight: 600;
+}
+
+/* Positioned: a file error hangs under this row, over what follows. */
+.actions {
+  composes: row from '../../../../../packages/shared/src/components/common/panelGrid.module.css';
+}
+
+/* Editing leads, the files keep to the far edge. */
+.tools {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}

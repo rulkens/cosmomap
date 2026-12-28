@@ -1,0 +1,26 @@
+.root {
+  composes: row from '../../../../../packages/shared/src/components/common/panelGrid.module.css';
+}
+
+.root > :first-child {
+  grid-column: 1;
+}
+
+.root > :last-child {
+  grid-column: 3;
+}
+
+/* The shared Select is as wide as its longest option; here it takes the control column. */
+.root > select {
+  grid-column: 2;
+  inline-size: 100%;
+  color: var(--color-fg);
+  font-weight: 600;
+}
+
+/* Its button holds hidden copies of every option, which would push under the picker's arrow. */
+.root > select > button {
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  overflow: hidden;
+}

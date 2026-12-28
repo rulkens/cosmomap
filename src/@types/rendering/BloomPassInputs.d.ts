@@ -20,6 +20,8 @@ export type BloomPassInputs = {
   readonly threshold: number;
   readonly strength: number;
   readonly film: FilmSettings;
+  /** Added into `bloom1` after its downsample, so it blooms through that level and all coarser. */
+  readonly drawGlow?: (pass: GPURenderPassEncoder) => void;
   /** One span: begin rides the bright pass, end the bloom fold. */
   readonly timestamps: GPURenderPassTimestampWrites | undefined;
 };

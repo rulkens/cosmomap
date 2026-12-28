@@ -31,6 +31,7 @@
   display: flex;
   gap: 8px;
   margin-top: 12px;
+  align-items: center;
   font-family: var(--font-family-mono);
   font-size: var(--font-size-lg);
 }
@@ -51,12 +52,4 @@
   background: rgba(210, 150, 60, 0.18);
   border: 1px solid rgba(220, 170, 90, 0.4);
   color: var(--tool-status-warn);
-}
-
-.badge {
-  padding: 4px 9px;
-  border-radius: 20px;
-  background: var(--surface-panel);
-  border: 1px solid var(--border-divider);
-  color: var(--color-fg-muted);
 }

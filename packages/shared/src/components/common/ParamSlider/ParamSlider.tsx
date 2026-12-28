@@ -2,20 +2,19 @@
  * ParamSlider — one tunable galaxy parameter: the app's `Slider` pill, an ⓘ
  * tip naming the state it writes, and an optional reseed die.
  *
- * The 20 px die slot always renders, even when `onReseed` is absent, so a
- * column of sliders — some seed-linked (irregularity, arm clumping), most
- * not — keeps its pills flush-left instead of the seeded rows jogging
- * narrower than their neighbours (the spike's `hasSeed` slot).
+ * A row of the panel grid (`panelGrid.module.css`): tip, pill, reset. The die sits in the pill.
  *
  * Label + value are the `Slider` pill's own; drawing them here too doubles them.
  */
 import type { ReactNode } from 'react';
+import cx from 'classnames';
 import type { SliderDisplayed } from '../../../@types/components/SliderDisplayed';
 import Slider from '../Slider/Slider';
 import DiceIcon from '../../icons/DiceIcon/DiceIcon';
 import InfoIcon from '../../icons/InfoIcon/InfoIcon';
 import CompactInfoTip from '../CompactInfoTip/CompactInfoTip';
 import styles from './ParamSlider.module.css';
+import ResetButton from '../ResetButton/ResetButton';
 
 export type ParamSliderProps = {
   readonly label: string;
@@ -27,6 +26,8 @@ export type ParamSliderProps = {
   readonly displayed?: SliderDisplayed;
   readonly onChange: (value: number) => void;
   readonly onReseed?: () => void;
+  /** Shows the row's reset; absent while there is nothing to go back to. */
+  readonly onReset?: () => void;
   /** Hover/focus explainer, revealed from a ⓘ affordance ahead of the pill. */
   readonly info?: string;
   /**
@@ -37,6 +38,12 @@ export type ParamSliderProps = {
    * against the real state and fail when a field is renamed out from under it.
    */
   readonly path: string;
+  /** Behind the pill's text; see `Slider`'s `backdrop`. */
+  readonly backdrop?: ReactNode;
+  /** A sentence about the current value, in the tip and for a screen reader. */
+  readonly note?: string;
+  /** The tip's button in place of ⓘ, e.g. a mark for where the value came from. */
+  readonly mark?: ReactNode;
 };
 
 function ParamSlider({
@@ -49,8 +56,12 @@ function ParamSlider({
   displayed,
   onChange,
   onReseed,
+  onReset,
   info,
   path,
+  backdrop,
+  note,
+  mark = <InfoIcon size={14} />,
 }: ParamSliderProps): ReactNode {
   return (
     <div className={styles.root}>
@@ -58,16 +69,17 @@ function ParamSlider({
         label={
           <>
             {info && <span className={styles.tipProse}>{info}</span>}
+            {note && <span className={styles.tipProse}>{note}</span>}
             <code className={styles.tipPath}>{path}</code>
           </>
         }
         align="start"
       >
         <button type="button" className={styles.infoIcon} aria-label={`About ${label}`}>
-          <InfoIcon size={14} />
+          {mark}
         </button>
       </CompactInfoTip>
-      <div className={styles.main}>
+      <div className={cx(styles.main, onReseed && styles.seeded)}>
         <Slider
           label={label}
           value={value}
@@ -77,9 +89,9 @@ function ParamSlider({
           format={format}
           displayed={displayed}
           onChange={onChange}
+          backdrop={backdrop}
+          description={note}
         />
-      </div>
-      <div className={styles.seedSlot}>
         {onReseed && (
           <button
             type="button"
@@ -92,6 +104,7 @@ function ParamSlider({
           </button>
         )}
       </div>
+      <ResetButton label={`Reset ${label.toLowerCase()}`} onReset={onReset} />
     </div>
   );
 }

@@ -4,10 +4,17 @@ import { fake } from '../../../helpers/fake';
  * not at the home view (the boot freeze), and a dust toggle reloads it in place: the committed
  * model keeps serving until the new one lands.
  */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { evaluateAssetDemand } from '../../../../src/services/engine/wiring/evaluateAssetDemand';
+import { evaluateRows } from '../../../../src/services/engine/wiring/reevaluateDemand';
+import { PriorityQueue } from '../../../../src/utils/concurrency/priorityQueue';
+import type { EngineState } from '../../../../src/@types/engine/state/EngineState';
 import { fieldModelAssetRows } from '../../../../src/layers/milkyWay/field/fieldModelAssetRows';
+import { MAP_MODEL_ROW } from '../../../../src/layers/milkyWay/field/mapModel/data/mapModelRow.constants';
 import { createFieldModelSlot } from '../../../../src/layers/milkyWay/field/model/utils/createFieldModelSlot';
+import type { FieldHostTuning } from '../../../../src/layers/milkyWay/field/host/@types/FieldHostTuning';
+import { DEFAULT_GALAXY_LOOK } from '../../../../src/layers/milkyWay/document/data/defaultGalaxyLook.constants';
+import { barredGalaxy } from '../document/barredGalaxy';
 import { milkyWayFieldHostTuningFor } from '../../../../src/layers/milkyWay/field/host/utils/milkyWayFieldHostTuningFor';
 import { fieldMixtureInputOf } from '../../../../src/layers/milkyWay/field/stages/utils/fieldMixtureInputOf';
 import { milkyWayVisibility } from '../../../../src/layers/milkyWay/visibility';
@@ -20,10 +27,18 @@ import type { MilkyWayRuntime } from '../../../../src/layers/milkyWay/@types/Mil
 import type { UiState } from '../../../../src/@types/ui/UiState';
 import type { Vec3 } from '../../../../packages/shared/src/@types/math/Vec3';
 
+vi.mock('../../../../src/services/engine/wiring/buildDemandCtx', () => ({
+  buildDemandCtx: () => ({}),
+}));
+
 const fieldTuningFor = milkyWayFieldHostTuningFor();
 const slot = createFieldModelSlot(() => {});
-const fieldInputFor = (dust: boolean) => fieldMixtureInputOf(fieldTuningFor(dust));
-const [ROW] = fieldModelAssetRows({ fieldModelSlot: slot, fieldTuningFor } as MilkyWayRuntime);
+const fieldInputFor = (dust: boolean) =>
+  fieldMixtureInputOf(fieldTuningFor(dust) as FieldHostTuning);
+const [ROW] = fieldModelAssetRows({
+  fieldHost: { modelSlot: slot },
+  fieldTuningFor,
+} as MilkyWayRuntime);
 
 const settingsWith = (dust: boolean, renderer: 'v1' | 'v2' = 'v2') =>
   fake<Readonly<EngineSettingsState>>({
@@ -45,6 +60,19 @@ function verdict(cameraPosMpc: Vec3) {
 }
 
 describe('fieldModelAssetRows', () => {
+  it("gates a Map document on Map's own slot", () => {
+    const mapSlot = createFieldModelSlot(() => {});
+    const [row] = fieldModelAssetRows({
+      fieldHost: { modelSlot: slot, map: { row: MAP_MODEL_ROW, state: { modelSlot: mapSlot } } },
+      fieldTuningFor: milkyWayFieldHostTuningFor({
+        version: 7,
+        galaxy: barredGalaxy,
+        look: DEFAULT_GALAXY_LOOK,
+      }),
+    } as unknown as MilkyWayRuntime);
+    expect(row!.slot).toBe(mapSlot);
+  });
+
   it('the field model slot loads when milkyWayDisk becomes visible and not before', () => {
     expect(verdict([0, 0, 0]).demand).toBe(false);
     expect(verdict([0.01, 0, 0]).demand).toBe(true);
@@ -52,9 +80,9 @@ describe('fieldModelAssetRows', () => {
 
   it('with the v1 renderer selected the field model never loads and the v1 disk fades in without waiting', async () => {
     const v1 = ROW!.req({ tier: 'medium', settings: settingsWith(true, 'v1') });
-    expect(v1).toBeNull();
+    expect(v1).toBe('v1');
     const fresh = createFieldModelSlot(() => {});
-    await fresh.load(v1 as null);
+    await fresh.load(v1 as 'v1');
     // Ready at once with nothing built: the gate on `milkyWayDisk` is open for v1's cloud.
     expect(fresh.state().kind).toBe('ready');
     expect(fresh.current()).toBeNull();
@@ -82,4 +110,23 @@ describe('fieldModelAssetRows', () => {
     expect(slot.current()?.model.dustHeaderLanes).not.toBe(first?.model.dustHeaderLanes);
     expect(slot.current()?.model.armForcing).toBe(first?.model.armForcing);
   });
+
+  it('switching v2 to v1 and back builds the model again', async () => {
+    const fresh = createFieldModelSlot(() => {});
+    const row = { ...ROW!, slot: fresh, demand: 'always' as const };
+    const state = {
+      tier: 'medium',
+      settings: settingsWith(true),
+      visibilityEntries: milkyWayVisibility,
+      subsystems: { assetQueue: new PriorityQueue<void>(1) },
+    } as unknown as EngineState & { settings: Readonly<EngineSettingsState> };
+    const runUnder = async (renderer: 'v1' | 'v2') => {
+      state.settings = settingsWith(true, renderer);
+      evaluateRows(state, [row]);
+      await vi.waitFor(() => expect(fresh.current() === null).toBe(renderer === 'v1'), 10_000);
+    };
+    await runUnder('v2');
+    await runUnder('v1');
+    await runUnder('v2');
+  }, 30_000);
 });

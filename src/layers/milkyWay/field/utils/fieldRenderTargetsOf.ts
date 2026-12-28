@@ -16,6 +16,7 @@ export function fieldRenderTargetsOf(targets: RenderTargets): GalaxyFieldRenderT
     sizePx: targets.sizeOf(fieldTargetRowId(id)),
   });
   return {
+    screenPx: targets.sizeOf('hdr'),
     dustMap: target('dustMap'),
     dustTransmit: {
       view: targets.viewOf(DUST_TRANSMIT_ROW_ID),

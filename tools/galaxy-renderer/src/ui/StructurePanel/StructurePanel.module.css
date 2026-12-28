@@ -1,0 +1,8 @@
+.root {
+  composes: row from '../../../../../packages/shared/src/components/common/panelGrid.module.css';
+}
+
+.body {
+  grid-column: 2;
+  min-inline-size: 0;
+}

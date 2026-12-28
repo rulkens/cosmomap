@@ -1,9 +1,12 @@
+import type { Galaxy } from '../../../../src/layers/milkyWay/@types/galaxy/Galaxy';
+import type { GalaxyLook } from '../../../../src/layers/milkyWay/document/@types/look/GalaxyLook';
 import type { GalaxyParams } from '../../../../src/@types/galaxy/GalaxyParams';
 import type { GalaxyFieldTuning } from '../../../../src/layers/milkyWay/field/mixture/@types/GalaxyFieldTuning';
 import type { RenderSettings } from './RenderSettings';
 import type { LodSettings } from './LodSettings';
 import type { ViewPose } from './ViewPose';
 import type { ExtraGalaxySpec } from '../../../../src/@types/galaxy/ExtraGalaxySpec';
+import type { StructureUnder } from '../structure/StructureUnder';
 
 /**
  * public API for the galaxy renderer engine. Owns the
@@ -26,5 +29,11 @@ export type GalaxyEngineHandle = {
   sample(): Promise<{ mean: number; max: number; litPct: number; stars: number }>;
   grab(size?: number): Promise<{ S: number; data: Uint8ClampedArray }>; // see createOffscreenProbe
   getCamera(): ViewPose;
+  /** The last frame's view-projection (world is the galaxy frame), null before the first. */
+  getViewProj(): Float32Array | null;
+  /** The galaxy Map draws, and its look; null draws it from the loose settings. */
+  setDocument(galaxy: Galaxy | null, look: GalaxyLook): void;
+  /** Draws one of the renderer's own maps over the picture; `'galaxy'` draws none. */
+  setMapPreview(under: StructureUnder): void;
   dispose(): void;
 };

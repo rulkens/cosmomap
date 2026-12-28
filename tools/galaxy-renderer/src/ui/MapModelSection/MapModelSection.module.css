@@ -1,0 +1,14 @@
+.root {
+  composes: row from '../../../../../packages/shared/src/components/common/panelGrid.module.css';
+}
+
+.none {
+  margin: 0;
+  padding-inline-start: calc(var(--space-5) + 1px);
+  color: var(--color-fg-dim);
+}
+
+/* Its right edge on the sliders' readouts: a plain row ends flush, for a select. */
+.count {
+  padding-inline-end: calc(var(--space-5) + 1px);
+}

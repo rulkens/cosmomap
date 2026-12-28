@@ -11,4 +11,6 @@ export type FieldDustSlices = {
   readonly t1: number;
   readonly t2: number;
   readonly t3: number;
+  /** How far the edges follow each ray's mid-plane crossing: `sliceEdges.wesl`. */
+  readonly planeShare: number;
 };

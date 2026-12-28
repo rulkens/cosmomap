@@ -12,11 +12,12 @@
 import type { ReactNode } from 'react';
 import type { GalaxyDustParams } from '../../../../../src/layers/milkyWay/field/dust/@types/GalaxyDustParams';
 import { useAppDispatch, useAppSelector } from '../../state/hooks';
-import { fieldTuningPatched } from '../../state/slices/fieldTuningSlice';
+import { fieldTuningPatched } from '../../state/slices/documentSlice';
 import { sectionToggled } from '../../state/slices/uiSlice';
-import CollapsibleSection from '../../../../../src/components/common/CollapsibleSection/CollapsibleSection';
-import ParamSlider from '../../../../../packages/shared/src/components/common/ParamSlider/ParamSlider';
-import styles from './DustSection.module.css';
+import PanelSection from '../PanelSection/PanelSection';
+import PanelSlider from '../PanelSlider/PanelSlider';
+import { useRestore } from '../../state/useRestore';
+import DustIcon from '../../../../../packages/shared/src/components/icons/DustIcon/DustIcon';
 
 // `cloud` is DUST CLOUD's own section and copies from there — excluded from
 // the slider key type as well as `smoothDust` below.
@@ -82,7 +83,7 @@ const DUST_SLIDERS: readonly DustSliderSpec[] = [
 
 function DustSection(): ReactNode {
   const dispatch = useAppDispatch();
-  const dust = useAppSelector((state) => state.fieldTuning.dust);
+  const dust = useAppSelector((state) => state.document.look.field.tuning.dust);
   const open = useAppSelector((state) => state.ui.openSections.analyticDust);
 
   const patchDust = (patch: Partial<GalaxyDustParams>): void => {
@@ -93,7 +94,7 @@ function DustSection(): ReactNode {
   const { cloud: _cloud, ...smoothDust } = dust;
 
   const renderDustSlider = (spec: DustSliderSpec): ReactNode => (
-    <ParamSlider
+    <PanelSlider
       key={spec.key}
       label={spec.label}
       value={dust[spec.key]}
@@ -102,22 +103,29 @@ function DustSection(): ReactNode {
       step={spec.step}
       format={spec.format}
       onChange={(v) => patchDust({ [spec.key]: v })}
-      path={`fieldTuning.dust.${spec.key}`}
+      path={`document.look.field.tuning.dust.${spec.key}`}
       info={spec.info}
     />
   );
 
+  const onReset = useRestore([
+    'document.look.field.tuning.dust.enabled',
+    ...DUST_SLIDERS.map((spec) => `document.look.field.tuning.dust.${spec.key}`),
+  ]);
+
   return (
-    <CollapsibleSection
+    <PanelSection
       title="DUST"
+      icon={<DustIcon size={14} />}
+      onReset={onReset}
       open={open}
       onToggle={() => dispatch(sectionToggled('analyticDust'))}
       headerToggle={dust.enabled}
       onHeaderToggleChange={(value) => patchDust({ enabled: value })}
       copyPayload={{ fieldTuning: { dust: smoothDust } }}
     >
-      <div className={styles.root}>{DUST_SLIDERS.map(renderDustSlider)}</div>
-    </CollapsibleSection>
+      {DUST_SLIDERS.map(renderDustSlider)}
+    </PanelSection>
   );
 }
 

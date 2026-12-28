@@ -1,0 +1,52 @@
+/* Beside the right panel; where the panel is away (ControlsPanel.module.css), at the edge. */
+.strip {
+  position: fixed;
+  inset-block-start: var(--space-4);
+  inset-inline-end: calc(340px + var(--space-4));
+  /* Over the HUD pills (z 25), which the tooltips cross. */
+  z-index: 26;
+  padding: var(--space-2);
+  background: var(--color-bg);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+}
+
+.done {
+  display: none;
+}
+
+.help {
+  display: grid;
+  justify-content: center;
+}
+
+.idle {
+  visibility: hidden;
+}
+
+.updating {
+  position: fixed;
+  inset-block-end: var(--space-8);
+  inset-inline-start: 50%;
+  translate: -50%;
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--font-size-lg);
+  color: var(--color-fg);
+  background: var(--color-bg);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  pointer-events: none;
+}
+
+@media (max-width: 700px) {
+  /* At the foot, clear of the title and the HUD pills. */
+  .strip {
+    inset-block: auto var(--space-4);
+    inset-inline-end: var(--space-4);
+  }
+
+  .done {
+    display: contents;
+  }
+}

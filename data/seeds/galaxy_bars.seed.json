@@ -1,0 +1,60 @@
+[
+  {
+    "id": "m31",
+    "lengthKpc": 4.0,
+    "angleDeg": -54.7,
+    "of": "bulge",
+    "share": 0.3,
+    "box": {
+      "lengthKpc": 3.2,
+      "ratio": 0.75,
+      "share": 0.9
+    },
+    "from": "Blana Diaz+2017 (MNRAS 466 4279): thin bar 4.0 kpc at 54.7 deg in the disc plane, box/peanut 3.2 kpc. Chosen by eye so the sky view keeps a round centre, not published: the bar's 0.3 of the bulge's light (the paper has two thirds of the bulge's mass), the box's axis ratio 0.75 and the thin bar's 10 %"
+  },
+  {
+    "id": "m66",
+    "lengthKpc": 3.69,
+    "angleDeg": 19.3,
+    "of": "galaxy",
+    "share": 0.131,
+    "axisRatio": 0.4,
+    "from": "S4G: size and sky angle Herrera-Endoqui+2015, Bar/T Salo+2015; projected with the disc's angles; axis ratio from its deprojected ellipticity 0.6"
+  },
+  {
+    "id": "m90",
+    "lengthKpc": 7.76,
+    "angleDeg": 10.2,
+    "of": "galaxy",
+    "share": 0.139,
+    "axisRatio": 0.35,
+    "from": "S4G: size and sky angle Herrera-Endoqui+2015, Bar/T Salo+2015; projected with the disc's angles; axis ratio not given, 0.35"
+  },
+  {
+    "id": "m108",
+    "lengthKpc": 4.08,
+    "angleDeg": 7.1,
+    "of": "galaxy",
+    "share": 0.071,
+    "axisRatio": 0.35,
+    "from": "S4G: size and sky angle Herrera-Endoqui+2015, Bar/T Salo+2015; projected with the disc's angles; axis ratio not given, 0.35"
+  },
+  {
+    "id": "c40",
+    "lengthKpc": 1.91,
+    "angleDeg": -16.1,
+    "of": "galaxy",
+    "share": 0.135,
+    "axisRatio": 0.71,
+    "from": "S4G: size and sky angle Herrera-Endoqui+2015, Bar/T Salo+2015; projected with the disc's angles; axis ratio from its deprojected ellipticity 0.29"
+  },
+  {
+    "id": "c67",
+    "lengthKpc": 6.42,
+    "angleDeg": -11.9,
+    "of": "galaxy",
+    "share": 0.198,
+    "axisRatio": 0.45,
+    "from": "S4G: size and sky angle Herrera-Endoqui+2015, Bar/T Salo+2015; projected with the disc's angles; axis ratio from its deprojected ellipticity 0.55"
+  }
+]

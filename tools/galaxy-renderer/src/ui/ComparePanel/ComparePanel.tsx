@@ -23,7 +23,11 @@ import {
   viewRequested,
   fitStopRequested,
 } from '../../state/slices/compareSlice';
-import { paramsPatched } from '../../state/slices/galaxySlice';
+import { applyGalaxyParams } from '../../state/document/applyGalaxyParams';
+import { nextEditStep } from '../../state/document/nextEditStep';
+import { openInventedGalaxy } from '../../state/invent/openInventedGalaxy';
+import { galaxyParamsApplied } from '../../state/slices/documentSlice';
+import { fieldParamsOf } from '../../../../../src/layers/milkyWay/document/utils/fieldParamsOf';
 import { REFERENCE_GALAXIES } from '../../data/referenceGalaxies';
 import { runCompareFit } from '../../state/runCompareFit';
 import styles from './ComparePanel.module.css';
@@ -49,15 +53,22 @@ function scoreClass(score: number | null): string | undefined {
 function ComparePanel({ engine }: ComparePanelProps): ReactNode {
   const dispatch = useAppDispatch();
   const store = useAppStore();
-  const galaxy = useAppSelector((state) => state.galaxy);
+  const galaxy = useAppSelector((state) => state.document.galaxy?.now);
+  const look = useAppSelector((state) => state.document.look);
   const compare = useAppSelector((state) => state.compare);
   const active = REFERENCE_GALAXIES.find((ref) => ref.id === compare.activeId);
   if (!active) {
     throw new Error(`ComparePanel: no reference galaxy for activeId '${compare.activeId}'`);
   }
 
-  const handleLoadPreset = (): void => {
-    dispatch(paramsPatched({ ...galaxy, ...active.params }));
+  /** An invented galaxy of the reference's type, with its settings laid over. */
+  const handleLoadPreset = async (): Promise<void> => {
+    const { type } = active.params;
+    const hubbleType = type ?? galaxy?.hubbleType ?? 'Sb';
+    const invention = { hubbleType, seed: galaxy?.seed ?? 1, draw: {}, model: look.model };
+    if (!(await openInventedGalaxy(dispatch, invention))) return;
+    const step = nextEditStep('reference');
+    dispatch(galaxyParamsApplied({ patch: active.params, step }));
     dispatch(viewRequested(active.view));
   };
 
@@ -65,14 +76,15 @@ function ComparePanel({ engine }: ComparePanelProps): ReactNode {
     dispatch(viewRequested(active.view));
   };
 
-  const fitDisabled = !engine || active.img === null || compare.fitting;
+  const fitDisabled = !engine || !galaxy || active.img === null || compare.fitting;
 
   const handleAutoFit = (): void => {
-    if (fitDisabled || !engine) return;
+    if (fitDisabled || !engine || !galaxy) return;
+    const seeded = applyGalaxyParams(galaxy, look, active.params);
     void runCompareFit({
       engine,
       reference: active,
-      seedParams: { ...galaxy, ...active.params },
+      seedParams: fieldParamsOf(seeded.galaxy, seeded.look.recipe, seeded.look.sprites.legacy),
       store,
       descriptorCache,
     });
@@ -137,7 +149,11 @@ function ComparePanel({ engine }: ComparePanelProps): ReactNode {
         <div className={styles.notable}>{active.notable}</div>
 
         <div className={styles.actions}>
-          <Button variant="primary" className={styles.loadButton} onClick={handleLoadPreset}>
+          <Button
+            variant="primary"
+            className={styles.loadButton}
+            onClick={() => void handleLoadPreset()}
+          >
             Load preset →
           </Button>
           <Button className={styles.matchButton} onClick={handleMatchView}>

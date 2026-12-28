@@ -31,7 +31,8 @@ type FieldHeaderModelLanes = {
 type FieldHeaderInputsDeps = {
   readonly camera: FieldView;
   readonly frame: FieldHeaderFrameLanes;
-  readonly render: FieldHostTuning['render'];
+  /** `colourStrength` is Map's lane; absent packs the identity. */
+  readonly render: FieldHostTuning['render'] & { readonly colourStrength?: number };
   readonly model: FieldHeaderModelLanes;
   /** Each target's own resolution, off its `sizePx` at `encode` time (this module never touches a texture). */
   readonly targetSizes: Readonly<Record<FieldTargetId, Vec2>>;
@@ -79,6 +80,7 @@ export function buildFieldHeaderInputs(deps: FieldHeaderInputsDeps): FieldHeader
     // ismMapPresent.wesl binds ONLY this header (createIsmMapOutput.ts's
     // presentBindGroup).
     ismMapSeeding: render.ismMapSeeding,
+    colourStrength: render.colourStrength,
     // Real only on THIS header: arm/spur cloud components exist only in
     // fieldComps, never hiiComps.
     armCloudRange: model.armCloudReservation
@@ -129,6 +131,7 @@ export function buildFieldHeaderInputs(deps: FieldHeaderInputsDeps): FieldHeader
     },
     starGrainFeatureScale,
     starGrainWarpAmp: render.starGrainWarpAmp,
+    colourStrength: render.colourStrength,
     cutFloor: frame.cutFloor,
     debugViews,
     galaxyWeight,

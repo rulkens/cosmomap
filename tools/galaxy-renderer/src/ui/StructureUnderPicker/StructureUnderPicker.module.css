@@ -1,0 +1,55 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--row-gap);
+}
+
+.under {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+/* One left edge for the icons and the labels of a column. */
+.under button {
+  justify-content: flex-start;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0 0 0 calc(var(--space-5) + 1px);
+  list-style: none;
+  color: var(--color-fg-muted);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* The swatches repeat the drawing's lines. */
+.legend li::before {
+  content: '';
+  width: 14px;
+  border-top: 2px solid var(--structure-arm);
+}
+
+.legend li[data-kind='spur']::before {
+  border-top: 2px dashed var(--structure-spur);
+}
+
+.legend li[data-kind='filament']::before {
+  border-top: 2px dotted var(--structure-filament);
+}
+
+.legend li[data-kind='bar']::before {
+  border-top-color: var(--structure-bar);
+}
+
+.legend li[data-kind='bulge']::before {
+  border-top-color: var(--structure-bulge);
+}

@@ -1,4 +1,4 @@
-/** `FieldUniforms`' lanes, one vec4 per struct field; `fieldHeaderValues` builds it and `writeUniformBuffer` places it. */
+/** `FieldUniforms`' lanes, one entry per struct field; `fieldHeaderValues` builds it and `writeUniformBuffer` places it. */
 export type FieldHeaderValues = {
   readonly eye: readonly [number, number, number, number];
   readonly camRight: readonly [number, number, number, number];
@@ -17,4 +17,5 @@ export type FieldHeaderValues = {
   readonly dustCarve: readonly [number, number, number, number];
   readonly youngStars: readonly [number, number, number, number];
   readonly perf: readonly [number, number, number, number];
+  readonly colourStrength: number;
 };

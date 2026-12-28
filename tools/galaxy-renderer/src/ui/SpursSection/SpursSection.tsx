@@ -10,11 +10,12 @@
 import type { ReactNode } from 'react';
 import type { GalaxyArmSpurTuning } from '../../../../../src/layers/milkyWay/field/arms/@types/GalaxyArmSpurTuning';
 import { useAppDispatch, useAppSelector } from '../../state/hooks';
-import { fieldTuningPatched } from '../../state/slices/fieldTuningSlice';
+import { fieldTuningPatched } from '../../state/slices/documentSlice';
 import { sectionToggled } from '../../state/slices/uiSlice';
-import CollapsibleSection from '../../../../../src/components/common/CollapsibleSection/CollapsibleSection';
-import ParamSlider from '../../../../../packages/shared/src/components/common/ParamSlider/ParamSlider';
-import styles from './SpursSection.module.css';
+import PanelSection from '../PanelSection/PanelSection';
+import PanelSlider from '../PanelSlider/PanelSlider';
+import { useRestore } from '../../state/useRestore';
+import SpurIcon from '../../../../../packages/shared/src/components/icons/SpurIcon/SpurIcon';
 
 type SpurSliderKey = Exclude<keyof GalaxyArmSpurTuning, 'enabled'>;
 
@@ -105,7 +106,7 @@ const SPUR_SLIDERS: readonly SpurSliderSpec[] = [
 
 function SpursSection(): ReactNode {
   const dispatch = useAppDispatch();
-  const arms = useAppSelector((state) => state.fieldTuning.arms);
+  const arms = useAppSelector((state) => state.document.look.field.tuning.arms);
   const open = useAppSelector((state) => state.ui.openSections.armSpurs);
   const spurs = arms.spurs;
 
@@ -114,7 +115,7 @@ function SpursSection(): ReactNode {
   };
 
   const renderSpurSlider = (spec: SpurSliderSpec): ReactNode => (
-    <ParamSlider
+    <PanelSlider
       key={spec.key}
       label={spec.label}
       value={spurs[spec.key]}
@@ -123,22 +124,27 @@ function SpursSection(): ReactNode {
       step={spec.step}
       format={spec.format}
       onChange={(v) => patchSpurs({ [spec.key]: v })}
-      path={`fieldTuning.arms.spurs.${spec.key}`}
+      path={`document.look.field.tuning.arms.spurs.${spec.key}`}
       info={spec.info}
     />
   );
 
+  const onReset = useRestore(['document.look.field.tuning.arms.spurs']);
+
   return (
-    <CollapsibleSection
+    <PanelSection
       title="SPURS"
+      icon={<SpurIcon size={14} />}
+      onReset={onReset}
+      variant="nested"
       open={open}
       onToggle={() => dispatch(sectionToggled('armSpurs'))}
       headerToggle={spurs.enabled}
       onHeaderToggleChange={(value) => patchSpurs({ enabled: value })}
       copyPayload={{ fieldTuning: { arms: { spurs } } }}
     >
-      <div className={styles.root}>{SPUR_SLIDERS.map(renderSpurSlider)}</div>
-    </CollapsibleSection>
+      {SPUR_SLIDERS.map(renderSpurSlider)}
+    </PanelSection>
   );
 }
 

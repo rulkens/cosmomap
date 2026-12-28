@@ -1,4 +1,6 @@
-// grade/fragment.wesl — saturation, vignette and the optional gamma encode (see io.wesl).
+// grade/fragment.wesl — contrast, vignette and the optional gamma encode, after the tone curve.
+// gradeParams x: contrast (1 = identity), y: vignette (0 = identity),
+// z: gamma-encode flag (>0.5 applies pow(1/2.2)), w: unused padding.
 
 import package::lib::fullscreenTri::FullscreenOut;
 import package::tools::galaxyRenderer::grade::io::{gradeSampler, gradeSource, gradeParams};
@@ -7,9 +9,8 @@ import package::tools::galaxyRenderer::grade::io::{gradeSampler, gradeSource, gr
 fn fs(frag: FullscreenOut) -> @location(0) vec4<f32> {
   var color = textureSample(gradeSource, gradeSampler, frag.uv).rgb;
 
-  // Saturation about Rec.709 luma: 0 = greyscale, 1 = untouched, >1 pushes.
-  let luma = dot(color, vec3<f32>(0.2126, 0.7152, 0.0722));
-  color = mix(vec3<f32>(luma), color, gradeParams.x);
+  // About mid grey of what the screen is sent.
+  color = clamp((color - vec3<f32>(0.5)) * gradeParams.x + vec3<f32>(0.5), vec3<f32>(0.0), vec3<f32>(1.0));
 
   // Vignette: a smooth radial darkening from 35% to 85% of the half-diagonal.
   let dist = distance(frag.uv, vec2<f32>(0.5, 0.5));

@@ -20,7 +20,7 @@ import { parseViewParam } from '../../engine/camera/utils/parseViewParam';
 import { hasUrlGate } from '../../../../../packages/shared/src/utils/url/hasUrlGate';
 import styles from './Viewport.module.css';
 
-/** `?probeReadback`-gated bridge so the perf run can reach the live engine handle. */
+/** `?probeReadback`-gated bridge so the bench and the perf run can reach the live engine handle. */
 type ProbeReadbackWindow = { __probeEngine?: GalaxyEngineHandle };
 
 export type ViewportProps = {

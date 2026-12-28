@@ -1,0 +1,20 @@
+.rows {
+  composes: row from '../../../../../packages/shared/src/components/common/panelGrid.module.css';
+}
+
+/* Under the group's name and quieter than it. */
+.part {
+  composes: row from '../../../../../packages/shared/src/components/common/panelGrid.module.css';
+  min-block-size: var(--control-height);
+  color: var(--color-fg-dim);
+}
+
+.icon {
+  grid-column: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.name {
+  padding-inline-start: calc(var(--space-5) + 1px);
+}

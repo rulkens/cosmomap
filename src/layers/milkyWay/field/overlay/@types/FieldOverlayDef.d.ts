@@ -1,11 +1,23 @@
 import type { RenderPipelineSpec } from '../../../../../../packages/shared/src/@types/rendering/pipelines/RenderPipelineSpec';
+import type { ComputePipelineSpec } from '../../../../../../packages/shared/src/@types/rendering/pipelines/ComputePipelineSpec';
+import type { KeyedSpec } from '../../../../../@types/rendering/resources/KeyedSpec';
+import type { StorageBufferSpec } from '../../../../../@types/rendering/resources/StorageBufferSpec';
 import type { RendererDef } from '../../../../../@types/rendering/RendererDef';
 
-/** The tool's two diagnostic overlays: the ISM map and its orientation field. No resources: each draw binds what it reads. */
+/** The tool's diagnostic draws: the ISM map, its orientation field, and the drawn maps' previews. */
 export type FieldOverlayDef = RendererDef<
   {
     ismMapPresent: RenderPipelineSpec;
     orientationPresent: RenderPipelineSpec;
+    mapPreviewDust: RenderPipelineSpec;
+    mapPreviewDustWhite: ComputePipelineSpec;
+    mapPreviewLight: RenderPipelineSpec;
+    mapPreviewLightWhite: ComputePipelineSpec;
+    mapPreviewYoung: RenderPipelineSpec;
+    mapPreviewYoungWhite: ComputePipelineSpec;
   },
-  Record<never, never>
+  {
+    /** A map's white level, one f32, per `MapPreviewSource` kind. */
+    white: KeyedSpec<{ level: StorageBufferSpec }>;
+  }
 >;

@@ -148,6 +148,7 @@ describe('renderFrame', () => {
       curve: tonemap.curve,
       hdrKnee: 0,
       hdrHeadroom: 0,
+      shoulder: 0,
       film: null,
     });
   });
@@ -346,7 +347,14 @@ describe('renderFrame', () => {
     // one flat list or as four sections concatenated — and VIEW_RIGS.mono IS
     // those four sections, against the main ctx alone.
     const options = {
-      tone: { exposure: 1, curve: ToneMapCurve.Reinhard, hdrKnee: 0, hdrHeadroom: 0, film: null },
+      tone: {
+        exposure: 1,
+        curve: ToneMapCurve.Reinhard,
+        hdrKnee: 0,
+        hdrHeadroom: 0,
+        shoulder: 0,
+        film: null,
+      },
       bloomEnabled: false,
       foregroundChain: foregroundChainOrder(fx.input.canvas.slabs),
       captureFaces: new Map(),

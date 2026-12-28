@@ -1,23 +1,17 @@
 /**
- * DustCloudSection — the volumetric particle cloud
- * (`GalaxyFieldTuning.dust.cloud`, thousands of small GMC-scale Gaussians
- * giving the dust clumpy, parallaxing depth) — the galaxy's ONLY dust tier.
- * Same nested-patch idiom as `DustSection`: `fieldTuning.dust.cloud` needs
- * its own spreading handler rather than the generic single-value slider
- * path. The header pill is `render.dustCloudEnabled` (`ControlsPanel` owns
- * the dispatch, `DustSection`'s `render.legacyDustEnabled` pattern) rather
- * than `fieldTuning.dust.enabled` — the cloud is an A/B lever against the
- * legacy sprite dust, not a sub-toggle of the master dust pill.
+ * DustCloudSection — the volumetric particle cloud (`dust.cloud`, thousands of small GMC-scale
+ * Gaussians giving the dust clumpy, parallaxing depth), the galaxy's only dust tier. DUST's
+ * header pill switches it off with the rest of the dust.
  */
 import type { ReactNode } from 'react';
 import type { GalaxyDustCloudParams } from '../../../../../src/layers/milkyWay/field/dust/@types/GalaxyDustCloudParams';
 import { useAppDispatch, useAppSelector } from '../../state/hooks';
-import { fieldTuningPatched } from '../../state/slices/fieldTuningSlice';
-import { renderPatched } from '../../state/slices/renderSlice';
+import { fieldTuningPatched } from '../../state/slices/documentSlice';
 import { sectionToggled } from '../../state/slices/uiSlice';
-import CollapsibleSection from '../../../../../src/components/common/CollapsibleSection/CollapsibleSection';
-import ParamSlider from '../../../../../packages/shared/src/components/common/ParamSlider/ParamSlider';
-import styles from './DustCloudSection.module.css';
+import PanelSection from '../PanelSection/PanelSection';
+import PanelSlider from '../PanelSlider/PanelSlider';
+import { useRestore } from '../../state/useRestore';
+import DustIcon from '../../../../../packages/shared/src/components/icons/DustIcon/DustIcon';
 
 // `clumpiness` has no UI surface — no slider below reaches it.
 type CloudSliderKey = Exclude<keyof GalaxyDustCloudParams, 'clumpiness'>;
@@ -159,8 +153,7 @@ const DUST_CLOUD_SLIDERS: readonly CloudSliderSpec[] = [
 
 function DustCloudSection(): ReactNode {
   const dispatch = useAppDispatch();
-  const dust = useAppSelector((state) => state.fieldTuning.dust);
-  const render = useAppSelector((state) => state.render);
+  const dust = useAppSelector((state) => state.document.look.field.tuning.dust);
   const open = useAppSelector((state) => state.ui.openSections.dustCloud);
   const cloud = dust.cloud;
 
@@ -169,7 +162,7 @@ function DustCloudSection(): ReactNode {
   };
 
   const renderCloudSlider = (spec: CloudSliderSpec): ReactNode => (
-    <ParamSlider
+    <PanelSlider
       key={spec.key}
       label={spec.label}
       value={cloud[spec.key]}
@@ -180,25 +173,24 @@ function DustCloudSection(): ReactNode {
       onChange={(v) =>
         patchCloud({ [spec.key]: spec.round ? Math.round(v) : v } as Partial<GalaxyDustCloudParams>)
       }
-      path={`fieldTuning.dust.cloud.${spec.key}`}
+      path={`document.look.field.tuning.dust.cloud.${spec.key}`}
       info={spec.info}
     />
   );
 
+  const onReset = useRestore(['document.look.field.tuning.dust.cloud']);
+
   return (
-    <CollapsibleSection
+    <PanelSection
       title="DUST CLOUD"
+      icon={<DustIcon size={14} />}
+      onReset={onReset}
       open={open}
       onToggle={() => dispatch(sectionToggled('dustCloud'))}
-      headerToggle={render.dustCloudEnabled}
-      onHeaderToggleChange={(value) => dispatch(renderPatched({ dustCloudEnabled: value }))}
-      copyPayload={{
-        fieldTuning: { dust: { cloud } },
-        render: { dustCloudEnabled: render.dustCloudEnabled },
-      }}
+      copyPayload={{ fieldTuning: { dust: { cloud } } }}
     >
-      <div className={styles.root}>{DUST_CLOUD_SLIDERS.map(renderCloudSlider)}</div>
-    </CollapsibleSection>
+      {DUST_CLOUD_SLIDERS.map(renderCloudSlider)}
+    </PanelSection>
   );
 }
 

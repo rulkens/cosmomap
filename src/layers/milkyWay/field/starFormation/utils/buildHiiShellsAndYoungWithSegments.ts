@@ -150,8 +150,7 @@ function candidateRegionsFromCatalog(
     if (event.age01 > HII_AGE_GATE) continue;
     const luminosity = hiiLuminosityOf(event);
     // `?? 1`: board 19 moved this off `hii` root onto `hii.shells` — a
-    // partial-shells-bag preset (see `migrateGalaxyFieldTuningWire`'s own
-    // comment) can re-enter with this hole; 1 is the law exactly.
+    // partial-shells-bag preset can re-enter with this hole; 1 is the law exactly.
     const radius = hiiRadiusUnits(luminosity, tuning.hii.shells.radiusScale ?? 1);
     if (radius <= 0) continue;
     const center = eventCenter(event, geometry);

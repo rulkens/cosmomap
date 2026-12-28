@@ -1,0 +1,1362 @@
+[
+  {
+    "id": "ngc3031",
+    "galaxy": "M81",
+    "name": "M81",
+    "heldOut": false,
+    "type": "spiral",
+    "method": "infrared-nonstellar",
+    "bar": false,
+    "raDeg": 148.88822,
+    "decDeg": 69.06529,
+    "inclinationDeg": 59,
+    "positionAngleDeg": 330,
+    "distanceMpc": 3.6,
+    "r25Arcsec": 807,
+    "geometrySource": "distance, inclination, PA: THINGS, Walter+2008 (VizieR J/AJ/136/2563); D25: RC3 (VizieR VII/155)",
+    "pixelScaleArcsec": 0.75,
+    "discRadiusPx": 880,
+    "files": [
+      {
+        "name": "irac4.fits",
+        "role": "image",
+        "url": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc3031/IRAC/ngc3031_v7.phot.4.fits",
+        "licence": "NASA Spitzer data served by IRSA: public, no formal licence, acknowledgement requested",
+        "credit": "SINGS (Kennicutt+2003, PASP 115, 928), NASA/JPL-Caltech, via IRSA"
+      },
+      {
+        "name": "irac1.fits",
+        "role": "starlight",
+        "url": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc3031/IRAC/ngc3031_v7.phot.1.fits",
+        "licence": "NASA Spitzer data served by IRSA: public, no formal licence, acknowledgement requested",
+        "credit": "SINGS (Kennicutt+2003, PASP 115, 928), NASA/JPL-Caltech, via IRSA"
+      }
+    ],
+    "maskDisc": []
+  },
+  {
+    "id": "ngc5457",
+    "galaxy": "M101",
+    "name": "M101",
+    "heldOut": false,
+    "type": "spiral",
+    "method": "infrared-nonstellar",
+    "bar": false,
+    "raDeg": 210.80227,
+    "decDeg": 54.34895,
+    "inclinationDeg": 18,
+    "positionAngleDeg": 39,
+    "distanceMpc": 7.4,
+    "r25Arcsec": 865,
+    "geometrySource": "distance, inclination, PA: THINGS, Walter+2008 (VizieR J/AJ/136/2563); D25: RC3 (VizieR VII/155)",
+    "pixelScaleArcsec": 0.75,
+    "discRadiusPx": 800,
+    "files": [
+      {
+        "name": "irac4.fits",
+        "role": "image",
+        "url": "https://irsa.ipac.caltech.edu/data/SPITZER/LVL/images/irac/NGC5457_irac4.fits",
+        "licence": "NASA Spitzer data served by IRSA: public, no formal licence, acknowledgement requested",
+        "credit": "LVL (Dale+2009, ApJ 703, 517), NASA/JPL-Caltech, via IRSA"
+      },
+      {
+        "name": "irac1.fits",
+        "role": "starlight",
+        "url": "https://irsa.ipac.caltech.edu/data/SPITZER/LVL/images/irac/NGC5457_irac1.fits",
+        "licence": "NASA Spitzer data served by IRSA: public, no formal licence, acknowledgement requested",
+        "credit": "LVL (Dale+2009, ApJ 703, 517), NASA/JPL-Caltech, via IRSA"
+      }
+    ],
+    "maskDisc": []
+  },
+  {
+    "id": "ngc3184",
+    "galaxy": "NGC 3184",
+    "name": "NGC 3184",
+    "heldOut": false,
+    "type": "spiral",
+    "method": "infrared-nonstellar",
+    "bar": false,
+    "raDeg": 154.57042,
+    "decDeg": 41.42444,
+    "inclinationDeg": 16,
+    "positionAngleDeg": 179,
+    "distanceMpc": 11.1,
+    "r25Arcsec": 222,
+    "geometrySource": "distance, inclination, PA: THINGS, Walter+2008 (VizieR J/AJ/136/2563); D25: RC3 (VizieR VII/155)",
+    "pixelScaleArcsec": 0.75,
+    "discRadiusPx": 253,
+    "files": [
+      {
+        "name": "irac4.fits",
+        "role": "image",
+        "url": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc3184/IRAC/ngc3184_v7.phot.4.fits",
+        "licence": "NASA Spitzer data served by IRSA: public, no formal licence, acknowledgement requested",
+        "credit": "SINGS (Kennicutt+2003, PASP 115, 928), NASA/JPL-Caltech, via IRSA"
+      },
+      {
+        "name": "irac1.fits",
+        "role": "starlight",
+        "url": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc3184/IRAC/ngc3184_v7.phot.1.fits",
+        "licence": "NASA Spitzer data served by IRSA: public, no formal licence, acknowledgement requested",
+        "credit": "SINGS (Kennicutt+2003, PASP 115, 928), NASA/JPL-Caltech, via IRSA"
+      }
+    ],
+    "maskDisc": []
+  },
+  {
+    "id": "ngc4321",
+    "galaxy": "NGC 4321",
+    "name": "NGC 4321",
+    "heldOut": false,
+    "type": "spiral",
+    "method": "infrared-nonstellar",
+    "bar": false,
+    "raDeg": 185.7287,
+    "decDeg": 15.8222,
+    "inclinationDeg": 38.5,
+    "positionAngleDeg": 156.2,
+    "distanceMpc": 15.21,
+    "r25Arcsec": 183,
+    "geometrySource": "Leroy+2021 ApJS 257 43 (VizieR J/ApJS/257/43), from Lang+2020",
+    "pixelScaleArcsec": 0.75,
+    "discRadiusPx": 240,
+    "files": [
+      {
+        "name": "irac4.fits",
+        "role": "image",
+        "url": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc4321/IRAC/ngc4321_v7.phot.4.fits",
+        "licence": "NASA Spitzer data served by IRSA: public, no formal licence, acknowledgement requested",
+        "credit": "SINGS (Kennicutt+2003, PASP 115, 928), NASA/JPL-Caltech, via IRSA"
+      },
+      {
+        "name": "irac1.fits",
+        "role": "starlight",
+        "url": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc4321/IRAC/ngc4321_v7.phot.1.fits",
+        "licence": "NASA Spitzer data served by IRSA: public, no formal licence, acknowledgement requested",
+        "credit": "SINGS (Kennicutt+2003, PASP 115, 928), NASA/JPL-Caltech, via IRSA"
+      }
+    ],
+    "maskDisc": [],
+    "stepSeen": "score 5.8 on 2026-12-22: no tile step visible",
+    "traceEdits": {
+      "drop": "all",
+      "add": [
+        {
+          "kind": "arm",
+          "points": [
+            [
+              -0.11,
+              -0.04
+            ],
+            [
+              -0.18,
+              -0.2
+            ],
+            [
+              -0.17,
+              -0.33
+            ],
+            [
+              -0.07,
+              -0.4
+            ],
+            [
+              0.06,
+              -0.39
+            ],
+            [
+              0.2,
+              -0.31
+            ],
+            [
+              0.32,
+              -0.2
+            ],
+            [
+              0.42,
+              -0.06
+            ],
+            [
+              0.48,
+              0.1
+            ],
+            [
+              0.5,
+              0.24
+            ],
+            [
+              0.45,
+              0.45
+            ],
+            [
+              0.33,
+              0.62
+            ],
+            [
+              0.15,
+              0.72
+            ]
+          ]
+        },
+        {
+          "kind": "arm",
+          "points": [
+            [
+              0.11,
+              0.06
+            ],
+            [
+              0.21,
+              0.2
+            ],
+            [
+              0.25,
+              0.3
+            ],
+            [
+              0.17,
+              0.4
+            ],
+            [
+              0.04,
+              0.43
+            ],
+            [
+              -0.14,
+              0.38
+            ],
+            [
+              -0.3,
+              0.24
+            ],
+            [
+              -0.42,
+              0.05
+            ],
+            [
+              -0.5,
+              -0.18
+            ],
+            [
+              -0.48,
+              -0.42
+            ],
+            [
+              -0.38,
+              -0.62
+            ],
+            [
+              -0.24,
+              -0.77
+            ],
+            [
+              -0.08,
+              -0.87
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "ngc4254",
+    "galaxy": "NGC 4254",
+    "name": "NGC 4254",
+    "heldOut": false,
+    "type": "spiral",
+    "method": "infrared-nonstellar",
+    "bar": false,
+    "raDeg": 184.7067,
+    "decDeg": 14.4167,
+    "inclinationDeg": 34.4,
+    "positionAngleDeg": 68.1,
+    "distanceMpc": 13.1,
+    "r25Arcsec": 151,
+    "geometrySource": "Leroy+2021 ApJS 257 43 (VizieR J/ApJS/257/43), from Lang+2020",
+    "pixelScaleArcsec": 0.75,
+    "discRadiusPx": 187,
+    "files": [
+      {
+        "name": "irac4.fits",
+        "role": "image",
+        "url": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc4254/IRAC/ngc4254_v7.phot.4.fits",
+        "licence": "NASA Spitzer data served by IRSA: public, no formal licence, acknowledgement requested",
+        "credit": "SINGS (Kennicutt+2003, PASP 115, 928), NASA/JPL-Caltech, via IRSA"
+      },
+      {
+        "name": "irac1.fits",
+        "role": "starlight",
+        "url": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc4254/IRAC/ngc4254_v7.phot.1.fits",
+        "licence": "NASA Spitzer data served by IRSA: public, no formal licence, acknowledgement requested",
+        "credit": "SINGS (Kennicutt+2003, PASP 115, 928), NASA/JPL-Caltech, via IRSA"
+      }
+    ],
+    "maskDisc": [],
+    "traceEdits": {
+      "drop": "all",
+      "add": [
+        {
+          "kind": "arm",
+          "points": [
+            [
+              0.02,
+              0.12
+            ],
+            [
+              0.17,
+              0.06
+            ],
+            [
+              0.25,
+              -0.09
+            ],
+            [
+              0.24,
+              -0.28
+            ],
+            [
+              0.08,
+              -0.43
+            ],
+            [
+              -0.18,
+              -0.5
+            ],
+            [
+              -0.4,
+              -0.42
+            ],
+            [
+              -0.54,
+              -0.22
+            ],
+            [
+              -0.66,
+              0.04
+            ],
+            [
+              -0.74,
+              0.3
+            ],
+            [
+              -0.76,
+              0.46
+            ]
+          ]
+        },
+        {
+          "kind": "arm",
+          "points": [
+            [
+              -0.06,
+              -0.1
+            ],
+            [
+              -0.2,
+              -0.04
+            ],
+            [
+              -0.28,
+              0.1
+            ],
+            [
+              -0.2,
+              0.27
+            ],
+            [
+              -0.02,
+              0.38
+            ],
+            [
+              0.16,
+              0.46
+            ],
+            [
+              0.3,
+              0.58
+            ],
+            [
+              0.46,
+              0.72
+            ],
+            [
+              0.62,
+              0.78
+            ]
+          ]
+        },
+        {
+          "kind": "arm",
+          "points": [
+            [
+              -0.1,
+              0.14
+            ],
+            [
+              0.05,
+              0.22
+            ],
+            [
+              0.24,
+              0.22
+            ],
+            [
+              0.42,
+              0.13
+            ],
+            [
+              0.55,
+              0
+            ],
+            [
+              0.65,
+              -0.15
+            ],
+            [
+              0.76,
+              -0.22
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "ngc1097",
+    "galaxy": "NGC 1097",
+    "name": "NGC 1097",
+    "heldOut": false,
+    "type": "spiral",
+    "method": "infrared-nonstellar",
+    "bar": true,
+    "raDeg": 41.5787,
+    "decDeg": -30.2747,
+    "inclinationDeg": 48.6,
+    "positionAngleDeg": 122.4,
+    "distanceMpc": 13.58,
+    "r25Arcsec": 317,
+    "geometrySource": "Leroy+2021 ApJS 257 43 (VizieR J/ApJS/257/43), from Lang+2020",
+    "pixelScaleArcsec": 0.75,
+    "discRadiusPx": 347,
+    "files": [
+      {
+        "name": "irac4.fits",
+        "role": "image",
+        "url": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc1097/IRAC/ngc1097_v7.phot.4.fits",
+        "licence": "NASA Spitzer data served by IRSA: public, no formal licence, acknowledgement requested",
+        "credit": "SINGS (Kennicutt+2003, PASP 115, 928), NASA/JPL-Caltech, via IRSA"
+      },
+      {
+        "name": "irac1.fits",
+        "role": "starlight",
+        "url": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc1097/IRAC/ngc1097_v7.phot.1.fits",
+        "licence": "NASA Spitzer data served by IRSA: public, no formal licence, acknowledgement requested",
+        "credit": "SINGS (Kennicutt+2003, PASP 115, 928), NASA/JPL-Caltech, via IRSA"
+      }
+    ],
+    "maskDisc": [
+      [
+        -0.73,
+        0.47,
+        0.13
+      ],
+      [
+        -0.333,
+        0.093,
+        0.035
+      ]
+    ],
+    "stepSeen": "score 5.8: no tile step visible",
+    "traceEdits": {
+      "drop": "all",
+      "add": [
+        {
+          "kind": "arm",
+          "points": [
+            [
+              0.36,
+              -0.24
+            ],
+            [
+              0.55,
+              -0.42
+            ],
+            [
+              0.52,
+              -0.62
+            ],
+            [
+              0.35,
+              -0.78
+            ],
+            [
+              0.1,
+              -0.88
+            ],
+            [
+              -0.2,
+              -0.88
+            ],
+            [
+              -0.45,
+              -0.78
+            ],
+            [
+              -0.68,
+              -0.57
+            ]
+          ]
+        },
+        {
+          "kind": "arm",
+          "points": [
+            [
+              -0.4,
+              0.24
+            ],
+            [
+              -0.34,
+              0.48
+            ],
+            [
+              -0.2,
+              0.7
+            ],
+            [
+              0,
+              0.86
+            ],
+            [
+              0.2,
+              0.94
+            ]
+          ]
+        },
+        {
+          "kind": "filament",
+          "points": [
+            [
+              0.06,
+              -0.07
+            ],
+            [
+              0.22,
+              -0.2
+            ],
+            [
+              0.36,
+              -0.23
+            ]
+          ]
+        },
+        {
+          "kind": "filament",
+          "points": [
+            [
+              -0.07,
+              0.07
+            ],
+            [
+              -0.22,
+              0.14
+            ],
+            [
+              -0.37,
+              0.24
+            ]
+          ]
+        }
+      ]
+    },
+    "note": "NGC 1097A masked; the 8 um frame keeps faint diagonal spikes from the nucleus"
+  },
+  {
+    "id": "ngc1512",
+    "galaxy": "NGC 1512",
+    "name": "NGC 1512",
+    "heldOut": false,
+    "type": "spiral",
+    "method": "infrared-nonstellar",
+    "bar": true,
+    "raDeg": 60.9754,
+    "decDeg": -43.3486,
+    "inclinationDeg": 42.5,
+    "positionAngleDeg": 261.9,
+    "distanceMpc": 18.83,
+    "r25Arcsec": 253,
+    "geometrySource": "Leroy+2021 ApJS 257 43 (VizieR J/ApJS/257/43), from Lang+2020",
+    "pixelScaleArcsec": 0.75,
+    "discRadiusPx": 293,
+    "files": [
+      {
+        "name": "irac4.fits",
+        "role": "image",
+        "url": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc1512/IRAC/ngc1512_v7.phot.4.fits",
+        "licence": "NASA Spitzer data served by IRSA: public, no formal licence, acknowledgement requested",
+        "credit": "SINGS (Kennicutt+2003, PASP 115, 928), NASA/JPL-Caltech, via IRSA"
+      },
+      {
+        "name": "irac1.fits",
+        "role": "starlight",
+        "url": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc1512/IRAC/ngc1512_v7.phot.1.fits",
+        "licence": "NASA Spitzer data served by IRSA: public, no formal licence, acknowledgement requested",
+        "credit": "SINGS (Kennicutt+2003, PASP 115, 928), NASA/JPL-Caltech, via IRSA"
+      }
+    ],
+    "maskDisc": [],
+    "stepSeen": "score 4.6: no tile step visible"
+  },
+  {
+    "id": "ngc4579",
+    "galaxy": "NGC 4579",
+    "name": "NGC 4579",
+    "heldOut": false,
+    "type": "spiral",
+    "method": "infrared-nonstellar",
+    "bar": true,
+    "raDeg": 189.4313,
+    "decDeg": 11.8183,
+    "inclinationDeg": 40.2,
+    "positionAngleDeg": 91.3,
+    "distanceMpc": 21.0,
+    "r25Arcsec": 150,
+    "geometrySource": "Leroy+2021 ApJS 257 43 (VizieR J/ApJS/257/43), from Lang+2020",
+    "pixelScaleArcsec": 0.75,
+    "discRadiusPx": 187,
+    "files": [
+      {
+        "name": "irac4.fits",
+        "role": "image",
+        "url": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc4579/IRAC/ngc4579_v7.phot.4.fits",
+        "licence": "NASA Spitzer data served by IRSA: public, no formal licence, acknowledgement requested",
+        "credit": "SINGS (Kennicutt+2003, PASP 115, 928), NASA/JPL-Caltech, via IRSA"
+      },
+      {
+        "name": "irac1.fits",
+        "role": "starlight",
+        "url": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc4579/IRAC/ngc4579_v7.phot.1.fits",
+        "licence": "NASA Spitzer data served by IRSA: public, no formal licence, acknowledgement requested",
+        "credit": "SINGS (Kennicutt+2003, PASP 115, 928), NASA/JPL-Caltech, via IRSA"
+      }
+    ],
+    "maskDisc": [],
+    "traceEdits": {
+      "drop": "all",
+      "add": [
+        {
+          "kind": "arm",
+          "points": [
+            [
+              0.13,
+              -0.27
+            ],
+            [
+              0.28,
+              -0.18
+            ],
+            [
+              0.4,
+              -0.02
+            ],
+            [
+              0.45,
+              0.14
+            ],
+            [
+              0.43,
+              0.32
+            ],
+            [
+              0.34,
+              0.46
+            ],
+            [
+              0.2,
+              0.56
+            ],
+            [
+              0,
+              0.62
+            ]
+          ]
+        },
+        {
+          "kind": "arm",
+          "points": [
+            [
+              -0.13,
+              0.3
+            ],
+            [
+              -0.24,
+              0.24
+            ],
+            [
+              -0.37,
+              0.07
+            ],
+            [
+              -0.42,
+              -0.14
+            ],
+            [
+              -0.41,
+              -0.35
+            ],
+            [
+              -0.33,
+              -0.52
+            ],
+            [
+              -0.18,
+              -0.62
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "ngc3344",
+    "galaxy": "NGC 3344",
+    "name": "NGC 3344",
+    "heldOut": false,
+    "type": "spiral",
+    "method": "infrared-nonstellar",
+    "bar": false,
+    "raDeg": 160.8793,
+    "decDeg": 24.9222,
+    "inclinationDeg": 27,
+    "positionAngleDeg": 142.7,
+    "distanceMpc": 6.85,
+    "r25Arcsec": 203,
+    "geometrySource": "distance and inclination: Karachentsev+2013 Updated Nearby Galaxy Catalog (VizieR J/AJ/145/101); PA: Salo+2015 S4G outer isophote (VizieR J/ApJS/219/4)",
+    "pixelScaleArcsec": 0.75,
+    "discRadiusPx": 240,
+    "files": [
+      {
+        "name": "irac4.fits",
+        "role": "image",
+        "url": "https://irsa.ipac.caltech.edu/data/SPITZER/LVL/images/irac/NGC3344_irac4.fits",
+        "licence": "NASA Spitzer data served by IRSA: public, no formal licence, acknowledgement requested",
+        "credit": "LVL (Dale+2009, ApJ 703, 517), NASA/JPL-Caltech, via IRSA"
+      },
+      {
+        "name": "irac1.fits",
+        "role": "starlight",
+        "url": "https://irsa.ipac.caltech.edu/data/SPITZER/LVL/images/irac/NGC3344_irac1.fits",
+        "licence": "NASA Spitzer data served by IRSA: public, no formal licence, acknowledgement requested",
+        "credit": "LVL (Dale+2009, ApJ 703, 517), NASA/JPL-Caltech, via IRSA"
+      }
+    ],
+    "maskDisc": [],
+    "stepSeen": "score 2111: the bleed trail of a saturated star, masked"
+  },
+  {
+    "id": "ngc1300",
+    "galaxy": "NGC 1300",
+    "name": "NGC 1300",
+    "heldOut": false,
+    "type": "spiral",
+    "method": "jwst-pah",
+    "bar": true,
+    "raDeg": 49.9208,
+    "decDeg": -19.4111,
+    "inclinationDeg": 31.8,
+    "positionAngleDeg": 278.0,
+    "distanceMpc": 18.99,
+    "r25Arcsec": 178,
+    "geometrySource": "Leroy+2021 ApJS 257 43 (VizieR J/ApJS/257/43), from Lang+2020",
+    "pixelScaleArcsec": 0.1109,
+    "discRadiusPx": 1082,
+    "files": [
+      {
+        "name": "f770w.fits",
+        "role": "image",
+        "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HLSP/phangs-jwst/v1p1/ngc1300/hlsp_phangs-jwst_jwst_miri_ngc1300_f770w_v1p1_img.fits",
+        "licence": "CC BY 4.0",
+        "credit": "PHANGS-JWST (Lee+2023; Williams+2024), MAST HLSP doi:10.17909/ew88-jt15"
+      }
+    ],
+    "maskDisc": [],
+    "userTrace": {
+      "file": "dust-ngc1300.json",
+      "radiusArcsec": 133.52
+    }
+  },
+  {
+    "id": "ngc1365",
+    "galaxy": "NGC 1365",
+    "name": "NGC 1365",
+    "heldOut": false,
+    "type": "spiral",
+    "method": "jwst-pah",
+    "bar": true,
+    "raDeg": 53.4017,
+    "decDeg": -36.1403,
+    "inclinationDeg": 55.4,
+    "positionAngleDeg": 201.1,
+    "distanceMpc": 19.57,
+    "r25Arcsec": 360,
+    "geometrySource": "Leroy+2021 ApJS 257 43 (VizieR J/ApJS/257/43), from Lang+2020",
+    "pixelScaleArcsec": 0.1109,
+    "discRadiusPx": 1443,
+    "files": [
+      {
+        "name": "f770w.fits",
+        "role": "image",
+        "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HLSP/phangs-jwst/v1p1/ngc1365/hlsp_phangs-jwst_jwst_miri_ngc1365_f770w_v1p1_img.fits",
+        "licence": "CC BY 4.0",
+        "credit": "PHANGS-JWST (Lee+2023; Williams+2024), MAST HLSP doi:10.17909/ew88-jt15"
+      }
+    ],
+    "maskDisc": []
+  },
+  {
+    "id": "ngc2835",
+    "galaxy": "NGC 2835",
+    "name": "NGC 2835",
+    "heldOut": false,
+    "type": "spiral",
+    "method": "jwst-pah",
+    "bar": false,
+    "raDeg": 139.4704,
+    "decDeg": -22.3547,
+    "inclinationDeg": 41.3,
+    "positionAngleDeg": 1.0,
+    "distanceMpc": 12.22,
+    "r25Arcsec": 192,
+    "geometrySource": "Leroy+2021 ApJS 257 43 (VizieR J/ApJS/257/43), from Lang+2020",
+    "pixelScaleArcsec": 0.1109,
+    "discRadiusPx": 902,
+    "files": [
+      {
+        "name": "f770w.fits",
+        "role": "image",
+        "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HLSP/phangs-jwst/v1p1/ngc2835/hlsp_phangs-jwst_jwst_miri_ngc2835_f770w_v1p1_img.fits",
+        "licence": "CC BY 4.0",
+        "credit": "PHANGS-JWST (Lee+2023; Williams+2024), MAST HLSP doi:10.17909/ew88-jt15"
+      }
+    ],
+    "maskDisc": []
+  },
+  {
+    "id": "ngc1672",
+    "galaxy": "NGC 1672",
+    "name": "NGC 1672",
+    "heldOut": false,
+    "type": "spiral",
+    "method": "jwst-pah",
+    "bar": true,
+    "raDeg": 71.4271,
+    "decDeg": -59.2472,
+    "inclinationDeg": 42.6,
+    "positionAngleDeg": 134.3,
+    "distanceMpc": 19.4,
+    "r25Arcsec": 185,
+    "geometrySource": "Leroy+2021 ApJS 257 43 (VizieR J/ApJS/257/43), from Lang+2020",
+    "pixelScaleArcsec": 0.1109,
+    "discRadiusPx": 766,
+    "files": [
+      {
+        "name": "f770w.fits",
+        "role": "image",
+        "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HLSP/phangs-jwst/v1p1/ngc1672/hlsp_phangs-jwst_jwst_miri_ngc1672_f770w_v1p1_img.fits",
+        "licence": "CC BY 4.0",
+        "credit": "PHANGS-JWST (Lee+2023; Williams+2024), MAST HLSP doi:10.17909/ew88-jt15"
+      }
+    ],
+    "maskDisc": []
+  },
+  {
+    "id": "ngc2566",
+    "galaxy": "NGC 2566",
+    "name": "NGC 2566",
+    "heldOut": false,
+    "type": "spiral",
+    "method": "jwst-pah",
+    "bar": true,
+    "raDeg": 124.69,
+    "decDeg": -25.4994,
+    "inclinationDeg": 48.5,
+    "positionAngleDeg": 312.0,
+    "distanceMpc": 23.44,
+    "r25Arcsec": 128,
+    "geometrySource": "Leroy+2021 ApJS 257 43 (VizieR J/ApJS/257/43), from Lang+2020",
+    "pixelScaleArcsec": 0.1109,
+    "discRadiusPx": 992,
+    "files": [
+      {
+        "name": "f770w.fits",
+        "role": "image",
+        "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:JWST/product/jw03707-o025_t015_miri_f770w_i2d.fits",
+        "sciOnly": true,
+        "licence": "public domain (MAST mission data)",
+        "credit": "NASA/ESA/CSA JWST programme 3707 (PI Leroy, Adam), MAST"
+      },
+      {
+        "name": "sky.fits",
+        "role": "sky",
+        "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:JWST/product/jw03707-o026_t015_miri_f770w_i2d.fits",
+        "stable": true,
+        "sciOnly": true,
+        "licence": "public domain (MAST mission data)",
+        "credit": "NASA/ESA/CSA JWST programme 3707 (PI Leroy, Adam), MAST"
+      }
+    ],
+    "maskDisc": []
+  },
+  {
+    "id": "ngc4548",
+    "galaxy": "NGC 4548",
+    "name": "NGC 4548",
+    "heldOut": false,
+    "type": "spiral",
+    "method": "jwst-pah",
+    "bar": true,
+    "raDeg": 188.8604,
+    "decDeg": 14.4964,
+    "inclinationDeg": 38.3,
+    "positionAngleDeg": 138.0,
+    "distanceMpc": 16.22,
+    "r25Arcsec": 167,
+    "geometrySource": "Leroy+2021 ApJS 257 43 (VizieR J/ApJS/257/43), from Lang+2020",
+    "pixelScaleArcsec": 0.1109,
+    "discRadiusPx": 1082,
+    "files": [
+      {
+        "name": "f770w.fits",
+        "role": "image",
+        "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:JWST/product/jw03707-o079_t036_miri_f770w_i2d.fits",
+        "sciOnly": true,
+        "licence": "public domain (MAST mission data)",
+        "credit": "NASA/ESA/CSA JWST programme 3707 (PI Leroy, Adam), MAST"
+      },
+      {
+        "name": "sky.fits",
+        "role": "sky",
+        "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:JWST/product/jw03707-o080_t036_miri_f770w_i2d.fits",
+        "sciOnly": true,
+        "licence": "public domain (MAST mission data)",
+        "credit": "NASA/ESA/CSA JWST programme 3707 (PI Leroy, Adam), MAST"
+      }
+    ],
+    "maskDisc": [],
+    "traceEdits": {
+      "drop": "all",
+      "add": [
+        {
+          "kind": "arm",
+          "points": [
+            [
+              0.04,
+              -0.48
+            ],
+            [
+              -0.1,
+              -0.6
+            ],
+            [
+              -0.28,
+              -0.62
+            ],
+            [
+              -0.45,
+              -0.53
+            ],
+            [
+              -0.62,
+              -0.38
+            ],
+            [
+              -0.73,
+              -0.15
+            ],
+            [
+              -0.76,
+              0.08
+            ],
+            [
+              -0.72,
+              0.3
+            ]
+          ]
+        },
+        {
+          "kind": "arm",
+          "points": [
+            [
+              -0.02,
+              0.52
+            ],
+            [
+              0.1,
+              0.58
+            ],
+            [
+              0.24,
+              0.54
+            ],
+            [
+              0.4,
+              0.44
+            ],
+            [
+              0.56,
+              0.27
+            ],
+            [
+              0.7,
+              0.06
+            ],
+            [
+              0.76,
+              -0.14
+            ],
+            [
+              0.75,
+              -0.34
+            ]
+          ]
+        },
+        {
+          "kind": "filament",
+          "points": [
+            [
+              0.02,
+              -0.12
+            ],
+            [
+              -0.05,
+              -0.3
+            ],
+            [
+              -0.01,
+              -0.47
+            ]
+          ]
+        },
+        {
+          "kind": "filament",
+          "points": [
+            [
+              -0.02,
+              0.12
+            ],
+            [
+              0.05,
+              0.3
+            ],
+            [
+              0.03,
+              0.49
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "ngc1637",
+    "galaxy": "NGC 1637",
+    "name": "NGC 1637",
+    "heldOut": false,
+    "type": "spiral",
+    "method": "jwst-pah",
+    "bar": false,
+    "raDeg": 70.3675,
+    "decDeg": -2.8581,
+    "inclinationDeg": 31.1,
+    "positionAngleDeg": 20.6,
+    "distanceMpc": 11.7,
+    "r25Arcsec": 95,
+    "geometrySource": "Leroy+2021 ApJS 257 43 (VizieR J/ApJS/257/43), from Lang+2020",
+    "pixelScaleArcsec": 0.1109,
+    "discRadiusPx": 766,
+    "files": [
+      {
+        "name": "f770w.fits",
+        "role": "image",
+        "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:JWST/product/jw03707-o015_t009_miri_f770w_i2d.fits",
+        "sciOnly": true,
+        "licence": "public domain (MAST mission data)",
+        "credit": "NASA/ESA/CSA JWST programme 3707 (PI Leroy, Adam), MAST"
+      },
+      {
+        "name": "sky.fits",
+        "role": "sky",
+        "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:JWST/product/jw03707-o016_t009_miri_f770w_i2d.fits",
+        "sciOnly": true,
+        "licence": "public domain (MAST mission data)",
+        "credit": "NASA/ESA/CSA JWST programme 3707 (PI Leroy, Adam), MAST"
+      }
+    ],
+    "maskDisc": [],
+    "traceEdits": {
+      "drop": "all",
+      "add": [
+        {
+          "kind": "arm",
+          "points": [
+            [
+              0,
+              0.1
+            ],
+            [
+              -0.06,
+              0.2
+            ],
+            [
+              -0.16,
+              0.27
+            ],
+            [
+              -0.28,
+              0.28
+            ],
+            [
+              -0.42,
+              0.2
+            ],
+            [
+              -0.5,
+              0.06
+            ],
+            [
+              -0.52,
+              -0.1
+            ]
+          ]
+        },
+        {
+          "kind": "arm",
+          "points": [
+            [
+              0.04,
+              -0.16
+            ],
+            [
+              0.14,
+              -0.24
+            ],
+            [
+              0.25,
+              -0.2
+            ],
+            [
+              0.32,
+              -0.08
+            ],
+            [
+              0.33,
+              0.08
+            ],
+            [
+              0.28,
+              0.24
+            ],
+            [
+              0.18,
+              0.38
+            ],
+            [
+              0.02,
+              0.48
+            ]
+          ]
+        },
+        {
+          "kind": "arm",
+          "points": [
+            [
+              0.1,
+              -0.5
+            ],
+            [
+              0.36,
+              -0.43
+            ],
+            [
+              0.56,
+              -0.29
+            ],
+            [
+              0.68,
+              -0.1
+            ],
+            [
+              0.7,
+              0.1
+            ],
+            [
+              0.62,
+              0.32
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "ngc3938",
+    "galaxy": "NGC 3938",
+    "name": "NGC 3938",
+    "heldOut": false,
+    "type": "spiral",
+    "method": "infrared-nonstellar",
+    "bar": false,
+    "raDeg": 178.20605,
+    "decDeg": 44.12073,
+    "inclinationDeg": 21,
+    "positionAngleDeg": 26,
+    "distanceMpc": null,
+    "r25Arcsec": 161,
+    "geometrySource": "centre, PA, ellipticity 0.066: S4G, Salo+2015 (VizieR J/ApJS/219/4); D25: RC3 (VizieR VII/155)",
+    "pixelScaleArcsec": 0.75,
+    "discRadiusPx": 200,
+    "files": [
+      {
+        "name": "irac4.fits",
+        "role": "image",
+        "url": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc3938/IRAC/ngc3938_v7.phot.4.fits",
+        "licence": "NASA Spitzer data served by IRSA: public, no formal licence, acknowledgement requested",
+        "credit": "SINGS (Kennicutt+2003, PASP 115, 928), NASA/JPL-Caltech, via IRSA"
+      },
+      {
+        "name": "irac1.fits",
+        "role": "starlight",
+        "url": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc3938/IRAC/ngc3938_v7.phot.1.fits",
+        "licence": "NASA Spitzer data served by IRSA: public, no formal licence, acknowledgement requested",
+        "credit": "SINGS (Kennicutt+2003, PASP 115, 928), NASA/JPL-Caltech, via IRSA"
+      }
+    ],
+    "maskDisc": [],
+    "cutoutLayer": "ls-dr9",
+    "traceEdits": {
+      "drop": "all",
+      "add": [
+        {
+          "kind": "arm",
+          "points": [
+            [
+              0.1,
+              0.18
+            ],
+            [
+              0.25,
+              0.1
+            ],
+            [
+              0.38,
+              -0.05
+            ],
+            [
+              0.42,
+              -0.24
+            ],
+            [
+              0.44,
+              -0.42
+            ],
+            [
+              0.52,
+              -0.6
+            ]
+          ]
+        },
+        {
+          "kind": "arm",
+          "points": [
+            [
+              -0.2,
+              0.2
+            ],
+            [
+              0,
+              0.35
+            ],
+            [
+              0.2,
+              0.38
+            ],
+            [
+              0.4,
+              0.28
+            ],
+            [
+              0.6,
+              0.15
+            ],
+            [
+              0.76,
+              0
+            ]
+          ]
+        },
+        {
+          "kind": "arm",
+          "points": [
+            [
+              -0.16,
+              -0.14
+            ],
+            [
+              -0.3,
+              0.02
+            ],
+            [
+              -0.32,
+              0.2
+            ],
+            [
+              -0.24,
+              0.38
+            ],
+            [
+              -0.1,
+              0.55
+            ],
+            [
+              0.1,
+              0.62
+            ],
+            [
+              0.34,
+              0.6
+            ]
+          ]
+        },
+        {
+          "kind": "arm",
+          "points": [
+            [
+              0.2,
+              -0.05
+            ],
+            [
+              0.08,
+              -0.24
+            ],
+            [
+              -0.12,
+              -0.32
+            ],
+            [
+              -0.34,
+              -0.24
+            ],
+            [
+              -0.48,
+              -0.04
+            ],
+            [
+              -0.56,
+              0.2
+            ]
+          ]
+        }
+      ]
+    }
+  }
+]

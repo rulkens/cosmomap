@@ -19,13 +19,13 @@ createRafLoop.ts        the rAF driver
 sprites/   encodeStarPass, encodeTransmittanceDust, packCloudUniforms,
            toMilkyWayCloudTuning, generateGalaxy
 ismMap/    orientationCoherenceStats; the generator and its placement/orientation
-           chain are in src/layers/milkyWay/field/ismMap/, its readbacks and
-           decoders in src/layers/milkyWay/field/host/
+           chain are in src/layers/milkyWay/field/ismMap/, its decoders in
+           src/layers/milkyWay/field/host/
 
 model/     createGalaxyModel — what a galaxy IS: the v1 sprites and
            readback diagnostics, plus what the field host is tuned from
 frame/     deriveFrameView, fieldHostRender + the pure per-frame arithmetic
-post/      toBloomPassInputs (feeds the app's encodeBloom), packGradeUniforms, gradeIsActive
+post/      toBloomPassInputs (feeds the app's encodeBloom), the tool-only grade
 gpu/       createGalaxyRenderTargets — the field/ISM render targets stay HERE,
            tool-owned
 camera/    orbit input

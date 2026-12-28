@@ -19,6 +19,7 @@ const NO_TONE = {
   toneEnabled: 0,
   hdrKnee: 0,
   hdrHeadroom: 0,
+  shoulder: 0,
 };
 
 const NO_FILM = {
@@ -61,6 +62,7 @@ export const drawComposite: DrawFn<
           // non-zero when `hdrActiveOf(ctx.renderTargets)` is true).
           hdrKnee: tone.hdrKnee,
           hdrHeadroom: tone.hdrHeadroom,
+          shoulder: tone.shoulder,
         }),
     ...(film === null ? NO_FILM : { ...film.grade, seed: film.seed >>> 0 }),
     // From the blend table, NOT the caller: alpha handling is a property of the blend mode.

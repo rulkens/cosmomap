@@ -1,15 +1,15 @@
 // @vitest-environment jsdom
 //
 // Every slider's ⓘ tip names the store path it writes, declared by hand at the
-// call site (`fieldTuning.arms.cloud.radialBias`). Nothing ties that string to
+// call site (`document.look.field.tuning.arms.cloud.radialBias`). Nothing ties that string to
 // the field, so a rename leaves the tip pointing at state that no longer
 // exists and the panel keeps rendering happily.
 //
 // Resolving the path is not enough: a copy-pasted path resolves fine and still
 // names the wrong field. So each slider is DRIVEN and the declared path has to
 // be where the new value landed. That also sidesteps the optional-field
-// problem — most of `GalaxyParams` is unset until something writes it
-// (`globularSize`, the dust-ring trio), so a read alone would find `undefined`
+// problem — the arm knobs are not in a recipe
+// until one is set, so a read alone would find `undefined`
 // at a perfectly correct path.
 //
 // Mounted once per Hubble category: whole groups (SPIRAL ARMS, the
@@ -25,10 +25,19 @@ import {
   type AppStore,
 } from '../../../../../tools/galaxy-renderer/src/state/createStore';
 import { DEFAULT_UI_STATE } from '../../../../../tools/galaxy-renderer/src/data/defaultUiState';
-import { DEFAULT_GALAXY_PARAMS } from '../../../../../tools/galaxy-renderer/src/data/defaultGalaxyParams';
 import { DEFAULT_EXTRAS_STATE } from '../../../../../tools/galaxy-renderer/src/data/defaultExtrasState';
+import type { GalaxyModelName } from '../../../../../src/layers/milkyWay/@types/GalaxyModelName';
+import { barredGalaxy } from '../../../../layers/milkyWay/document/barredGalaxy';
+import { DEFAULT_GALAXY_LOOK } from '../../../../../src/layers/milkyWay/document/data/defaultGalaxyLook.constants';
+import { startHistory } from '../../../../../src/utils/history/startHistory';
+import type { GalaxyDocument } from '../../../../../src/layers/milkyWay/document/@types/GalaxyDocument';
 import type { UiState } from '../../../../../tools/galaxy-renderer/@types/state/UiState';
-import type { GalaxyFieldTuning } from '../../../../../src/layers/milkyWay/field/mixture/@types/GalaxyFieldTuning';
+
+const DOCUMENT: GalaxyDocument = {
+  version: 7,
+  galaxy: barredGalaxy,
+  look: DEFAULT_GALAXY_LOOK,
+};
 
 /** One per `classifyHubbleType` family — each adds or drops a slider group. */
 const HUBBLE_TYPES = ['SBb', 'Sb', 'S0', 'Irr', 'E0'];
@@ -49,18 +58,27 @@ function resolve(state: unknown, path: string): unknown {
     );
 }
 
-function mountPanel(type: string, fieldTuning?: GalaxyFieldTuning) {
+function mountPanel(type: string, model: GalaxyModelName) {
+  const look = { ...DEFAULT_GALAXY_LOOK, model };
+  const galaxy = { ...barredGalaxy, hubbleType: type };
   const store = createGalaxyStore({
-    galaxy: { ...DEFAULT_GALAXY_PARAMS, type },
-    ui: { ...DEFAULT_UI_STATE, openSections: ALL_SECTIONS_OPEN },
+    document: { galaxy: startHistory(galaxy), look },
+    ui: {
+      ...DEFAULT_UI_STATE,
+      openSections: ALL_SECTIONS_OPEN,
+      loaded: { ...DOCUMENT, galaxy, look },
+    },
     // The satellite-count slider only mounts once the scatter is enabled.
     extras: { ...DEFAULT_EXTRAS_STATE, enabled: true },
-    ...(fieldTuning ? { fieldTuning } : {}),
   });
   const wrapper = ({ children }: { children: ReactNode }) =>
     createElement(Provider, { store, children });
   const { container } = render(
-    createElement(ControlsPanel, { fade: null, orientationDiagnostics: null }),
+    createElement(ControlsPanel, {
+      fade: null,
+      orientationDiagnostics: null,
+      getCamera: null,
+    }),
     { wrapper },
   );
   return { store, container };
@@ -113,14 +131,20 @@ describe('slider state paths', () => {
     const stale: string[] = [];
 
     for (const type of HUBBLE_TYPES) {
-      const { store, container } = mountPanel(type);
-      sweepPanel(store, container, checked, stale);
-      cleanup();
+      for (const model of ['field', 'sprites'] as const) {
+        const { store, container } = mountPanel(type, model);
+        sweepPanel(store, container, checked, stale);
+        cleanup();
+      }
     }
 
+    // MAP MODEL's sliders mount only with a galaxy open.
+    const { store, container } = mountPanel('Sb', 'map');
+    sweepPanel(store, container, new Set(), stale);
+    cleanup();
     expect(stale).toEqual([]);
     // A floor, not a count: without it a panel that renders nothing at all
     // passes every assertion above vacuously.
     expect(checked.size).toBeGreaterThan(50);
-  }, 30000);
+  }, 90000);
 });

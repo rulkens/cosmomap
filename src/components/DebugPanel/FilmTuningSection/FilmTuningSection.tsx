@@ -10,6 +10,7 @@ import DebugSection from '../DebugSection';
 import DebugTuningSection from '../DebugTuningSection';
 import DebugOverlayToggles from '../DebugOverlayToggles';
 import styles from './FilmTuningSection.module.css';
+import { FILM_COLOUR_SLIDER_FIELDS } from '../../../data/film/filmColourSliderFields.constants';
 import { FILM_GRADE_SLIDER_FIELDS } from '../../../data/film/filmGradeSliderFields';
 import { FILM_GLOW_SLIDER_FIELDS } from '../../../data/film/filmGlowSliderFields';
 import { LETTERBOX_ASPECTS } from '../../../data/film/letterboxAspects';
@@ -25,11 +26,13 @@ export type FilmTuningSectionProps = {
   readonly enabled: boolean;
   readonly letterbox: boolean;
   readonly letterboxAspect: number;
+  readonly colourStrength: number;
   readonly grade: FilmGrade;
   readonly glow: FilmGlow;
   readonly onEnabledChange: (enabled: boolean) => void;
   readonly onLetterboxChange: (letterbox: boolean) => void;
   readonly onLetterboxAspectChange: (aspect: number) => void;
+  readonly onColourStrengthChange: (strength: number) => void;
   readonly onGradeChange: (tuning: Partial<FilmGrade>) => void;
   readonly onGlowChange: (tuning: Partial<FilmGlow>) => void;
 };
@@ -38,11 +41,13 @@ function FilmTuningSection({
   enabled,
   letterbox,
   letterboxAspect,
+  colourStrength,
   grade,
   glow,
   onEnabledChange,
   onLetterboxChange,
   onLetterboxAspectChange,
+  onColourStrengthChange,
   onGradeChange,
   onGlowChange,
 }: FilmTuningSectionProps): ReactNode {
@@ -67,6 +72,12 @@ function FilmTuningSection({
         </select>
       </label>
       <div className={styles.group}>
+        <DebugTuningSection
+          title="Colour"
+          fields={FILM_COLOUR_SLIDER_FIELDS}
+          values={{ colourStrength }}
+          onSliderChange={(_key, value) => onColourStrengthChange(value)}
+        />
         <DebugTuningSection
           title="Grade"
           fields={FILM_GRADE_SLIDER_FIELDS}

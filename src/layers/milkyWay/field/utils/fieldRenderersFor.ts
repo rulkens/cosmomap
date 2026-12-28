@@ -8,6 +8,6 @@ import { selectMilkyWayParts } from '../../state/milkyWay/selectors';
  */
 export function fieldRenderersFor(runtime: MilkyWayRuntime, state: PassState) {
   return selectMilkyWayParts(state.settings.milkyWay).field
-    ? { field: runtime.field.field, ism: runtime.field.ism }
+    ? { field: runtime.fieldHost.rig.field, ism: runtime.fieldHost.rig.ism }
     : { field: null, ism: null };
 }

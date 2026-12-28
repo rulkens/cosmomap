@@ -13,6 +13,7 @@ import type { ViewPose } from '../../../@types/engine/ViewPose';
 
 import { exponentialZoomDistance } from '../../../../utils/camera/exponentialZoomDistance';
 import { orbitDragDelta } from '../../../../utils/camera/orbitDragDelta';
+import { CAMERA_FOV } from './cameraFov.constants';
 import { lensShift } from './lensShift';
 import { orbitEye } from './orbitEye';
 import { panAxes } from './panAxes';
@@ -46,7 +47,7 @@ export function createOrbitCameraInput(
   options: { readonly autoRotate: boolean },
 ): OrbitCameraInput {
   // ---- camera state (orbit) ----
-  const cam = { az: 0.5, el: 1.05, dist: 31, target: [0, 0, 0] as Vec3, fov: (45 * Math.PI) / 180 };
+  const cam = { az: 0.5, el: 1.05, dist: 31, target: [0, 0, 0] as Vec3, fov: CAMERA_FOV };
   const camAnim = { az: cam.az, el: cam.el, dist: cam.dist }; // damped shadow copy
   let autoRotate = options.autoRotate;
   let insetL = 0;

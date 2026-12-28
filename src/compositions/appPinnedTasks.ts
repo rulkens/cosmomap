@@ -6,4 +6,7 @@ import type { TaskName } from '../services/taskPool/@types/TaskName';
  * importing the task loaders: a main-graph reference to a loader makes Vite emit a second,
  * never-fetched copy of the task chunk.
  */
-export const APP_PINNED_TASKS: ReadonlySet<TaskName> = new Set<TaskName>(['fieldModel']);
+export const APP_PINNED_TASKS: ReadonlySet<TaskName> = new Set<TaskName>([
+  'fieldModel',
+  'mapModel',
+]);

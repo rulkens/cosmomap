@@ -29,7 +29,7 @@ const input: FieldHeaderInput = {
     extinctionRgb: [17000, 17001, 17002],
     noise: { tileUnits: 18000, amplitude: 18001, cloudOffset: 18002, contrastExp: 18003 },
     carve: { carve: 28000, sharpness: 28001, stretch: 28002 },
-    slices: { t1: 19000, t2: 19001, t3: 19002 },
+    slices: { t1: 19000, t2: 19001, t3: 19002, planeShare: 19003 },
     mapHeightPx: 16000,
     detail: 24000,
   },
@@ -70,7 +70,7 @@ describe('fieldHeaderValues', () => {
     expect(v.counts2).toEqual([32002, 16000, 15000, 15001]);
     expect(v.dustExtinction).toEqual([17000, 17001, 17002, 0]);
     expect(v.dustNoise).toEqual([18000, 18001, 18002, 18003]);
-    expect(v.dustSlices).toEqual([19000, 19001, 19002, 0]);
+    expect(v.dustSlices).toEqual([19000, 19001, 19002, 19003]);
     expect(v.debugView).toEqual([21000, 21001, 21002, 22000]);
     expect(v.ismMapChannels).toEqual([23000, 23001, 23002, 23003]);
     expect(v.seedingView).toEqual([0, 27000, 27001, 27002]);

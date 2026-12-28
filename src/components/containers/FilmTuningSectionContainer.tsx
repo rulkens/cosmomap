@@ -6,6 +6,7 @@ import FilmTuningSection from '../DebugPanel/FilmTuningSection/FilmTuningSection
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { selectFilm } from '../../state/settings/selectors';
 import {
+  setFilmColourStrength,
   setFilmEnabled,
   setFilmLetterbox,
   setFilmLetterboxAspect,
@@ -17,7 +18,8 @@ import type { FilmGlow } from '../../@types/settings/FilmGlow';
 
 function FilmTuningSectionContainer(): ReactNode {
   const dispatch = useAppDispatch();
-  const { enabled, letterbox, letterboxAspect, grade, glow } = useAppSelector(selectFilm);
+  const { enabled, letterbox, letterboxAspect, colourStrength, grade, glow } =
+    useAppSelector(selectFilm);
 
   const onEnabledChange = useCallback((on: boolean) => dispatch(setFilmEnabled(on)), [dispatch]);
   const onLetterboxChange = useCallback(
@@ -26,6 +28,10 @@ function FilmTuningSectionContainer(): ReactNode {
   );
   const onLetterboxAspectChange = useCallback(
     (aspect: number) => dispatch(setFilmLetterboxAspect(aspect)),
+    [dispatch],
+  );
+  const onColourStrengthChange = useCallback(
+    (strength: number) => dispatch(setFilmColourStrength(strength)),
     [dispatch],
   );
   const onGradeChange = useCallback(
@@ -42,11 +48,13 @@ function FilmTuningSectionContainer(): ReactNode {
       enabled={enabled}
       letterbox={letterbox}
       letterboxAspect={letterboxAspect}
+      colourStrength={colourStrength}
       grade={grade}
       glow={glow}
       onEnabledChange={onEnabledChange}
       onLetterboxChange={onLetterboxChange}
       onLetterboxAspectChange={onLetterboxAspectChange}
+      onColourStrengthChange={onColourStrengthChange}
       onGradeChange={onGradeChange}
       onGlowChange={onGlowChange}
     />

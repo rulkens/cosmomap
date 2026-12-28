@@ -1,0 +1,61 @@
+{
+  "version": 3,
+  "id": "dust-m51-optical",
+  "disc": {
+    "sourceWidth": 1000,
+    "sourceHeight": 1000,
+    "centerPx": [499.5, 499.5],
+    "radiusPx": 500,
+    "paDeg": 0,
+    "axisRatio": 1
+  },
+  "alignment": { "rotationDeg": 0, "scale": 1 },
+  "tracer": null,
+  "arms": [
+    {
+      "kind": "arm",
+      "parent": null,
+      "significance": 1,
+      "nodes": [
+        { "angle": 0.7854, "radius": 0.10028, "width": 0.01429, "contrast": 0.59587 },
+        { "angle": 1.6154, "radius": 0.15047, "width": 0.02092, "contrast": 5.04315 },
+        { "angle": 2.46144, "radius": 0.19743, "width": 0.02752, "contrast": 3.92081 },
+        { "angle": 3.0536, "radius": 0.24734, "width": 0.0353, "contrast": 4.27907 },
+        { "angle": 3.73528, "radius": 0.3017, "width": 0.04338, "contrast": 4.04093 },
+        { "angle": 4.1673, "radius": 0.34196, "width": 0.04841, "contrast": 7.0693 },
+        { "angle": 4.72482, "radius": 0.44674, "width": 0.05671, "contrast": 4.72029 },
+        { "angle": 4.91465, "radius": 0.50594, "width": 0.05607, "contrast": 2.7927, "unsure": true },
+        { "angle": 5.03006, "radius": 0.54939, "width": 0.04657, "contrast": 1.58558, "unsure": true },
+        { "angle": 5.06035, "radius": 0.59234, "width": 0.04142, "contrast": 1.56868, "unsure": true },
+        { "angle": 5.14215, "radius": 0.71579, "width": 0.02688, "contrast": 1.52079, "unsure": true },
+        { "angle": 5.1638, "radius": 0.7522, "width": 0.02297, "contrast": 1.5067, "unsure": true },
+        { "angle": 5.13127, "radius": 0.90253, "width": 0.02541, "contrast": 12.91462, "unsure": true }
+      ],
+      "id": "arm-1",
+      "look": null
+    },
+    {
+      "kind": "arm",
+      "parent": null,
+      "significance": 1,
+      "nodes": [
+        { "angle": 4.71239, "radius": 0.13047, "width": 0.02014, "contrast": 4.56814, "unsure": true },
+        { "angle": 5.18867, "radius": 0.16226, "width": 0.02531, "contrast": 2.41379, "unsure": true },
+        { "angle": 5.82345, "radius": 0.22113, "width": 0.03348, "contrast": 5.92457, "unsure": true },
+        { "angle": 6.36591, "radius": 0.29187, "width": 0.0354, "contrast": 3.43333, "unsure": true },
+        { "angle": 6.51572, "radius": 0.36269, "width": 0.04726, "contrast": 7.15883 },
+        { "angle": 6.76431, "radius": 0.36623, "width": 0.05965, "contrast": 5.6018 },
+        { "angle": 6.94805, "radius": 0.37684, "width": 0.06299, "contrast": 4.02492 },
+        { "angle": 7.45293, "radius": 0.42524, "width": 0.06944, "contrast": 2.21311 },
+        { "angle": 8.00721, "radius": 0.51911, "width": 0.08024, "contrast": 0.97796 },
+        { "angle": 8.25276, "radius": 0.58347, "width": 0.09054, "contrast": 3.6787 },
+        { "angle": 8.41249, "radius": 0.62224, "width": 0.09793, "contrast": 7.21956 }
+      ],
+      "id": "arm-2",
+      "look": null
+    }
+  ],
+  "centre": [
+    { "a": 0.04, "b": 0.035, "angle": 0 }
+  ]
+}

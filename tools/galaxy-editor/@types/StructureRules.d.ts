@@ -8,7 +8,7 @@ export type StructureRules = {
   readonly radius: readonly [number, number];
   /** What an outline's half-axis stays within. */
   readonly outlineAxis: readonly [number, number];
-  /** Ids taken outside the drawing: a new curve reuses none, a copy may name one as its `look`. */
+  /** The ids in `maps.curves`: a new curve reuses none, a copy may name one as its `look`. */
   readonly mapCurveIds: readonly string[];
   readonly newArm: {
     readonly width: number;

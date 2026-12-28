@@ -9,6 +9,8 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
 import { DEFAULT_EXTRAS_STATE } from '../../data/defaultExtrasState';
+import { withRestored } from '../../utils/withRestored';
+import { valuesRestored } from '../valuesRestored';
 
 const extrasSlice = createSlice({
   name: 'extras',
@@ -23,6 +25,11 @@ const extrasSlice = createSlice({
     extrasRegenerated: (extras) => {
       extras.regenNonce += 1;
     },
+  },
+  extraReducers: (builder) => {
+    builder.addCase(valuesRestored, (extras, { payload }) =>
+      withRestored(extras, 'extras', payload),
+    );
   },
 });
 

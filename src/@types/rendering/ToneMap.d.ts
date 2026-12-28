@@ -46,6 +46,12 @@ export type ToneMap = {
    */
   readonly hdrHeadroom: number;
 
+  /**
+   * Exposed light above which the curve compresses a galaxy's highlights further, keeping their
+   * hue before they go white; 0 = none. Frame-wide: everything this draw tones gets it.
+   */
+  readonly shoulder: number;
+
   /** The film grade, or null = off: the compositor then draws its plain pipeline. */
   readonly film: FilmLook | null;
 };

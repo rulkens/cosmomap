@@ -1,0 +1,26 @@
+.root {
+  --px: 1px;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* The camera gets every press on a line not picked; a click there is heard on the canvas. */
+.root [data-curve] {
+  pointer-events: none;
+}
+
+.press {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 12px;
+  pointer-events: stroke;
+  cursor: copy;
+}
+
+.ghost {
+  fill: var(--structure-line);
+  opacity: 0.6;
+  pointer-events: none;
+}

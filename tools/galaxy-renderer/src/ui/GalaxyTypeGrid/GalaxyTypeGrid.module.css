@@ -1,0 +1,11 @@
+.root {
+  composes: group from '../segments.module.css';
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+
+.tile {
+  composes: segment from '../segments.module.css';
+  flex-direction: column;
+  padding-block: var(--space-2) var(--space-3);
+  font-size: var(--font-size-xs);
+}

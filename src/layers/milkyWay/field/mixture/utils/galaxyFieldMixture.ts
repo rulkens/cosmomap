@@ -9,6 +9,7 @@
  * LOD tier or sprite constant can move them.
  */
 
+import { DISC_FLARE_FLOOR } from '../data/discFlareFloor.constants';
 import { deriveArmCloudCount } from '../../armClouds/utils/deriveArmCloudCount';
 import { armRidgeCurvePoint } from '../../arms/utils/armRidgeCurvePoint';
 import { buildArmSpurs } from '../../arms/utils/buildArmSpurs';
@@ -36,6 +37,8 @@ import type { GalaxyDescription } from '../../../../../@types/galaxy/GalaxyDescr
 import type { GalaxyFieldTuning } from '../@types/GalaxyFieldTuning';
 import type { Vec3 } from '../../../../../../packages/shared/src/@types/math/Vec3';
 import { armColor } from '../../arms/utils/armColor';
+import { BULGE_COLOR } from '../data/bulgeColor.constants';
+import { HALO_COLOR } from '../data/haloColor.constants';
 import { armExcessSurfaceShape } from '../../arms/utils/armExcessSurfaceShape';
 import { armCrossSigma } from '../../arms/utils/armCrossSigma';
 import { TAU_ROOT3 } from '../../starFormation/data/tauRoot3';
@@ -116,12 +119,7 @@ const TAU_ROOT = Math.sqrt(2 * Math.PI);
  */
 const DISC_COLOR_INNER = [1.0, 0.87, 0.66] as const;
 const DISC_COLOR_OUTER = [0.68, 0.8, 1.0] as const;
-const HALO_COLOR = [1.0, 0.92, 0.78] as const;
 const BAR_COLOR = [1.0, 0.8, 0.56] as const;
-const BULGE_COLOR = [1.0, 0.76, 0.47] as const;
-
-/** `buildDisk`'s vertical flare: diskHeight * (0.6 + bulgeRadius/(R + bulgeRadius)). */
-const DISC_FLARE_FLOOR = 0.6;
 
 /**
  * The disc's azimuthally-averaged surface brightness at R, from the disc

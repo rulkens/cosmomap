@@ -1,0 +1,461 @@
+{
+ "about": "Targets measured around the Sun; docs/research/galaxy-dust-structure.md. Lengths pc; sigmaPc = Gaussian sigma of a difference-of-Gaussians band.",
+ "faceOn": {
+  "region": "Edenhofer 2024, 100<rho<1150 pc, |z|<400 pc",
+  "meanAvMag": 0.288,
+  "octaveContrast": [
+   {
+    "sigmaPc": [
+     0,
+     2
+    ],
+    "stdOverMean": 0.0632,
+    "region": "rho<600 pc",
+    "wholeDisc": 0.036,
+    "trust": "no"
+   },
+   {
+    "sigmaPc": [
+     2,
+     4
+    ],
+    "stdOverMean": 0.074,
+    "region": "rho<600 pc",
+    "wholeDisc": 0.0484,
+    "trust": "no"
+   },
+   {
+    "sigmaPc": [
+     4,
+     8
+    ],
+    "stdOverMean": 0.121,
+    "region": "rho<600 pc",
+    "wholeDisc": 0.0923,
+    "trust": "lower bound"
+   },
+   {
+    "sigmaPc": [
+     8,
+     16
+    ],
+    "stdOverMean": 0.178,
+    "region": "rho<600 pc",
+    "wholeDisc": 0.152,
+    "trust": "lower bound"
+   },
+   {
+    "sigmaPc": [
+     16,
+     32
+    ],
+    "stdOverMean": 0.218,
+    "region": "rho<600 pc",
+    "wholeDisc": 0.202,
+    "trust": "good"
+   },
+   {
+    "sigmaPc": [
+     32,
+     64
+    ],
+    "stdOverMean": 0.23,
+    "halfDiscRange": [
+     0.2,
+     0.256
+    ],
+    "trust": "good"
+   },
+   {
+    "sigmaPc": [
+     64,
+     128
+    ],
+    "stdOverMean": 0.236,
+    "halfDiscRange": [
+     0.224,
+     0.247
+    ],
+    "trust": "good"
+   },
+   {
+    "sigmaPc": [
+     128,
+     256
+    ],
+    "stdOverMean": 0.214,
+    "halfDiscRange": [
+     0.19,
+     0.236
+    ],
+    "trust": "good"
+   },
+   {
+    "sigmaPc": [
+     256,
+     512
+    ],
+    "stdOverMean": 0.173,
+    "trust": "2 kpc validation map, one disc"
+   }
+  ],
+  "columnPdf": {
+   "sigmaLn": 1.09,
+   "skewLn": -0.753,
+   "medianOverMean": 0.755,
+   "p5": 0.0712,
+   "p95": 2.77,
+   "p99": 4.2,
+   "fractionBelowQuarterMean": 0.186
+  },
+  "power2dSlope": [
+   {
+    "wavelengthPc": [
+     0.4,
+     100
+    ],
+    "slope": -3.2,
+    "uncertainty": 0.3,
+    "source": "Planck GNILC clouds; Leike 2020"
+   },
+   {
+    "wavelengthPc": [
+     128,
+     512
+    ],
+    "slope": -2.19,
+    "uncertainty": 0.3,
+    "source": "Edenhofer"
+   }
+  ],
+  "filaments": {
+   "widthOverSmoothingSigma": [
+    4,
+    7
+   ],
+   "at16pc": {
+    "area_fraction": 0.15,
+    "width_area_over_length_pc": 65.0,
+    "segment_median_pc": 75.6,
+    "segment_p95_pc": 221.0,
+    "component_median_pc": 108.0,
+    "component_p95_pc": 677.0,
+    "largest_component_length_fraction": 0.0976,
+    "length_density_per_pc": 0.00231,
+    "junctions_per_kpc_length": 3.47,
+    "mass_fraction_in_mask": 0.384
+   },
+   "method": "DoG(16,128 pc), top 15 percent, skeletonize"
+  },
+  "cavities": {
+   "threshold": "column (8 pc smoothed) < 0.5 mean",
+   "areaFraction": 0.345,
+   "inscribedDiameterMedianPc": 65.1,
+   "inscribedDiameterP90Pc": 163.0,
+   "maxPc": 360.0,
+   "countAboveDiameterExponent": -1.61
+  }
+ },
+ "parsecScale": {
+  "source": "Planck GNILC tau353, median of 6 nearby clouds, contrast relative to the cloud field mean",
+  "sigmaPc": [
+   [
+    0.125,
+    0.25
+   ],
+   [
+    0.25,
+    0.5
+   ],
+   [
+    0.5,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    4,
+    8
+   ]
+  ],
+  "stdOverMean": [
+   0.0857,
+   0.142,
+   0.201,
+   0.217,
+   0.235,
+   0.17
+  ],
+  "edenhoferOverPlanckContrast": [
+   0.0603,
+   0.125,
+   0.25,
+   0.415,
+   0.582,
+   0.715
+  ],
+  "edenhoferPlanckCorrelation": [
+   0.181,
+   0.307,
+   0.528,
+   0.803,
+   0.901,
+   0.945
+  ],
+  "columnSigmaLn": 0.592
+ },
+ "vertical": {
+  "meanProfile": {
+   "shape": "exponential",
+   "scaleHeightPc": 104.0,
+   "midplaneOffsetPc": 9.3,
+   "sech2HeightPc": 114.0,
+   "gaussianSigmaPc": 89.9
+  },
+  "per128pcTile": {
+   "offsetStdPc": 85.1,
+   "halfWidth1684MeanPc": 111.0,
+   "halfWidth1684StdPc": 55.2,
+   "corrLnColumnHalfWidth": -0.465,
+   "corrLnColumnOffset": 0.121
+  },
+  "offsetCorrelationLengthPc": {
+   "efold": [
+    280,
+    450
+   ],
+   "firstZero": [
+    740,
+    1060
+   ]
+  },
+  "midplaneVoxel": {
+   "meanAvPerKpc": 1.03,
+   "sigmaLn": 1.91,
+   "volumeFractionBelowTenthMean": 0.324
+  }
+ },
+ "reconstructionCorrelation": {
+  "column+profile": {
+   "90": 1.0,
+   "60": 0.783,
+   "20": 0.566,
+   "10": 0.452,
+   "5": 0.337,
+   "0": 0.304,
+   "sun": 0.567
+  },
+  "offset+thickness maps 32pc": {
+   "90": 1.0,
+   "60": 0.923,
+   "20": 0.811,
+   "10": 0.776,
+   "5": 0.729,
+   "0": 0.705,
+   "sun": 0.81
+  },
+  "two layers 5ch 4pc": {
+   "90": 1.0,
+   "60": 0.988,
+   "20": 0.964,
+   "10": 0.958,
+   "5": 0.951,
+   "0": 0.941,
+   "sun": 0.95
+  },
+  "8 z-slab columns 4pc": {
+   "90": 1.0,
+   "60": 0.968,
+   "20": 0.907,
+   "10": 0.895,
+   "5": 0.874,
+   "0": 0.842,
+   "sun": 0.894
+  },
+  "column x shape 96x96x32pc": {
+   "90": 1.0,
+   "60": 0.912,
+   "20": 0.9,
+   "10": 0.904,
+   "5": 0.903,
+   "0": 0.885,
+   "sun": 0.891
+  },
+  "column x shape 64x64x32pc": {
+   "90": 1.0,
+   "60": 0.94,
+   "20": 0.931,
+   "10": 0.93,
+   "5": 0.925,
+   "0": 0.907,
+   "sun": 0.912
+  },
+  "column x shape 32x32x16pc": {
+   "90": 1.0,
+   "60": 0.977,
+   "20": 0.975,
+   "10": 0.975,
+   "5": 0.974,
+   "0": 0.965,
+   "sun": 0.956
+  }
+ },
+ "generatedShape": {
+  "doc": "galaxy-dust-structure.md section 5",
+  "cellPc": [
+   64,
+   64,
+   32
+  ],
+  "referenceDustHeightPc": 125,
+  "constants": {
+   "offsetAmplitudePc": 94,
+   "offsetLatticePc": 500,
+   "offsetFineFraction": 0.3,
+   "offsetFineLatticePc": 167,
+   "thicknessPc": 110,
+   "thicknessLnColumnExponent": -0.6,
+   "thicknessNoiseSigmaLn": 1.2,
+   "thicknessLatticePc": 100,
+   "thicknessClampPc": [
+    16,
+    300
+   ],
+   "lumpSigmaLn": 1.2,
+   "lumpLatticePc": [
+    128,
+    128,
+    96
+   ],
+   "noiseUnitStdFactor": 2.496,
+   "lumpWarpPc": 60,
+   "lumpWarpLatticePc": 192,
+   "lumpRotation": "fixed random 3x3"
+  },
+  "grain": {
+   "kind": "product of two ridged noises",
+   "sigmaLn": 1.0,
+   "latticePc": [
+    96,
+    48
+   ],
+   "octaveWeights": [
+    1,
+    0.6
+   ],
+   "ridgePower": 3,
+   "warpPc": 70,
+   "warpLatticePc": 160,
+   "voxelPc": 8,
+   "normalise": "per column-map texel by the integral of S*grain",
+   "bake": "camera window; outside it grain = 1"
+  },
+  "fit": {
+   "grad_sun": {
+    "truth": 0.807,
+    "generated": 0.777
+   },
+   "grad_edge": {
+    "truth": 0.8,
+    "generated": 0.775
+   },
+   "offset_std_128": {
+    "truth": 44.154,
+    "generated": 43.089
+   },
+   "offset_efold_128": {
+    "truth": 447.599,
+    "generated": 370.79
+   },
+   "halfwidth_mean": {
+    "truth": 110.825,
+    "generated": 107.262
+   },
+   "halfwidth_std": {
+    "truth": 54.981,
+    "generated": 55.252
+   },
+   "corr_lnN_halfwidth": {
+    "truth": -0.446,
+    "generated": -0.388
+   },
+   "acf_vert_32": {
+    "truth": 0.585,
+    "generated": 0.552
+   },
+   "acf_vert_64": {
+    "truth": 0.31,
+    "generated": 0.251
+   }
+  },
+  "wisps": {
+   "orient": {
+    "truth": {
+     "sun_1deg": [
+      0.39,
+      0.7,
+      0.07
+     ],
+     "sun_4deg": [
+      0.49,
+      0.78,
+      0.05
+     ],
+     "edge_8pc": [
+      0.38,
+      0.64,
+      0.12
+     ],
+     "edge_32pc": [
+      0.44,
+      0.87,
+      0.03
+     ]
+    },
+    "generated": {
+     "sun_1deg": [
+      0.39,
+      0.68,
+      0.13
+     ],
+     "sun_4deg": [
+      0.55,
+      0.95,
+      0.01
+     ],
+     "edge_8pc": [
+      0.38,
+      0.63,
+      0.13
+     ],
+     "edge_32pc": [
+      0.49,
+      0.92,
+      0.04
+     ]
+    }
+   },
+   "iso": {
+    "truth": [
+     0.86,
+     0.57
+    ],
+    "generated": [
+     0.91,
+     0.69
+    ]
+   },
+   "orientFields": [
+    "coherence",
+    "lineShareWithin30DegOfPlane",
+    "lineShareWithin30DegOfVertical"
+   ]
+  }
+ }
+}

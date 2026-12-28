@@ -1,0 +1,15 @@
+.root {
+}
+
+.pill {
+  padding: 4px 9px;
+  border-radius: 20px;
+  background: var(--surface-panel);
+  border: 1px solid var(--border-divider);
+  color: var(--color-fg-muted);
+  white-space: nowrap;
+}
+
+.idle {
+  visibility: hidden;
+}

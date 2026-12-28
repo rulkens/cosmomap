@@ -12,6 +12,8 @@ import package::lib::gaussianIntegral::gaussianRayCoeffs;
 import package::milkyWay::field::io::uniforms;
 import package::milkyWay::field::io::comps;
 import package::milkyWay::field::dustAttenuation::componentEmission;
+import package::milkyWay::field::dustAttenuation::MAP_LANES;
+import package::milkyWay::field::colourStrength::lineDial;
 
 // HiiComponentShading — everything a fragment file needs, computed once:
 // the ray coeffs, the base (dust-attenuated, not yet texture-modulated)
@@ -60,11 +62,16 @@ fn baseHiiShading(input: HiiSplatOut) -> HiiComponentShading {
     return result;
   }
 
+  // A negative starsWeight is line light (mapKnotComponents.ts).
+  var dial = 1.0;
+  if (MAP_LANES) {
+    dial = select(1.0, lineDial(uniforms.colourStrength), rec.starsWeight < 0.0);
+  }
   result.emission = componentEmission(
     input.pos.xy,
     inst,
     coeffs,
-    rec.amplitude,
+    rec.amplitude * dial,
     rec.color,
   );
   return result;

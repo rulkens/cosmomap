@@ -13,6 +13,7 @@ import type { IsmMapChannelWeights } from '../../header/@types/IsmMapChannelWeig
 import type { IsmMapSeedingLanes } from '../../header/@types/IsmMapSeedingLanes';
 
 export type FieldHostTuning = {
+  readonly model: 'field';
   readonly geometry: GalaxyDescription;
   readonly seed: number;
   readonly extras: readonly GalaxyFieldExtra[];

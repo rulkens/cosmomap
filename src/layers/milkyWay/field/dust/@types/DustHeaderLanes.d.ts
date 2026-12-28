@@ -17,9 +17,9 @@ export type DustHeaderLanes = {
   readonly noise: FieldDustNoise;
   readonly carve: FieldDustCarve;
   /**
-   * The dust's own reach R in generator units (io.wesl's dustSlices doc) —
-   * 3x the widest disc component's radial sigma. Feeds `dustSliceEdges`, which
-   * IS camera-dependent, so this is the galaxy half of that pair.
+   * The splat dust's reach in generator units (io.wesl's dustSlices doc) —
+   * 3x the widest disc component's radial sigma. Feeds `dustSliceEdges`, the
+   * galaxy half of `dustSliceEdges`.
    */
   readonly reachR: number;
   /**

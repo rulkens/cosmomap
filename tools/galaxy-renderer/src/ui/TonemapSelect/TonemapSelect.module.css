@@ -1,9 +1,0 @@
-/* Composing .control brings in the surface/border/text vocabulary without
-   button action styling (display:flex, gap, padding, brightness:hover, etc.). */
-.root {
-  composes: control from '../../../../../packages/shared/src/components/common/shared.module.css';
-  width: 100%;
-  padding: 6px 8px;
-  border-radius: var(--radius-xl);
-  font-size: var(--font-size-lg);
-}

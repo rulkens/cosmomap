@@ -11,6 +11,7 @@ export type FlightShotPlan = {
 };
 
 type FlightShotStop = {
+  size?: Partial<Record<FlightShape, { width: number; height: number }>>;
   focal?: Partial<Record<FlightShape, number>>;
   supersample?: Partial<Record<FlightShape, number>>;
   settleMs?: number;

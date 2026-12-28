@@ -65,7 +65,7 @@ try {
     const pose = encodeFramedPose({ frame: 'absolute', pose: evaluateClip(clip, clipSec) });
     const link = `pose=${pose}&t=${PLAN.simTime}&layers=${layers}`;
     for (const shape of SHAPES) {
-      const still = PLAN.size[shape];
+      const still = stop.size?.[shape] ?? PLAN.size[shape];
       const focal = stop.focal?.[shape] ?? PLAN.focal[shape];
       const over = stop.supersample?.[shape] ?? PLAN.supersample[shape];
       const frame = flightShotFrame(

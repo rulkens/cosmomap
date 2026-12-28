@@ -15,7 +15,7 @@ const FILES = import.meta.glob<{ default: ImageMetadata }>('../assets/flight/*.a
 // whenever the screen is narrower than the picture's shape.
 const SHAPES = {
   portrait: { widths: [], sizes: 'max(100vw, 45vh)' },
-  landscape: { widths: [1600], sizes: 'max(100vw, 177.78vh)' },
+  landscape: { widths: [1600, 2560], sizes: 'max(100vw, 177.78vh)' },
 } as const;
 
 /** Responsive sources for each flight stop's stills; a stop with no committed still fails the build. */
@@ -29,9 +29,9 @@ export async function flightStills(ids: readonly string[]): Promise<FlightStill[
       getImage({ src: file, width, format, quality });
     // The derived widths, then the full-size picture.
     const srcSet = async (format: 'avif' | 'webp', quality: number, full: string) => {
-      const smaller = widths.map(
-        async (width) => `${(await derive(width, format, quality)).src} ${width}w`,
-      );
+      const smaller = widths
+        .filter((width) => width < file.width)
+        .map(async (width) => `${(await derive(width, format, quality)).src} ${width}w`);
       return [...(await Promise.all(smaller)), `${full} ${file.width}w`].join(', ');
     };
     const full = (await derive(file.width, 'webp', 72)).src;

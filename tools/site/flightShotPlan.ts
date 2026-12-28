@@ -25,8 +25,14 @@ export const FLIGHT_SHOT_PLAN: FlightShotPlan = {
   supersample: { landscape: 1.5, portrait: 2 },
   settleMs: 4000,
   stops: {
-    // Surface tiles stream in after the app reports settled.
-    earth: { settleMs: 12000, quality: { portrait: 40 } },
+    // The page's first picture stays up until the reader scrolls, so its wide frame is delivered at
+    // the size it is rendered at. Surface tiles stream in after the app reports settled.
+    earth: {
+      size: { landscape: { width: 3840, height: 2160 } },
+      supersample: { landscape: 1 },
+      settleMs: 12000,
+      quality: { landscape: 32, portrait: 40 },
+    },
     // At 1.5 the landscape's orbits are the film's hairlines again; upright renders at 1080 px.
     'outer-planets': { supersample: { landscape: 1, portrait: 1.5 }, quality: { portrait: 40 } },
     // The galaxy lies well left of the target: wider than the other stops, to keep its whole disc in.

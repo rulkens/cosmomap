@@ -5,7 +5,6 @@
  */
 :root {
   color-scheme: dark;
-  --font-body: 'Jost Variable', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
   --weight-body: 400;
   --weight-display: 600;
   --text-small: 0.875rem;

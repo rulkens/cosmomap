@@ -23,7 +23,7 @@ export function structureMarkersPlanner(
   { scope: 'perView' }
 > {
   return {
-    name: `structure-markers-${showKey.replace('Structure', '')}`,
+    name: `structure-markers-${showKey}`,
     scope: 'perView',
     fade: showKey,
     plan: (view, state, _prev, fade) => ({

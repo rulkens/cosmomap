@@ -30,7 +30,7 @@ export function setVisibilityActionsFor(
       field,
       on,
       ...(item !== undefined ? { item } : {}),
-      ...(item !== undefined && scopedItem !== undefined && on && !isLabel ? { reveal: true } : {}),
+      ...(scopedItem !== undefined && on && !isLabel ? { reveal: true } : {}),
       ...(overMs !== undefined ? { overMs } : {}),
     });
   if (scopedItem !== undefined) return [write(scopedItem)];

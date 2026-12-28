@@ -17,7 +17,7 @@ import { syncField } from './field/stages/utils/syncField';
  * is not gated on `enabled` and reconciles before the passes, so re-enabling or switching v2 to
  * v1 regenerates at the current count before its first draw; under v2 nothing regenerates. The
  * field builds only once its model has committed: that asset row loads when the camera leaves
- * the Sun's neighbourhood (`fieldModelAssetRows`), since the CPU model and the ISM fluid rebuild
+ * the Solar System (`fieldModelAssetRows`), since the CPU model and the ISM fluid rebuild
  * are the boot freeze on a phone at the home view. The value carries the one
  * `plan()` of the frame, at the anchor view's eye, so the compute and the
  * composite cannot disagree. The cloud regenerates

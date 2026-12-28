@@ -13,9 +13,8 @@
 }
 
 .text {
-  font-family: var(--font-family-mono);
-  font-size: 10px;
-  letter-spacing: 0.1em;
+  font: 200 16px / 1.45 var(--font-body);
+  letter-spacing: var(--letter-spacing-tight);
   color: var(--color-fg-muted);
   text-align: center;
 }
@@ -42,20 +41,21 @@
   bottom: 0;
   left: 0;
   width: 30%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--color-accent),
-    transparent
-  );
+  background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
   animation: splashProgressSweep 1.4s ease-in-out infinite;
 }
 
 @keyframes splashProgressSweep {
-  0%   { transform: translateX(-100%); }
-  100% { transform: translateX(400%); }
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(400%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .indeterminate { animation: none; }
+  .indeterminate {
+    animation: none;
+  }
 }

@@ -19,12 +19,19 @@ import Splash from '../Splash/Splash';
 import { useSplash } from '../../hooks/useSplash';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { selectLoadProgress } from '../../state/engine/selectors';
+import { viewCoverSet } from '../../state/viewCover/viewCoverSlice';
+import type { ViewCover } from '../../@types/layout/ViewCover';
 import { startTour } from '../../state/tour/tourActions';
 
 function SplashContainer(): ReactNode {
   const splash = useSplash();
   const loadProgress = useAppSelector(selectLoadProgress);
   const dispatch = useAppDispatch();
+
+  const onCover = useCallback(
+    (cover: ViewCover | null) => dispatch(viewCoverSet({ id: 'welcome', cover })),
+    [dispatch],
+  );
 
   const onTour = useCallback(() => {
     splash.dismissTour();
@@ -41,6 +48,7 @@ function SplashContainer(): ReactNode {
       onExplore={splash.dismissExplore}
       onTour={onTour}
       onReload={() => window.location.reload()}
+      onCover={onCover}
     />
   );
 }

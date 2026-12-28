@@ -1211,7 +1211,7 @@ export const SITE_SHOTS: readonly SiteShot[] = [
     title: 'Jupiter and its four large moons on a phone',
     drawn:
       'The positions are computed for the instant on the clock at the bottom; the rings are the orbits, drawn as lines.',
-    alt: 'A small Jupiter inside four rings, with the moons Io, Europa, Ganymede and Callisto labelled, above a clock with a play button.',
+    alt: 'A small Jupiter inside four rings, with the moons Io, Europa, Ganymede and Callisto labelled, above Jupiter’s name and a dock whose clock button reads 14 Mar 2033.',
   },
   {
     id: 'class-search',
@@ -1221,7 +1221,7 @@ export const SITE_SHOTS: readonly SiteShot[] = [
     widths: FEATURE_WIDTHS,
     title: 'The app’s search before anything is typed',
     drawn: 'Every card is a picture taken in the app.',
-    alt: 'A panel of fifteen picture cards under seven tabs, among them Perseverance, Hubble, Earth, Saturn and the Cosmic Web.',
+    alt: 'A panel of sixteen picture cards under seven tabs, among them Perseverance, Hubble, Earth, Saturn and the Cosmic Web.',
   },
   // One element of the app on a transparent ground (`element`), for the site to lay over its own pictures.
   {
@@ -1248,7 +1248,7 @@ export const SITE_SHOTS: readonly SiteShot[] = [
     title: 'The app’s search on a phone',
     caption: 'Before anything is typed.',
     drawn: 'Every card is a picture taken in the app.',
-    alt: 'A panel of fifteen picture cards under a row of tabs, among them Perseverance, Hubble, Earth, Saturn and the Cosmic Web.',
+    alt: 'A search box over a grid of picture cards, among them Perseverance, Hubble, Earth, Saturn and Voyager 1.',
   },
   {
     id: 'class-card',
@@ -1273,9 +1273,8 @@ export const SITE_SHOTS: readonly SiteShot[] = [
     widths: DOCS_WIDTHS,
     title: 'The app once the welcome screen has closed',
     caption: 'Earth is selected, so its card is open on the right.',
-    drawn:
-      'The white ring is the app’s selection marker. Earth is lit as it is at the moment the link is opened.',
-    alt: 'Earth inside a white ring among labelled stars, with a search box above, a column of icons at the lower left, a card headed Earth on the right, and a scale bar and a clock at the lower right.',
+    drawn: 'Earth is lit as it is at the moment the link is opened.',
+    alt: 'Earth among labelled stars, with a search box above, a column of icons at the lower left, a card headed Earth on the right, and a scale bar and a clock at the lower right.',
     credit: 'Earth: NASA Blue Marble',
   },
   {
@@ -1333,7 +1332,7 @@ export const SITE_SHOTS: readonly SiteShot[] = [
     caption: 'Its card has replaced Earth’s.',
     drawn:
       'The planet’s position, its lit side and the tilt of its rings are computed for the moment the link is opened.',
-    alt: 'Saturn and its rings inside a white selection ring, with a card headed Saturn on the right.',
+    alt: 'Saturn and its rings among labelled stars, with a card headed Saturn on the right.',
     credit: 'Saturn: Solar System Scope',
   },
   {
@@ -1406,14 +1405,19 @@ export const SITE_SHOTS: readonly SiteShot[] = [
   {
     id: 'guide-controls',
     link: `focus=body-earth&${NOON}`,
-    settings: { ui: true, settleMs: 4000, crop: { left: 0, top: 0, width: 820, height: 470 } },
+    settings: {
+      ui: true,
+      minimalUi: true,
+      settleMs: 4000,
+      crop: { left: 0, top: 0, width: 820, height: 470 },
+    },
     size: FEATURE,
     widths: FEATURE_WIDTHS,
     title: 'The top bar',
     caption:
       'From the left, the bar holds the search box and the Home, Auto-rotate and About buttons.',
-    drawn: 'The white ring marks the selected object, here Earth.',
-    alt: 'A search box and three round buttons above Earth, which wears a white ring.',
+    drawn: 'Earth is lit as it was on 5 October 2026 at 12:00 UTC.',
+    alt: 'A search box and three round buttons above Earth.',
     credit: 'Earth: NASA Blue Marble',
   },
   {
@@ -1655,7 +1659,7 @@ export const SITE_SHOTS: readonly SiteShot[] = [
     caption: 'The sheet has the rail’s rows, with their names.',
     drawn:
       'The points are catalogued galaxies; the rings and names mark clusters, superclusters and voids.',
-    alt: 'A field of galaxies in an upright window. A search box and round buttons are at the top; a sheet headed Layers covers the lower part, one row for each layer with its icon and name, above a dock of five buttons.',
+    alt: 'A field of galaxies in an upright window. Two round buttons are at the top; a sheet headed Layers covers the lower part, one row for each layer with its icon and name, above a dock of five buttons.',
   },
   {
     id: 'guide-dome-window',

@@ -10,7 +10,7 @@ import { shootPairedRemote } from './shootPairedRemote';
 // Typed as a person types, then long enough for the palette's results to land.
 const KEY_DELAY_MS = 60;
 const RESULTS_SETTLE_MS = 1200;
-// A panel or a sheet opens over a short transition.
+// A panel, a sheet or the whole interface shows over a short transition.
 const PANEL_SETTLE_MS = 600;
 // `minimalUi`: the app's own accessible names, which its CSS-module class names are not stable enough to be.
 const MINIMAL_UI_CSS = ['Layers', 'View', 'Scale reference', 'Time controls']
@@ -41,6 +41,7 @@ export async function captureSiteShot(
     await page.waitForTimeout(PANEL_SETTLE_MS);
   }
   for (const key of shot.settings?.keys ?? []) await page.keyboard.press(key);
+  if (shot.settings?.keys) await page.waitForTimeout(PANEL_SETTLE_MS);
   if (shot.settings?.minimalUi) await page.addStyleTag({ content: MINIMAL_UI_CSS });
   // A `ui` shot is the page as a visitor sees it; the rest are the canvas alone.
   if (shot.settings?.remote) return { master: await shootPairedRemote(page, base, shot) };

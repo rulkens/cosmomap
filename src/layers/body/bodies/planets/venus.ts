@@ -10,6 +10,7 @@ export const VENUS: LayerBody = {
     id: 'venus',
     label: 'Venus',
     datumRadiusM: 6052000,
+    massKg: 4.8673e24,
     albedo: [0.85, 0.8, 0.6],
     // NASA NSSDC fact sheet.
     geometricAlbedo: 0.689,

@@ -35,7 +35,7 @@ export type GalaxyCatalogSourceEntry = SourceEntryBase & {
   readonly schechter: SchechterTriple;
   /**
    * Short-name prefix for IAU-style designations (`<prefix> J<RA><Dec>`), e.g.
-   * `'SDSS'`, `'2MASX'`, `'GLADE'`; consumed by `utils/math/iauName.ts`.
+   * `'SDSS'`, `'2MASX'`, `'GLADE'`; consumed by the galaxyCatalog Layer's `iauName`.
    */
   readonly iauPrefix: string;
   /**

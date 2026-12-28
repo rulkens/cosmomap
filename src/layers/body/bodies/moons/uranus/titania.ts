@@ -8,6 +8,7 @@ export const TITANIA: LayerBody = {
     id: 'titania',
     label: 'Titania',
     datumRadiusM: 788900,
+    massKg: 3.4e21,
     albedo: [0.27, 0.27, 0.27],
   }),
   position: {

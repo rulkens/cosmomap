@@ -4,11 +4,8 @@ import type { ContentPass } from '../../../../@types/engine/frame/ContentPass';
 import type { Vec3 } from '../../../../../packages/shared/src/@types/math/Vec3';
 import { NEAR0 } from '../slabs';
 import { selectionHaloOf } from '../../helpers/selectionHaloOf';
-import { liveBodyPosition } from '../../camera/bodyFrame/liveBodyPosition';
-import { sceneBodyStates } from '../sceneBodyStates';
 import { sceneOccluderBodies } from '../sceneOccluderBodies';
-import { selectionRingRadiusPx } from '../../helpers/selectionRingRadiusPx';
-import { NEAR0_RING_APPARENT_SCALE } from '../../../../data/selection/selectionRingScales.constants';
+import { selectedRingOf } from '../../helpers/selectedRingOf';
 import { overflowFade } from '../../../../utils/scene/overflowFade';
 import { LABEL_STYLES } from '../../../../data/labels/labelStyles';
 import { rebaseViewProj } from '../../../../utils/camera/projection/rebaseViewProj';
@@ -65,27 +62,10 @@ import { pinInsideNearPlane } from '../../../../utils/camera/projection/pinInsid
  * position + `view.vp`; NEAR0 passes the rebased pair. The renderer is reused
  * UNCHANGED — only what this layer hands it changes.
  *
- * ## CPU-side ringRadiusPx
+ * ## CPU-side ring
  *
- * A NEAR0 target carries a REAL physical radius, so `selectionRingRadiusPx` sizes
- * the halo from it. The `camDist` it takes is the
- * camera-relative centre's length: the target's distance from the eye in the
- * origin-relative NEAR0 frame.
- *
- * ## Live-body centre — the ring tracks the animated body, not its pick pose
- *
- * A body's `selectionHaloOf` position is a SNAPSHOT stamped on the row at
- * selection time, but the sim clock keeps moving planets and moons along their
- * orbits every frame. Centring on the stale snapshot leaves the ring where the
- * body WAS when picked while the sphere drifts away. So a body row re-resolves
- * its position out of this frame's `sceneBodyStates` snapshot through
- * `liveBodyPosition` — the single live-body resolution site, and the same map
- * the body draw pass reads, so the ring shares the bodies' exact epoch. It returns
- * null for a non-body row AND for a body-typed row absent from the orbital
- * snapshot; the `?? worldPos` fallback covers both, and is right rather than
- * defensive because a row's baked `worldPos` and its snapshot position are the
- * same authored value for anything static — only a body the clock moves needs
- * the live re-read at all.
+ * `selectedRingOf` sizes the ring and re-resolves a moving body's live position, for this pass,
+ * the COSMO sibling and the label director alike.
  */
 export const near0SelectionRingPass: ContentPass = passDef({
   name: 'near0-selection-ring',
@@ -104,16 +84,9 @@ export const near0SelectionRingPass: ContentPass = passDef({
   },
 
   draw({ pass, view, sampledDepth, ctx, state, renderers: { selectionRingRenderer } }) {
-    const row = state.selectionRows.select;
-    const halo = selectionHaloOf(row);
-    if (halo === null) return;
-    const { radiusMpc, worldPos } = halo;
-
-    // Re-resolve a body row's LIVE position at this frame's sim epoch so the ring
-    // tracks the animated planet/moon instead of its stale pick-time snapshot
-    // (see the module header). A row the snapshot cannot place falls back to the
-    // baked `worldPos`, which is the same value for anything static.
-    const centreWorld = liveBodyPosition(row, sceneBodyStates(state, ctx)) ?? worldPos;
+    const ring = selectedRingOf(state, ctx);
+    if (ring === null) return;
+    const { worldPos: centreWorld, ringRadiusPx, strokePx, apparentRadiusPx } = ring;
 
     // Re-express the ring centre as a small camera-relative vector in f64
     // BEFORE the renderer narrows to f32 — see the module header's rebase seam.
@@ -125,21 +98,6 @@ export const near0SelectionRingPass: ContentPass = passDef({
       centreWorld[1] - view.camPos[1],
       centreWorld[2] - view.camPos[2],
     ];
-    const camDist = Math.hypot(centre[0], centre[1], centre[2]);
-    const { ringRadiusPx, apparentRadiusPx } = selectionRingRadiusPx(
-      radiusMpc,
-      // The TRUE camera distance — NOT the far-plane-clamped length below. The
-      // ring's apparent size (the 1.5×-apparent term) must stay physical, so it
-      // reads where the anchor really is, even when we pull the centre inward
-      // for depth.
-      camDist,
-      // The same apparent-size scale the COSMO sibling passes — the NEAR0 draw
-      // shares the canvas, so `drawPxPerRad` (height / 2·tan(fovY/2)) applies
-      // unchanged. It sizes both the far floor and the 1.5×-apparent term.
-      ctx.drawPxPerRad,
-      state.settings.galaxyCatalogs.sizePx,
-      NEAR0_RING_APPARENT_SCALE,
-    );
 
     // The ring dissolves on its caption's band (`overflowFade`), so ring, name and
     // leader line go together. At zero, skip the draw entirely.
@@ -193,7 +151,7 @@ export const near0SelectionRingPass: ContentPass = passDef({
       rebasedVp,
       view.viewportPx,
       ctx.drawPxPerRad,
-      { worldPos: clampedCentre, ringRadiusPx, alpha },
+      { worldPos: clampedCentre, ringRadiusPx, strokePx, alpha },
       occluded ? scene : undefined,
     );
   },

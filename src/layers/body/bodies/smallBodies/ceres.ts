@@ -18,6 +18,7 @@ export const CERES: LayerBody = {
     datumRadiusM: 469700,
     // Radius extremes − datum; the top is the baked mesh's bound, a little over the DSK's.
     reliefM: [-27282, 17341],
+    massKg: 9.38e20,
     albedo: [0.3, 0.29, 0.28],
   }),
   position: {

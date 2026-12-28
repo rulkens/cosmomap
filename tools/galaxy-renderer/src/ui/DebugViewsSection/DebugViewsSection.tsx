@@ -1,8 +1,8 @@
 /**
- * DebugViewsSection — the four debug-view crossfade weights and the sliders
+ * DebugViewsSection — the three debug-view crossfade weights and the sliders
  * that tune them, grouped by what each drives (`DEBUG_VIEW_SLIDER_GROUPS`:
- * Dust, ISM map, Bubble, Orientation). A view weight is in [0,1]: 0 is pure
- * galaxy, 1 the debug layer alone, and the four blend independently —
+ * Dust, ISM map, Orientation). A view weight is in [0,1]: 0 is pure
+ * galaxy, 1 the debug layer alone, and the three blend independently —
  * `RenderSettings` carries the crossfade contract.
  */
 import type { ReactNode } from 'react';

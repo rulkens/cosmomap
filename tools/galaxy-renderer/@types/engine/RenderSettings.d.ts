@@ -167,14 +167,6 @@ export type RenderSettings = {
    */
   readonly ismMapSeedingViewWeight: number;
   /**
-   * Bubble-view crossfade weight: 0 = pure galaxy, 1 = the SF-event catalog's
-   * bubble/cavity placements alone (buildDustBubblePlacements.ts), a SECOND
-   * star-formation model the ISM-map generator never sees. Also the layer's
-   * gate: the placement rebuild only runs while this is above 0
-   * (`createGalaxyModel.ts`'s `rebuildBubblePlacements`).
-   */
-  readonly bubbleViewIntensity: number;
-  /**
    * DUST (LEGACY) header pill: off forces the sprite generator's dust knobs
    * (`spriteDust`, `dustRingStrength`) to 0 in the copy handed to the engine,
    * leaving the stored `galaxy` params (and the sliders showing them)

@@ -26,15 +26,14 @@ fn vs(@builtin(vertex_index) vertexIndex: u32) -> VsOut {
   // billboard helper.  Six vertices per quad (non-indexed triangle-list).
   let corner = quadCorner(vertexIndex);
 
-  // Expand the centre by 'ringRadiusPx' pixels.  The CPU already baked
-  // the halo factor into 'ringRadiusPx', so the helper returns the
-  // final clip-space delta with no per-instance sizeScale.
-  let offset = expandBillboardScreen(cam, center, sel.ringRadiusPx, corner);
+  // Half a px past the ink's outer edge, for its anti-aliasing.
+  let offset = expandBillboardScreen(cam, center, sel.ringRadiusPx + 0.5, corner);
 
   var out: VsOut;
   out.pos = center + vec4<f32>(offset, 0.0, 0.0);
   out.uv = corner;
   out.ringRadiusPx = sel.ringRadiusPx;
   out.alpha = sel.alpha;
+  out.strokePx = sel.strokePx;
   return out;
 }

@@ -18,6 +18,7 @@ type Scope = {
 const SCOPES: readonly Scope[] = [
   { name: 'mcpm-workbench', roots: ['packages/mcpm-workbench/src/ui'], allowed: [] },
   { name: 'famous-curator', roots: ['tools/famous-curator/ui'], allowed: [] },
+  { name: 'galaxy-editor', roots: ['tools/galaxy-editor'], allowed: [] },
 ];
 
 function componentFileProblems(file: string): string[] {

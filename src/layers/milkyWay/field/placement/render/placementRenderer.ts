@@ -1,9 +1,7 @@
 import type { PlacementRenderer } from '../@types/PlacementRenderer';
-import type { PlacementStagingName } from '../@types/PlacementStagingName';
 import { createRenderer } from '../../../../../services/gpu/createRenderer';
 import { rendererDef } from '../../../../../services/gpu/rendererDef';
 import { keyed } from '../../../../../services/gpu/resources/keyed';
-import { readbackBuffer } from '../../../../../services/gpu/resources/readbackBuffer';
 import { storageBuffer } from '../../../../../services/gpu/resources/storageBuffer';
 import { uniformBuffer } from '../../../../../services/gpu/resources/uniformBuffer';
 import { ISM_MAP_AZ } from '../../ismMap/data/ismMapAz';
@@ -13,7 +11,6 @@ import { SPUR_CLOUD_MAX_COUNT } from '../../armClouds/data/spurCloudMaxCount';
 import { MAX_PARTICLE_COUNT } from '../../dust/utils/dustParticleCloud';
 import { ISM_MAP_CDF_ARM_ENVELOPE_ENTRY } from '../data/ismMapCdfArmEnvelopeEntry.constants';
 import { CDF_MAX_ARM_COUNT } from '../data/cdfMaxArmCount.constants';
-import { PLACEMENT_STAGING_BYTES } from '../data/placementStagingBytes.constants';
 import { ARM_CLOUD_ARM_RECORD } from '../data/armCloudArmRecord.constants';
 import { ARM_SPUR_CLOUD_RECORD } from '../data/armSpurCloudRecord.constants';
 import { ISM_MAP_CDF_UNIFORMS } from './uniforms/ismMapCdfUniforms';
@@ -53,9 +50,9 @@ export function createPlacementRenderer(device: GPUDevice): PlacementRenderer {
         spurParams: uniformBuffer(PLACE_ARM_SPUR_CLOUD_UNIFORMS.size),
         armParams: uniformBuffer(PLACE_ARM_CLOUD_UNIFORMS.size),
         digParams: uniformBuffer(PLACE_DIG_VEIL_UNIFORMS.size),
-        dustMass: storageBuffer(MAX_PARTICLE_COUNT * 4, { copySource: true }),
-        armFlux: storageBuffer(ARM_CLOUD_MAX_COUNT * 4, { copySource: true }),
-        spurFlux: storageBuffer(SPUR_CLOUD_MAX_COUNT * 4, { copySource: true }),
+        dustMass: storageBuffer(MAX_PARTICLE_COUNT * 4),
+        armFlux: storageBuffer(ARM_CLOUD_MAX_COUNT * 4),
+        spurFlux: storageBuffer(SPUR_CLOUD_MAX_COUNT * 4),
         armRecords: storageBuffer({
           resizable: true,
           initialBytes: ARM_CLOUD_ARM_RECORD.size,
@@ -73,9 +70,6 @@ export function createPlacementRenderer(device: GPUDevice): PlacementRenderer {
           ),
           // 'channel' mode never reads the envelope, but the layout has the binding.
           dummyArmEnvelope: storageBuffer(ISM_MAP_CDF_ARM_ENVELOPE_ENTRY.size),
-        })),
-        staging: keyed((name: string) => ({
-          buffer: readbackBuffer(PLACEMENT_STAGING_BYTES[name as PlacementStagingName]),
         })),
       },
     }),

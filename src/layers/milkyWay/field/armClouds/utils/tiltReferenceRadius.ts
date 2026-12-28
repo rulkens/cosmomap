@@ -9,8 +9,7 @@ import type { GalaxyDescription } from '../../../../../@types/galaxy/GalaxyDescr
  * One reference across all arms, not each arm's own fadeRadius, so the tilt
  * can't redistribute light between arms of different lengths. Packed by
  * `createIsmMapPlaceArmCloud.ts` into `placeArmCloud.wesl`'s own uniforms
- * (`tiltRefRadius`) and re-derived by `probeGpuErrors.ts` to verify the
- * GPU's flux-conservation output independently.
+ * (`tiltRefRadius`).
  */
 export function tiltReferenceRadius(geometry: GalaxyDescription): number {
   let max = 0;

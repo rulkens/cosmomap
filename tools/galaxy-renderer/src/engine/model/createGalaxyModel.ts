@@ -1,15 +1,13 @@
 /**
  * createGalaxyModel — what a galaxy IS, as opposed to how a frame draws it:
- * the central galaxy's sprite buffers, the background extras, the bubble
- * overlay's placements and the ISM readbacks' diagnostics. The analytic field
+ * the central galaxy's sprite buffers, the background extras and the ISM
+ * readbacks' diagnostics. The analytic field
  * belongs to the field host; this file exposes what the engine puts into its
  * `FieldHostTuning` (`geometry`, `fieldExtras`, `fieldTuning`, `seed`).
  * `setParams` / `setFieldTuning` / `setExtras` are the only writers; a tuning
  * slider is a CPU rebuild rather than a regenerate.
  */
 
-import { vertexBuffer } from '../../../../../src/services/gpu/resources/vertexBuffer';
-import type { DebugViewKind } from '../../../../../src/layers/milkyWay/field/header/@types/DebugViewKind';
 import type { EngineStats } from '../../../@types/engine/EngineStats';
 import type { InstanceDraw } from '../../../@types/engine/InstanceDraw';
 import type { LodSettings } from '../../../@types/engine/LodSettings';
@@ -26,28 +24,15 @@ import type { GalaxyIsmMapOrientation } from '../../../../../src/layers/milkyWay
 
 import { createGenerationPipelines } from '../../../../../src/services/engine/galaxyGenerator/v1/createGenerationPipelines';
 import { GENERATION_UNIFORMS } from '../../../../../src/services/engine/galaxyGenerator/shared/generationUniformsLayout';
-import { buildDustBubblePlacements } from '../../../../../src/layers/milkyWay/field/dust/utils/buildDustBubblePlacements';
 import { DEFAULT_GALAXY_FIELD_TUNING } from '../../../../../src/layers/milkyWay/field/mixture/utils/galaxyFieldMixture';
 import type { GalaxyIsmMapGridRadius } from '../../../../../src/layers/milkyWay/field/ismMap/@types/GalaxyIsmMapGridRadius';
 import { normalizeGenerationSeed } from '../../../../../src/utils/galaxy/normalizeGenerationSeed';
 import { ismMapRingMeans } from '../../../../../src/utils/galaxy/ismMapRingMeans';
 import { arrayMean } from '../../../../../src/utils/math/arrayMean';
 
-import { DEBUG_VIEWS } from '../../data/debugViews';
-import { createKeyedRebuild } from '../../../../../src/services/gpu/lib/createKeyedRebuild';
-import { createRenderer } from '../../../../../src/services/gpu/createRenderer';
-import { destroyRenderer } from '../../../../../src/services/gpu/destroyRenderer';
-import { rendererDef } from '../../../../../src/services/gpu/rendererDef';
-import { ensureBufferBytes } from '../../../../../src/services/gpu/resources/ensureBufferBytes';
 import { generateGalaxy } from '../sprites/generateGalaxy';
 import { orientationCoherenceStats } from '../ismMap/orientationCoherenceStats';
-import { BUBBLE_PRESENT_VERTEX_LAYOUT } from '../../../../../src/layers/milkyWay/field/overlay/render/layouts/bubblePresentVertexLayout';
-import { packBubbleInstances } from '../../../../../src/layers/milkyWay/field/overlay/utils/packBubbleInstances';
-import { writeVertices } from '../../../../../src/utils/gpu/writeVertices';
 import type { GalaxyFieldExtra } from '../../../../../src/layers/milkyWay/field/mixture/@types/GalaxyFieldExtra';
-import { BUBBLE_BUDGET } from '../../../../../src/layers/milkyWay/field/dust/data/bubbleBudget';
-import { HII_CAVITY_BUDGET } from '../../../../../src/layers/milkyWay/field/dust/data/hiiCavityBudget';
-import { buildHiiCavityPlacements } from '../../../../../src/layers/milkyWay/field/dust/utils/buildHiiCavityPlacements';
 
 /**
  * A single generated extra galaxy. The UBO is retained rather than destroyed
@@ -76,7 +61,7 @@ export type GalaxyModelDeps = {
   ) => Promise<GalaxyIsmMapOrientation | null>;
   /** Writes the per-ring means the ISM overlay reads: the non-fluid generator's seeding-view fallback. */
   readonly writeRingMeans: (means: Float32Array) => void;
-  /** The engine's live bag, merged in place by `setRender`. Read for the bubble and seeding views. */
+  /** The engine's live bag, merged in place by `setRender`. Read for the seeding view. */
   readonly render: Readonly<RenderSettings & LodSettings>;
   readonly onStats?: (stats: EngineStats) => void;
   readonly onOrientationDiagnostics?: (diagnostics: OrientationDiagnostics) => void;
@@ -86,13 +71,6 @@ export type GalaxyModel = {
   setParams(params: GalaxyParams): Promise<void>;
   setFieldTuning(patch: Partial<GalaxyFieldTuning>): void;
   setExtras(specs: readonly ExtraGalaxySpec[]): Promise<void>;
-  /**
-   * Run the bubble overlay's rebuild gate. The caller must do this BEFORE the
-   * frame's encoder exists: a rebuild can replace `bubbleComps`'s buffer,
-   * which a recorded draw would already hold.
-   */
-  ensureFresh(): { readonly bubblesLive: boolean };
-
   /** The field host's two hooks: the ISM readback landed; the orientation field was rebuilt. */
   noteIsmMapLanded(): void;
   noteOrientationRebuilt(grid: GalaxyIsmMapGridRadius): void;
@@ -104,8 +82,6 @@ export type GalaxyModel = {
   readonly fieldExtras: readonly GalaxyFieldExtra[];
   readonly fieldTuning: GalaxyFieldTuning;
   readonly seed: number;
-  /** The overlay's instance buffer and its live record count; read the buffer afresh each frame, a regrow replaces it. */
-  readonly bubbleComps: { getBuffer(): GPUBuffer; readonly count: number };
   /**
    * The ISM-map "seeding" debug view's three scalar lanes. `globalMean` is
    * cached at the readback landing, not recomputed per frame; `weight` and
@@ -127,10 +103,6 @@ export async function createGalaxyModel(deps: GalaxyModelDeps): Promise<GalaxyMo
   const { device, render } = deps;
   let orientationGeneration = 0;
 
-  // One debug view's live weight, through `DEBUG_VIEWS` rather than a named
-  // settings key — what the rebuild gates' `wanted` predicates read.
-  const viewIntensity = (kind: DebugViewKind): number => render[DEBUG_VIEWS[kind].intensityKey];
-
   // One `genUbo` for the CENTRAL galaxy only: `setParams` rewrites it in place
   // on every regeneration. Each extra gets its own per-extra UBO in
   // `setExtras` — packing N extras into one submit needs N distinct UBO
@@ -141,33 +113,6 @@ export async function createGalaxyModel(deps: GalaxyModelDeps): Promise<GalaxyMo
     size: GENERATION_UNIFORMS.size,
     usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST,
   });
-
-  // The bubble-view overlay's own instance buffer (bubblePresent.wesl): a plain
-  // VERTEX buffer, not a storage array — there is no per-fragment lookup by
-  // index, just one instance-stepped attribute pair per placement, so it binds
-  // into no 'auto'-layout bind group. Sized at both placement builders'
-  // admission ceilings, so the first activation never regrows.
-  const bubbleStore = createRenderer(
-    device,
-    rendererDef({
-      label: 'galaxy:bubbleComps',
-      pipelines: {},
-      resources: {
-        buffer: vertexBuffer({
-          resizable: true,
-          initialBytes:
-            (BUBBLE_BUDGET + HII_CAVITY_BUDGET) * BUBBLE_PRESENT_VERTEX_LAYOUT[0].arrayStride,
-        }),
-      },
-    }),
-  );
-  let bubbleCount = 0;
-  const bubbleComps = {
-    getBuffer: (): GPUBuffer => ensureBufferBytes(device, bubbleStore.resources.buffer, 0),
-    get count(): number {
-      return bubbleCount;
-    },
-  };
 
   // ---- instance buffers (recreated on setParams) ----
   let starBuf: GPUBuffer | null = null;
@@ -214,51 +159,6 @@ export async function createGalaxyModel(deps: GalaxyModelDeps): Promise<GalaxyMo
   }
 
   /**
-   * rebuildBubblePlacements — the SF-event catalog's own bubble/cavity
-   * placements, packed into `bubbleComps` for the debug overlay. A SECOND,
-   * independent star-formation model: both builders read the SAME
-   * `sfEventCatalog.ts` events the ISM-map generator never sees, which is what
-   * makes the two comparable side by side. Central galaxy only.
-   *
-   * Ungated: `bubblePlacements` owns whether this is worth running.
-   */
-  function rebuildBubblePlacements(): void {
-    const relics = fieldGeometry
-      ? buildDustBubblePlacements(
-          fieldGeometry,
-          fieldTuning.dust,
-          fieldTuning.starFormation,
-          fieldTuning,
-          currentSeed(),
-        )
-      : [];
-    const cavities = fieldGeometry
-      ? buildHiiCavityPlacements(
-          fieldGeometry,
-          fieldTuning.dust,
-          fieldTuning.starFormation,
-          fieldTuning,
-          currentSeed(),
-        )
-      : [];
-    const { count, ...columns } = packBubbleInstances(relics, cavities);
-    bubbleCount = count;
-    const layout = BUBBLE_PRESENT_VERTEX_LAYOUT[0];
-    const bubbleBuffer = ensureBufferBytes(
-      device,
-      bubbleStore.resources.buffer,
-      count * layout.arrayStride,
-    );
-    if (count > 0) writeVertices(device, bubbleBuffer, layout, columns, count);
-  }
-
-  /** Nothing here is worth building while the overlay nobody is looking at is off. */
-  const bubblePlacements = createKeyedRebuild({
-    wanted: () => viewIntensity('bubble') > 0,
-    build: rebuildBubblePlacements,
-  });
-
-  /**
    * setParams — regenerate the central galaxy; the engine hands the new
    * geometry to the field host on its next frame.
    *
@@ -286,7 +186,6 @@ export async function createGalaxyModel(deps: GalaxyModelDeps): Promise<GalaxyMo
     dustCount = generated.dustCount;
 
     fieldGeometry = generated.geometry;
-    bubblePlacements.invalidate();
 
     device.queue.submit([enc.finish()]);
     deps.onStats?.({ stars: generated.plannedStars, dust: generated.dustCount });
@@ -295,23 +194,8 @@ export async function createGalaxyModel(deps: GalaxyModelDeps): Promise<GalaxyMo
   // Rebuilds from CACHED geometry rather than dispatching a regenerate: every
   // mixture is a pure function of geometry + tuning, so a slider drag is
   // CPU-only work the next frame's header pack picks up.
-  //
-  // Only the bubble overlay's own gate is decided here — the field host's
-  // renderer owns the per-section identity checks for everything IT rebuilds. The three
-  // sections tested below are the ones `buildSfEventCatalog` reads, and `arms`
-  // enters through `widthScale` alone (`armCrossSigma`), never the ridge/cloud
-  // knobs, so a whole-section check would rebuild the overlay on an arm-cloud
-  // drag that cannot change its output.
   function setFieldTuning(patch: Partial<GalaxyFieldTuning>): void {
-    const prev = fieldTuning;
     fieldTuning = { ...fieldTuning, ...patch };
-    if (
-      prev.arms.widthScale !== fieldTuning.arms.widthScale ||
-      prev.starFormation !== fieldTuning.starFormation ||
-      prev.hii !== fieldTuning.hii
-    ) {
-      bubblePlacements.invalidate();
-    }
   }
 
   /** Torn down from two places — `setExtras` replacing the list, and `destroy`. */
@@ -381,10 +265,6 @@ export async function createGalaxyModel(deps: GalaxyModelDeps): Promise<GalaxyMo
     setFieldTuning,
     setExtras,
 
-    ensureFresh: (): { readonly bubblesLive: boolean } => ({
-      bubblesLive: bubblePlacements.ensureFresh(),
-    }),
-
     /** The seeding view's means; the host already holds the landed map for `invMeanNorm`. */
     noteIsmMapLanded(): void {
       const map = deps.ismMapData();
@@ -425,7 +305,6 @@ export async function createGalaxyModel(deps: GalaxyModelDeps): Promise<GalaxyMo
     get seed(): number {
       return currentSeed();
     },
-    bubbleComps,
     get ismMapSeedingView(): IsmMapSeedingLanes {
       // Gated on the LIVE readback, not the cached mean: a grid move can null
       // `ismMapData` while the mean above still holds the previous grid's
@@ -467,7 +346,6 @@ export async function createGalaxyModel(deps: GalaxyModelDeps): Promise<GalaxyMo
       destroyExtras(extras);
       starBuf?.destroy();
       dustBuf?.destroy();
-      destroyRenderer(bubbleStore);
       genUbo.destroy();
     },
   };

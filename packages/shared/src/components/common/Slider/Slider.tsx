@@ -38,6 +38,10 @@ export type SliderProps = {
   /** Only when `format` shows another quantity than `value` (degrees for stops): the typed box then works in it. */
   readonly displayed?: SliderDisplayed;
   readonly disabled?: boolean;
+  /** Drawn over the fill and behind the text, filling the pill; decoration only. */
+  readonly backdrop?: ReactNode;
+  /** Read out after the value by a screen reader. */
+  readonly description?: string;
 };
 
 function Slider({
@@ -50,6 +54,8 @@ function Slider({
   format,
   displayed,
   disabled = false,
+  backdrop,
+  description,
 }: SliderProps): ReactNode {
   const rootRef = useRef<HTMLDivElement>(null);
   const rectRef = useRef<DOMRect | null>(null);
@@ -160,6 +166,7 @@ function Slider({
         'aria-valuemax': max,
         'aria-valuenow': value,
         'aria-valuetext': display,
+        'aria-description': description,
         'aria-disabled': disabled || undefined,
         'aria-keyshortcuts': disabled ? undefined : 'Enter',
         tabIndex: disabled ? -1 : 0,
@@ -184,6 +191,7 @@ function Slider({
       onContextMenu={handleContextMenu}
     >
       <div className={styles.fill} style={{ width: `${percent}%` }} />
+      {!edit.editing && backdrop}
       <span id={labelId} className={styles.label}>
         {label}
       </span>

@@ -1,7 +1,6 @@
 import { createRenderer } from '../../../../../services/gpu/createRenderer';
 import { rendererDef } from '../../../../../services/gpu/rendererDef';
 import type { FieldOverlayRenderer } from '../@types/FieldOverlayRenderer';
-import { bubblePresentPipeline } from './pipelines/bubblePresentPipeline';
 import { ismMapPresentPipeline } from './pipelines/ismMapPresentPipeline';
 import { orientationPresentPipeline } from './pipelines/orientationPresentPipeline';
 
@@ -17,7 +16,6 @@ export function createFieldOverlayRenderer(
       pipelines: {
         ismMapPresent: ismMapPresentPipeline(hdrFormat),
         orientationPresent: orientationPresentPipeline(hdrFormat),
-        bubblePresent: bubblePresentPipeline(hdrFormat),
       },
       resources: {},
     }),

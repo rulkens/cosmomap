@@ -10,6 +10,7 @@ export const SATURN: LayerBody = {
     id: 'saturn',
     label: 'Saturn',
     datumRadiusM: 58232000,
+    massKg: 5.6832e26,
     albedo: [0.8, 0.7, 0.5],
     // NASA NSSDC fact sheet, globe only.
     geometricAlbedo: 0.499,

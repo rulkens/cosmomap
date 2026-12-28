@@ -45,7 +45,7 @@ import { BODY_TRAIL_ELEMENTS } from './orbitTrails/data/bodyTrailElements';
 import { SMALL_BODY_TRAIL_IDS } from './orbitTrails/data/smallBodyTrailIds';
 import { bodyLabelSource } from './labels/present/bodyLabelSource';
 import { bodyLayerExhibits } from './exhibits/exhibits';
-import BodyDetailCardContainer from './card/ui/BodyDetailCardContainer';
+import SceneBodyDetailCard from './card/ui/SceneBodyDetailCard';
 import CompactBodyCard from '../../components/InfoCard/CompactBodyCard/CompactBodyCard';
 import { surfaceTilePlanner } from './frame';
 import { watchDebugPanelWakeSaga } from './surfaceTiles/debug/sagas/watchDebugPanelWakeSaga';
@@ -113,7 +113,7 @@ export const bodyLayer = defineLayer({
     { slot: 'debug', content: EarthTuningSectionContainer },
     {
       slot: 'detailCard',
-      content: { type: 'body', Detail: BodyDetailCardContainer, Compact: CompactBodyCard },
+      content: { type: 'body', Detail: SceneBodyDetailCard, Compact: CompactBodyCard },
     },
   ],
 });

@@ -1,10 +1,8 @@
 import { memo, type ReactNode } from 'react';
 import CheckIcon from '../../../../../../src/components/icons/CheckIcon/CheckIcon';
-import type { TraceTool } from '../../../../@types/trace/TraceTool';
+import StructureKeyHelp from '../../../../../galaxy-editor/components/StructureKeyHelp/StructureKeyHelp';
 import ToolButton from '../../../../../../packages/shared/src/components/common/ToolButton/ToolButton';
-import TraceKeyHelp from '../TraceKeyHelp/TraceKeyHelp';
 import styles from './TraceStatusBar.module.css';
-import { TOOL_HINTS } from './data/toolHints.constant';
 import Button from '../../../../../../packages/shared/src/components/common/Button/Button';
 
 export type TraceStatusBarProps = {
@@ -16,7 +14,10 @@ export type TraceStatusBarProps = {
   readonly done: boolean;
   /** False where nothing can be saved yet: no disc. */
   readonly savable: boolean;
-  readonly tool: TraceTool;
+  /** What the next click does. */
+  readonly hint: string;
+  readonly canFinish: boolean;
+  readonly keys: readonly (readonly [string, string])[];
   readonly onDone: () => void;
   readonly onFinish: () => void;
 };
@@ -41,7 +42,7 @@ function TraceStatusBar(props: TraceStatusBarProps): ReactNode {
         >
           {props.save === 'failed' ? 'Not saved' : props.save === 'saving' ? 'Saving…' : 'Saved'}
         </span>
-        <TraceKeyHelp />
+        <StructureKeyHelp rows={props.keys} />
       </div>
       {props.failed ? (
         <div className={styles.failure}>
@@ -57,8 +58,8 @@ function TraceStatusBar(props: TraceStatusBarProps): ReactNode {
         </div>
       ) : (
         <div className={styles.hint}>
-          {TOOL_HINTS[props.tool]}
-          {props.tool === 'draw' && <Button onClick={props.onFinish}>Finish ↵</Button>}
+          <span>{props.hint}</span>
+          {props.canFinish && <Button onClick={props.onFinish}>Finish ↵</Button>}
         </div>
       )}
     </section>

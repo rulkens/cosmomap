@@ -8,8 +8,8 @@ import type { IsmMapArmForcing } from '../ismMap/@types/IsmMapArmForcing';
 import type { IsmMapFluidEvents } from '../ismMap/@types/IsmMapFluidEvents';
 
 /**
- * The analytic field's derived half as plain data: every value the stages, the planner and the
- * probe read off one mixture input. An output keeps its object identity until its own inputs
+ * The analytic field's derived half as plain data: every value the stages and the planner read off
+ * one mixture input. An output keeps its object identity until its own inputs
  * move, so stage keys comparing outputs with `Object.is` stay quiet across an unrelated edit.
  */
 export type GalaxyFieldModel = {

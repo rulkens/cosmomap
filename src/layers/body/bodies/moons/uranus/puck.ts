@@ -8,6 +8,7 @@ export const PUCK: LayerBody = {
     id: 'puck',
     label: 'Puck',
     datumRadiusM: 81000,
+    massKg: 2.9e18,
     albedo: [0.11, 0.11, 0.11],
   }),
   position: {

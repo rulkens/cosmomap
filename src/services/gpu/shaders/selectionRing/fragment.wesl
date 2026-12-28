@@ -1,15 +1,8 @@
 // selectionRing/fragment.wesl — annulus mask + pure-white output.
 //
-// Annulus geometry:
-//   outer edge:   r² <= 1.0  (the quad's inscribed circle)
-//   inner edge:   r² <= (1 - bandFraction)²
-//   bandFraction: min(0.15, 4 / max(ringRadiusPx, 1)) — caps stroke
-//                 width at ~4 px until the ring is small enough that 4
-//                 px exceeds 15 % of the radius, then falls back to the
-//                 15 % proportional cap.
-//
-// Soft anti-aliased edges via smoothstep with a window 1/10th of the
-// band width on each side.
+// Annulus geometry, in px from the centre: 'strokePx' of ink ending at
+// 'ringRadiusPx', each edge a 1 px linear coverage ramp centred on it, so the
+// visible width is 'strokePx' wherever the pixel grid falls.
 //
 // ## Output colour
 //
@@ -29,26 +22,13 @@ import package::selectionRing::io::VsOut;
 // called function: WGSL permits 'discard' anywhere in a fragment's call
 // tree, so both entries inherit the annulus's own culling.
 fn shadeRing(input: VsOut) -> vec4<f32> {
-  // Radial distance² from the quad centre.  UV is in [-1, +1]², so
-  // 'dot(uv, uv)' is r² in unit-quad space.
-  let radiusSq = dot(input.uv, input.uv);
-
-  // Outside the outer disc — discard before the smoothstep can leak
-  // fragments to clamped-zero alpha.
-  if (radiusSq > 1.0) { discard; }
-
-  let bandFraction = min(0.15, 4.0 / max(input.ringRadiusPx, 1.0));
-  let innerR = 1.0 - bandFraction;
-  let radius = sqrt(radiusSq);
-
-  // Inside the inner disc — the ring is hollow.
-  if (radius < innerR) { discard; }
-
-  // Soft edges on both sides of the band; window = 1/10th of band width.
-  let edgeFade = bandFraction * 0.1;
-  let inEdge   = smoothstep(innerR, innerR + edgeFade, radius);
-  let outEdge  = 1.0 - smoothstep(1.0 - edgeFade, 1.0, radius);
-  let alpha    = inEdge * outEdge;
+  // UV is in [-1, +1]² over a quad 0.5 px wider than the ring (vertex.wesl).
+  let distPx = length(input.uv) * (input.ringRadiusPx + 0.5);
+  let innerPx = input.ringRadiusPx - input.strokePx;
+  let alpha = clamp(distPx - innerPx + 0.5, 0.0, 1.0)
+    * clamp(input.ringRadiusPx - distPx + 0.5, 0.0, 1.0);
+  // The ring is hollow, and the quad's corners lie outside it.
+  if (alpha <= 0.0) { discard; }
 
   // Premultiplied-alpha OVER blend (set on the JS pipeline descriptor), so the
   // layer's own 'input.alpha' is one scalar dimming colour and coverage

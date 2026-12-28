@@ -5,8 +5,8 @@
  * resizes during decode (`resizeWidth`), which saves a canvas blit per fetch.
  */
 
-import { sdssThumbnailUrl } from '../../../../utils/math/sdssThumbnailUrl';
-import { dssThumbnailUrl } from '../../../../utils/math/dssThumbnailUrl';
+import { sdssThumbnailUrl } from '../../records/externalLinks/utils/sdssThumbnailUrl';
+import { dssThumbnailUrl } from '../../records/externalLinks/utils/dssThumbnailUrl';
 import { GALAXY_ATLAS_SLOT_SIDE } from '../data/galaxyAtlasSlotSide';
 import { dataUrl } from '../../../../../packages/shared/src/services/loading/fetchWithProgress';
 import type { FetchGalaxyBitmapInput } from '../@types/FetchGalaxyBitmapInput';

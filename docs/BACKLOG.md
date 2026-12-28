@@ -28,7 +28,7 @@ Items with a **→ details** link have a full write-up in [`backlog/`](backlog/)
 - [ ] **`appSettingsSlices` drift is untested** `ready` — a Layer's `settings` missing from `src/compositions/appSettingsSlices.ts` passes every test, and `sourceRegistryCoverage.test.ts:4-5` claims `appSettingsSlices.test.ts` closes that hole; add the identity test `appVisibility.test.ts:78` has.
 - [ ] **Asset priority rungs are hand-picked** `ready` — each row picks the "next free rung" by reading comments (`satellitesAssetRows.ts:51`); `AssetWiringRow.d.ts:26-31` says ranks must be distinct, no test checks it.
 - [ ] **Tag the remaining body-id fields** `ready` — `RotationElements.id`, `SampledTrack.id`, `BodySpec` seeds stay plain `string` after #941; tag them at definition. → [details](backlog/2026-10-23-tag-remaining-body-id-fields.md)
-- [ ] **A per-body slab declaration on `LayerBody`** `needs-design` — the slab roster `near0SphereBodies` drops is a hand-kept core list beside the Layers' own slab rows; one declaration per body would replace both. → [details](backlog/2026-10-28-per-body-slab-declaration.md)
+- [ ] **A per-body slab declaration on `LayerBody`** `needs-design` — core assumes every planet or mesh body draws on a slab; trigger = a planet body without a slab row. → [details](backlog/2026-10-28-per-body-slab-declaration.md)
 - [ ] **Selection-kind-facts follow-ups** `ready` — 64-bit pick target, `GlobularCluster` naming clash, six core one-kind branches. → [details](backlog/2026-11-05-selection-kind-facts-followups.md)
 - [ ] **`encodeGalaxyId` reads `durableId.prefix`** `needs-design` — the `sdss-`/`pgc-` branch duplicates each entry's `durableId.prefix`.
 - [ ] **Source ids mix casing** `needs-design` — `'galaxy-cluster'`/`'small-body'` against `'gaiaStars'`; visibility and links store them, so a rename needs a link-compat answer.
@@ -59,7 +59,10 @@ Items with a **→ details** link have a full write-up in [`backlog/`](backlog/)
 
 - [ ] **Faster `npm run shot`** `deferred` — one shot is ~5 s, 1 s of it a fixed idle wait; measured breakdown and four options. → [details](backlog/2026-10-05-shot-speed.md)
 - [ ] **`capture-featured cosmicWeb` no longer reproduces its committed thumbnail** `ready` — on main (seen 2026-10-05, same before and after #842) the exhibit card comes out as a different view (wider, off-centre); `body-earth`, `body-hubble` and `body-voyager1` still match.
-- [ ] **Remaining Layer seams** `needs-design` — J5–J12 (body facts, …); J13 is the per-body slab item. → [details](backlog/2026-10-29-layer-migration-leftovers.md)
+- [ ] **Remaining Layer seams** `needs-design` — J10 and J12 (places, star-sphere range) need contract members; J13 is the per-body slab item. → [details](backlog/2026-10-29-layer-migration-leftovers.md)
+- [ ] **Galaxies-only engine** `needs-design` — a second composition means swapping `src/compositions/app*.ts` at build time. → [details](backlog/2026-12-27-galaxies-only-engine.md)
+- [ ] **Scene workbench on the engine core** `needs-design` — the workbench still runs its own engine. → [details](backlog/2026-12-27-scene-workbench-on-core.md)
+- [ ] **Narrow what a Layer pass is handed** `needs-design` — one `PassState` serves core and Layer passes, so it is wide. → [details](backlog/2026-12-27-narrow-layer-pass-contract.md)
 - [ ] **Spacecraft tracks are a hidden input to `deriveBodyStates`** `needs-design` — a module-global store each Layer's track loader writes into core; trigger = a second engine on one page. → [details](backlog/2026-11-05-spacecraft-tracks-hidden-input.md)
 - [ ] **Launch climb onto a first sample below parking height** `deferred` — `sampledCraftPositionMpc` then ends the climb on the join with zero climb rate, so the rate does not match the track; no craft hits it today (both Voyagers join about 1,060 km up).
 - [ ] **Layer dependency DAG** `needs-design` — an explicit `Layer.dependsOn` with typed access to another Layer's facts; trigger = the second cross-Layer read. → [details](backlog/2026-10-11-layer-dependency-dag.md)

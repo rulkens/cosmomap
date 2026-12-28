@@ -10,18 +10,21 @@ import type { TraceState } from '../../../../@types/trace/TraceState';
  */
 export function editing<P>(
   change: (doc: TraceDoc, payload: P, base: TraceDocBase) => TraceDoc,
-  stroke?: string,
+  stroke?: string | ((payload: P) => string | undefined),
 ) {
   return (draft: Draft<TraceState>, action: PayloadAction<P>): TraceState | void => {
     const state = original(draft)!;
     const { history, revision, base } = state;
     const doc = change(history.now, action.payload, base);
     if (doc === history.now) return;
+    const name = typeof stroke === 'function' ? stroke(action.payload) : stroke;
     return {
       base,
+      // A stroke keeps what it started from, for a cancel: its first edit drops the redo.
+      before: name !== undefined && name === state.stroke ? state.before : history,
       // An edit outside a stroke is its own undo step: no other shares its name.
-      history: pushHistory(history, doc, stroke ?? `#${revision}`),
-      stroke: stroke ?? null,
+      history: pushHistory(history, doc, name ?? `#${revision}`),
+      stroke: name ?? null,
       revision: revision + 1,
     };
   };

@@ -1,15 +1,15 @@
 import type { GalaxyOutline } from '../../../../../src/@types/galaxy/GalaxyOutline';
-import type { TraceMark } from '../../../../@types/galaxyStructure/TraceMark';
+import type { DiscMark } from '../../../../galaxy-editor/@types/DiscMark';
 import type { TraceDoc } from '../../../@types/trace/TraceDoc';
 import type { DiscGeometry } from '../../../@types/trace/DiscGeometry';
 import type { DiscShift } from '../../../@types/trace/DiscShift';
 import type { GalaxyArmCurve } from '../../../../../src/@types/galaxy/GalaxyArmCurve';
 import { nearestAngle } from '../../../../../src/utils/math/nearestAngle';
-import { nodeTangent } from './nodeTangent';
+import { nodeTangent } from '../../../../galaxy-editor/draw/nodeTangent';
 import { discToPhoto } from './discToPhoto';
 import { ellipseFromAxes } from './ellipseFromAxes';
 import { photoToDisc } from './photoToDisc';
-import { widthEnds } from './widthEnds';
+import { widthEnds } from '../../../../galaxy-editor/draw/widthEnds';
 
 /** Saved numbers are rounded to 5 places, so an untouched curve matches only this closely. */
 const SAVED_TOLERANCE = 1e-4;
@@ -28,7 +28,7 @@ function isUntouched(curve: GalaxyArmCurve, traced: GalaxyArmCurve): boolean {
   );
 }
 
-function shiftMark(shift: DiscShift, mark: TraceMark, near: number): TraceMark {
+function shiftMark(shift: DiscShift, mark: DiscMark, near: number): DiscMark {
   const [x, y] = shift(mark.radius * Math.cos(mark.angle), mark.radius * Math.sin(mark.angle));
   return { angle: nearestAngle(Math.atan2(y, x), near), radius: Math.hypot(x, y) };
 }

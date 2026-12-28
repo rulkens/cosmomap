@@ -1,18 +1,21 @@
-import { useCallback, type ReactNode, memo } from 'react';
+import { useCallback, useMemo, type ReactNode, memo } from 'react';
+import { STRUCTURE_ACTIONS } from '../../../../galaxy-editor/components/StructureToolbar/data/structureActions.constant';
+import { keyHelpRows } from '../../../../galaxy-editor/components/StructureToolbar/utils/keyHelpRows';
+import { statusOfEditing } from '../../../../galaxy-editor/components/StructureToolbar/utils/statusOfEditing';
 import { selectDisc } from '../../state/document/selectDisc';
 import { doneToggled } from '../../state/document/documentSlice';
 import { selectSettledDoc } from '../../state/document/selectSettledDoc';
 import { reloadRequested } from '../../state/list/listSlice';
 import { retryRequested } from '../../state/save/saveSlice';
+import { structureCommanded } from '../../state/structure/structureCommanded';
 import { useTraceDispatch, useTraceSelector } from '../../store/hooks';
 import TraceStatusBar from '../../trace/components/TraceStatusBar/TraceStatusBar';
+import { TRACE_KEY_HELP } from '../../trace/data/traceKeyHelp.constant';
+import { useSettledStructureEnv } from './useSettledStructureEnv';
 
-export type TraceStatusBarContainerProps = {
-  readonly onKey: (key: string) => void;
-};
-
-function TraceStatusBarContainer({ onKey }: TraceStatusBarContainerProps): ReactNode {
+function TraceStatusBarContainer(): ReactNode {
   const dispatch = useTraceDispatch();
+  const env = useSettledStructureEnv();
   const save = useTraceSelector((s) =>
     s.save.failed ? 'failed' : s.save.waiting || s.save.outstanding ? 'saving' : 'saved',
   );
@@ -21,11 +24,12 @@ function TraceStatusBarContainer({ onKey }: TraceStatusBarContainerProps): React
   const reload = useCallback(() => void dispatch(reloadRequested()), [dispatch]);
   const done = useTraceSelector((s) => selectSettledDoc(s).done ?? false);
   const savable = useTraceSelector((s) => selectDisc(s) !== null);
-  const tool = useTraceSelector((s) =>
-    s.selection.draft ? 'draw' : (s.selection.pending ?? 'select'),
-  );
   const toggleDone = useCallback(() => void dispatch(doneToggled()), [dispatch]);
-  const finish = useCallback(() => onKey('Enter'), [onKey]);
+  const finish = useCallback(
+    () => void dispatch(structureCommanded({ command: { type: 'finishDraft' } })),
+    [dispatch],
+  );
+  const keys = useMemo(() => [...keyHelpRows(STRUCTURE_ACTIONS, env), ...TRACE_KEY_HELP], [env]);
   return (
     <TraceStatusBar
       save={save}
@@ -34,7 +38,9 @@ function TraceStatusBarContainer({ onKey }: TraceStatusBarContainerProps): React
       onReload={reload}
       done={done}
       savable={savable}
-      tool={tool}
+      hint={statusOfEditing(env)}
+      canFinish={env.editing.draft.length > 1}
+      keys={keys}
       onDone={toggleDone}
       onFinish={finish}
     />

@@ -17,6 +17,7 @@ import { structureAssetRows } from './catalog/load/structureAssetRows';
 import { structureMarkersCosmoPass } from './markers/passes/structureMarkersCosmoPass';
 import { structureMarkersNearPass } from './markers/passes/structureMarkersNearPass';
 import { structureLabelSource } from './markers/present/structureLabelSource';
+import { structureSearch } from './search/present/structureSearch';
 import { structureSelectionRow } from './selection/structureSelectionRow';
 import { structureSelectionKinds } from './selection/kinds';
 import StructuresSectionContainer from './controls/ui/StructuresSectionContainer';
@@ -29,7 +30,7 @@ export const structureLayer = defineLayer({
   settings: structureLayerSettings,
   visibility: structureVisibility,
   sources: STRUCTURE_SOURCE_ROWS,
-  facts: { counts: {}, searchList: [], bulk: 'idle' } as StructureFacts,
+  facts: { counts: {}, bulk: 'idle' } as StructureFacts,
   create,
   destroy,
   // Wrapped, not passed bare: the row's narrow `Pick` parameter would otherwise
@@ -47,6 +48,7 @@ export const structureLayer = defineLayer({
     kinds: structureSelectionKinds,
     rows: (runtime) => [structureSelectionRow(runtime)],
   },
+  search: structureSearch,
   ui: [
     { slot: 'main', content: StructuresSectionContainer, title: 'Structures' },
     {

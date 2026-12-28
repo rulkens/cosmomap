@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import type { GalaxyArmCurve } from '../../../../src/@types/galaxy/GalaxyArmCurve';
 import type { DiscGeometry } from '../../../../tools/famous-curator/@types/trace/DiscGeometry';
-import { ellipsePoint } from '../../../../tools/famous-curator/ui/trace/utils/ellipsePoint';
+import { ellipsePoint } from '../../../../tools/galaxy-editor/curves/ellipsePoint';
 import { photoToDisc } from '../../../../tools/famous-curator/ui/trace/utils/photoToDisc';
 import { discToPhoto } from '../../../../tools/famous-curator/ui/trace/utils/discToPhoto';
 import { placeDisc } from '../../../../tools/famous-curator/ui/trace/utils/placeDisc';
 import { EMPTY_TRACE_STATE } from '../../../../tools/famous-curator/ui/state/document/documentSlice';
-import { widthEnds } from '../../../../tools/famous-curator/ui/trace/utils/widthEnds';
+import { widthEnds } from '../../../../tools/galaxy-editor/draw/widthEnds';
 
 const curve = (angles: number[]): GalaxyArmCurve => ({
   id: `arm-${angles[0]}`,

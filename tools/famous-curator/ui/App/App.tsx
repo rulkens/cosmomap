@@ -1,6 +1,6 @@
-import { useEffect, useReducer, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useReducer, useRef, useState, type ReactNode } from 'react';
 import { useApi } from '../apiContext';
-import { reducer, initialState, canCommit } from '../state';
+import { reducer, initialState, canCommit, type Action } from '../state';
 import { seedDeprojectCrop, fitCropToSource, rescaleCrop } from '../cropMath';
 import { rescaleDisk } from '../diskOverlay';
 import { willDeproject } from '../../../famous/deprojectDisk';
@@ -40,6 +40,21 @@ function App(): ReactNode {
   const [commitPhase, setCommitPhase] = useState<CommitPhase>('idle');
   const proposal = useDiscProposal(state.source?.previewUrl, state.source?.width);
 
+  // Replaced on every click in the list, the same galaxy included. A server answer is for the
+  // session that asked: `asSession` gives a dispatch that does nothing once that session is over,
+  // so a late answer cannot be committed under another galaxy.
+  const session = useRef({});
+  const asSession = useCallback(() => {
+    const asked = session.current;
+    const isCurrent = (): boolean => session.current === asked;
+    return {
+      isCurrent,
+      dispatch: (action: Action): void => {
+        if (isCurrent()) dispatch(action);
+      },
+    };
+  }, []);
+
   useEffect(() => {
     let cancelled = false;
     api
@@ -62,16 +77,18 @@ function App(): ReactNode {
     if (!state.dirty.alpha || !state.processedOnce || !state.tmpId) return;
     const tmpId = state.tmpId;
     const alpha = state.alpha;
+    const asked = asSession();
     const handle = setTimeout(() => {
       api
         .postAlphaOnly({ tmpId, alpha })
-        .then((r) => dispatch({ type: 'setPreviews', alpha: r.alphaPreviewUrl }))
+        .then((r) => asked.dispatch({ type: 'setPreviews', alpha: r.alphaPreviewUrl }))
         .catch((err) => console.error('alpha-only failed', err));
     }, 150);
     return () => clearTimeout(handle);
-  }, [api, state.alpha, state.dirty.alpha, state.processedOnce, state.tmpId]);
+  }, [api, asSession, state.alpha, state.dirty.alpha, state.processedOnce, state.tmpId]);
 
   async function onFetch(url: string): Promise<void> {
+    const asked = asSession();
     setFetchBusy(true);
     try {
       // Resolver fallthrough: Wikipedia → /api/resolve (NOIRLab et al.) → raw URL.
@@ -85,7 +102,7 @@ function App(): ReactNode {
       const resolved = wiki ?? (await api.resolveMedia(url));
       const fetchUrl = resolved?.directUrl ?? url;
       const r = await api.postFetchUrl(fetchUrl);
-      dispatch({
+      asked.dispatch({
         type: 'setSource',
         tmpId: r.tmpId,
         width: r.width,
@@ -95,7 +112,7 @@ function App(): ReactNode {
       // Keep the human-friendly URL the user typed (Wikipedia article
       // page, not the raw upload URL) as the attribution source; it links
       // back to the credits page that lists the author + license.
-      dispatch({
+      asked.dispatch({
         type: 'setMetadata',
         metadata: {
           ...state.metadata,
@@ -107,14 +124,16 @@ function App(): ReactNode {
     } catch (err) {
       console.error('fetch failed', err);
     } finally {
-      setFetchBusy(false);
+      // A newer session's flag is not this request's to clear.
+      if (asked.isCurrent()) setFetchBusy(false);
     }
   }
   async function onFileDrop(file: File): Promise<void> {
+    const asked = asSession();
     try {
       const bytes = new Uint8Array(await file.arrayBuffer());
       const r = await api.postFetchBytes(bytes, file.type || 'application/octet-stream');
-      dispatch({
+      asked.dispatch({
         type: 'setSource',
         tmpId: r.tmpId,
         width: r.width,
@@ -145,15 +164,16 @@ function App(): ReactNode {
   async function resumeGalaxy(id: string): Promise<void> {
     const entry = state.galaxies.find((g) => g.id === id);
     if (!entry?.curated) return;
+    const asked = asSession();
     try {
       const r = await api.getRecipe(id);
       // Apply recipe-derived state first.  These are intentionally
       // dispatched BEFORE setSource because setSource resets crop +
       // previews to defaults — we'd lose the recipe values if the
       // order were reversed.  setSource is the last dispatch below.
-      dispatch({ type: 'setStarnet', starnet: r.recipe.starnet });
-      dispatch({ type: 'setAlpha', alpha: r.recipe.alpha });
-      dispatch({ type: 'setMetadata', metadata: r.recipe.metadata });
+      asked.dispatch({ type: 'setStarnet', starnet: r.recipe.starnet });
+      asked.dispatch({ type: 'setAlpha', alpha: r.recipe.alpha });
+      asked.dispatch({ type: 'setMetadata', metadata: r.recipe.metadata });
       // Disk geometry is re-hydrated AFTER the re-fetch below, because it
       // shares the crop's source-pixel frame and must be rescaled by the
       // same fetched/authored ratio.
@@ -165,7 +185,7 @@ function App(): ReactNode {
       const resolved = wiki ?? (await api.resolveMedia(r.recipe.metadata.sourceUrl));
       const fetchUrl = resolved?.directUrl ?? r.recipe.metadata.sourceUrl;
       const fetched = await api.postFetchUrl(fetchUrl);
-      dispatch({
+      asked.dispatch({
         type: 'setSource',
         tmpId: fetched.tmpId,
         width: fetched.width,
@@ -188,7 +208,7 @@ function App(): ReactNode {
       // reframe and the disk is left as-is (no scale is knowable).
       const authored = r.recipe.source;
       const scale = authored && authored.width > 0 ? fetched.width / authored.width : undefined;
-      dispatch({
+      asked.dispatch({
         type: 'setCrop',
         crop:
           scale !== undefined
@@ -203,13 +223,13 @@ function App(): ReactNode {
       // re-Process on next Commit — acceptable, since setCrop above also
       // dirties crop, making a re-Process on Commit unavoidable anyway.
       if (r.recipe.disk) {
-        dispatch({
+        asked.dispatch({
           type: 'setDisk',
           disk: scale !== undefined ? rescaleDisk(r.recipe.disk, scale) : r.recipe.disk,
         });
       }
       const cacheBust = encodeURIComponent(r.recipe.processedAt);
-      dispatch({
+      asked.dispatch({
         type: 'setPreviews',
         starless: `/api/curated/${id}/starless.webp?v=${cacheBust}`,
         alpha: `/api/curated/${id}/full.webp?v=${cacheBust}`,
@@ -309,6 +329,9 @@ function App(): ReactNode {
     // setDisk / clearDisk.
     const needsProcess =
       state.dirty.crop || state.dirty.starnet || state.dirty.disk || !state.processedOnce;
+    // The export below runs on the values of this click whatever is selected by then; only what
+    // lands in the on-screen session is guarded.
+    const asked = asSession();
     try {
       if (needsProcess) {
         setCommitPhase('processing');
@@ -320,8 +343,12 @@ function App(): ReactNode {
           disk: state.disk,
           catalogAxisRatio,
         });
-        dispatch({ type: 'setPreviews', starless: r.starlessPreviewUrl, alpha: r.alphaPreviewUrl });
-        dispatch({ type: 'markProcessed' });
+        asked.dispatch({
+          type: 'setPreviews',
+          starless: r.starlessPreviewUrl,
+          alpha: r.alphaPreviewUrl,
+        });
+        asked.dispatch({ type: 'markProcessed' });
       }
       setCommitPhase('exporting');
       // disk + catalogAxisRatio are threaded to the export route so it can
@@ -364,6 +391,8 @@ function App(): ReactNode {
           galaxies={state.galaxies}
           activeId={state.activeId}
           onSelect={(id) => {
+            session.current = {};
+            setFetchBusy(false);
             dispatch({ type: 'selectGalaxy', id });
             void resumeGalaxy(id);
           }}

@@ -30,10 +30,10 @@ const NO_FORCING: IsmMapArmForcing = new Float32Array(0);
 const NO_EVENTS: IsmMapFluidEvents = [];
 
 /**
- * The derived half of the analytic field: one memoized node per value the stage rows, the planner
- * and the probe read, folded into a plain `GalaxyFieldModel` per call. Per INSTANCE, never
- * module-level — every node holds its own last key/value. Each call passes the current mixture
- * input, so no node can key on a stale galaxy.
+ * The derived half of the analytic field: one memoized node per value the stage rows and the
+ * planner read, folded into a plain `GalaxyFieldModel` per call. Per INSTANCE, never module-level
+ * — every node holds its own last key/value. Each call passes the current mixture input, so no
+ * node can key on a stale galaxy.
  */
 export function createGalaxyFieldModel(): (input: GalaxyFieldMixtureInput) => GalaxyFieldModel {
   /** Into world space — extras only; the central galaxy stays in its own frame. */

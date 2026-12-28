@@ -7,7 +7,7 @@ export function discBounds(frame: PanelFrame): {
   width: number;
   height: number;
 } {
-  const points = Array.from({ length: 72 }, (_, i) => frame.toPanel((i / 72) * 2 * Math.PI, 1.04));
+  const points = Array.from({ length: 72 }, (_, i) => frame.toScreen((i / 72) * 2 * Math.PI, 1.04));
   const xs = points.map((p) => p[0]);
   const ys = points.map((p) => p[1]);
   const x = Math.min(...xs);

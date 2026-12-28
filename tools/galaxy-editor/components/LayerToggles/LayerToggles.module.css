@@ -1,0 +1,29 @@
+.root {
+  display: grid;
+  grid-template-columns: 16px 1fr auto auto;
+  column-gap: var(--space-4);
+  font-size: var(--font-size-lg);
+}
+
+.root label {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  min-block-size: var(--space-12);
+  cursor: pointer;
+}
+
+.root label:has(input:disabled) {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.root kbd {
+  justify-self: end;
+}
+
+.switch {
+  composes: pillToggle from '../../../../packages/shared/src/components/SettingsPanel/pillToggle.module.css';
+  margin: 0;
+}

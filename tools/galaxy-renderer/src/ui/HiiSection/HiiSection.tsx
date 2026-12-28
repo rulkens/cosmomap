@@ -148,16 +148,6 @@ const HII_SHELLS_SLIDERS: readonly HiiSliderSpec[] = [
   },
   {
     bag: 'shells',
-    key: 'cavityScale',
-    label: 'Cavity scale',
-    min: 0,
-    max: 2,
-    step: 0.05,
-    format: (v) => v.toFixed(2),
-    info: 'Radius of the dust cavity a young event carves, as a fraction of its own HII radius. 0 leaves the dust undisturbed.',
-  },
-  {
-    bag: 'shells',
     key: 'texture',
     label: 'Texture',
     min: 0,

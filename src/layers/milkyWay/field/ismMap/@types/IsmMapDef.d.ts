@@ -56,7 +56,7 @@ export type IsmMapDef = RendererDef<
     mapSampler: SamplerSpec;
     /** The 14 ISM textures (~130 MB): allocated by `ensureIsmMapResources` on the field's on edge, freed on its off edge. */
     textures: KeyedSpec<{ texture: TextureSpec }>;
-    /** CPU-readable copies (map, orientation, ring means, renorms): allocated by the first readback job, freed on field-off. */
+    /** CPU-readable copies (map, orientation): allocated by the first readback job, freed on field-off. */
     staging: KeyedSpec<{ buffer: ReadbackBufferSpec }>;
   }
 >;

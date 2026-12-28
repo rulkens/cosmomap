@@ -71,11 +71,8 @@
 }
 
 /*
- * Alias-row glyph — stand-in for the absent thumbnail.  Same 32-px
- * footprint as `.thumb` so heights stay aligned with the famous rows
- * directly above.  Renders the alias's first letter ("N" for NGC,
- * "I" for IC, …) inside a soft-glass disc — readable cue without
- * the visual noise of a real thumbnail we don't have.
+ * Letter glyph — stand-in for a row without a picture. Same 32-px footprint
+ * as `.thumb` so heights stay aligned with the rows that have one.
  */
 .glyph {
   width: 32px;
@@ -92,12 +89,12 @@
 }
 
 /*
- * Source-label chip on alias rows ("GLADE" / "2MRS").  Lives at the
+ * Row chip ("GLADE", "Cluster", "Moon").  Lives at the
  * end of the secondary line so the row reads
  *
  *     NGC 4565    UGC 7772 · MCG +04-30-006   GLADE
  *
- * with the chip visually distinct from the alias list — same badge
+ * with the chip visually distinct from the other names — same badge
  * surface as the active-row highlight, but tiny and uppercase like
  * the chips inside InfoCard.
  */

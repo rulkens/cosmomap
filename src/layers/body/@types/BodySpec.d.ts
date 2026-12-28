@@ -12,6 +12,7 @@ export type BodySpec = {
   readonly id: string;
   readonly label: string;
   readonly datumRadiusM: number;
+  readonly massKg: number;
   readonly albedo: Vec3;
   /** Measured V-band geometric albedo, where the tint's luminance misses it by half a magnitude. */
   readonly geometricAlbedo?: number;

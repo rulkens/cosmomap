@@ -1,8 +1,8 @@
 /**
  * BodyDetailCard — rich panel for a focused scene body (Earth, a planet/moon, a
  * mesh body), a craft or an Earth scene, each read as a body; stars have
- * `StarDetailCard`. The engine hands React a lean `BodyInfo`; the rest comes
- * from the compiled-in `BODY_FACTS` table, keyed by `id` (no entry: radius alone). Camera distance swings as the body orbits, so
+ * `StarDetailCard`. The engine hands React a lean `BodyInfo`; radius and mass come off the body's
+ * seed, the fact sheet from the drawing Layer (no sheet: no text rows). Camera distance swings as the body orbits, so
  * it arrives as the `distanceMpc` prop, never read from the engine here.
  * Optional fields drop their row rather than show a blank.
  */
@@ -14,8 +14,8 @@ import type { CraftInfo } from '../../../../../@types/engine/CraftInfo';
 import type { EarthSceneInfo } from '../../../../../@types/engine/EarthSceneInfo';
 import { formatDistance } from '../../../../../utils/format/formatDistance';
 import { formatRadiusM } from '../../../../../utils/format/formatRadiusM';
-import { BODY_FACTS } from '../../../../../data/bodies/bodyFacts.generated';
-import { formatBodyMass } from '../../../../../utils/format/formatBodyMass';
+import { formatBodyMass } from '../../utils/formatBodyMass';
+import type { BodyFactSheet } from '../../@types/BodyFactSheet';
 import { SCENE_BODIES } from '../../../../../data/bodies/sceneBodies';
 import { isMeshBody } from '../../../../../utils/meshBodies/isMeshBody';
 import { cardShotUrl } from '../../../../../utils/palette/cardShotUrl';
@@ -38,6 +38,7 @@ export type BodyDetailCardProps = {
   target: BodyInfo | CraftInfo | EarthSceneInfo;
   isPinned?: boolean;
   layout?: CardLayout;
+  facts?: BodyFactSheet;
   /**
    * Live camera→body distance in Mpc off the throttled time pub, or null when no
    * distance is published. Rendered as a row on the non-star body branch only.
@@ -51,13 +52,11 @@ function BodyDetailCard({
   target,
   isPinned = false,
   layout = 'panel',
+  facts,
   distanceMpc = null,
   onFocus,
   onClose,
 }: BodyDetailCardProps): ReactNode {
-  // A planet/moon's curated fact sheet — compiled in, no fetch. Absent ⇒ the
-  // lean panel (radius alone).
-  const facts = BODY_FACTS[target.id];
   // The card is handed identity only, so the seed is resolved here: its arm
   // decides whether a radius row means anything at all. A miss just drops the
   // row (the absent-row pattern below), not a render-time throw.
@@ -84,10 +83,11 @@ function BodyDetailCard({
     });
   }
   if (distanceMpc != null) leadRows.push({ label: 'Distance', value: formatDistance(distanceMpc) });
-  if (facts?.massKg !== undefined) {
+  const massKg = seed !== undefined && 'massKg' in seed ? seed.massKg : undefined;
+  if (massKg !== undefined) {
     leadRows.push({
       label: <InfoTip {...TIPS.bodyMass}>Mass</InfoTip>,
-      value: formatBodyMass(facts.massKg, facts.parent !== undefined),
+      value: formatBodyMass(massKg, facts?.parent !== undefined),
     });
   }
   if (facts?.gravity) {

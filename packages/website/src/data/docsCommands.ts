@@ -120,8 +120,8 @@ export const DOCS_COMMANDS: readonly DocsCommandGroup[] = [
         manual: 'tools/streams/README.md',
       },
       {
-        scripts: ['build-ephemeris-corrections', 'build-planet-facts'],
-        does: 'Fit the corrections to the planets’ and moons’ orbits against JPL Horizons, and compile the facts an info card shows. Both write source files that are committed.',
+        scripts: ['build-ephemeris-corrections'],
+        does: 'Fit the corrections to the planets’ and moons’ orbits against JPL Horizons. It writes a source file that is committed.',
         manual: 'data/raw/horizons/README.md',
       },
       {
@@ -440,7 +440,6 @@ export const DOCS_COMMANDS_UNLISTED: readonly { why: string; scripts: readonly s
   {
     why: 'they are probes and surveys written for one question',
     scripts: [
-      'galaxy-renderer:probe',
       'mcpm-workbench:probe',
       'scene-workbench:probe',
       'spike-virtual-time',

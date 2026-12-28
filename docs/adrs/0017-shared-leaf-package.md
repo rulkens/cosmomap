@@ -57,7 +57,7 @@ Not decided here: moving the workbench itself, and where code only one tool app 
 ### Negative
 
 - 16 workbench imports stay in `src/`: the 12 MCPM shaders, held there by the single WESL package
-  root (layer-composition spec, `docs/superpowers/specs/2026-09-09-layer-composition-design.md`
+  root (layer-composition spec, `docs/superpowers/specs/completed/2026-09-09-layer-composition-design.md`
   §12), and 4 galaxy-catalog Layer and composition files. When the workbench moves, they become an
   explicit exception list that only shrinks.
 - Workbench-only helpers (the `Select` component and `formControl.module.css`, 14 icons, `cssVar`,

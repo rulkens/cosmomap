@@ -54,7 +54,7 @@ export function wireGalaxyCatalogSourceSlot(
       );
       galaxy.catalogs.set(id, cloud);
       galaxy.records.set(id, record);
-      // A commit swaps this source's array, staling any built alias index.
+      // A commit swaps this source's array, staling the alias search rows and member counts.
       galaxy.bumpCatalogsVersion();
 
       const dtMs = Math.round(performance.now() - t0);

@@ -33,7 +33,7 @@ const input: FieldHeaderInput = {
     mapHeightPx: 16000,
     detail: 24000,
   },
-  debugViews: { dust: 21000, ismMap: 21001, orientation: 21002, bubble: 21003 },
+  debugViews: { dust: 21000, ismMap: 21001, orientation: 21002 },
   galaxyWeight: 22000,
   ismMapChannels: {
     gasWeight: 23000,
@@ -73,7 +73,7 @@ describe('fieldHeaderValues', () => {
     expect(v.dustSlices).toEqual([19000, 19001, 19002, 0]);
     expect(v.debugView).toEqual([21000, 21001, 21002, 22000]);
     expect(v.ismMapChannels).toEqual([23000, 23001, 23002, 23003]);
-    expect(v.bubbleView).toEqual([21003, 27000, 27001, 27002]);
+    expect(v.seedingView).toEqual([0, 27000, 27001, 27002]);
     expect(v.dustDetail).toEqual([24000, 25000, 25001, 26000]);
     expect(v.dustCarve).toEqual([28000, 28001, 28002, 32003]);
     expect(v.youngStars).toEqual([29000, 29001, 29002, 29003]);
@@ -104,7 +104,7 @@ describe('fieldHeaderValues', () => {
     expect(inert.dustDetail).toEqual([0, 0, 1, 0]);
     // carve 0 is the mandatory identity; sharpness 0.5 and stretch 1 are the identity values.
     expect(inert.dustCarve).toEqual([0, 0.5, 1, 0]);
-    expect(inert.bubbleView).toEqual([21003, 0, 0, 0]);
+    expect(inert.seedingView).toEqual([0, 0, 0, 0]);
     // contrastGamma/invMeanNorm are a neutral (1, 1): a stray nonzero starsWeight would otherwise pow() toward a black hole.
     expect(inert.youngStars).toEqual([1, 1, 0, 0]);
     expect(inert.perf).toEqual([0, 0, 0, 0]);

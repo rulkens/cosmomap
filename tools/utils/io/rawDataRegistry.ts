@@ -205,13 +205,6 @@ export const RAW_DATA = {
     description:
       'The Sun, in the same schema as the famous-stars seed: its own catalog, so "famous stars off" cannot take the descent\'s aim point with it. Drives the same build (generated render table + the shared meta sidecar).',
   },
-  'planet-facts.seed': {
-    path: 'data/seeds/planet_facts.seed.json',
-    kind: 'file',
-    source: 'committed',
-    description:
-      'Hand-authored fact sheets for every Solar-System body (planets + moons). Drives the planet-facts build (generated BODY_FACTS table for the InfoCard).',
-  },
   'famous.curated': {
     path: 'data/seeds/famous_curated_overrides.json',
     kind: 'file',

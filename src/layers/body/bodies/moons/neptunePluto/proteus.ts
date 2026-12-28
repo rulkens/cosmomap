@@ -8,6 +8,7 @@ export const PROTEUS: LayerBody = {
     id: 'proteus',
     label: 'Proteus',
     datumRadiusM: 210000,
+    massKg: 5e19,
     albedo: [0.096, 0.096, 0.096],
   }),
   position: {

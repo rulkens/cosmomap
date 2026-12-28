@@ -8,6 +8,7 @@ export const ARIEL: LayerBody = {
     id: 'ariel',
     label: 'Ariel',
     datumRadiusM: 578900,
+    massKg: 1.25e21,
     albedo: [0.39, 0.39, 0.39],
   }),
   position: {

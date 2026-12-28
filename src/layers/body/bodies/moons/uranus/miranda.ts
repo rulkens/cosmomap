@@ -10,6 +10,7 @@ export const MIRANDA: LayerBody = {
     id: 'miranda',
     label: 'Miranda',
     datumRadiusM: 235800,
+    massKg: 6.59e19,
     albedo: [0.32, 0.32, 0.32],
   }),
   // Uranus's moons. JPL sats/elem (Uranus-equatorial frame, epoch 2000-01-01.5 TDB, URA182), which

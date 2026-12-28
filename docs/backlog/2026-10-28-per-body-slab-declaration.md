@@ -4,19 +4,21 @@
 
 ## Problem
 
-Which bodies draw in a `'body'` slab is spelled twice: once as the rows a Layer's `slabs` (or
-`bodySlabRowOf`, for a hostless craft) produces, and once as a hand-kept roster in core. A body added
-to a Layer must also land in that core roster, or NEAR0 draws it a second time as a resolved sphere.
+Core assumes that every planet or mesh body draws on a `'body'` slab, and nothing declares it per
+body. A planet body without a slab row would be drawn by neither a slab nor NEAR0.
+Trigger: a planet body without a slab row.
 
 ## Current state
 
-- `near0SphereBodies` (`src/services/engine/frame/near0SphereBodies.ts:13`) drops every resolved body in
+- `near0SphereBodies` (`src/services/engine/frame/near0SphereBodies.ts`) drops every resolved body in
   `bodySlabRosterIds` from NEAR0's spheres, so a body that draws on a slab is not drawn twice.
 - `bodySlabRosterIds` (`src/services/engine/frame/bodySlabRosterIds.ts`) builds that set from
-  `SCENE_PLANETS` and the frame's present mesh bodies. It is static on purpose: deriving it from
-  `state.slabRows` would let any Layer's slab row, whatever sits at its anchor, suppress a NEAR0 sphere.
-- The body Layer declares its Earth and planet rows in `src/layers/body/slabs/present/bodySlabRows.ts`;
-  the roster and those rows are two lists that must agree.
+  `SCENE_PLANETS` (`APP_BODY_REGISTRY` filtered by `isPlanetBody`) and the frame's present mesh
+  bodies, so the list itself is derived from the Layers' body rows. The rule is what is implicit. It
+  does not read `state.slabRows` on purpose: any Layer's slab row, whatever sits at its anchor, would
+  then suppress a NEAR0 sphere.
+- The body Layer builds its rows from `SCENE_EARTH` and `SCENE_PLANETS`
+  (`src/layers/body/slabs/present/bodySlabRows.ts`).
 
 ## Idea
 
@@ -30,4 +32,4 @@ Centre, `src/layers/blackHoles/markers/present/blackHoleSlabRow.ts`), and its `h
 draw. A roster derived from `slabRows` anchors would catch it; the declaration must stay per body, and
 the lens row must remain a Layer `slabs` row with no body behind it.
 
-J13 in the [layer-migration survey](2026-10-29-layer-migration-leftovers.md) refines this: the roster to replace is `bodySlabRosterIds` (`SCENE_PLANETS` + mesh bodies), ~35 LOC.
+J13 in the [layer-migration survey](2026-10-29-layer-migration-leftovers.md) refines this: the rule to replace lives in `bodySlabRosterIds` (`SCENE_PLANETS` + mesh bodies).

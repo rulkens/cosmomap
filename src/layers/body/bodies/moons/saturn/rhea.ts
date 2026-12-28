@@ -8,6 +8,7 @@ export const RHEA: LayerBody = {
     id: 'rhea',
     label: 'Rhea',
     datumRadiusM: 764000,
+    massKg: 2.31e21,
     albedo: [0.7, 0.71, 0.71],
   }),
   position: {

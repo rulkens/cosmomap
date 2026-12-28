@@ -1,7 +1,7 @@
 # Grill Session: the starCatalog Layer — 2026-09-21
 
 Source: layer-composition step (e), the last stub Layer
-([`2026-09-09-layer-composition-design.md`](../superpowers/specs/2026-09-09-layer-composition-design.md)
+([`2026-09-09-layer-composition-design.md`](../superpowers/specs/completed/2026-09-09-layer-composition-design.md)
 §6.4, §10(e)), a read-only inventory of the star surface in core, and the
 near-field backlog item
 [`2026-07-29-near-field-stars-body-vs-star-domain.md`](../backlog/2026-07-29-near-field-stars-body-vs-star-domain.md).

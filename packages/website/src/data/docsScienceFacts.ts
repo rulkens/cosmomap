@@ -157,7 +157,7 @@ export const DOCS_SCIENCE_FACTS: readonly Fact[] = [
   {
     id: 'depart-light-travel',
     text: 'The light-travel time on a galaxy’s card is a short rule, z / (1 + z) times 13.97 billion (thousand million) years. Against the model’s own integral it reads 2 per cent short at a redshift of 0.1, 5 per cent at 0.3 and 9 per cent at 1.',
-    source: `${REPO_BLOB}/src/utils/math/lookbackTimeGyr.ts`,
+    source: `${REPO_BLOB}/src/layers/galaxyCatalog/records/utils/lookbackTimeGyr.ts`,
     sourceLabel: `the light-travel rule, ${IN_REPO}`,
     checked: CHECKED,
   },

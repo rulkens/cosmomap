@@ -7,16 +7,11 @@
  * `state/`. Props drive rendering; typed `vi.fn()` spies capture callbacks.
  *
  * Tests cover:
- *  - Master tri-state: `indeterminate` when a subset of TOGGLEABLE_SOURCES
- *    bits are set; `checked` (allOn) when all are set; unchecked (noneOn)
- *    when none are set.
  *  - Per-catalog checkbox reflects `visibleCatalogs`.
  *  - Point-size Slider echoes the `pointSize` prop as its aria value.
  *  - Toggling a catalog checkbox fires `onToggleSource` with correct args.
  *  - A keyboard nudge on the point-size Slider fires `onPointSizeChange`
  *    with the stepped value.
- *
- * All-on = every galaxy catalog id; partial = SDSS + TwoMRS; none-on = empty set
  */
 
 import { describe, it, expect, vi } from 'vitest';
@@ -29,12 +24,9 @@ import { GALAXY_CATALOG_IDS } from '../../../../../src/data/galaxyCatalog/galaxy
 import type { GalaxyCatalogId } from '../../../../../src/layers/galaxyCatalog/@types/GalaxyCatalogId';
 
 const ALL_ON: ReadonlySet<GalaxyCatalogId> = new Set(GALAXY_CATALOG_IDS);
-// Only SDSS + TwoMRS — a strict subset → should produce indeterminate
-const PARTIAL = new Set<GalaxyCatalogId>(['sdss', '2mrs']);
 
 function baseProps() {
   return {
-    title: 'Galaxies',
     visibleCatalogs: ALL_ON,
     onToggleSource: vi.fn<(source: GalaxyCatalogId, visible: boolean) => void>(),
     pointSize: 2.5,
@@ -55,17 +47,6 @@ function baseProps() {
 }
 
 describe('GalaxiesSection', () => {
-  describe('master tri-state', () => {
-    it('is indeterminate when only a subset of sources are set', () => {
-      const props = { ...baseProps(), visibleCatalogs: PARTIAL };
-      const { container } = render(createElement(GalaxiesSection, props));
-      const headerCheckbox =
-        container.querySelectorAll<HTMLInputElement>('input[type=checkbox]')[0]!;
-      // indeterminate is not a boolean attribute HTML renders — it is a DOM property
-      expect(headerCheckbox.indeterminate).toBe(true);
-    });
-  });
-
   describe('per-catalog checkbox', () => {
     it('reflects visibleCatalogs for SDSS (source 1)', () => {
       const props = { ...baseProps(), visibleCatalogs: new Set<GalaxyCatalogId>(['sdss']) };
@@ -110,29 +91,6 @@ describe('GalaxiesSection', () => {
 
       expect(onPointSizeChange).toHaveBeenCalledOnce();
       expect(onPointSizeChange).toHaveBeenCalledWith(2.6);
-    });
-
-    it('calls onToggleSource for all TOGGLEABLE_SOURCES when master is toggled from noneOn', () => {
-      const onToggleSource = vi.fn<(source: GalaxyCatalogId, visible: boolean) => void>();
-      const props = { ...baseProps(), visibleCatalogs: new Set<GalaxyCatalogId>(), onToggleSource };
-      const { container } = render(createElement(GalaxiesSection, props));
-
-      // Empty set: noneOn=true, so onToggle fires each source with targetEnabled=true.
-      // fireEvent.click is the reliable trigger for controlled checkboxes in jsdom.
-      const headerCheckbox =
-        container.querySelectorAll<HTMLInputElement>('input[type=checkbox]')[0]!;
-      fireEvent.click(headerCheckbox);
-
-      // Should call once per TOGGLEABLE_SOURCE (8 sources), each with true
-      expect(onToggleSource).toHaveBeenCalledTimes(8);
-      expect(onToggleSource).toHaveBeenCalledWith('famousGalaxy', true);
-      expect(onToggleSource).toHaveBeenCalledWith('2mrs', true);
-      expect(onToggleSource).toHaveBeenCalledWith('sdss', true);
-      expect(onToggleSource).toHaveBeenCalledWith('glade', true);
-      expect(onToggleSource).toHaveBeenCalledWith('milliquas', true);
-      expect(onToggleSource).toHaveBeenCalledWith('desiDeep', true);
-      expect(onToggleSource).toHaveBeenCalledWith('desiWedge', true);
-      expect(onToggleSource).toHaveBeenCalledWith('desiSgw', true);
     });
   });
 });

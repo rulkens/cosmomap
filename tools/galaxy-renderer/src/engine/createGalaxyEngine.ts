@@ -17,6 +17,7 @@ import { TIMING_SLOTS } from './timing/timingSlots';
 import { createRafLoop } from './createRafLoop';
 import type { GalaxyReadout } from '../../@types/engine/GalaxyReadout';
 import { createGalaxyFieldHost } from '../../../../src/layers/milkyWay/field/host/utils/createGalaxyFieldHost';
+import { createMapPart } from '../../../../src/layers/milkyWay/field/mapModel/createMapPart';
 import { releaseMap } from '../../../../src/layers/milkyWay/field/mapModel/utils/releaseMap';
 import { releaseGalaxyFieldHost } from '../../../../src/layers/milkyWay/field/host/utils/releaseGalaxyFieldHost';
 import { fieldModelRowOf } from '../../../../src/layers/milkyWay/field/host/utils/fieldModelRowOf';
@@ -29,6 +30,7 @@ import { mapDustLayerFor } from '../../../../src/layers/milkyWay/field/mapModel/
 import type { IsmMapDef } from '../../../../src/layers/milkyWay/field/ismMap/@types/IsmMapDef';
 import type { Ready } from '../../../../src/@types/rendering/Ready';
 import type { StructureUnder } from '../../@types/structure/StructureUnder';
+import { createFieldOverlayRenderer } from '../../../../src/layers/milkyWay/field/overlay/render/fieldOverlayRenderer';
 import { drawFieldOverlay } from '../../../../src/layers/milkyWay/field/overlay/render/draw/drawFieldOverlay';
 import { readbackOrientation } from '../../../../src/layers/milkyWay/field/ismMap/render/jobs/readbackOrientation';
 import type { FieldHostTuning } from '../../../../src/layers/milkyWay/field/host/@types/FieldHostTuning';
@@ -113,7 +115,7 @@ const NO_EXTRAS: FieldHostTuning['extras'] = [];
 /**
  * GPU orchestration for the v1 sprite tier and the post
  * chain: device, targets, per-frame encode. The whole analytic field belongs
- * to the field host (`createGalaxyFieldHost` and `FIELD_MODELS`, shared with the app); galaxy state to
+ * to the field host (`createGalaxyFieldHost` and the model rows, shared with the app); galaxy state to
  * `model/createGalaxyModel.ts`; camera to `createOrbitCameraInput`;
  * `timing/timingSlots.ts` is the one account of the pass chain. What is still
  * DUPLICATED here rather than shared is `runBloom`'s pass order and the cloud
@@ -180,15 +182,19 @@ export async function createGalaxyEngine(
   // construction).
   const fieldHost = createGalaxyFieldHost(
     device,
-    { hdrFormat: HDR, dustMapFormat: DUST_MAP_FORMAT, overlayCanvasFormat: format },
+    { hdrFormat: HDR, dustMapFormat: DUST_MAP_FORMAT },
     // The ISM copy's landing is the seeding view's cue; `model` is in scope by the time it fires.
     () => model.noteIsmMapLanded(),
     // The tool draws every frame, so a model's landing needs no render request.
     () => {},
+    createMapPart,
   );
   const { rig, field: fieldState, modelSlot: fieldModelSlot } = fieldHost;
+  const { state: mapState, patches } = fieldHost.map!;
+  // The diagnostics and map previews are the tool's alone, so the app's bundle holds none.
+  const overlayRenderer = createFieldOverlayRenderer(device, HDR, format);
   // The tool has no frame executor to gate on declarations: land every field pipeline at setup.
-  await Promise.all([rig.field, rig.ism, rig.placement, rig.overlay!].map(compileAllSpecs));
+  await Promise.all([rig.field, rig.ism, rig.placement, overlayRenderer].map(compileAllSpecs));
 
   // Tool-only grade, one buffer a pass — see `packGradeUniforms` and `packLinearGradeUniforms`.
   // The bloom and compositor uniforms are owned by their shared factories below.
@@ -496,7 +502,7 @@ export async function createGalaxyEngine(
     ism: Ready<IsmMapDef>,
     canvasView: GPUTextureView,
   ): void {
-    const { committed, ledger } = fieldHost.map;
+    const { committed, ledger } = mapState;
     const maps = rig.map.current;
     // Only Map has maps to show.
     if (!maps || !committed) return;
@@ -505,7 +511,7 @@ export async function createGalaxyEngine(
       source = { kind: 'dust', column: mapDustLayerFor(committed.model, maps.column).column };
     } else if (committed.model.lightMap && mapPreview !== 'galaxy') source = { kind: mapPreview };
     const token = ledger.tokens.get(mapPreview === 'dust' ? 'bake:dustColumn' : 'upload:light');
-    const overlay = ready(device, rig.overlay!);
+    const overlay = ready(device, overlayRenderer);
     if (!source || !token || !overlay) return;
     const stale = measured?.under !== mapPreview || measured.token !== token;
     encodeMapPreview(enc, overlay, rig.field, maps.draw, source, canvasView, stale);
@@ -575,7 +581,7 @@ export async function createGalaxyEngine(
     // field's textures and make switching back slow.
     const sprites = render.model === 'sprites';
     const hostTuning = sprites ? null : hostTuningFor(frameView);
-    const row = hostTuning && fieldModelRowOf(hostTuning);
+    const row = hostTuning && fieldModelRowOf(fieldHost, hostTuning);
     let modelBehind = false;
     if (hostTuning) {
       // Every knob edit reaches the worker as a new input; the slot keeps the old model drawing
@@ -595,12 +601,12 @@ export async function createGalaxyEngine(
     const rebuilt = sync?.rebuilt ?? {};
     const building = sync?.pending ?? false;
     // A draft on screen still owes its finished maps.
-    pending = building || modelBehind || (hostTuning !== null && fieldHost.patches.finishing());
+    pending = building || modelBehind || (hostTuning !== null && patches.finishing());
     bench.afterSync(rebuilt, pending);
     if (rebuilt.orientationGrid) model.noteOrientationRebuilt(rebuilt.orientationGrid);
     const fieldReady = ready(device, rig.field);
     const ismReady = ready(device, rig.ism);
-    const overlayReady = ready(device, rig.overlay!);
+    const overlayReady = ready(device, overlayRenderer);
     // Untuned or still compiling and baking, the field plans and encodes nothing; this gate is
     // for the tool's dust view and overlays below, which the plan does not cover.
     const fieldLive =
@@ -795,12 +801,13 @@ export async function createGalaxyEngine(
       rafLoop.stop();
       unsubscribeTiming();
       timing.destroy();
+      destroyRenderer(overlayRenderer);
       destroyRenderer(bloomRenderer);
       destroyRenderer(compositorRenderer);
       destroyRenderer(aggregateUpsampleRenderer);
-      void fieldHost.patches.stop();
+      void patches.stop();
       fieldModelSlot.cancel();
-      fieldHost.map.modelSlot.cancel();
+      mapState.modelSlot.cancel();
       releaseGalaxyFieldHost(fieldHost);
       destroyField(rig, fieldState);
       // The size-dependent targets outlive every other resource here — the

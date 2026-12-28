@@ -1,17 +1,17 @@
 /** Risk: a shared link shows another galaxy than the one edited, or wrecks one whose file moved on. */
-import { packGalaxyMaps } from '../../../../../src/layers/milkyWay/document/utils/maps/packGalaxyMaps';
+import { packGalaxyMaps } from '../../../../../tools/galaxy-document/utils/maps/packGalaxyMaps';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { GalaxyArmCurve } from '../../../../../src/@types/galaxy/GalaxyArmCurve';
 import type { Galaxy } from '../../../../../src/layers/milkyWay/@types/galaxy/Galaxy';
 import { DEFAULT_GALAXY_LOOK } from '../../../../../src/layers/milkyWay/document/data/defaultGalaxyLook.constants';
-import { GALAXY_MEASURES } from '../../../../../src/layers/milkyWay/document/data/galaxyMeasures.constants';
+import { GALAXY_MEASURES } from '../../../../../tools/galaxy-document/data/galaxyMeasures.constants';
 import { joinCurves } from '../../../../../src/utils/galaxy/structure/curves/joinCurves';
 import { splitCurve } from '../../../../../src/utils/galaxy/structure/curves/splitCurve';
 import { drawingOfGalaxy } from '../../../../../tools/galaxy-renderer/src/structure/drawingOfGalaxy';
 import { galaxyAfter } from '../../../../../tools/galaxy-renderer/src/structure/galaxyAfter';
-import { withCentrePart } from '../../../../../src/layers/milkyWay/document/utils/centre/withCentrePart';
+import { withCentrePart } from '../../../../../tools/galaxy-renderer/src/structure/withCentrePart';
 import { galaxyValueNames } from '../../../../../src/layers/milkyWay/document/utils/galaxyValueNames';
-import { serializeGalaxyDocument } from '../../../../../src/layers/milkyWay/document/utils/serializeGalaxyDocument';
+import { serializeGalaxyDocument } from '../../../../../tools/galaxy-document/utils/serializeGalaxyDocument';
 import { moveCurvePoint } from '../../../../../tools/galaxy-editor/curves/moveCurvePoint';
 import { removeCurve } from '../../../../../src/utils/galaxy/structure/curves/removeCurve';
 import { composeViewLink } from '../../../../../tools/galaxy-renderer/src/link/composeViewLink';

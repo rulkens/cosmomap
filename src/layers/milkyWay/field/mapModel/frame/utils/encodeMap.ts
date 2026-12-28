@@ -3,6 +3,8 @@ import type { FieldEncodeArgs } from '../../../render/@types/FieldEncodeArgs';
 import type { FieldRig } from '../../../stages/@types/FieldRig';
 import { FIELD_CALIBRATION } from '../../../data/fieldCalibration';
 import { encodeDustWindow } from '../../../dustWindow/utils/encodeDustWindow';
+import { drawFieldDustLayer } from '../../../render/draw/drawFieldDustLayer';
+import { drawLightMapLayer } from '../../../render/draw/drawLightMapLayer';
 import { buildFieldHeaderInputs } from '../../../header/utils/buildFieldHeaderInputs';
 import { FIELD_COMPONENT_FLOATS } from '../../../header/utils/packFieldUniforms';
 import type { MapHostTuning } from '../../../host/@types/MapHostTuning';
@@ -110,7 +112,14 @@ export function encodeMap(
       dustViewWanted: tuning.render.debugViews.dust > 0,
       timestampWrites: args.timestampWrites,
     },
-    { draw: map.draw, dustLayer, lightMap: model.lightMap !== null },
+    {
+      draw: map.draw,
+      drawDust: (pass, owner) => drawFieldDustLayer(pass, map.draw, owner, dustLayer),
+      drawLight:
+        model.lightMap === null
+          ? null
+          : (pass, owner, textures) => drawLightMapLayer(pass, map.draw, owner, textures),
+    },
   );
   return windowed && state.dustWindow.pending;
 }

@@ -77,7 +77,7 @@ instant cue as the FIRST timeline entry of `earthFlyout.ts`, ahead of any lead-i
 `wait`:
 
 ```ts
-hide(['label:starCatalog', 'label:famousGalaxy', 'label:structure', 'label:milkyWay'], 0),
+hide(['label:starCatalog', 'label:famousGalaxy', 'label:cosmicStructure', 'label:milkyWay'], 0),
 ```
 
 `label:body` stays visible on purpose — Earth/Mercury/Mars are the clip's

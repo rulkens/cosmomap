@@ -10,5 +10,4 @@ export function destroyField(rig: FieldRig, state: FieldState): void {
   destroyRenderer(rig.volumes);
   destroyRenderer(rig.ism);
   destroyRenderer(rig.placement);
-  if (rig.overlay) destroyRenderer(rig.overlay);
 }

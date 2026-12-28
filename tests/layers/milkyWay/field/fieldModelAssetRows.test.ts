@@ -10,6 +10,7 @@ import { evaluateRows } from '../../../../src/services/engine/wiring/reevaluateD
 import { PriorityQueue } from '../../../../src/utils/concurrency/priorityQueue';
 import type { EngineState } from '../../../../src/@types/engine/state/EngineState';
 import { fieldModelAssetRows } from '../../../../src/layers/milkyWay/field/fieldModelAssetRows';
+import { MAP_MODEL_ROW } from '../../../../src/layers/milkyWay/field/mapModel/data/mapModelRow.constants';
 import { createFieldModelSlot } from '../../../../src/layers/milkyWay/field/model/utils/createFieldModelSlot';
 import type { FieldHostTuning } from '../../../../src/layers/milkyWay/field/host/@types/FieldHostTuning';
 import { DEFAULT_GALAXY_LOOK } from '../../../../src/layers/milkyWay/document/data/defaultGalaxyLook.constants';
@@ -62,7 +63,7 @@ describe('fieldModelAssetRows', () => {
   it("gates a Map document on Map's own slot", () => {
     const mapSlot = createFieldModelSlot(() => {});
     const [row] = fieldModelAssetRows({
-      fieldHost: { modelSlot: slot, map: { modelSlot: mapSlot } },
+      fieldHost: { modelSlot: slot, map: { row: MAP_MODEL_ROW, state: { modelSlot: mapSlot } } },
       fieldTuningFor: milkyWayFieldHostTuningFor({
         version: 7,
         galaxy: barredGalaxy,

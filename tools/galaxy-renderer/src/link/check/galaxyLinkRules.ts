@@ -1,4 +1,4 @@
-import { GALAXY_MEASURES } from '../../../../../src/layers/milkyWay/document/data/galaxyMeasures.constants';
+import { GALAXY_MEASURES } from '../../../../galaxy-document/data/galaxyMeasures.constants';
 import type { Galaxy } from '../../../../../src/layers/milkyWay/@types/galaxy/Galaxy';
 import type { LinkRule } from '../../../@types/link/LinkRule';
 import { MEASURE_ROWS } from '../../data/measureRows';

@@ -2,15 +2,14 @@ import type { AssetSlot } from '../../../../../../packages/shared/src/@types/loa
 import type { FieldRig } from '../../stages/@types/FieldRig';
 import type { FieldState } from '../../stages/@types/FieldState';
 import type { GalaxyFieldMixtureInput } from '../../mixture/@types/GalaxyFieldMixtureInput';
-import type { MapState } from '../../mapModel/@types/MapState';
 import type { FieldModelAsset } from '../../@types/FieldModelAsset';
-import type { PatchGenerator } from '../../dustPatches/@types/PatchGenerator';
+import type { MapPart } from './MapPart';
 
-/** One galaxy on a device: the renderers, what Field and Map hold, and the slot Field's model lands in. */
+/** One galaxy on a device: the renderers, what Field holds, the slot its model lands in, and Map's part. */
 export type GalaxyFieldHost = {
   readonly rig: FieldRig;
   readonly field: FieldState;
-  readonly map: MapState;
   readonly modelSlot: AssetSlot<FieldModelAsset | null, GalaxyFieldMixtureInput | 'v1'>;
-  readonly patches: PatchGenerator;
+  /** Null on a host made without Map, which no Map tuning may be handed to. */
+  readonly map: MapPart | null;
 };

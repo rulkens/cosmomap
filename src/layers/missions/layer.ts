@@ -7,6 +7,7 @@
  * A craft's InfoCard is the body card.
  */
 
+import RocketIcon from '../../components/icons/RocketIcon/RocketIcon';
 import { defineLayer } from '../../services/engine/layer/defineLayer';
 import { missionsLayerSettings } from './state/slices';
 import { missionsVisibility } from './visibility';
@@ -61,7 +62,10 @@ export const missionsLayer = defineLayer({
   },
   search: () => craftSearch(),
   ui: [
-    { slot: 'labelsAndGuides', content: { toggle: 'missionTrails', label: 'Mission trails' } },
+    {
+      slot: 'layerRow',
+      content: { toggle: 'missionTrails', title: 'Flight paths', Icon: RocketIcon },
+    },
     {
       slot: 'detailCard',
       content: { type: 'craft', Detail: CraftDetailCard, Compact: CompactBodyCard },

@@ -93,8 +93,8 @@ const _a: VisibilityArg = 'flwo';
 // @ts-expect-error an item the entry does not have
 const _b: ScopedVisibilityAddress = 'survey:bogus';
 // @ts-expect-error a nested label item the entry does not have
-const _c: ScopedVisibilityAddress = 'label:structure:bogus';
-const _d: ScopedVisibilityAddress = 'label:structure:void';
+const _c: ScopedVisibilityAddress = 'label:cosmicStructure:bogus';
+const _d: ScopedVisibilityAddress = 'label:cosmicStructure:void';
 const _e: ScopedVisibilityAddress = 'survey:milliquas';
 const _f: ScopedVisibilityAddress = 'cosmicWebDensity:mcpm';
 const _g: ScopedVisibilityAddress = 'starCatalog:sun';

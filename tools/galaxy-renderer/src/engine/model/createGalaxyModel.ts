@@ -33,14 +33,12 @@ import { arrayMean } from '../../../../../src/utils/math/arrayMean';
 import { generateGalaxy } from '../sprites/generateGalaxy';
 import { orientationCoherenceStats } from '../ismMap/orientationCoherenceStats';
 import { writeVertices } from '../../../../../src/utils/gpu/writeVertices';
-import type { GalaxyFieldExtra } from '../../../../../src/layers/milkyWay/field/mixture/@types/GalaxyFieldExtra';
 
 /**
  * A single generated extra galaxy. The UBO is retained rather than destroyed
  * right after the generation submit, so its lifetime brackets the vertex
  * buffers it produced; the whole triple is torn down together on the next
- * `setExtras`. `fieldGeometry`/`transform` are what the field renderer
- * rebuilds this extra's world-space mixtures from, with no regenerate.
+ * `setExtras`.
  */
 type Extra = {
   starBuf: GPUBuffer;
@@ -48,8 +46,6 @@ type Extra = {
   dustBuf: GPUBuffer | null;
   dustCount: number;
   ubo: GPUBuffer;
-  fieldGeometry: GalaxyDescription;
-  transform: Pick<ExtraGalaxySpec, 'pos' | 'scale' | 'rotY' | 'tiltX'>;
 };
 
 /** Quiet time after the last orientation rebuild before its diagnostic readback. */
@@ -83,8 +79,6 @@ export type GalaxyModel = {
   readonly starCount: number;
   /** Null until the first `setParams`; the engine builds no `FieldHostTuning` before it. */
   readonly geometry: GalaxyDescription | null;
-  /** A new array identity per `setExtras`, which is how the field's idempotence check sees the move. */
-  readonly fieldExtras: readonly GalaxyFieldExtra[];
   readonly fieldTuning: GalaxyFieldTuning;
   readonly seed: number;
   /**
@@ -126,9 +120,6 @@ export async function createGalaxyModel(deps: GalaxyModelDeps): Promise<GalaxyMo
   let dustBuf: GPUBuffer | null = null;
   let dustCount = 0;
   let extras: Extra[] = []; // background galaxies, each GPU-generated in world space
-  // What the field renderer is handed for those extras — a new array identity
-  // per `setExtras`, which is how its own idempotence check sees the move.
-  let fieldExtras: readonly GalaxyFieldExtra[] = [];
   // Cached alongside the sprite buffers so a tuning change rebuilds without a
   // regenerate. A tuning change arriving before any `setParams` just updates
   // `fieldTuning`; that first `setParams` reads it.
@@ -240,29 +231,15 @@ export async function createGalaxyModel(deps: GalaxyModelDeps): Promise<GalaxyMo
         ubo,
         encoder: enc,
       });
-
-      // The mixtures land in world space through the SAME rigid transform
-      // `applyExtraTransform` bakes into the sprites (see
-      // `transformGalaxyFieldComponent`'s header), so the two representations
-      // of this background galaxy register with each other.
-      const transform: Pick<ExtraGalaxySpec, 'pos' | 'scale' | 'rotY' | 'tiltX'> = {
-        pos: spec.pos,
-        scale: spec.scale,
-        rotY: spec.rotY,
-        tiltX: spec.tiltX,
-      };
       extras.push({
         starBuf: generated.starBuf,
         starCount: generated.starCount,
         dustBuf: generated.dustBuf,
         dustCount: generated.dustCount,
         ubo,
-        fieldGeometry: generated.geometry,
-        transform,
       });
     }
     device.queue.submit([enc.finish()]);
-    fieldExtras = extras.map((e) => ({ geometry: e.fieldGeometry, transform: e.transform }));
   }
 
   return {
@@ -304,9 +281,6 @@ export async function createGalaxyModel(deps: GalaxyModelDeps): Promise<GalaxyMo
     },
     get geometry(): GalaxyDescription | null {
       return fieldGeometry;
-    },
-    get fieldExtras(): readonly GalaxyFieldExtra[] {
-      return fieldExtras;
     },
     get fieldTuning(): GalaxyFieldTuning {
       return fieldTuning;

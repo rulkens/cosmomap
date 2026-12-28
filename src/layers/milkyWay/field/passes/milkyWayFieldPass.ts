@@ -43,7 +43,7 @@ export function milkyWayFieldPass(
         sampled[EXTINCTION_TARGET_ID],
         state.settings.extinction,
       );
-      fieldModelRowOf(tuning).composite(
+      fieldModelRowOf(runtime.fieldHost, tuning).composite(
         pass,
         (p, view) => {
           if (extinction === null) drawUpsample(p, upsample, view);

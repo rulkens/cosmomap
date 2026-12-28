@@ -45,7 +45,7 @@ export function milkyWayPlanner(
       const host = runtime.fieldHost;
       // Off releases; on, the one row that draws this tuning runs and no other.
       if (tuning === null) releaseGalaxyFieldHost(host);
-      const row = tuning && fieldModelRowOf(tuning);
+      const row = tuning && fieldModelRowOf(host, tuning);
       const sync = tuning && row!.sync(host, tuning, runtime.requestRender);
       // Set by last frame's compute, which runs only while the disk is enabled and drawn.
       const windowBaking = settings.enabled && (sync?.windowPending ?? false);

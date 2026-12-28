@@ -1,7 +1,7 @@
 import type { GalaxyParams } from '../../../../src/@types/galaxy/GalaxyParams';
 import type { ShapeHint } from '../../@types/data/ShapeHint';
 import { SHAPE_UNITS } from '../../../../src/layers/milkyWay/document/data/shapeUnits.constants';
-import { shapeGroupOf } from '../../../../src/layers/milkyWay/document/utils/shape/shapeGroupOf';
+import { shapeGroupOf } from '../../../galaxy-invent/utils/shape/shapeGroupOf';
 import { shapeRealOf } from '../../../../src/layers/milkyWay/document/utils/shape/shapeRealOf';
 import { shapeHintOfReal } from './shapeHintOfReal';
 import { shapeValueNameOf } from './shapeValueNameOf';

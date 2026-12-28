@@ -1,4 +1,4 @@
-import type { GalaxyReadoutName } from '../../../src/layers/milkyWay/document/@types/GalaxyReadoutName';
+import type { GalaxyReadoutName } from '../../galaxy-document/@types/GalaxyReadoutName';
 import type { GalaxyValueName } from '../../../src/layers/milkyWay/@types/galaxy/GalaxyValueName';
 import type { GalaxyMeasurement } from './GalaxyMeasurement';
 

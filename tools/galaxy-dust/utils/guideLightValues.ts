@@ -1,4 +1,4 @@
-import { discValuesOfGuide } from '../../../src/layers/milkyWay/document/utils/invent/discValuesOfGuide';
+import { discValuesOfGuide } from '../../galaxy-invent/utils/discValuesOfGuide';
 import type { GalaxyLightGuide } from '../../../src/layers/milkyWay/field/lightGuide/@types/GalaxyLightGuide';
 import { galaxyMapOfCodes } from '../../../src/utils/galaxy/galaxyMapOfCodes';
 

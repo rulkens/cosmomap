@@ -5,10 +5,9 @@
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { Node } from 'ts-morph';
+import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
 import { INLINE_TYPE_FILES } from '../helpers/conventions/inlineTypeFiles';
-import { parseOnlyProject } from '../helpers/conventions/parseOnlyProject';
 
 const SKIP_NAMES = new Set(['node_modules', '@types', 'types']);
 const SKIP_PATHS = new Set([
@@ -44,21 +43,21 @@ const files = [
 ];
 expect(files.length).toBeGreaterThan(0);
 
-// What any declaration's text holds, so that only such a file is parsed.
-const MAY_DECLARE = /\b(?:interface\s+[\w$]+|type\s+[\w$]+\s*[=<])/;
-
 /** The first `type`/`interface` at any depth other than a `.tsx` file's `*Props` (componentPropsName.test.ts names those). */
 function inlineTypeLine(file: string): number | undefined {
-  if (!MAY_DECLARE.test(readFileSync(file, 'utf8'))) return undefined;
-  const sourceFile = parseOnlyProject.addSourceFileAtPath(file);
+  const text = readFileSync(file, 'utf8');
+  if (!/\b(type|interface)\b/.test(text)) return undefined;
+  const sourceFile = ts.createSourceFile(file, text, ts.ScriptTarget.Latest);
   const isTsx = file.endsWith('.tsx');
-  return sourceFile
-    .getDescendants()
-    .find((node) => {
-      if (!Node.isTypeAliasDeclaration(node) && !Node.isInterfaceDeclaration(node)) return false;
-      return !(isTsx && node.getName().endsWith('Props'));
-    })
-    ?.getStartLineNumber();
+  // The raw compiler tree, stopping at the first hit: ts-morph wrapping every node timed this out.
+  const visit = (node: ts.Node): ts.Node | undefined => {
+    if (ts.isTypeAliasDeclaration(node) || ts.isInterfaceDeclaration(node)) {
+      if (!(isTsx && node.name.text.endsWith('Props'))) return node;
+    }
+    return ts.forEachChild(node, visit);
+  };
+  const found = visit(sourceFile);
+  return found && sourceFile.getLineAndCharacterOfPosition(found.getStart(sourceFile)).line + 1;
 }
 
 describe('no inline type/interface declarations outside a types home', () => {

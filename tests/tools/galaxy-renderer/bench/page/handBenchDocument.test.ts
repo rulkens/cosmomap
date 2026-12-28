@@ -1,13 +1,13 @@
 import { describe, expect, it, vi } from 'vitest';
-import { packGalaxyMaps } from '../../../../../src/layers/milkyWay/document/utils/maps/packGalaxyMaps';
+import { packGalaxyMaps } from '../../../../../tools/galaxy-document/utils/maps/packGalaxyMaps';
 import { handBenchDocument } from '../../../../../tools/galaxy-renderer/bench/page/handBenchDocument';
 import { barredGalaxy } from '../../../../layers/milkyWay/document/barredGalaxy';
 import { galaxyValueNames } from '../../../../../src/layers/milkyWay/document/utils/galaxyValueNames';
-import { serializeGalaxyDocument } from '../../../../../src/layers/milkyWay/document/utils/serializeGalaxyDocument';
+import { serializeGalaxyDocument } from '../../../../../tools/galaxy-document/utils/serializeGalaxyDocument';
 import { DEFAULT_GALAXY_LOOK } from '../../../../../src/layers/milkyWay/document/data/defaultGalaxyLook.constants';
 
-vi.mock('../../../../../src/services/taskPool/runTask', () => ({
-  runTask: async (_task: string, hubbleType: string, seed: number) => ({
+vi.mock('../../../../../tools/galaxy-renderer/src/state/invent/inventGalaxyInWorker', () => ({
+  inventGalaxyInWorker: async (hubbleType: string, seed: number) => ({
     ...stored,
     hubbleType,
     seed,

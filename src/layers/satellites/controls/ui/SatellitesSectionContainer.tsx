@@ -10,29 +10,16 @@ import { useAppDispatch, useAppSelector } from '../../../../store/hooks';
 import { selectSatellites } from '../../state/satellites/selectors';
 import { setVisibility } from '../../../../state/settings/setVisibilityAction';
 import type { SatelliteClass } from '../../../../@types/satellites/SatelliteClass';
-import type { LayerMainSectionProps } from '../../../../@types/engine/layer/LayerMainSectionProps';
 
-function SatellitesSectionContainer({ title }: LayerMainSectionProps): React.ReactElement {
+function SatellitesSectionContainer(): React.ReactElement {
   const dispatch = useAppDispatch();
-  const { enabled, items } = useAppSelector(selectSatellites);
-  const onToggleMaster = useCallback(
-    (on: boolean) => dispatch(setVisibility({ cluster: 'satellites', field: 'enabled', on })),
-    [dispatch],
-  );
+  const { items } = useAppSelector(selectSatellites);
   const onToggleClass = useCallback(
     (item: SatelliteClass, on: boolean) =>
       dispatch(setVisibility({ cluster: 'satellites', item, field: 'enabled', on })),
     [dispatch],
   );
-  return (
-    <SatellitesSection
-      title={title}
-      enabled={enabled}
-      items={items}
-      onToggleMaster={onToggleMaster}
-      onToggleClass={onToggleClass}
-    />
-  );
+  return <SatellitesSection items={items} onToggleClass={onToggleClass} />;
 }
 
 export default memo(SatellitesSectionContainer);

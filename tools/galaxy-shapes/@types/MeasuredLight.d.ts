@@ -1,4 +1,4 @@
-import type { ShapeGroup } from '../../../src/layers/milkyWay/document/@types/ShapeGroup';
+import type { ShapeGroup } from '../../galaxy-invent/@types/ShapeGroup';
 
 /** One spiral's disc light; null where its document holds a stand-in. */
 export type MeasuredLight = {

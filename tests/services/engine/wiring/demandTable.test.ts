@@ -74,7 +74,7 @@ function stubSlot<Req>(kind: LoadState<unknown>['kind'] = 'idle'): StubSlot<NoIn
 }
 
 type SettingsLeaves = {
-  structures?: {
+  cosmicStructures?: {
     enabled: boolean;
     items: Record<string, { enabled: boolean; labelEnabled: boolean }>;
   };
@@ -89,7 +89,7 @@ const BOOT_VOLUME_FIELDS: VolumeFieldLeaves = INITIAL_SETTINGS.cosmicWebDensity.
 type GalaxyCatalogItemLeaves = Partial<Record<GalaxyCatalogId, { enabled: boolean }>>;
 
 const BOOT_SETTINGS: SettingsLeaves = {
-  structures: {
+  cosmicStructures: {
     enabled: true,
     items: {
       'galaxy-cluster': { enabled: true, labelEnabled: true },
@@ -174,8 +174,8 @@ function makeState(opts: MakeStateOptions = {}): EngineState {
     tier: 'medium',
     settings: fake<EngineSettingsState>({
       ...(settings as unknown as EngineSettingsState),
-      galaxyCatalogs: { items: galaxyCatalogItems },
-      cosmicWebDensity: { items: volumeFields },
+      galaxyCatalogs: { enabled: true, items: galaxyCatalogItems },
+      cosmicWebDensity: { enabled: true, items: volumeFields },
     }),
     ui: { paletteOpen } as import('../../../../src/@types/ui/UiState').UiState,
     // Far from Earth — buildDemandCtx assembles the eye from pose + projection,
@@ -280,7 +280,7 @@ describe('reevaluateDemand demand-table regression', () => {
   it('structures all hidden: no structureCatalog (bug-fix pin)', async () => {
     const settings: SettingsLeaves = {
       ...BOOT_SETTINGS,
-      structures: {
+      cosmicStructures: {
         enabled: true,
         items: {
           'galaxy-cluster': { enabled: false, labelEnabled: false },
@@ -330,7 +330,7 @@ describe('reevaluateDemand demand-table regression', () => {
   it('famous-only visible: one pass loads Famous + famousGalaxiesMeta together', async () => {
     const settings: SettingsLeaves = {
       ...BOOT_SETTINGS,
-      structures: {
+      cosmicStructures: {
         enabled: true,
         items: {
           'galaxy-cluster': { enabled: false, labelEnabled: false },

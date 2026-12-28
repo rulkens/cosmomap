@@ -15,10 +15,10 @@ import {
 } from '../../src/layers/milkyWay/field/lightGuide/data/lightMap.constants';
 import { GALAXY_MAP_WIDE_BITS } from '../../src/layers/milkyWay/document/data/maps/galaxyMapWideBits.constants';
 import { checkGalaxyDocument } from '../../src/layers/milkyWay/document/utils/checkGalaxyDocument';
-import { areUnpaintedMaps } from '../../src/layers/milkyWay/document/utils/invent/areUnpaintedMaps';
-import { serializeGalaxyDocument } from '../../src/layers/milkyWay/document/utils/serializeGalaxyDocument';
+import { areUnpaintedMaps } from '../galaxy-document/utils/areUnpaintedMaps';
+import { serializeGalaxyDocument } from '../galaxy-document/utils/serializeGalaxyDocument';
 import type { GalaxyLightGuide } from '../../src/layers/milkyWay/field/lightGuide/@types/GalaxyLightGuide';
-import type { GalaxyDonor } from '../../src/layers/milkyWay/field/guideDonor/@types/GalaxyDonor';
+import type { GalaxyDonor } from '../galaxy-invent/@types/GalaxyDonor';
 import { rawDataPath } from '../utils/io/rawDataRegistry';
 import type { StatedBar } from './@types/StatedBar';
 import type { StatedYoungShare } from './@types/StatedYoungShare';

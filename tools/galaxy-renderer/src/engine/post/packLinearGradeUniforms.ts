@@ -1,5 +1,5 @@
 import type { RenderSettings } from '../../../@types/engine/RenderSettings';
-import { planckianToLinearRgb } from '../../../../../src/utils/color/planckianToLinearRgb';
+import { planckianToLinearRgb } from './planckianToLinearRgb';
 import { AS_RENDERED_WHITE_K } from '../../data/asRenderedWhiteK.constants';
 import { GRADE_UNIFORM_FLOATS } from './packGradeUniforms';
 

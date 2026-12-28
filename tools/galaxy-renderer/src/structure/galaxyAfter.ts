@@ -3,11 +3,11 @@ import type { StructureRecut } from '../../../../src/layers/milkyWay/@types/gala
 import type { GalaxyOutline } from '../../../../src/@types/galaxy/GalaxyOutline';
 import { BAR_AXIS_RATIO } from '../../../../src/data/galaxy/centreOutline.constants';
 import type { Galaxy } from '../../../../src/layers/milkyWay/@types/galaxy/Galaxy';
-import { recutMapCurves } from '../../../../src/layers/milkyWay/document/utils/arms/recutMapCurves';
-import { centreOutlinesOf } from '../../../../src/layers/milkyWay/document/utils/centre/centreOutlinesOf';
-import { withCentreOutline } from '../../../../src/layers/milkyWay/document/utils/centre/withCentreOutline';
-import { withCentrePart } from '../../../../src/layers/milkyWay/document/utils/centre/withCentrePart';
-import { editGalaxy } from '../../../../src/layers/milkyWay/document/utils/editGalaxy';
+import { recutMapCurves } from './recutMapCurves';
+import { centreOutlinesOf } from './centreOutlinesOf';
+import { withCentreOutline } from './withCentreOutline';
+import { withCentrePart } from './withCentrePart';
+import { editGalaxy } from '../../../galaxy-document/utils/editGalaxy';
 import { generatesMaps } from '../../../../src/layers/milkyWay/field/mapModel/utils/generatesMaps';
 import { normaliseOutline } from '../../../../src/utils/galaxy/structure/normaliseOutline';
 import type { CentrePartName } from '../../../../src/layers/milkyWay/@types/galaxy/structure/CentrePartName';

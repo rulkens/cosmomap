@@ -11,8 +11,8 @@ group rings/labels, then pop them to full one at a time (and back), with
 authorable overlap. No current primitive reaches ONE structure:
 
 - `fade(...)` cues drive the clip-opacity channel per `VisibilityAddress` —
-  whole-layer grain (`'structureRing'` = every ring at once).
-- `FadeIdentity`'s structure grain is per-_category_ (`{ address: 'structureRing', item: 'galaxy-group' }`
+  whole-layer grain (`'cosmicStructure'` = every ring at once).
+- `FadeIdentity`'s structure grain is per-_category_ (`{ address: 'cosmicStructure', item: 'galaxy-group' }`
   is one controller for all groups), not per-structure.
 - Serial `focus()` staggers natively but (a) the recession exemption is a
   boolean per id, so an A→B handoff _snaps_ ring/label alphas (blend stays 1,
@@ -54,7 +54,7 @@ Authoring shape for the beat (rides the dwell's `all`):
 
 ```ts
 seq([
-  fade(['structureRing', 'structureLabel'], 0.25, 1),
+  fade(['cosmicStructure', 'structureLabel'], 0.25, 1),
   wait(1),
   emphasize(M81),
   wait(3),
@@ -65,7 +65,7 @@ seq([
   emphasize(SCULPTOR),
   wait(3),
   deemphasize(SCULPTOR),
-  fade(['structureRing', 'structureLabel'], 1, 1),
+  fade(['cosmicStructure', 'structureLabel'], 1, 1),
 ]);
 ```
 

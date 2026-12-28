@@ -1,6 +1,6 @@
 import type { Galaxy } from '../../../../src/layers/milkyWay/@types/galaxy/Galaxy';
 import type { GalaxyLook } from '../../../../src/layers/milkyWay/document/@types/look/GalaxyLook';
-import { GALAXY_MEASURES } from '../../../../src/layers/milkyWay/document/data/galaxyMeasures.constants';
+import { GALAXY_MEASURES } from '../../../galaxy-document/data/galaxyMeasures.constants';
 import type { DebugState } from '../../@types/state/DebugState';
 import type { ExtrasState } from '../../@types/state/ExtrasState';
 import type { ViewState } from '../../@types/state/ViewState';

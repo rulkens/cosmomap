@@ -1,7 +1,7 @@
 import type { GalaxyLegacyParams } from '../../../../src/@types/galaxy/GalaxyLegacyParams';
 import type { GalaxySharedParams } from '../../../../src/@types/galaxy/GalaxySharedParams';
 import type { ShapeValueName } from '../../../../src/layers/milkyWay/document/@types/ShapeValueName';
-import { shapeGroupOf } from '../../../../src/layers/milkyWay/document/utils/shape/shapeGroupOf';
+import { shapeGroupOf } from '../../../galaxy-invent/utils/shape/shapeGroupOf';
 import { shapeParamOf } from '../../../../src/layers/milkyWay/document/utils/shape/shapeParamOf';
 import { snapShapeParam } from '../utils/snapShapeParam';
 import { drawShapeValues } from './drawShapeValues';

@@ -9,7 +9,7 @@ import type { GalaxyCatalogId } from './@types/GalaxyCatalogId';
 import type { FrameContentPlanner } from '../../@types/engine/frame/FrameContentPlanner';
 import type { GalaxyCatalogRuntime } from './@types/GalaxyCatalogRuntime';
 
-import { STRUCTURE_IDS_BY_SCALE } from '../../data/structure/structureIdsByScale';
+import { COSMIC_STRUCTURE_IDS } from '../../data/structure/cosmicStructureIds.constants';
 import { structureMemberCount } from './structureMembership/utils/structureMemberCount';
 import { visibleCatalogsOf } from './records/utils/visibleCatalogsOf';
 import { setsEqual } from '../../utils/set/setsEqual';
@@ -51,7 +51,7 @@ export function galaxyCatalogPlanner(
           // `structure` arm of a cosmic category (one with galaxy members) is countable.
           structureMemberCount:
             isKind<StructureSelectionRow>(selectRow, 'structure') &&
-            STRUCTURE_IDS_BY_SCALE.cosmic.includes(selectRow.category)
+            (COSMIC_STRUCTURE_IDS as readonly string[]).includes(selectRow.category)
               ? structureMemberCount(selectRow, runtime.records, visibleCatalogs)
               : null,
         });

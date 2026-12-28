@@ -6,14 +6,14 @@ describe('parseLayerSwitches', () => {
   it('parseLayerSwitches reads on, off, scoped and caption tokens in order', () => {
     expect(
       parseLayerSwitches(
-        'flow,-starCatalog,survey:desiWedge,-label:structure,label:blackHole:sgr-a-star',
+        'flow,-starCatalog,survey:desiWedge,-label:cosmicStructure,label:blackHole:sgr-a-star',
       ),
     ).toEqual({
       switches: [
         { address: 'flow', on: true },
         { address: 'starCatalog', on: false },
         { address: 'survey:desiWedge', on: true },
-        { address: 'label:structure', on: false },
+        { address: 'label:cosmicStructure', on: false },
         { address: 'label:blackHole:sgr-a-star', on: true },
       ],
       unknown: [],

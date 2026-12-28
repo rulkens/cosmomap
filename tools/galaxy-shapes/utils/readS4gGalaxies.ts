@@ -1,5 +1,5 @@
 import { SHAPE_UNITS } from '../../../src/layers/milkyWay/document/data/shapeUnits.constants';
-import type { ShapeGroup } from '../../../src/layers/milkyWay/document/@types/ShapeGroup';
+import type { ShapeGroup } from '../../galaxy-invent/@types/ShapeGroup';
 import type { ShapeGalaxy } from '../@types/ShapeGalaxy';
 import { galaxyKey } from './galaxyKey';
 import { readShapeTable } from './readShapeTable';

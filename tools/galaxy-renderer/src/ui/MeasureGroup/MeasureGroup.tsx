@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { GALAXY_MEASURES } from '../../../../../src/layers/milkyWay/document/data/galaxyMeasures.constants';
+import { GALAXY_MEASURES } from '../../../../galaxy-document/data/galaxyMeasures.constants';
 import type { MeasurePart } from '../../../@types/data/MeasurePart';
 import type { MeasureRow } from '../../../@types/data/MeasureRow';
 import { valueNameOfMeasure } from '../../state/document/valueNameOfMeasure';

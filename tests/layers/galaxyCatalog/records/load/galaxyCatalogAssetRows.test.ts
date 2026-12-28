@@ -48,7 +48,10 @@ function makeCtx(over: { settings?: unknown; tier?: Tier }): DemandCtx {
 describe('galaxyCatalogAssetRows demand', () => {
   it('a catalog the tier excludes is not demanded even when enabled, and is released', () => {
     const settings = {
-      galaxyCatalogs: { items: { sdss: { enabled: true }, '2mrs': { enabled: true } } },
+      galaxyCatalogs: {
+        enabled: true,
+        items: { sdss: { enabled: true }, '2mrs': { enabled: true } },
+      },
     };
     const at = (source: AssetKey, tier: Tier) =>
       evaluateAssetDemand(rowFor(source), makeCtx({ settings, tier }), galaxyCatalogVisibility);

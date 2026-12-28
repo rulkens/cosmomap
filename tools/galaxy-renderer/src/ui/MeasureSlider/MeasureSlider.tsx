@@ -1,8 +1,8 @@
 import { useRef, type ReactNode } from 'react';
 import ParamSlider from '../../../../../packages/shared/src/components/common/ParamSlider/ParamSlider';
-import { GALAXY_MEASURES } from '../../../../../src/layers/milkyWay/document/data/galaxyMeasures.constants';
-import { SHAPE_DISTRIBUTIONS } from '../../../../../src/layers/milkyWay/document/data/shapeDistributions.constants';
-import { shapeGroupOf } from '../../../../../src/layers/milkyWay/document/utils/shape/shapeGroupOf';
+import { GALAXY_MEASURES } from '../../../../galaxy-document/data/galaxyMeasures.constants';
+import { SHAPE_DISTRIBUTIONS } from '../../../../galaxy-invent/data/shapeDistributions.constants';
+import { shapeGroupOf } from '../../../../galaxy-invent/utils/shape/shapeGroupOf';
 import SourceMarkIcon from '../../../../../packages/shared/src/components/icons/SourceMarkIcon/SourceMarkIcon';
 import type { ShapeValueName } from '../../../../../src/layers/milkyWay/document/@types/ShapeValueName';
 import type { MeasureRow } from '../../../@types/data/MeasureRow';

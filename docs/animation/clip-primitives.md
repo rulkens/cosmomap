@@ -396,19 +396,19 @@ frame. They change what's _drawn_, not where the camera _is_.
 | `frameTo` | `frameTo(frame: OrientationFrameId, { over, ease? }) → SceneEffect` | Roll the horizon to another orientation frame over `over` seconds (`ease` defaults `'easeInOutCubic'`). The eye does **not** move and its aim does not change — only which way is up. Authored **in the clip**, never on the beat, so an act owns its pole; a clip pins the frame it started under, so a switch mid-clip cannot reinterpret its authored yaws. A tour restores the viewer's pre-tour frame when it ends.                               |
 
 **`args` are visibility addresses**, derived from every Layer's `visibility.ts`
-(`APP_VISIBILITY_REGISTRY`): show keys (`'flow'`, `'survey'`, `'structureRing'`,
+(`APP_VISIBILITY_REGISTRY`): show keys (`'flow'`, `'survey'`, `'cosmicStructure'`,
 `'milkyWayDisk'`, `'cosmicWebDensity'`, …) and label addresses (`'label:milkyWay'`,
-`'label:famousGalaxy'`, `'label:structure'`, …). A bare per-item address writes the
-cluster's section switch where it has one (`'cosmicWebDensity'`, `'starCatalog'`),
-otherwise every item (`'survey'`, `'structureRing'`).
+`'label:famousGalaxy'`, `'label:cosmicStructure'`, …). A bare show address writes the
+cluster's section switch (`'survey'`, `'cosmicStructure'`); a bare label address writes
+every item's caption.
 
 `show`/`hide` (not `fade`) additionally accept, inline in the same list:
 
 - **The `'labels'` aggregate** — every label address the composition declares,
   expanded at construction.
-- **Scoped entries** — one item of a per-item entry, where the bare address fans
-  over all: `'survey:milliquas'` (one catalog), `'structureRing:galaxy-group'` (one
-  structure category) and `'label:structure:galaxy-group'` (one category's labels).
+- **Scoped entries** — one item of a per-item entry (under a switched-off section, a
+  scoped `show` shows that item alone): `'survey:milliquas'` (one catalog), `'cosmicStructure:galaxy-group'` (one
+  structure category) and `'label:cosmicStructure:galaxy-group'` (one category's labels).
   Template-literal typed, so a bad item is a compile error.
 
 Every arg takes one path: `setVisibilityActionsFor` builds its `setVisibility`
@@ -531,7 +531,7 @@ const cosmicFlows: ClipData = {
       hold(2),
       all([fade(['flow'], 1, 3), fade(['survey'], 0, 3)]), // crossfade (intent untouched)
     ]),
-    fade(['flow', 'milkyWayDisk', 'structureRing', 'label:structure'], 0, 3), // per-layer fade to black
+    fade(['flow', 'milkyWayDisk', 'cosmicStructure', 'label:cosmicStructure'], 0, 3), // per-layer fade to black
   ],
 };
 ```

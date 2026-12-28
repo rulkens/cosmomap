@@ -1,11 +1,11 @@
 import type { GalaxyArmCurve } from '../../../src/@types/galaxy/GalaxyArmCurve';
 import type { GalaxyCurveNode } from '../../../src/@types/galaxy/GalaxyCurveNode';
-import { INVENTED_ARMS } from '../../../src/layers/milkyWay/document/data/inventedArms.constants';
+import { INVENTED_ARMS } from '../../galaxy-invent/data/inventedArms.constants';
 import { armClassOf } from './armClassOf';
 import { armWindingOf } from './armWindingOf';
-import { shadedNodes } from '../../../src/layers/milkyWay/document/utils/invent/arms/shadedNodes';
-import { sparseNodes } from '../../../src/layers/milkyWay/document/utils/invent/arms/sparseNodes';
-import { spiralCurve } from '../../../src/layers/milkyWay/document/utils/invent/arms/spiralCurve';
+import { shadedNodes } from '../../galaxy-invent/utils/arms/shadedNodes';
+import { sparseNodes } from '../../galaxy-invent/utils/arms/sparseNodes';
+import { spiralCurve } from '../../galaxy-invent/utils/arms/spiralCurve';
 import { spurStream } from './spurStream';
 
 /** One branch off `arm` at `root`, outwards, with the middle of the generator's opening and length. */

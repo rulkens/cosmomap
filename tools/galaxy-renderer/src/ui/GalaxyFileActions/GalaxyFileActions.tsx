@@ -8,12 +8,12 @@ import ImportIcon from '../../../../../src/components/icons/ImportIcon/ImportIco
 import CopyIcon from '../../../../../packages/shared/src/components/icons/CopyIcon/CopyIcon';
 import type { GalaxyMapsFile } from '../../../../../src/layers/milkyWay/@types/galaxy/maps/GalaxyMapsFile';
 import { GALAXY_MAP_WIDE_BITS } from '../../../../../src/layers/milkyWay/document/data/maps/galaxyMapWideBits.constants';
-import { areUnpaintedMaps } from '../../../../../src/layers/milkyWay/document/utils/invent/areUnpaintedMaps';
-import { packGalaxyMaps } from '../../../../../src/layers/milkyWay/document/utils/maps/packGalaxyMaps';
+import { areUnpaintedMaps } from '../../../../galaxy-document/utils/areUnpaintedMaps';
+import { packGalaxyMaps } from '../../../../galaxy-document/utils/maps/packGalaxyMaps';
 import { parseGalaxyDocument } from '../../../../../src/layers/milkyWay/document/utils/parseGalaxyDocument';
-import { serializeGalaxyDocument } from '../../../../../src/layers/milkyWay/document/utils/serializeGalaxyDocument';
-import { withCurves } from '../../../../../src/layers/milkyWay/document/utils/arms/withCurves';
-import { namedCurves } from '../../../../../src/utils/galaxy/structure/curves/namedCurves';
+import { serializeGalaxyDocument } from '../../../../galaxy-document/utils/serializeGalaxyDocument';
+import { withCurves } from '../../../../galaxy-document/utils/arms/withCurves';
+import { namedCurves } from '../../../../galaxy-document/utils/namedCurves';
 import { parseGalaxyTrace } from '../../presets/parseGalaxyTrace';
 import { nextEditStep } from '../../state/document/nextEditStep';
 import { claimOpen } from '../../state/document/claimOpen';

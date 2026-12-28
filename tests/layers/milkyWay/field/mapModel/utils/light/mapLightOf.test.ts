@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import { LIGHT_MAP_REACH } from '../../../../../../../src/layers/milkyWay/field/lightGuide/data/lightMap.constants';
 import type { GalaxyLightGuide } from '../../../../../../../src/layers/milkyWay/field/lightGuide/@types/GalaxyLightGuide';
-import { galaxyMapsOf } from '../../../../../../../src/layers/milkyWay/field/mapModel/utils/galaxyMapsOf';
+import { galaxyMapsOf } from '../../../../../../../tools/galaxy-invent/utils/galaxyMapsOf';
 import { mapCentreOf } from '../../../../../../../src/layers/milkyWay/field/mapModel/utils/light/mapCentreOf';
 import { mapKnotComponents } from '../../../../../../../src/layers/milkyWay/field/mapModel/utils/light/mapKnotComponents';
 import { mapLightInputsOf } from '../../../../../../../src/layers/milkyWay/field/mapModel/utils/light/mapLightInputsOf';

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { inventGalaxy } from '../../../../../src/layers/milkyWay/document/utils/invent/inventGalaxy';
+import { inventGalaxy } from '../../../../../tools/galaxy-invent/utils/inventGalaxy';
 
 const packed = (name: string) =>
   gunzipSync(readFileSync(`tools/galaxy-renderer/src/data/${name}.bin`));

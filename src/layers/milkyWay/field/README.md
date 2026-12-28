@@ -63,9 +63,11 @@ renderers are compiled. No row records a key before that, so a row skipped while
 exactly once when ready. `FieldState` holds the ledger, the bake's
 progress and the CPU copy of the ISM map (an asset slot, read by `youngStars.invMeanNorm`).
 
-A `GalaxyFieldHost` is one rig, Field's state and model slot, and `map`, Map's own state and
-slot. The app and the tool draw it through `data/fieldModels.constants.ts` alone: the tuning's
-model picks the row (`map`, else `field`), only that row runs in a frame, and
+A `GalaxyFieldHost` is one rig, Field's state and model slot, and `map`, Map's part: its row,
+state and patch generator, or null. `mapModel/createMapPart.ts` makes it and is the one door
+to Map's code: the app imports it only with a galaxy document, the workbench at once. The app and
+the tool draw a host through rows alone: `fieldModelRowOf` picks Map's for a `map` tuning, else
+`data/fieldModelRow.constants.ts`; only that row runs in a frame, and
 `host/utils/releaseGalaxyFieldHost.ts` is the off edge. A row owns its model request, sync, plan,
 encode and composites; Map's live in `mapModel/`. `syncMap` commits a model only once its dust
 column has landed (`nextMapWork`), so one frame never mixes two galaxies.

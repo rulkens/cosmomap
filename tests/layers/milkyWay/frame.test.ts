@@ -9,7 +9,8 @@ import { DEFAULT_FILM } from '../../../src/data/film/filmDefaults';
 import { describe, it, expect, vi } from 'vitest';
 import { reconcileMilkyWayCloud } from '../../../src/layers/milkyWay/cloud/utils/reconcileMilkyWayCloud';
 import { milkyWayPlanner } from '../../../src/layers/milkyWay/frame';
-import { FIELD_MODELS } from '../../../src/layers/milkyWay/field/data/fieldModels.constants';
+import { FIELD_MODEL_ROW } from '../../../src/layers/milkyWay/field/data/fieldModelRow.constants';
+import { MAP_MODEL_ROW } from '../../../src/layers/milkyWay/field/mapModel/data/mapModelRow.constants';
 import type { MilkyWayRuntime } from '../../../src/layers/milkyWay/@types/MilkyWayRuntime';
 import type { MilkyWayRenderer } from '../../../src/layers/milkyWay/@types/MilkyWayRenderer';
 import type { FieldFramePlan } from '../../../src/layers/milkyWay/field/@types/FieldFramePlan';
@@ -66,9 +67,16 @@ function makeRuntime(cloudPending = false) {
     cloud: { inFlight: cloudPending },
     fieldHost: {
       rig: { map: { current: null } },
-      patches: { resume: () => {} },
       field: { active: false, committed: COMMITTED },
-      map: { column: { lastRequest: () => null }, committed: null, dustWindow: { pending: false } },
+      map: {
+        row: MAP_MODEL_ROW,
+        patches: { resume: () => {} },
+        state: {
+          column: { lastRequest: () => null },
+          committed: null,
+          dustWindow: { pending: false },
+        },
+      },
       modelSlot: SLOT,
     },
     fieldTuningFor: () => TUNING,
@@ -153,7 +161,7 @@ describe('milkyWay frame planner', () => {
 
   it('votes loading while the near-camera dust window is still baking', () => {
     const runtime = { ...makeRuntime(), fieldTuningFor: () => MAP_TUNING };
-    runtime.fieldHost.map.dustWindow.pending = true;
+    runtime.fieldHost.map!.state.dustWindow.pending = true;
     const result = milkyWayPlanner(runtime).plan(
       snapshotStub,
       viewsStub,
@@ -173,8 +181,8 @@ describe('milkyWay frame planner', () => {
   });
 
   it('does no work for a hidden model', () => {
-    const map = vi.spyOn(FIELD_MODELS.map, 'sync');
-    const field = vi.spyOn(FIELD_MODELS.field, 'sync');
+    const map = vi.spyOn(MAP_MODEL_ROW, 'sync');
+    const field = vi.spyOn(FIELD_MODEL_ROW, 'sync');
     const runtime = {
       ...makeRuntime(),
       fieldTuningFor: () => MAP_TUNING,
@@ -186,8 +194,8 @@ describe('milkyWay frame planner', () => {
   });
 
   it('releases every model once when the field goes away', () => {
-    const map = vi.spyOn(FIELD_MODELS.map, 'release');
-    const field = vi.spyOn(FIELD_MODELS.field, 'release');
+    const map = vi.spyOn(MAP_MODEL_ROW, 'release');
+    const field = vi.spyOn(FIELD_MODEL_ROW, 'release');
     milkyWayPlanner(makeRuntime()).plan(snapshotStub, viewsStub, stateStub(true, 1, 'v1'), 1);
     expect(map).toHaveBeenCalledOnce();
     expect(field).toHaveBeenCalledOnce();

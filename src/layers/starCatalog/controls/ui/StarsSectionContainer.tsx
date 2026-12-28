@@ -1,22 +1,7 @@
 /**
- * StarsSectionContainer — store boundary for the star-catalogs settings section.
- *
- * Owns all Redux reach for the star-catalogs group: reads the cluster via
- * `selectStarCatalogs` (master gate + shared size + shared brightness +
- * per-catalog items) and wraps its dispatch calls in `useCallback`. The presentational
- * `StarsSection` imports nothing from `store/` or `state/`.
- *
- * The master toggle maps to `setStarCatalogEnabled` (a real gate on
- * `starCatalogs.enabled`), NOT a per-source fan-out like the Galaxies master —
- * the star-catalogs cluster owns that gate field, and it governs every row in
- * the cluster, the curated famous-star map included. The per-catalog rows
- * map to `setStarCatalogVisible`, the Advanced star-size slider to
- * `setStarCatalogSize`, and the star-brightness slider to
- * `setStarCatalogBrightness` (the twins of the Galaxies point-size + brightness
- * dispatches).
- * `setStarCatalogLabelEnabled` is intentionally left unwired here: star labels
- * live in the separate Labels section, mirroring how the Galaxies section
- * exposes no per-catalog label toggle.
+ * StarsSectionContainer — store boundary for the star catalogs' settings: the shared size and
+ * brightness and the per-catalog items. `setStarCatalogLabelEnabled` is left unwired: star
+ * labels live with Labels.
  *
  * Per-catalog loaded counts ride the same engine slice the Galaxies section
  * reads: the star-catalog slot dispatches `engineSourceCountReported` as each
@@ -38,19 +23,17 @@ import { useAppDispatch, useAppSelector } from '../../../../store/hooks';
 import { selectStarCatalogs } from '../../state/starCatalogs/selectors';
 import { selectSourceCounts } from '../../../../state/engine/selectors';
 import {
-  setStarCatalogEnabled,
   setStarCatalogSize,
   setStarCatalogBrightness,
   setStarCatalogVisible,
 } from '../../state/starCatalogs/slice';
 import { STAR_CATALOG_IDS } from '../../../../data/starCatalog/starCatalogIds';
 import type { StarCatalogId } from '../../@types/StarCatalogId';
-import type { LayerMainSectionProps } from '../../../../@types/engine/layer/LayerMainSectionProps';
 
-function StarsSectionContainer({ title }: LayerMainSectionProps): React.ReactElement {
+function StarsSectionContainer(): React.ReactElement {
   const dispatch = useAppDispatch();
 
-  const { enabled, sizePx, brightness, items } = useAppSelector(selectStarCatalogs);
+  const { sizePx, brightness, items } = useAppSelector(selectStarCatalogs);
 
   // Per-catalog loaded counts from the engine slice, narrowed to the
   // `StarCatalogId` domain the section iterates; memoized on the raw counts so
@@ -65,11 +48,6 @@ function StarsSectionContainer({ title }: LayerMainSectionProps): React.ReactEle
     }
     return byId;
   }, [sourceCounts]);
-
-  const onToggleMaster = useCallback(
-    (next: boolean) => dispatch(setStarCatalogEnabled(next)),
-    [dispatch],
-  );
 
   const onToggleCatalog = useCallback(
     (id: StarCatalogId, next: boolean) => dispatch(setStarCatalogVisible({ id, enabled: next })),
@@ -88,13 +66,10 @@ function StarsSectionContainer({ title }: LayerMainSectionProps): React.ReactEle
 
   return (
     <StarsSection
-      title={title}
-      enabled={enabled}
       items={items}
       counts={counts}
       sizePx={sizePx}
       brightness={brightness}
-      onToggleMaster={onToggleMaster}
       onToggleCatalog={onToggleCatalog}
       onSizeChange={onSizeChange}
       onBrightnessChange={onBrightnessChange}

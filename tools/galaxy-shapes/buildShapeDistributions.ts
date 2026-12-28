@@ -8,10 +8,10 @@ import { writeFileSync } from 'node:fs';
 
 import { SHAPE_PROBABILITIES } from '../galaxy-renderer/src/data/shapeProbabilities.constants';
 import { SHAPE_UNITS } from '../../src/layers/milkyWay/document/data/shapeUnits.constants';
-import type { ShapeGroup } from '../../src/layers/milkyWay/document/@types/ShapeGroup';
+import type { ShapeGroup } from '../galaxy-invent/@types/ShapeGroup';
 import type { ShapeValueName } from '../../src/layers/milkyWay/document/@types/ShapeValueName';
 import { quantilesOf } from './utils/quantilesOf';
-import type { ShapeDistribution } from '../../src/layers/milkyWay/document/@types/ShapeDistribution';
+import type { ShapeDistribution } from '../galaxy-invent/@types/ShapeDistribution';
 import { radToDeg } from '../../src/utils/math/radToDeg';
 import { mulberry32 } from '../../packages/shared/src/utils/random/mulberry32';
 import type { GalaxyCategory } from '../../src/@types/galaxy/GalaxyCategory';
@@ -23,8 +23,8 @@ import { readMeasuredLight } from './utils/readMeasuredLight';
 import { readS4gGalaxies } from './utils/readS4gGalaxies';
 import { readShapeTable } from './utils/readShapeTable';
 
-const OUT = 'src/layers/milkyWay/document/data/shapeDistributions.constants.ts';
-const CORRELATIONS_OUT = 'src/layers/milkyWay/document/data/shapeCorrelations.constants.ts';
+const OUT = 'tools/galaxy-invent/data/shapeDistributions.constants.ts';
+const CORRELATIONS_OUT = 'tools/galaxy-renderer/src/data/shapeCorrelations.constants.ts';
 /** Below this many galaxies a group shows no statistics. */
 const MIN_N = 20;
 const GROUPS: readonly ShapeGroup[] = ['E', 'S0', 'Sa', 'Sb', 'Sc', 'Irr'];

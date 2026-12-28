@@ -1,5 +1,5 @@
 import { barShapeOfGuide } from './barShapeOfGuide';
-import { bulgeShapeOfGuide } from '../../../src/layers/milkyWay/document/utils/invent/bulgeShapeOfGuide';
+import { bulgeShapeOfGuide } from '../../galaxy-invent/utils/bulgeShapeOfGuide';
 import type { GalaxyLightGuide } from '../../../src/layers/milkyWay/field/lightGuide/@types/GalaxyLightGuide';
 import type { GalaxySource } from '../../../src/layers/milkyWay/@types/galaxy/GalaxySource';
 import { guideLightValues } from './guideLightValues';

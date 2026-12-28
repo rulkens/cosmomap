@@ -40,7 +40,7 @@ export const deepField: ClipData = {
   start: 'live',
   timeline: [
     focus(null),
-    hide(['structureRing:void', 'structureRing:supercluster'], 2),
+    hide(['cosmicStructure:void', 'cosmicStructure:supercluster'], 2),
     show(['survey:milliquas'], 6),
     // Track the orbit target home — the eye swings from the Boötes framing
     // to sit ~150 Mpc from the origin, looking at everything we've visited.

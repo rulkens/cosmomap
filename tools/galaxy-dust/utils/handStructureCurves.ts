@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import type { GalaxyCurve } from '../../../src/@types/galaxy/GalaxyCurve';
 import type { StructureCurve } from '../../galaxy-renderer/@types/structure/StructureCurve';
 import { parseGalaxyAnnotation } from '../../utils/galaxyStructure/parseGalaxyAnnotation';
-import { indexedCurves } from '../../../src/utils/galaxy/structure/curves/indexedCurves';
+import { indexedCurves } from './indexedCurves';
 import { nearestCurveIndex } from './nearestCurveIndex';
 
 /**

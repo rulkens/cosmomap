@@ -34,15 +34,19 @@ export function milkyWayFieldCompute(
       if (alpha === null) return;
       // Non-null: the gate above declines a null value.
       const { tuning, plan } = ctx.snapshot.plans.get(planner, ctx)!;
-      const windowUnfinished = fieldModelRowOf(tuning).encode(encoder, runtime.fieldHost, {
-        tuning,
-        plan,
-        camera: deriveFieldView(ctx, runtime.fieldInverseModel),
-        exposure: state.settings.milkyWay.field.exposure,
-        fade: alpha,
-        targets: fieldRenderTargetsOf(ctx.snapshot.renderTargets),
-        timestampWrites: spanTimestampWrites(claim, plan),
-      });
+      const windowUnfinished = fieldModelRowOf(runtime.fieldHost, tuning).encode(
+        encoder,
+        runtime.fieldHost,
+        {
+          tuning,
+          plan,
+          camera: deriveFieldView(ctx, runtime.fieldInverseModel),
+          exposure: state.settings.milkyWay.field.exposure,
+          fade: alpha,
+          targets: fieldRenderTargetsOf(ctx.snapshot.renderTargets),
+          timestampWrites: spanTimestampWrites(claim, plan),
+        },
+      );
       // The window bakes a few tiles a frame, and nothing else wakes the loop at rest.
       if (windowUnfinished) runtime.requestRender();
     },

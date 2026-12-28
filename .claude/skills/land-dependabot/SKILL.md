@@ -56,9 +56,11 @@ All dependabot PRs touch `package-lock.json`, so any two conflict pairwise.
 
    ```bash
    npm run typecheck   # catches type-level breaks from dev-dep bumps
-   npm test             # large suite, ~10 min
    npm run build
    ```
+
+   The full suite is CI's, on the batch PR (step 7): a bump touches everything, so
+   nothing merges until `gh pr checks` is green there.
 
    A dev-dep major bump can break types without breaking runtime — e.g.
    sharp 0.35 moved from namespace-merged types to named ESM exports and
@@ -71,8 +73,8 @@ All dependabot PRs touch `package-lock.json`, so any two conflict pairwise.
 
 7. **Commit and open the PR.** Stage explicitly — `package.json` +
    `package-lock.json` + any type-fix files — never `git add -A`. Draft PR
-   first, body lists per-package from→to and confirms all three verification
-   commands passed. Then mark ready and squash-merge.
+   first, body lists per-package from→to and confirms both verification
+   commands passed. Once CI is green, mark ready and squash-merge.
 
 8. **Worktree merge gotcha.** `gh pr merge --squash --delete-branch` run
    from inside a worktree merges fine via the API but then fails local

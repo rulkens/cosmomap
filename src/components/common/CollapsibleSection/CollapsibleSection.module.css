@@ -32,15 +32,6 @@
   text-align: left;
 }
 
-/* Compounded to outrank `.header`'s own colour whichever rule comes first. */
-.header.inactive {
-  opacity: 0.4;
-}
-
-.header.inactive .foldButton {
-  cursor: default;
-}
-
 /* The app SettingsPanel's pill-toggle vocabulary, composed across the tree
  * rather than copied: the tool boots the app's global.css, so every token the
  * pill references resolves here too, and a retune of the app's control look

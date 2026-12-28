@@ -3,11 +3,11 @@
  * more (or less) than the open galaxy's own values.
  */
 import { parseGalaxyDocument } from '../../../../../src/layers/milkyWay/document/utils/parseGalaxyDocument';
-import { packGalaxyMaps } from '../../../../../src/layers/milkyWay/document/utils/maps/packGalaxyMaps';
+import { packGalaxyMaps } from '../../../../../tools/galaxy-document/utils/maps/packGalaxyMaps';
 import { describe, expect, it, vi } from 'vitest';
 import type { GalaxyDocument } from '../../../../../src/layers/milkyWay/document/@types/GalaxyDocument';
 import { DEFAULT_GALAXY_LOOK } from '../../../../../src/layers/milkyWay/document/data/defaultGalaxyLook.constants';
-import { GALAXY_MEASURES } from '../../../../../src/layers/milkyWay/document/data/galaxyMeasures.constants';
+import { GALAXY_MEASURES } from '../../../../../tools/galaxy-document/data/galaxyMeasures.constants';
 import { changedValues } from '../../../../../tools/galaxy-renderer/src/state/document/changedValues';
 import { documentChanges } from '../../../../../tools/galaxy-renderer/src/state/document/documentChanges';
 import { openGalaxyDocument } from '../../../../../tools/galaxy-renderer/src/state/document/openGalaxyDocument';
@@ -25,7 +25,7 @@ import {
   spriteCloudPatched,
 } from '../../../../../tools/galaxy-renderer/src/state/slices/documentSlice';
 import { viewPatched } from '../../../../../tools/galaxy-renderer/src/state/slices/viewSlice';
-import { serializeGalaxyDocument } from '../../../../../src/layers/milkyWay/document/utils/serializeGalaxyDocument';
+import { serializeGalaxyDocument } from '../../../../../tools/galaxy-document/utils/serializeGalaxyDocument';
 import { galaxyValueNames } from '../../../../../src/layers/milkyWay/document/utils/galaxyValueNames';
 import { barredGalaxy } from '../../../../layers/milkyWay/document/barredGalaxy';
 

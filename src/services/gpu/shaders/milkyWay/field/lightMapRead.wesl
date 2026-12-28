@@ -33,7 +33,8 @@ struct DiscTransmit {
 // A standard deviation of height over a sech^2 height is pi / sqrt(12).
 const HEIGHT_PER_DEVIATION: f32 = 1.1027;
 
-// The old light's shares in its lifted and tail heights at a radius of the disc.
+// The old light's shares in its lifted and tail heights at a radius of the disc. They end at
+// liftRadius, so the disc past the bulge keeps its own height.
 fn liftedShares(radius: f32) -> vec2<f32> {
   let inside = saturate(1.0 - radius * radius / (light.liftRadius * light.liftRadius));
   return vec2<f32>(light.liftShare, light.tailShare) * inside * inside;

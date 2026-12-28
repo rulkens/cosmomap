@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 
-import type { GalaxyLibrary } from '../../../../src/layers/milkyWay/document/@types/GalaxyLibrary';
+import type { GalaxyLibrary } from '../../../../tools/galaxy-invent/@types/GalaxyLibrary';
 import { decodeGalaxyMap } from '../../../../src/utils/galaxy/decodeGalaxyMap';
 import { encodeGalaxyMap } from '../../../../src/utils/galaxy/encodeGalaxyMap';
 import type { GalaxyMeasurements } from '../../../../tools/galaxy-dust/@types/GalaxyMeasurements';

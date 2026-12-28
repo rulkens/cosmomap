@@ -51,7 +51,8 @@ import { emphasisOf } from '../../../../services/engine/presentation/emphasisOf'
 import type { StructureRuntime } from '../../@types/StructureRuntime';
 import { structureVisibility } from '../../visibility';
 
-const RING_ENTRY = visibilityEntryOf(structureVisibility, 'structureRing');
+// Both scales' rings recede alike, so either entry answers `emphasisOf`.
+const RING_ENTRY = visibilityEntryOf(structureVisibility, 'cosmicStructure');
 
 export function produceStructureMarkers(
   runtime: { readonly store: Pick<StructureStore, 'all' | 'categoryIndexOf'> } & Pick<
@@ -60,7 +61,7 @@ export function produceStructureMarkers(
   >,
   state: PassState,
   ctx: FrameView,
-  fade: Readonly<Record<StructureId, number>>,
+  fade: Readonly<Partial<Record<StructureId, number>>>,
 ): readonly StructureMarkerDescriptor[] {
   const out: StructureMarkerDescriptor[] = [];
   const pxPerRad = ctx.drawPxPerRad;
@@ -75,8 +76,9 @@ export function produceStructureMarkers(
     // The category's handed value: toggle fade × clip × distance band. Skip only at
     // exactly 0 (the all-or-nothing case, safe for within-category alignment); a
     // mid-fade value scales the descriptor alpha below.
+    // Absent for the other scale's categories: its own planner draws those.
     const catFade = fade[p.category];
-    if (catFade === 0) continue;
+    if (!catFade) continue;
     // Render at the WIDER apparent extent, falling back to the core for
     // structures that only set physicalRadiusMpc.
     const radiusMpc = p.apparentRadiusMpc ?? p.physicalRadiusMpc;

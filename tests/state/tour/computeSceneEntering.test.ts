@@ -67,10 +67,8 @@ describe('computeSceneEntering', () => {
     expect(result.cosmicWebDensity.enabled).toBe(false);
     expect(result.cosmicWebFilaments.enabled).toBe(false);
     expect(result.labels.focusedOnly).toBe(true);
-    // The bare 'survey' key fans out over every catalog item.
-    for (const item of Object.values(result.galaxyCatalogs.items)) {
-      expect(item.enabled).toBe(false);
-    }
+    // The bare 'survey' key is the section switch: the items keep their own.
+    expect(result.galaxyCatalogs.enabled).toBe(false);
   });
 
   it('applies scoped entries to exactly one item', () => {

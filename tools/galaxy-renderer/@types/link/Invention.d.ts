@@ -1,5 +1,5 @@
 import type { GalaxyModelName } from '../../../../src/layers/milkyWay/@types/GalaxyModelName';
-import type { GalaxyDraw } from '../../../../src/layers/milkyWay/document/@types/GalaxyDraw';
+import type { GalaxyDraw } from '../../../galaxy-invent/@types/GalaxyDraw';
 
 /** What an invented galaxy is made from again: a link carries it where no file exists. */
 export type Invention = {

@@ -2,16 +2,16 @@ import type { SpurSeed } from '../../../src/layers/milkyWay/@types/galaxy/struct
 import type { GalaxyArmCurve } from '../../../src/@types/galaxy/GalaxyArmCurve';
 import { sampleCurve } from '../../../src/utils/galaxy/structure/curves/nodes/sampleCurve';
 import { normalDraw } from '../../../src/utils/random/normalDraw';
-import { INVENTED_ARMS } from '../../../src/layers/milkyWay/document/data/inventedArms.constants';
+import { INVENTED_ARMS } from '../../galaxy-invent/data/inventedArms.constants';
 import { armClassOf } from './armClassOf';
 import { armWindingOf } from './armWindingOf';
-import { branchSpur } from '../../../src/layers/milkyWay/document/utils/invent/spurs/branchSpur';
-import { curveFits } from '../../../src/layers/milkyWay/document/utils/invent/arms/curveFits';
-import { featherSpur } from '../../../src/layers/milkyWay/document/utils/invent/spurs/featherSpur';
-import { nodeOfArms } from '../../../src/layers/milkyWay/document/utils/invent/spurs/nodeOfArms';
-import { runOf } from '../../../src/layers/milkyWay/document/utils/invent/arms/runOf';
-import { shadedNodes } from '../../../src/layers/milkyWay/document/utils/invent/arms/shadedNodes';
-import { sparseNodes } from '../../../src/layers/milkyWay/document/utils/invent/arms/sparseNodes';
+import { branchSpur } from '../../galaxy-invent/utils/spurs/branchSpur';
+import { curveFits } from '../../galaxy-invent/utils/arms/curveFits';
+import { featherSpur } from '../../galaxy-invent/utils/spurs/featherSpur';
+import { nodeOfArms } from '../../galaxy-invent/utils/spurs/nodeOfArms';
+import { runOf } from '../../galaxy-invent/utils/arms/runOf';
+import { shadedNodes } from '../../galaxy-invent/utils/arms/shadedNodes';
+import { sparseNodes } from '../../galaxy-invent/utils/arms/sparseNodes';
 import { spurStream } from './spurStream';
 
 /** Candidates tried for each spur an arm should have. */

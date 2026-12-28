@@ -89,9 +89,8 @@ function computeGalaxyIsmMapArmForcing(
 
   const spurTuning = tuning.arms.spurs;
   // A preset saved between spurs shipping and `gasWeight` shipping carries
-  // `spurs` with `gasWeight` missing (`migrateGalaxyFieldTuningWire` only
-  // backfills a missing `arms` section wholesale). Same carve idiom as
-  // `dustParticleCloud.ts`'s `redness ?? 1`.
+  // `spurs` with `gasWeight` missing. Same carve idiom as `dustParticleCloud.ts`'s
+  // `redness ?? 1`.
   const gasWeight = spurTuning.gasWeight ?? 0.5;
   // Reseeds from `geometry.seed`, the same call `galaxyFieldMixture.ts` makes
   // for the rendered spurs, so this field's spur set agrees with theirs.

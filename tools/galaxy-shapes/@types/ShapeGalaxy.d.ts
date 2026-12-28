@@ -1,4 +1,4 @@
-import type { ShapeGroup } from '../../../src/layers/milkyWay/document/@types/ShapeGroup';
+import type { ShapeGroup } from '../../galaxy-invent/@types/ShapeGroup';
 import type { ShapeValueName } from '../../../src/layers/milkyWay/document/@types/ShapeValueName';
 
 /** One S4G galaxy on its way into the distributions. */

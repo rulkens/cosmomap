@@ -18,7 +18,7 @@ export function fieldModelAssetRows(
   runtime: MilkyWayRuntime,
 ): readonly AssetWiringRow<unknown, unknown, MilkyWayAssetKey>[] {
   const tuning = runtime.fieldTuningFor(true);
-  const row = fieldModelRowOf(tuning);
+  const row = fieldModelRowOf(runtime.fieldHost, tuning);
   return [
     {
       key: 'milkyWayFieldModel',

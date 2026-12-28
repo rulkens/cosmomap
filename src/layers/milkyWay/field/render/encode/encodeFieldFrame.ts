@@ -9,13 +9,11 @@ import { fieldTargetOf } from '../../utils/fieldTargetOf';
 import { fieldHeaderValues } from '../../header/utils/fieldHeaderValues';
 import { writeUniformBuffer } from '../../../../../utils/gpu/writeUniformBuffer';
 import { FIELD_UNIFORMS } from '../uniforms/fieldUniforms';
-import { drawFieldDustLayer } from '../draw/drawFieldDustLayer';
 import { drawFieldDustMap } from '../draw/drawFieldDustMap';
 import { drawFieldDustPresent } from '../draw/drawFieldDustPresent';
 import { drawFieldDustTransmit } from '../draw/drawFieldDustTransmit';
 import { drawFieldSplat } from '../draw/drawFieldSplat';
 import { drawHiiSplat } from '../draw/drawHiiSplat';
-import { drawLightMapLayer } from '../draw/drawLightMapLayer';
 
 /**
  * One view's field passes: the five headers packed and uploaded, then exactly `plan.encodes`
@@ -66,7 +64,7 @@ export const encodeFieldFrame: EncodeFn<
         targets.dustMap.view,
         claim(id),
       );
-      if (map) drawFieldDustLayer(dustMap, map.draw, field, map.dustLayer);
+      if (map) map.drawDust(dustMap, field);
       else drawFieldDustMap(dustMap, field, ism, textures, fieldCounts.dust);
       dustMap.end();
       // Rides this id: the transmit has no divisor, slot or composite, and must follow every map rewrite.
@@ -91,7 +89,7 @@ export const encodeFieldFrame: EncodeFn<
       // the dust slice belongs to the dust map pass alone.
       const pass = beginClearPass(encoder, 'galaxy:fieldPass', targets.field.view, claim(id));
       drawFieldSplat(pass, splats, ism, textures, fieldCounts.emission);
-      if (map?.lightMap) drawLightMapLayer(pass, map.draw, field, textures);
+      map?.drawLight?.(pass, field, textures);
       pass.end();
     } else {
       // An HII tier or the extras, each at its own divisor: a shell is small and bright enough

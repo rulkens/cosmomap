@@ -43,8 +43,8 @@ Branch: `grand-tour`, draft PR #400. Full suite must stay green.
 Focus ids: structures are `${category}-${seedId}` (`galaxy-cluster-virgo-m87`,
 `galaxy-group-m81-group`, `void-bootes-void`); famous galaxies are bare (`m31`,
 `m87`); the Milky Way is `milkyWay` (resolves with no catalog loaded).
-Scoped visibility: `'survey:<catalogId>'`, `'structureRing:<category>'`,
-`'label:milkyWay'|'label:survey'|'label:structure'|'label:<category>'`.
+Scoped visibility: `'survey:<catalogId>'`, `'cosmicStructure:<category>'`, `'milkyWayStructure:<category>'`,
+`'label:milkyWay'|'label:survey'|'label:cosmicStructure'|'label:milkyWayStructure'|'label:<category>'`.
 
 ## flyPath plumbing chains
 
@@ -91,7 +91,8 @@ override (A/B live-tuning before it's baked as a default).
 4. Wire three places: storyboard beat in `grandTour.ts` (caption from the
    stage doc's narration, dwellClip), wrapper in `grandTourBeats.ts`
    (label `Grand tour NN — <name>`), row in `appClips.ts`.
-5. `npm run typecheck` + full `npm test` (GREEN).
+5. `npm run typecheck` + the test files of what you changed, by name (GREEN); CI runs
+   the full suite on the push.
 6. Add an implementation-notes Log entry if the beat taught something new.
 7. Prettier-check the touched files only, commit on `grand-tour`
    (`feat(tour): beat NN — <name>`, user's git identity + Claude trailer,

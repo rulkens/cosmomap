@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
 import { mulberry32 } from '../../../../../packages/shared/src/utils/random/mulberry32';
-import type { ShapeGroup } from '../../../../../src/layers/milkyWay/document/@types/ShapeGroup';
+import type { ShapeGroup } from '../../../../../tools/galaxy-invent/@types/ShapeGroup';
 import type { ShapeValueName } from '../../../../../src/layers/milkyWay/document/@types/ShapeValueName';
 import { drawGalaxyShape } from '../../../../../tools/galaxy-renderer/src/data/drawGalaxyShape';
-import { SHAPE_DISTRIBUTIONS } from '../../../../../src/layers/milkyWay/document/data/shapeDistributions.constants';
+import { SHAPE_DISTRIBUTIONS } from '../../../../../tools/galaxy-invent/data/shapeDistributions.constants';
 import { SHAPE_UNITS } from '../../../../../src/layers/milkyWay/document/data/shapeUnits.constants';
 import { shapeRealOf } from '../../../../../src/layers/milkyWay/document/utils/shape/shapeRealOf';
 import { rankCorrelation } from '../../../../../tools/galaxy-shapes/utils/rankCorrelation';

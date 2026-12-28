@@ -3,7 +3,7 @@ import type { GalaxyHiiRegion } from '../../../src/layers/milkyWay/@types/galaxy
 import type { GalaxyLightGuide } from '../../../src/layers/milkyWay/field/lightGuide/@types/GalaxyLightGuide';
 import { guideColumnOf } from './guideColumnOf';
 import { lightGridOf } from '../../../src/layers/milkyWay/field/lightGuide/utils/lightGridOf';
-import { lineLightOf } from '../../../src/layers/milkyWay/field/lightGuide/utils/lineLightOf';
+import { lineLightOf } from '../../galaxy-invent/utils/light/lineLightOf';
 import { decodeGalaxyMap } from '../../../src/utils/galaxy/decodeGalaxyMap';
 import { encodeGalaxyMap } from '../../../src/utils/galaxy/encodeGalaxyMap';
 import { galaxyMapCodesOf } from '../../../src/utils/galaxy/galaxyMapCodesOf';

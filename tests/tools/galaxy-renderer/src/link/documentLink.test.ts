@@ -1,10 +1,10 @@
 /** Risk: a link to an edited document opens as the unedited one, or closes the document. */
-import { packGalaxyMaps } from '../../../../../src/layers/milkyWay/document/utils/maps/packGalaxyMaps';
+import { packGalaxyMaps } from '../../../../../tools/galaxy-document/utils/maps/packGalaxyMaps';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { DEFAULT_GALAXY_LOOK } from '../../../../../src/layers/milkyWay/document/data/defaultGalaxyLook.constants';
-import { GALAXY_MEASURES } from '../../../../../src/layers/milkyWay/document/data/galaxyMeasures.constants';
+import { GALAXY_MEASURES } from '../../../../../tools/galaxy-document/data/galaxyMeasures.constants';
 import { galaxyValueNames } from '../../../../../src/layers/milkyWay/document/utils/galaxyValueNames';
-import { serializeGalaxyDocument } from '../../../../../src/layers/milkyWay/document/utils/serializeGalaxyDocument';
+import { serializeGalaxyDocument } from '../../../../../tools/galaxy-document/utils/serializeGalaxyDocument';
 import { composeViewLink } from '../../../../../tools/galaxy-renderer/src/link/composeViewLink';
 import { documentWireOf } from '../../../../../tools/galaxy-renderer/src/link/documentWireOf';
 import { openViewLink } from '../../../../../tools/galaxy-renderer/src/link/openViewLink';

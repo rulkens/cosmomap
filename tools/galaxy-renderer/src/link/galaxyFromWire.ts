@@ -1,7 +1,7 @@
 import type { Galaxy } from '../../../../src/layers/milkyWay/@types/galaxy/Galaxy';
-import type { GalaxyMeasureName } from '../../../../src/layers/milkyWay/document/@types/GalaxyMeasureName';
-import { GALAXY_MEASURES } from '../../../../src/layers/milkyWay/document/data/galaxyMeasures.constants';
-import { withCentrePart } from '../../../../src/layers/milkyWay/document/utils/centre/withCentrePart';
+import type { GalaxyMeasureName } from '../../../galaxy-document/@types/GalaxyMeasureName';
+import { GALAXY_MEASURES } from '../../../galaxy-document/data/galaxyMeasures.constants';
+import { withCentrePart } from '../structure/withCentrePart';
 
 /** `galaxy` with a link's `g` written onto it; names it has no slider for come back in `ignored`. */
 export function galaxyFromWire(

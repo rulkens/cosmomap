@@ -1,4 +1,4 @@
-import type { GalaxyMeasureName } from '../../../../src/layers/milkyWay/document/@types/GalaxyMeasureName';
+import type { GalaxyMeasureName } from '../../../galaxy-document/@types/GalaxyMeasureName';
 
 /** One slider of the Map panel over a `GALAXY_MEASURES` row; ranges are in the measure's unit. */
 export type MeasureRow = {

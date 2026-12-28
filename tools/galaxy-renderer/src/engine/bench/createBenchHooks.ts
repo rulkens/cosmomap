@@ -38,7 +38,9 @@ export function createBenchHooks(deps: {
   afterSync(rebuilt: FieldRebuilt, pending: boolean): void;
 } {
   const { device, host } = deps;
-  const { rig, field: fieldState, map: mapState, modelSlot } = host;
+  const { rig, field: fieldState, modelSlot } = host;
+  // The bench runs in the workbench alone, whose host has Map.
+  const mapState = host.map!.state;
   const drawn = () => (deps.drawsMap() ? mapState : fieldState);
   let substitute: Float32Array | null = null;
   let dirty = false;

@@ -35,12 +35,16 @@ export async function create(deps: LayerCoreDeps): Promise<MilkyWayRuntime> {
   const upsampleRenderer = createAdditiveUpsampleRenderer(deps.ctx.device, {
     targetFormat: HDR_TARGET_FORMAT,
   });
+  const preset = import.meta.env.DEV ? await loadMilkyWayDocument() : null;
+  // Only a document asks for Map, so Map's code comes with one.
+  const createMap = preset ? (await import('./field/mapModel/createMapPart')).createMapPart : null;
   const fieldHost = createGalaxyFieldHost(
     deps.ctx.device,
     { hdrFormat: HDR_TARGET_FORMAT, dustMapFormat: DUST_MAP_FORMAT },
     deps.requestRender,
+    deps.requestRender,
+    createMap,
   );
-  const preset = import.meta.env.DEV ? await loadMilkyWayDocument() : null;
   const fieldTuningFor = milkyWayFieldHostTuningFor(preset);
   return {
     pickCode,

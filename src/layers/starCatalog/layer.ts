@@ -6,6 +6,8 @@
  * ordering rules.
  */
 
+import SStarOrbitIcon from '../../components/icons/SStarOrbitIcon/SStarOrbitIcon';
+import SparkleIcon from '../../components/icons/SparkleIcon/SparkleIcon';
 import { defineLayer } from '../../services/engine/layer/defineLayer';
 import { starCatalogLayerSettings } from './state/slices';
 import { starCatalogVisibility } from './visibility';
@@ -67,9 +69,20 @@ export const starCatalogLayer = defineLayer({
   search: () => starSearch(),
   planners: (runtime) => [starCatalogPlanner(runtime)],
   ui: [
-    { slot: 'main', content: StarsSectionContainer, title: 'Stars' },
+    {
+      slot: 'layerRow',
+      content: {
+        toggle: 'starCatalog',
+        title: 'Stars',
+        Icon: SparkleIcon,
+        Component: StarsSectionContainer,
+      },
+    },
     { slot: 'debug', content: StarCatalogTuningSectionContainer },
-    { slot: 'labelsAndGuides', content: { toggle: 'sStarTrails', label: 'S-star trails' } },
+    {
+      slot: 'layerRow',
+      content: { toggle: 'sStarTrails', title: 'S-star orbits', Icon: SStarOrbitIcon },
+    },
     {
       slot: 'detailCard',
       content: { type: 'starCatalog', Detail: StarDetailCardContainer, Compact: CompactStarCard },

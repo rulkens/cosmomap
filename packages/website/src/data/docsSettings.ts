@@ -56,9 +56,11 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
       {
         name: 'Galaxies',
         control: 'switch',
-        does: 'Sets all eight catalogue switches at once. With every one off it switches them all on, the three DESI regions included; otherwise it switches them all off.',
-        values: 'On, off, or a dash while the eight differ',
-        first: 'A dash',
+        does: 'Shows or hides every galaxy. The eight switches under it keep their own setting.',
+        values: SWITCH,
+        first: ON,
+        state: 'galaxyCatalogs.enabled',
+        firstValue: true,
       },
     ],
   },
@@ -369,11 +371,11 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
   },
   {
     id: 'flow',
-    title: 'Flow',
+    title: 'Galaxy flows',
     file: 'src/layers/flow/streamlines/ui/FlowSection.tsx',
     rows: [
       {
-        name: 'Flow',
+        name: 'Galaxy flows',
         control: 'switch',
         does: 'Shows flow ribbons that follow the CF4++ flow field: the motion of galaxies apart from the expansion. Its files are fetched the first time the switch goes on.',
         values: SWITCH,
@@ -384,7 +386,7 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
       {
         name: 'Intensity',
         control: 'slider',
-        does: 'Sets how bright the ribbons are. The slider is greyed while Flow is off.',
+        does: 'Sets how bright the ribbons are. The slider is greyed while Galaxy flows is off.',
         values: '0 to 1, in steps of 0.01',
         first: '0.18',
         state: 'flow.intensity',
@@ -522,16 +524,18 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
     ],
   },
   {
-    id: 'structures',
-    title: 'Structures',
+    id: 'clusters-and-voids',
+    title: 'Clusters and voids',
     file: STRUCTURES,
     rows: [
       {
-        name: 'Structures',
+        name: 'Clusters and voids',
         control: 'switch',
-        does: 'Sets the eight switches under it at once. With every one off it switches them all on; otherwise it switches them all off.',
-        values: 'On, off, or a dash while the eight differ',
+        does: 'Shows or hides the markers of the clusters, groups and voids. The four switches under it keep their own setting.',
+        values: SWITCH,
         first: ON,
+        state: 'cosmicStructures.enabled',
+        firstValue: true,
       },
       {
         name: 'Galaxy clusters',
@@ -539,7 +543,7 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
         does: 'Shows the marker of each galaxy cluster. The names have a switch of their own under Labels & Guides.',
         values: SWITCH,
         first: ON,
-        state: 'structures.items.galaxy-cluster.enabled',
+        state: 'cosmicStructures.items.galaxy-cluster.enabled',
         firstValue: true,
       },
       {
@@ -548,7 +552,7 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
         does: 'Shows the marker of each supercluster.',
         values: SWITCH,
         first: ON,
-        state: 'structures.items.supercluster.enabled',
+        state: 'cosmicStructures.items.supercluster.enabled',
         firstValue: true,
       },
       {
@@ -557,7 +561,7 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
         does: 'Shows the ring of each void.',
         values: SWITCH,
         first: ON,
-        state: 'structures.items.void.enabled',
+        state: 'cosmicStructures.items.void.enabled',
         firstValue: true,
       },
       {
@@ -566,7 +570,23 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
         does: 'Shows the marker of each group of galaxies.',
         values: SWITCH,
         first: ON,
-        state: 'structures.items.galaxy-group.enabled',
+        state: 'cosmicStructures.items.galaxy-group.enabled',
+        firstValue: true,
+      },
+    ],
+  },
+  {
+    id: 'clusters-and-nebulae',
+    title: 'Clusters and nebulae',
+    file: STRUCTURES,
+    rows: [
+      {
+        name: 'Clusters and nebulae',
+        control: 'switch',
+        does: 'Shows or hides the markers inside the Milky Way. The four switches under it keep their own setting.',
+        values: SWITCH,
+        first: ON,
+        state: 'milkyWayStructures.enabled',
         firstValue: true,
       },
       {
@@ -575,7 +595,7 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
         does: 'Shows the marker of each open cluster of stars.',
         values: SWITCH,
         first: ON,
-        state: 'structures.items.open-cluster.enabled',
+        state: 'milkyWayStructures.items.open-cluster.enabled',
         firstValue: true,
       },
       {
@@ -584,7 +604,7 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
         does: 'Shows the marker of each globular cluster.',
         values: SWITCH,
         first: ON,
-        state: 'structures.items.globular-cluster.enabled',
+        state: 'milkyWayStructures.items.globular-cluster.enabled',
         firstValue: true,
       },
       {
@@ -593,7 +613,7 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
         does: 'Shows the marker of each nebula.',
         values: SWITCH,
         first: OFF,
-        state: 'structures.items.nebula.enabled',
+        state: 'milkyWayStructures.items.nebula.enabled',
         firstValue: false,
       },
       {
@@ -602,7 +622,7 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
         does: 'Shows the marker of each star cluster near the centre of the Milky Way.',
         values: SWITCH,
         first: ON,
-        state: 'structures.items.gc-cluster.enabled',
+        state: 'milkyWayStructures.items.gc-cluster.enabled',
         firstValue: true,
       },
     ],
@@ -654,34 +674,42 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
       ),
       label(
         'Galaxy clusters',
-        'structures.items.galaxy-cluster.labelEnabled',
+        'cosmicStructures.items.galaxy-cluster.labelEnabled',
         'the galaxy clusters',
       ),
-      label('Superclusters', 'structures.items.supercluster.labelEnabled', 'the superclusters'),
-      label('Voids', 'structures.items.void.labelEnabled', 'the voids'),
+      label(
+        'Superclusters',
+        'cosmicStructures.items.supercluster.labelEnabled',
+        'the superclusters',
+      ),
+      label('Voids', 'cosmicStructures.items.void.labelEnabled', 'the voids'),
       label(
         'Galaxy groups',
-        'structures.items.galaxy-group.labelEnabled',
+        'cosmicStructures.items.galaxy-group.labelEnabled',
         'the groups of galaxies',
       ),
-      label('Open clusters', 'structures.items.open-cluster.labelEnabled', 'the open clusters'),
+      label(
+        'Open clusters',
+        'milkyWayStructures.items.open-cluster.labelEnabled',
+        'the open clusters',
+      ),
       label(
         'Globular clusters',
-        'structures.items.globular-cluster.labelEnabled',
+        'milkyWayStructures.items.globular-cluster.labelEnabled',
         'the globular clusters',
       ),
       {
-        ...label('Nebulae', 'structures.items.nebula.labelEnabled', 'the nebulae'),
+        ...label('Nebulae', 'milkyWayStructures.items.nebula.labelEnabled', 'the nebulae'),
         first: OFF,
         firstValue: false,
       },
       label(
         'Galactic Centre',
-        'structures.items.gc-cluster.labelEnabled',
+        'milkyWayStructures.items.gc-cluster.labelEnabled',
         'the star clusters near the centre of the Milky Way',
       ),
       {
-        name: 'S-star trails',
+        name: 'S-star orbits',
         control: 'switch',
         does: 'Shows the orbits of the S-stars, the stars that circle Sagittarius A* at the centre of the Milky Way, as lines.',
         values: SWITCH,
@@ -690,7 +718,7 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
         firstValue: true,
       },
       {
-        name: 'Mission trails',
+        name: 'Flight paths',
         control: 'switch',
         does: 'Shows the trails of the Voyager spacecraft. The Voyager exhibit turns it on.',
         values: SWITCH,
@@ -753,7 +781,7 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
         firstValue: false,
       },
       {
-        name: 'Orbit trails',
+        name: 'Planet orbits',
         control: 'switch',
         does: 'Shows the orbit of each planet, moon and small body as a line.',
         values: SWITCH,

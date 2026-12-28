@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import PanelSlider from '../PanelSlider/PanelSlider';
 import type { MapLook } from '../../../../../src/layers/milkyWay/document/@types/look/MapLook';
-import { GALAXY_MEASURES } from '../../../../../src/layers/milkyWay/document/data/galaxyMeasures.constants';
+import { GALAXY_MEASURES } from '../../../../galaxy-document/data/galaxyMeasures.constants';
 import { MEASURE_ROWS } from '../../data/measureRows';
 import { useAppDispatch, useAppSelector } from '../../state/hooks';
 import { lookPatched } from '../../state/slices/documentSlice';

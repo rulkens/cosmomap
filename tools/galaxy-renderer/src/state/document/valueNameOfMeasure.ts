@@ -1,4 +1,4 @@
-import type { GalaxyMeasureName } from '../../../../../src/layers/milkyWay/document/@types/GalaxyMeasureName';
+import type { GalaxyMeasureName } from '../../../../galaxy-document/@types/GalaxyMeasureName';
 import type { GalaxyValueName } from '../../../../../src/layers/milkyWay/@types/galaxy/GalaxyValueName';
 
 /** The value a slider writes, whose source and reset it shares; the warp's share one, as the arms'. */

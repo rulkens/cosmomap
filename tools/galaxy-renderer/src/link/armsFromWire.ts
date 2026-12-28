@@ -1,7 +1,7 @@
 import type { GalaxyArmCurve } from '../../../../src/@types/galaxy/GalaxyArmCurve';
 import type { GalaxyCurveNode } from '../../../../src/@types/galaxy/GalaxyCurveNode';
 import type { Galaxy } from '../../../../src/layers/milkyWay/@types/galaxy/Galaxy';
-import { editGalaxy } from '../../../../src/layers/milkyWay/document/utils/editGalaxy';
+import { editGalaxy } from '../../../galaxy-document/utils/editGalaxy';
 import { asLinked } from './asLinked';
 import { curvesToWire } from './curvesToWire';
 import { isPlainObject } from './isPlainObject';

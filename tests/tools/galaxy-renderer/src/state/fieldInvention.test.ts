@@ -7,8 +7,8 @@ import { openInventedGalaxy } from '../../../../../tools/galaxy-renderer/src/sta
 import type { Invention } from '../../../../../tools/galaxy-renderer/@types/link/Invention';
 import { barredGalaxy } from '../../../../layers/milkyWay/document/barredGalaxy';
 
-vi.mock('../../../../../src/services/taskPool/runTask', () => ({
-  runTask: async (_task: string, hubbleType: string, seed: number) => ({
+vi.mock('../../../../../tools/galaxy-renderer/src/state/invent/inventGalaxyInWorker', () => ({
+  inventGalaxyInWorker: async (hubbleType: string, seed: number) => ({
     ...barredGalaxy,
     hubbleType,
     seed,

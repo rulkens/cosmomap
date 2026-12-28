@@ -17,7 +17,7 @@ import { judgeProposals } from '../galaxy-renderer/src/matcher/structureTrace/ju
 import { TRACE_MIN_ROW } from '../galaxy-renderer/src/matcher/structureTrace/structureTrace.constants';
 import { padOuterRings } from '../galaxy-dust/padOuterRings';
 import { sampleCurve } from '../../src/utils/galaxy/structure/curves/nodes/sampleCurve';
-import { indexedCurves } from '../../src/utils/galaxy/structure/curves/indexedCurves';
+import { indexedCurves } from '../galaxy-dust/utils/indexedCurves';
 import { parseGalaxyAnnotation } from '../utils/galaxyStructure/parseGalaxyAnnotation';
 import { rawDataPath } from '../utils/io/rawDataRegistry';
 import type { NodeTruthPoint } from './@types/NodeTruthPoint';

@@ -1,8 +1,8 @@
 import type { GalaxySharedParams } from '../../../../src/@types/galaxy/GalaxySharedParams';
 import type { ShapeValueName } from '../../../../src/layers/milkyWay/document/@types/ShapeValueName';
-import { shapeGroupOf } from '../../../../src/layers/milkyWay/document/utils/shape/shapeGroupOf';
+import { shapeGroupOf } from '../../../galaxy-invent/utils/shape/shapeGroupOf';
 import { shapeParamOf } from '../../../../src/layers/milkyWay/document/utils/shape/shapeParamOf';
-import { shapeSpreadOf } from '../../../../src/layers/milkyWay/document/utils/shape/shapeSpreadOf';
+import { shapeSpreadOf } from '../../../galaxy-invent/utils/shape/shapeSpreadOf';
 import { snapShapeParam } from '../utils/snapShapeParam';
 
 /**

@@ -20,6 +20,7 @@ import package::milkyWay::field::lightMapRead::lightSmp;
 import package::milkyWay::field::lightMapRead::flare;
 import package::milkyWay::field::lightMapRead::youngLight;
 import package::milkyWay::field::lightMapRead::discTransmit;
+import package::milkyWay::field::lightMapRead::liftedShares;
 import package::milkyWay::field::io::dustTransmitTex;
 import package::milkyWay::field::io::dustTransmitSmp;
 import package::milkyWay::field::io::dustMapTex;
@@ -239,11 +240,9 @@ fn sliceLight(origin: vec3<f32>, dir: vec3<f32>, near: f32, far: f32, pixelAngle
       let amounts = textureSampleGrad(lightTex, lightSmp, uv, 1, major, minor).rg;
       let young = youngLight(amounts);
       let thickened = flare(radius);
-      // Ends at liftRadius, so the disc past the bulge keeps its own height.
-      let inside = saturate(1.0 - radius * radius / (light.liftRadius * light.liftRadius));
-      let nearCentre = inside * inside;
-      let lifted = light.liftShare * nearCentre;
-      let tail = light.tailShare * nearCentre;
+      let shares = liftedShares(radius);
+      let lifted = shares.x;
+      let tail = shares.y;
       let oldColumn = (1.0 - lifted - tail) * columnBetween(heightStart, heightEnd, light.heightOld * thickened, run)
         + lifted * columnBetween(heightStart, heightEnd, light.liftHeight, run)
         + tail * columnBetween(heightStart, heightEnd, light.tailHeight, run);

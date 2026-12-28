@@ -11,6 +11,8 @@ import { structureLabelSource } from '../../../../../src/layers/structure/marker
 import { structureSelectionRow } from '../../../../../src/layers/structure/selection/structureSelectionRow';
 import { createStructureStore } from '../../../../../src/layers/structure/catalog/load/createStructureStore';
 import { COSMO, NEAR0 } from '../../../../../src/services/engine/frame/slabs';
+import { COSMIC_STRUCTURE_IDS } from '../../../../../src/data/structure/cosmicStructureIds.constants';
+import { MILKY_WAY_STRUCTURE_IDS } from '../../../../../src/data/structure/milkyWayStructureIds.constants';
 import type { EngineState } from '../../../../../src/@types/engine/state/EngineState';
 import type { StructureInfo } from '../../../../../src/@types/data/structure/StructureInfo';
 import { structurePickCodes, structureRowRuntime } from '../../../../support/layerPickCodes';
@@ -30,8 +32,8 @@ describe('structureLabelSource', () => {
       record({ id: 'm42', name: 'Orion Nebula', category: 'nebula' }),
     ]);
     const runtime = { store, pickCodes: structurePickCodes() };
-    const cosmic = structureLabelSource(runtime, 'cosmic');
-    const near = structureLabelSource(runtime, 'milkyWay');
+    const cosmic = structureLabelSource(runtime, COSMO, 'cosmicStructure', COSMIC_STRUCTURE_IDS);
+    const near = structureLabelSource(runtime, NEAR0, 'milkyWayStructure', MILKY_WAY_STRUCTURE_IDS);
     expect([cosmic.slab, near.slab]).toEqual([COSMO, NEAR0]);
     expect(near.items(STATE).map((p) => p.id)).toEqual(['m42']);
     expect(cosmic.changes!(STATE)).toBe(cosmic.changes!(STATE));

@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import { GALAXY_MAP_NAMES } from '../../../src/layers/milkyWay/document/data/maps/galaxyMapNames.constants';
 import type { GalaxyDocument } from '../../../src/layers/milkyWay/document/@types/GalaxyDocument';
 import { galaxyMapsFileNameOf } from '../../../src/layers/milkyWay/document/utils/maps/galaxyMapsFileNameOf';
-import { packGalaxyMaps } from '../../../src/layers/milkyWay/document/utils/maps/packGalaxyMaps';
+import { packGalaxyMaps } from '../../galaxy-document/utils/maps/packGalaxyMaps';
 import { parseGalaxyDocument } from '../../../src/layers/milkyWay/document/utils/parseGalaxyDocument';
 import type { GalaxyMap } from '../../../src/@types/galaxy/GalaxyMap';
 import type { GalaxyMapGrid } from '../../../src/@types/galaxy/GalaxyMapGrid';

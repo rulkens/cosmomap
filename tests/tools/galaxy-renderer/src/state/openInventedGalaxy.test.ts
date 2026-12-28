@@ -7,8 +7,8 @@ import { barredGalaxy } from '../../../../layers/milkyWay/document/barredGalaxy'
 
 const replies: ((galaxy: Galaxy) => void)[] = [];
 
-vi.mock('../../../../../src/services/taskPool/runTask', () => ({
-  runTask: () => new Promise<Galaxy>((resolve) => replies.push(resolve)),
+vi.mock('../../../../../tools/galaxy-renderer/src/state/invent/inventGalaxyInWorker', () => ({
+  inventGalaxyInWorker: () => new Promise<Galaxy>((resolve) => replies.push(resolve)),
 }));
 vi.mock('../../../../../tools/galaxy-renderer/src/state/invent/loadGalaxyIrregulars', () => ({
   loadGalaxyIrregulars: async () => [],

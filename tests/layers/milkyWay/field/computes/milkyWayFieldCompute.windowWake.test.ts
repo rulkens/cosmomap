@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
 import { milkyWayFieldCompute } from '../../../../../src/layers/milkyWay/field/computes/milkyWayFieldCompute';
-import { FIELD_MODELS } from '../../../../../src/layers/milkyWay/field/data/fieldModels.constants';
+import { FIELD_MODEL_ROW } from '../../../../../src/layers/milkyWay/field/data/fieldModelRow.constants';
 
-vi.mock('../../../../../src/layers/milkyWay/field/data/fieldModels.constants', () => ({
-  FIELD_MODELS: { field: { encode: vi.fn() } },
+vi.mock('../../../../../src/layers/milkyWay/field/data/fieldModelRow.constants', () => ({
+  FIELD_MODEL_ROW: { encode: vi.fn() },
 }));
 vi.mock('../../../../../src/layers/milkyWay/field/present/milkyWayFieldAlpha', () => ({
   milkyWayFieldAlpha: () => 1,
@@ -23,9 +23,9 @@ vi.mock('../../../../../src/layers/milkyWay/cloud/render/milkyWayInverseModelCac
 
 /** One frame of the compute; how many frames it asked for. */
 function framesAskedFor(windowUnfinished: boolean): number {
-  vi.mocked(FIELD_MODELS.field.encode).mockReturnValue(windowUnfinished);
+  vi.mocked(FIELD_MODEL_ROW.encode).mockReturnValue(windowUnfinished);
   const requestRender = vi.fn();
-  const compute = milkyWayFieldCompute({ requestRender } as never, {} as never);
+  const compute = milkyWayFieldCompute({ requestRender, fieldHost: {} } as never, {} as never);
   const ctx = {
     snapshot: {
       plans: { get: () => ({ tuning: {}, model: 'field', plan: {} }) },

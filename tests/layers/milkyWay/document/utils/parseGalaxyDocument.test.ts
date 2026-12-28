@@ -1,14 +1,14 @@
 /** Risk: a preset file with a hole or a wrong map opens, and something else fills it in. */
 import { generatesMaps } from '../../../../../src/layers/milkyWay/field/mapModel/utils/generatesMaps';
 import { unpaintedMaps } from '../../../../../src/layers/milkyWay/document/utils/invent/unpaintedMaps';
-import { packGalaxyMaps } from '../../../../../src/layers/milkyWay/document/utils/maps/packGalaxyMaps';
+import { packGalaxyMaps } from '../../../../../tools/galaxy-document/utils/maps/packGalaxyMaps';
 import { describe, expect, it } from 'vitest';
 import type { GalaxyMaps } from '../../../../../src/layers/milkyWay/@types/galaxy/GalaxyMaps';
 import type { GalaxyDocument } from '../../../../../src/layers/milkyWay/document/@types/GalaxyDocument';
 import { DEFAULT_GALAXY_LOOK } from '../../../../../src/layers/milkyWay/document/data/defaultGalaxyLook.constants';
 import { galaxyValueNames } from '../../../../../src/layers/milkyWay/document/utils/galaxyValueNames';
 import { parseGalaxyDocument } from '../../../../../src/layers/milkyWay/document/utils/parseGalaxyDocument';
-import { serializeGalaxyDocument } from '../../../../../src/layers/milkyWay/document/utils/serializeGalaxyDocument';
+import { serializeGalaxyDocument } from '../../../../../tools/galaxy-document/utils/serializeGalaxyDocument';
 import { encodeGalaxyMap } from '../../../../../src/utils/galaxy/encodeGalaxyMap';
 
 const grid = { kind: 'square', size: 4 } as const;

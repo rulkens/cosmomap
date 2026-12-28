@@ -50,8 +50,6 @@ export type CollapsibleSectionProps = {
    * neither.
    */
   readonly variant?: 'nested' | 'group';
-  /** The section has no say right now: dimmed, folded shut, and its master toggle gone. */
-  readonly inactive?: boolean;
   readonly children: ReactNode;
 };
 
@@ -63,19 +61,14 @@ function CollapsibleSection({
   onHeaderToggleChange,
   copyPayload,
   variant,
-  inactive = false,
   children,
 }: CollapsibleSectionProps): ReactNode {
-  const hasHeaderToggle =
-    !inactive && headerToggle !== undefined && onHeaderToggleChange !== undefined;
-  const shown = open && !inactive;
+  const hasHeaderToggle = headerToggle !== undefined && onHeaderToggleChange !== undefined;
   const nested = variant === 'nested';
   const group = variant === 'group';
   return (
     <div className={styles.root}>
-      <div
-        className={cx(styles.header, nested && styles.nestedHeader, inactive && styles.inactive)}
-      >
+      <div className={cx(styles.header, nested && styles.nestedHeader)}>
         {hasHeaderToggle && (
           <input
             type="checkbox"
@@ -85,19 +78,13 @@ function CollapsibleSection({
             aria-label={`Toggle ${title}`}
           />
         )}
-        <button
-          type="button"
-          className={styles.foldButton}
-          onClick={onToggle}
-          aria-expanded={shown}
-          disabled={inactive}
-        >
+        <button type="button" className={styles.foldButton} onClick={onToggle} aria-expanded={open}>
           <span className={styles.headerTitle}>{title}</span>
           <span className={styles.chevron} aria-hidden>
-            {shown ? '▾' : '▸'}
+            {open ? '▾' : '▸'}
           </span>
         </button>
-        {copyPayload && !inactive && (
+        {copyPayload && (
           <CopyButton
             className={styles.copyButton}
             text={JSON.stringify(copyPayload, null, 2)}
@@ -106,7 +93,7 @@ function CollapsibleSection({
           />
         )}
       </div>
-      {shown && (
+      {open && (
         <div className={cx(styles.body, nested && styles.nestedBody, group && styles.groupBody)}>
           {children}
         </div>

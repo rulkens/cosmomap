@@ -1,8 +1,8 @@
 import type { ShapeHint } from '../../@types/data/ShapeHint';
-import type { ShapeGroup } from '../../../../src/layers/milkyWay/document/@types/ShapeGroup';
+import type { ShapeGroup } from '../../../galaxy-invent/@types/ShapeGroup';
 import type { ShapeValueName } from '../../../../src/layers/milkyWay/document/@types/ShapeValueName';
-import { SHAPE_DISTRIBUTIONS } from '../../../../src/layers/milkyWay/document/data/shapeDistributions.constants';
-import { SHAPE_SOURCES } from '../../../../src/layers/milkyWay/document/data/shapeSources.constants';
+import { SHAPE_DISTRIBUTIONS } from '../../../galaxy-invent/data/shapeDistributions.constants';
+import { SHAPE_SOURCES } from '../data/shapeSources.constants';
 import { probabilityBelow } from './probabilityBelow';
 import { smoothed } from './smoothed';
 import { shapeRealText } from './shapeRealText';

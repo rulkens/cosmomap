@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { packGalaxyMaps } from '../../../../../src/layers/milkyWay/document/utils/maps/packGalaxyMaps';
+import { packGalaxyMaps } from '../../../../../tools/galaxy-document/utils/maps/packGalaxyMaps';
 import { contentHash } from '../../../../../tools/galaxy-renderer/src/link/contentHash';
 import { composeViewLink } from '../../../../../tools/galaxy-renderer/src/link/composeViewLink';
 import { openViewLink } from '../../../../../tools/galaxy-renderer/src/link/openViewLink';
 import { parseViewParam } from '../../../../../tools/galaxy-renderer/src/engine/camera/utils/parseViewParam';
 import { barredGalaxy } from '../../../../layers/milkyWay/document/barredGalaxy';
 import { galaxyValueNames } from '../../../../../src/layers/milkyWay/document/utils/galaxyValueNames';
-import { serializeGalaxyDocument } from '../../../../../src/layers/milkyWay/document/utils/serializeGalaxyDocument';
+import { serializeGalaxyDocument } from '../../../../../tools/galaxy-document/utils/serializeGalaxyDocument';
 import { DEFAULT_GALAXY_LOOK } from '../../../../../src/layers/milkyWay/document/data/defaultGalaxyLook.constants';
 import { documentWireOf } from '../../../../../tools/galaxy-renderer/src/link/documentWireOf';
 import { DEFAULT_DEBUG_STATE } from '../../../../../tools/galaxy-renderer/src/data/defaultDebugState';
@@ -25,8 +25,8 @@ import { viewPatched } from '../../../../../tools/galaxy-renderer/src/state/slic
 import type { ViewPose } from '../../../../../tools/galaxy-renderer/@types/engine/ViewPose';
 
 // The invention itself is `inventGalaxy`'s own; here only what was asked for matters.
-vi.mock('../../../../../src/services/taskPool/runTask', () => ({
-  runTask: async (_task: string, hubbleType: string, seed: number) => {
+vi.mock('../../../../../tools/galaxy-renderer/src/state/invent/inventGalaxyInWorker', () => ({
+  inventGalaxyInWorker: async (hubbleType: string, seed: number) => {
     const galaxy = { ...barredGalaxy, hubbleType, seed };
     const source = { kind: 'typical', from: 'a test' };
     const names = galaxyValueNames(galaxy);

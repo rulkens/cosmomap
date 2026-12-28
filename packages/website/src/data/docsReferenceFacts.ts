@@ -342,7 +342,7 @@ export const DOCS_REFERENCE_FACTS: readonly Fact[] = [
   {
     id: 'ref-settings-panel',
     about: 'app',
-    text: 'The Settings panel has 73 controls: the data size in its title strip, then Galaxies, Stars, Cosmic web density, Cosmic web filaments, Flow, Structures, Labels & Guides and Display. Two of the 73 are in the panel only while another setting calls for them.',
+    text: 'The Settings panel has 74 controls: the data size in its title strip, then Galaxies, Stars, Cosmic web density, Cosmic web filaments, Galaxy flows, Clusters and voids, Clusters and nebulae, Labels & Guides and Display. Two of the 74 are in the panel only while another setting calls for them.',
     source: SETTINGS_PANEL,
     sourceLabel: SETTINGS_PANEL_LABEL,
     checked: CHECKED,
@@ -366,7 +366,7 @@ export const DOCS_REFERENCE_FACTS: readonly Fact[] = [
   {
     id: 'ref-settings-masters',
     about: 'app',
-    text: 'Most headings carry a switch of their own. On Galaxies, Structures and Labels & Guides it sets every switch under the heading: all on when all were off, and all off otherwise. It shows a dash while the switches under it differ. On Stars, Cosmic web density, Cosmic web filaments, Flow, Bloom and HDR it is a setting in itself, and the ones under it keep their values while it is off.',
+    text: 'Most headings carry a switch of their own. On Labels & Guides it sets every switch under the heading: all on when all were off, and all off otherwise. It shows a dash while the switches under it differ. On every other heading it is a setting in itself, and the ones under it keep their values while it is off.',
     source: `${REPO_BLOB}/src/components/SettingsPanel/CollapsibleSection.tsx`,
     sourceLabel: `the panel’s headings, ${IN_REPO}`,
     checked: CHECKED,
@@ -414,7 +414,7 @@ export const DOCS_REFERENCE_FACTS: readonly Fact[] = [
   {
     id: 'ref-settings-labels',
     about: 'app',
-    text: 'The first twelve switches of Labels & Guides show and hide names only: the object stays in the scene. The last four show and hide a drawing: the orbit lines, the band of the Zone of Avoidance, the surface of the Local Bubble and the constellation lines. The markers of clusters, superclusters, voids and groups are under Structures, apart from their names.',
+    text: 'The first twelve switches of Labels & Guides show and hide names only: the object stays in the scene. The last four show and hide a drawing: the orbit lines, the band of the Zone of Avoidance, the surface of the Local Bubble and the constellation lines. The markers of clusters, superclusters, voids and groups are under Clusters and voids, apart from their names.',
     source: `${REPO_BLOB}/src/components/containers/LabelsAndGuidesSectionContainer.tsx`,
     sourceLabel: `the rows of Labels & Guides, ${IN_REPO}`,
     checked: CHECKED,

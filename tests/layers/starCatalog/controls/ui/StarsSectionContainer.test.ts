@@ -10,10 +10,6 @@
  * is the correct form.
  *
  * Tests assert:
- *  - Toggling the section master checkbox dispatches `setStarCatalogEnabled`,
- *    so `selectStarCatalogs(store.getState()).enabled` flips. The master is a
- *    real gate (unlike the Galaxies master, which is a per-source fan-out) —
- *    the `starCatalogs.enabled` field landed in Task 5.
  *  - Toggling the `gaiaStars` per-catalog row dispatches `setStarCatalogVisible`
  *    with `id: 'gaiaStars'`, so `starCatalogs.items.gaiaStars.enabled` clears.
  *  - The Advanced star-size slider reflects the seeded `starCatalogs.sizePx`,
@@ -63,23 +59,6 @@ function sliderByLabel(container: HTMLElement, label: string): HTMLElement {
 }
 
 describe('StarsSectionContainer', () => {
-  it('dispatches setStarCatalogEnabled and flips the master gate when the header master is toggled', () => {
-    const { store } = createAppStore();
-    // Star catalogs start enabled (gate on) in the default store state.
-    expect(selectStarCatalogs(store.getState()).enabled).toBe(true);
-
-    const { container } = render(createElement(StarsSectionContainer, null), {
-      wrapper: makeWrapper(store),
-    });
-
-    // The master toggle is the first checkbox in the CollapsibleSection header.
-    const headerCheckbox = container.querySelectorAll<HTMLInputElement>('input[type=checkbox]')[0]!;
-    expect(headerCheckbox.checked).toBe(true);
-    fireEvent.click(headerCheckbox);
-
-    expect(selectStarCatalogs(store.getState()).enabled).toBe(false);
-  });
-
   it('dispatches setStarCatalogVisible and clears items.gaiaStars.enabled when the row is toggled', () => {
     const { store } = createAppStore();
     // gaiaStars starts visible in the default store state.

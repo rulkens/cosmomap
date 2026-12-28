@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import type { GalaxyOutline } from '../../../../../src/@types/galaxy/GalaxyOutline';
 import type { Galaxy } from '../../../../../src/layers/milkyWay/@types/galaxy/Galaxy';
-import { withCentrePart } from '../../../../../src/layers/milkyWay/document/utils/centre/withCentrePart';
+import { withCentrePart } from '../../../../../tools/galaxy-renderer/src/structure/withCentrePart';
 import { newCurveId } from '../../../../../src/utils/galaxy/structure/curves/newCurveId';
 import { splitCurve } from '../../../../../src/utils/galaxy/structure/curves/splitCurve';
 import { drawingOfGalaxy } from '../../../../../tools/galaxy-renderer/src/structure/drawingOfGalaxy';

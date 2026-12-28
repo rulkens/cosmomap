@@ -18,7 +18,7 @@ import { setUiHidden } from '../../../src/state/ui/uiSlice';
 import { inputRoute, uiRoute } from '../../../src/store/constants';
 import { createMemoryTransport } from '../../helpers/remote/createMemoryTransport';
 import { REMOTE_PROTOCOL_VERSION } from '../../../src/data/remote/remoteProtocolVersion';
-import { APP_LAYER_SWITCH_ROWS } from '../../../src/compositions/appLayerSwitchRows';
+import { APP_GUIDE_ROWS, APP_SECTION_ROWS } from '../../../src/compositions/appLayerRows';
 import type { DeviceEvent } from '../../../src/@types/input/DeviceEvent';
 import type { RelayRoom } from '../../../src/@types/remote/RelayRoom';
 
@@ -55,7 +55,7 @@ async function setup(room: RelayRoom = ROOM) {
     middleware: (g) => g().concat(record, mw),
   });
   const link = createMemoryTransport();
-  mw.run(remoteReceiverSaga, link.transport, [], APP_LAYER_SWITCH_ROWS);
+  mw.run(remoteReceiverSaga, link.transport, APP_GUIDE_ROWS, APP_SECTION_ROWS);
   link.room(room);
   await settle();
   const say = async (message: object) => {
@@ -247,7 +247,7 @@ describe('remoteReceiverSaga', () => {
     if (last?.kind !== 'status') throw new Error('no status sent');
     expect(last.status.layers).toContainEqual({
       id: 'flow',
-      label: 'Flow',
+      label: 'Galaxy flows',
       enabled: !before,
     });
   });

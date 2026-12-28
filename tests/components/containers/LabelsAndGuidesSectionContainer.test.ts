@@ -32,16 +32,12 @@ import { createElement, type ReactNode } from 'react';
 import { Provider } from 'react-redux';
 import LabelsAndGuidesSectionContainer from '../../../src/components/containers/LabelsAndGuidesSectionContainer';
 import { createTestStore as createAppStore } from '../../support/createTestStore';
-import { selectStructureItems } from '../../../src/layers/structure/state/structures/selectors';
+import { selectCosmicStructureItems } from '../../../src/layers/structure/state/cosmicStructures/selectors';
 import { selectOrbitTrails } from '../../../src/layers/body/state/orbitTrails/selectors';
 import { selectLocalBubble } from '../../../src/layers/localBubble/state/localBubble/selectors';
 import { setVisibility } from '../../../src/state/settings/setVisibilityAction';
-import { APP_COMPOSITION } from '../../../src/compositions/app';
-import { layerUiContents } from '../../../src/utils/layer/layerUiContents';
+import { APP_GUIDE_ROWS } from '../../../src/compositions/appLayerRows';
 import type { AppStore } from '../../../src/store/types';
-
-// The composed rows, one stable array, as `SettingsSections` passes them.
-const LAYER_ROWS = layerUiContents(APP_COMPOSITION.layers, 'labelsAndGuides');
 
 function makeWrapper(store: AppStore) {
   return ({ children }: { children: ReactNode }) => createElement(Provider, { store, children });
@@ -52,7 +48,7 @@ describe('LabelsAndGuidesSectionContainer', () => {
     const { store } = createAppStore();
     const { container } = render(
       createElement(LabelsAndGuidesSectionContainer, {
-        layerRows: [{ toggle: 'constellations', label: 'Constellations' }],
+        layerRows: [APP_GUIDE_ROWS.find((row) => row.toggle === 'constellations')!],
       }),
       {
         wrapper: makeWrapper(store),
@@ -69,7 +65,7 @@ describe('LabelsAndGuidesSectionContainer', () => {
   it('toggling a structure label category flips the structure item labelEnabled in the store', () => {
     const { store } = createAppStore();
     // Confirm initial state: cluster.labelEnabled is true.
-    expect(selectStructureItems(store.getState())['galaxy-cluster'].labelEnabled).toBe(true);
+    expect(selectCosmicStructureItems(store.getState())['galaxy-cluster'].labelEnabled).toBe(true);
 
     const { container } = render(
       createElement(LabelsAndGuidesSectionContainer, { layerRows: [] }),
@@ -89,16 +85,16 @@ describe('LabelsAndGuidesSectionContainer', () => {
     expect(clusterCheckbox).not.toBeNull();
     fireEvent.click(clusterCheckbox);
 
-    expect(selectStructureItems(store.getState())['galaxy-cluster'].labelEnabled).toBe(false);
+    expect(selectCosmicStructureItems(store.getState())['galaxy-cluster'].labelEnabled).toBe(false);
   });
 
-  it('toggling the Orbit trails row dispatches setVisibility on its own cluster', () => {
+  it('toggling the Planet orbits row dispatches setVisibility on its own cluster', () => {
     const { store } = createAppStore();
     expect(selectOrbitTrails(store.getState()).enabled).toBe(true);
     const dispatch = vi.spyOn(store, 'dispatch');
 
     const { container } = render(
-      createElement(LabelsAndGuidesSectionContainer, { layerRows: LAYER_ROWS }),
+      createElement(LabelsAndGuidesSectionContainer, { layerRows: APP_GUIDE_ROWS }),
       { wrapper: makeWrapper(store) },
     );
     fireEvent.click(container.querySelector<HTMLButtonElement>('button[type=button]')!);
@@ -116,10 +112,10 @@ describe('LabelsAndGuidesSectionContainer', () => {
 
   // ── layerRows ──────────────────────────────────────────────────────────────────
 
-  it('renders the Layer rows in composition order, Orbit trails last', () => {
+  it('renders the Layer rows in composition order, Planet orbits last', () => {
     const { store } = createAppStore();
     const { container } = render(
-      createElement(LabelsAndGuidesSectionContainer, { layerRows: LAYER_ROWS }),
+      createElement(LabelsAndGuidesSectionContainer, { layerRows: APP_GUIDE_ROWS }),
       { wrapper: makeWrapper(store) },
     );
     fireEvent.click(container.querySelector<HTMLButtonElement>('button[type=button]')!);
@@ -140,7 +136,7 @@ describe('LabelsAndGuidesSectionContainer', () => {
     const dispatch = vi.spyOn(store, 'dispatch');
 
     const { container } = render(
-      createElement(LabelsAndGuidesSectionContainer, { layerRows: LAYER_ROWS }),
+      createElement(LabelsAndGuidesSectionContainer, { layerRows: APP_GUIDE_ROWS }),
       { wrapper: makeWrapper(store) },
     );
     fireEvent.click(container.querySelector<HTMLButtonElement>('button[type=button]')!);

@@ -120,7 +120,8 @@ export const parkOpening: ClipData = {
         'cosmicWebDensity',
         'cosmicWebFilaments', // hidden for the whole tour: the web beats show the volume
         'flow',
-        'structureRing', // shown per category as beats reach them
+        'cosmicStructure', // shown per category as beats reach them
+        'milkyWayStructure',
         'label:milkyWay', // named by the Milky Way beat
         'missionTrails', // Voyager and kin: back with the Milky Way beat
         'survey', // catalogs revealed one at a time on the way out

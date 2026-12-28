@@ -1,8 +1,8 @@
-import type { GalaxyDraw } from '../../../../src/layers/milkyWay/document/@types/GalaxyDraw';
+import type { GalaxyDraw } from '../../../galaxy-invent/@types/GalaxyDraw';
 import type { ShapeValueName } from '../../../../src/layers/milkyWay/document/@types/ShapeValueName';
-import { SHAPE_CORRELATIONS } from '../../../../src/layers/milkyWay/document/data/shapeCorrelations.constants';
-import { shapeGroupOf } from '../../../../src/layers/milkyWay/document/utils/shape/shapeGroupOf';
-import { shapeSpreadOf } from '../../../../src/layers/milkyWay/document/utils/shape/shapeSpreadOf';
+import { SHAPE_CORRELATIONS } from './shapeCorrelations.constants';
+import { shapeGroupOf } from '../../../galaxy-invent/utils/shape/shapeGroupOf';
+import { shapeSpreadOf } from '../../../galaxy-invent/utils/shape/shapeSpreadOf';
 import { gaussian } from '../../../utils/random/gaussian';
 import { quantileValue } from '../utils/quantileValue';
 import { standardNormalCdf } from '../utils/standardNormalCdf';

@@ -1,8 +1,8 @@
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-import type { ShapeGroup } from '../../../src/layers/milkyWay/document/@types/ShapeGroup';
-import { shapeGroupOf } from '../../../src/layers/milkyWay/document/utils/shape/shapeGroupOf';
+import type { ShapeGroup } from '../../galaxy-invent/@types/ShapeGroup';
+import { shapeGroupOf } from '../../galaxy-invent/utils/shape/shapeGroupOf';
 import { GENERATED_DUST_AV } from '../../../src/layers/milkyWay/field/dust/data/generatedDustAv.constants';
 import {
   OLD_GR,

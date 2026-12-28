@@ -1,10 +1,10 @@
 import type { GalaxyParams } from '../../../../../src/@types/galaxy/GalaxyParams';
 import type { Galaxy } from '../../../../../src/layers/milkyWay/@types/galaxy/Galaxy';
-import type { GalaxyMeasureName } from '../../../../../src/layers/milkyWay/document/@types/GalaxyMeasureName';
+import type { GalaxyMeasureName } from '../../../../galaxy-document/@types/GalaxyMeasureName';
 import type { GalaxyLook } from '../../../../../src/layers/milkyWay/document/@types/look/GalaxyLook';
 import type { SpiralRecipe } from '../../../../../src/layers/milkyWay/document/@types/look/SpiralRecipe';
 import type { ShapeValueName } from '../../../../../src/layers/milkyWay/document/@types/ShapeValueName';
-import { GALAXY_MEASURES } from '../../../../../src/layers/milkyWay/document/data/galaxyMeasures.constants';
+import { GALAXY_MEASURES } from '../../../../galaxy-document/data/galaxyMeasures.constants';
 import { fieldParamsOf } from '../../../../../src/layers/milkyWay/document/utils/fieldParamsOf';
 import { shapeRealOf } from '../../../../../src/layers/milkyWay/document/utils/shape/shapeRealOf';
 import { degToRad } from '../../../../../src/utils/math/degToRad';

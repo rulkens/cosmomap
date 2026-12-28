@@ -1,4 +1,4 @@
-import type { GalaxyMeasure } from '../../../../src/layers/milkyWay/document/@types/GalaxyMeasure';
+import type { GalaxyMeasure } from '../../../galaxy-document/@types/GalaxyMeasure';
 
 /** A measure's value as a person reads it; lengths under 1 kpc in pc. */
 export function measureText(unit: GalaxyMeasure['unit'], value: number): string {

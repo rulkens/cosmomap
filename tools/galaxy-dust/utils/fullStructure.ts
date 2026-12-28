@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import type { GalaxyOutline } from '../../../src/@types/galaxy/GalaxyOutline';
-import { indexedCurves } from '../../../src/utils/galaxy/structure/curves/indexedCurves';
+import { indexedCurves } from './indexedCurves';
 import type { StructureCurve } from '../../galaxy-renderer/@types/structure/StructureCurve';
 import { parseGalaxyAnnotation } from '../../utils/galaxyStructure/parseGalaxyAnnotation';
 

@@ -144,6 +144,7 @@
     "site:build": "npm run build --workspace @cosmomap/website",
     "site:check": "npm run check --workspace @cosmomap/website",
     "site:media": "tsx tools/site/buildHeroMedia.ts",
+    "site:flight-stills": "tsx tools/site/shootFlightStills.ts",
     "site:press-kit": "tsx --import ./tools/site/rawTextImports.mjs tools/site/buildPressKit.ts",
     "site:links": "tsx --import ./tools/site/stubCssImports.mjs tools/site/checkSiteLinks.ts",
     "site:structure": "tsx tools/site/checkPageStructure.ts",

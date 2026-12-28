@@ -3213,7 +3213,7 @@ and where they come from".
   each source in the frame as its entry words it.
 - **Upstream:** the app itself; `tools/site/README.md`, `tools/capture/README.md`.
 - **Enters CosmoMap:** `npm run site:shots`, `npm run site:media`,
-  `npm run capture-featured`.
+  `npm run site:flight-stills`, `npm run capture-featured`.
 - **Modified:** Not applicable.
 - **Checked:** 2026-10-07: the entries this one names, on the pages they
   list; no page of its own.

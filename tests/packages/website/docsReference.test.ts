@@ -93,6 +93,8 @@ describe('Settings page', () => {
     /^missionTrails\.nearPlanets$/,
     /^(constellations|lightTime|zoneOfAvoidance|stellarStreams)\.labelEnabled$/,
     /^stellarStreams\.(streak|haze)\.\w+$/,
+    /^aurora\.(debugView|preview\w+)$/,
+    /^aurora\.(band|sheet)\.\w+$/,
     /^missions\.items\.[\w-]+\.labelEnabled$/,
     /^picking\./,
     /^extinction\.(rv|redness)$/,

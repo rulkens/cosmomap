@@ -5,7 +5,7 @@
 - **Decision-makers:** Alexander Rulkens (with Claude)
 - **Supersedes:** —
 - **Superseded by:** —
-- **Related:** plan `docs/superpowers/plans/2026-12-28-galaxy-models.md` · shape
+- **Related:** plan `docs/superpowers/plans/completed/2026-12-28-galaxy-models.md` · shape
   `src/layers/milkyWay/models/README.md`
 
 ## Context

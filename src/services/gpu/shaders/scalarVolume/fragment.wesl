@@ -89,7 +89,7 @@ fn fs_main(in: VsOut) -> @location(0) vec4<f32> {
     let fieldSample = sampleVolume(volume, volumeSampler, regionTex, regionSampler, REGION, spans,
                                    region.texScale, region.fadeW, samplePos, rayDistance, lodOffset, maxLod);
     // The region takes the base tier's gain too (owner ruling 2026-11-27): the look is tuned to it.
-    let sampleValue = min(fieldSample.value * uniforms.gain, 1.0);
+    let sampleValue = min(fieldSample.value.r * uniforms.gain, 1.0);
     let window = applyContrastWindow(sampleValue, uniforms.contrast, uniforms.contrastCenter, uniforms.trim);
     let signedT = window.x;
     let visibility = window.y;

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import type { VolumePyramidSidecar } from '../../../../../../src/@types/data/volume/VolumePyramidSidecar';
+import type { VolumePyramidGeometry } from '../../../../../../src/@types/data/volume/VolumePyramidGeometry';
 import { ARCHIVE_FETCH_DEADLINE_MS } from '../../../../../../src/data/archive/archiveFetchDeadlineMs';
 import { VOLUME_PYRAMID_FORMATS } from '../../../../../../src/data/volume/volumePyramidFormats';
 import { DETAIL_REGION_FADE_MS } from '../../../../../../src/data/volume/detailRegionFadeMs';
@@ -17,18 +17,16 @@ vi.mock(
 import { createDetailRegion } from '../../../../../../src/services/loading/volume/detailRegion/load/createDetailRegion';
 
 // 96³ voxels, world box [0, 96]³ Mpc: a 2 × 2 × 2 grid of bricks, all empty.
-const SIDECAR: VolumePyramidSidecar = {
+const SIDECAR: VolumePyramidGeometry = {
   gridDims: [96, 96, 96],
   unit: 'Mpc',
   voxelSize: 1,
   origin: [0, 0, 0],
   frame: 'equatorial-cartesian',
+  rotation: [0, 0, 0, 1],
   dataBox: { originVox: [0, 0, 0], dims: [96, 96, 96] },
-  levelMax: [1, 1, 1, 1],
-  codeCurve: 'log1p',
-  codeTop: 1,
 };
-const ASTC = VOLUME_PYRAMID_FORMATS[0]!;
+const ASTC = VOLUME_PYRAMID_FORMATS.r[0]!;
 const emptyIndex = (count: number) =>
   encodeArchiveIndex(
     Array.from({ length: count }, (_, key) => ({ key, part: 0, offset: 0, length: 0 })),
@@ -67,6 +65,7 @@ function setup(
     device: device as unknown as GPUDevice,
     attach,
     requestRender,
+    channels: 'r',
     id: 'mcpm',
     binBaseName: 'mcpm',
     bricksPerAxis: 2,
@@ -86,6 +85,24 @@ describe('createDetailRegion', () => {
     expect(region.frame([48, 48, 48], 1000, 2, 16)).toEqual({ draw: null, busy: false });
     expect(warn).toHaveBeenCalledOnce();
     expect(device.createTexture).not.toHaveBeenCalled();
+    warn.mockRestore();
+  });
+
+  // Bug caught: a device without compression asking for an index nobody builds, and warning.
+  it('a format without bricks builds no region and fetches no index', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const region = createDetailRegion({
+      device: { features: new Set() } as unknown as GPUDevice,
+      channels: 'rgba',
+      attach: vi.fn(),
+      requestRender: vi.fn(),
+      id: 'mcpm',
+      binBaseName: 'mcpm',
+      bricksPerAxis: 2,
+    });
+    expect(region.frame([48, 48, 48], 1000, 1, 0)).toEqual({ draw: null, busy: false });
+    expect(fetch.mock).not.toHaveBeenCalled();
+    expect(warn).not.toHaveBeenCalled();
     warn.mockRestore();
   });
 
@@ -143,7 +160,7 @@ describe('createDetailRegion', () => {
   // still drawn in the box fading out, and the entering brick overwrites its slot.
   it('a brick in the box fading out keeps its slot against a wanted brick of the same residue', async () => {
     // 144 × 48 × 48 voxels: a row of three bricks, K = 2, so bricks 0 and 2 share slot 0.
-    const row: VolumePyramidSidecar = {
+    const row: VolumePyramidGeometry = {
       ...SIDECAR,
       gridDims: [144, 48, 48],
       dataBox: { originVox: [0, 0, 0], dims: [144, 48, 48] },
@@ -161,7 +178,7 @@ describe('createDetailRegion', () => {
 
   // Bug caught: the region reading the sidecar's raw voxel size, in its unit, as Mpc.
   it('a pc sidecar gives the region the voxelMpc of the equivalent Mpc sidecar', async () => {
-    const voxelMpcOf = async (sidecar: VolumePyramidSidecar) => {
+    const voxelMpcOf = async (sidecar: VolumePyramidGeometry) => {
       const { region, landed } = setup(fetch, emptyIndex(8), sidecar);
       await landed;
       region.frame([48, 48, 48], 1000, 1, 0);

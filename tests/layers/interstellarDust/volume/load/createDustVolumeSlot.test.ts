@@ -3,23 +3,22 @@ import { fake } from '../../../../helpers/fake';
 
 import { describe, expect, it, vi } from 'vitest';
 
-import type { GpuVolume } from '../../../../../src/@types/rendering/GpuVolume';
+import type { PlacedVolume } from '../../../../../src/@types/rendering/PlacedVolume';
 import { createDustVolumeSlot } from '../../../../../src/layers/interstellarDust/volume/load/createDustVolumeSlot';
 
-const arrivals = vi.hoisted(() => [] as GpuVolume[]);
+const arrivals = vi.hoisted(() => [] as PlacedVolume[]);
 const sidecar = vi.hoisted(() => ({ codeCurve: 'cbrt' }));
 vi.mock('../../../../../src/services/loading/volume/loadVolumePyramid', () => ({
   loadVolumePyramid: async () => arrivals.shift()!,
 }));
 vi.mock('../../../../../src/services/loading/volume/fetchVolumePyramidSidecar', () => ({
   fetchVolumePyramidSidecar: async () => ({
-    levelMax: [8, 3, 2, 1],
     codeTop: 4,
     codeCurve: sidecar.codeCurve,
   }),
 }));
 
-const fakeVolume = () => fake<GpuVolume>({ texture: { destroy: vi.fn() }, gain: 3.82 });
+const fakeVolume = () => fake<PlacedVolume>({ texture: { destroy: vi.fn() } });
 
 describe('createDustVolumeSlot', () => {
   // No renderer owns the texture, and WebGPU never frees one on GC: a 240 MB leak per tier switch.
@@ -39,15 +38,6 @@ describe('createDustVolumeSlot', () => {
     slot.release();
     expect(b.texture.destroy).toHaveBeenCalledOnce();
     expect(a.texture.destroy).toHaveBeenCalledOnce();
-  });
-
-  // The codes are on the native peak's scale: the loader's per-tier gain would clamp every region
-  // voxel denser than the base level's peak in the glow (a flat amber patch).
-  it('commits the pyramid at gain 1', async () => {
-    arrivals.push(fakeVolume());
-    const slot = createDustVolumeSlot({} as GPUDevice);
-    await slot.load({ binBaseName: 'edenhofer-dust', baseLevel: 2 });
-    expect(slot.current()?.gain).toBe(1);
   });
 
   // The march decodes cube-root codes only: a log1p bake would read every density wrong, silently.

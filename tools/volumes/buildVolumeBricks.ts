@@ -68,9 +68,9 @@ async function buildVolumeBricks(row: VolumePyramidFieldRow): Promise<void> {
     });
     // Per format, a brick's pack entry by its id; slabs run in x, the archive sorts by id.
     const bricks = new Map(
-      VOLUME_PYRAMID_FORMATS.map((f) => [f.format, new Map<number, Uint8Array>()]),
+      VOLUME_PYRAMID_FORMATS.r.map((f) => [f.format, new Map<number, Uint8Array>()]),
     );
-    const seconds = new Map(VOLUME_PYRAMID_FORMATS.map((f) => [f.format, 0]));
+    const seconds = new Map(VOLUME_PYRAMID_FORMATS.r.map((f) => [f.format, 0]));
 
     for (let bx = 0; bx < nx; bx++) {
       console.log(`[buildVolumeBricks] ${row.id}: slab ${bx + 1}/${nx}`);
@@ -89,7 +89,7 @@ async function buildVolumeBricks(row: VolumePyramidFieldRow): Promise<void> {
         cutBrick(padded, layoutOf(1), i % ny, Math.floor(i / ny)),
       );
 
-      for (const { format, gpuFormat } of VOLUME_PYRAMID_FORMATS) {
+      for (const { format, gpuFormat } of VOLUME_PYRAMID_FORMATS.r) {
         const started = performance.now();
         const bpt = TEXTURE_BYTES_PER_TEXEL[gpuFormat]!;
         const bytes = format === 'r8' ? padded : await basisuEncodeLevel(padded, slabDims, format);

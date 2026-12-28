@@ -43,7 +43,12 @@ export async function initGpu(state: EngineState, deps: BootstrapDeps): Promise<
   // Optional: granted only where the adapter has them; the atmosphere falls back to two draws and
   // the density volumes to the next format row.
   const { device, context, format, hdrCapable } = await gpuInitGpu(canvas, {
-    requiredFeatures: [DUAL_SOURCE_FEATURE, ...VOLUME_PYRAMID_FORMATS.flatMap((r) => r.features)],
+    requiredFeatures: [
+      DUAL_SOURCE_FEATURE,
+      ...Object.values(VOLUME_PYRAMID_FORMATS)
+        .flat()
+        .flatMap((r) => r.features),
+    ],
   });
   state.gpu.memory = trackGpuMemory(device);
   // Validation errors otherwise surface far from the call that caused them; logged, never thrown.

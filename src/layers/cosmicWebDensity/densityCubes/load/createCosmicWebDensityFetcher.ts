@@ -9,6 +9,8 @@ import type { GpuVolume } from '../../../../@types/rendering/GpuVolume';
 import type { CosmicWebDensityReq } from '../@types/CosmicWebDensityReq';
 import { loadScfdVolume } from '../../../../services/loading/volume/loadScfdVolume';
 import { loadVolumePyramid } from '../../../../services/loading/volume/loadVolumePyramid';
+import { fetchVolumePyramidSidecar } from '../../../../services/loading/volume/fetchVolumePyramidSidecar';
+import { volumePyramidGain } from '../../../../utils/volume/volumePyramidGain';
 
 const LOAD_BY_STORAGE: {
   [S in CosmicWebDensityReq['storage']]: (
@@ -18,7 +20,12 @@ const LOAD_BY_STORAGE: {
     onProgress: (loaded: number, total: number) => void,
   ) => Promise<GpuVolume>;
 } = {
-  pyramid: loadVolumePyramid,
+  pyramid: async (device, req, signal, onProgress) => {
+    const sidecar = await fetchVolumePyramidSidecar(req.binBaseName, signal);
+    const load = { ...req, channels: 'r' as const, geometry: sidecar };
+    const volume = await loadVolumePyramid(device, load, signal, onProgress);
+    return { ...volume, gain: volumePyramidGain(sidecar, req.baseLevel) };
+  },
   scfd: (device, req, signal, onProgress) =>
     loadScfdVolume(device, req.binBaseName, signal, onProgress),
 };

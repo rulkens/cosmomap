@@ -1,10 +1,10 @@
 /**
- * loadVolumePyramid — sidecar, one texture, levels coarse to fine, and nothing left on the GPU when
+ * loadVolumePyramid — one texture, levels coarse to fine, and nothing left on the GPU when
  * a load fails. A device with no features is r8 (a level's length is its texel count) unless a test
  * passes the ASTC features.
  */
 import { describe, expect, it, vi } from 'vitest';
-import type { VolumePyramidSidecar } from '../../../../src/@types/data/volume/VolumePyramidSidecar';
+import type { VolumePyramidGeometry } from '../../../../src/@types/data/volume/VolumePyramidGeometry';
 import { useFetchMock } from '../../../setup/fetchMock';
 
 vi.mock(
@@ -15,20 +15,17 @@ vi.mock(
   }),
 );
 
-import { HttpError } from '../../../../packages/shared/src/services/loading/fetchWithProgress';
 import { loadVolumePyramid } from '../../../../src/services/loading/volume/loadVolumePyramid';
 
 // Base 1: L1 8×8×4 (256 B), L2 4×4×2 (32 B), L3 2×2×1 (4 B).
-const SIDECAR: VolumePyramidSidecar = {
+const GEOMETRY: VolumePyramidGeometry = {
   gridDims: [16, 16, 8],
   unit: 'Mpc',
   voxelSize: 1,
   origin: [0, 0, 0],
   frame: 'equatorial-cartesian',
+  rotation: [0, 0, 0, 1],
   dataBox: { originVox: [0, 0, 0], dims: [16, 16, 8] },
-  levelMax: [4, 3, 2, 1],
-  codeCurve: 'log1p',
-  codeTop: 4,
 };
 const PREFIX = '/data/volume-pyramid/v2/tiny';
 const LEVEL_BYTES = { 1: 256, 2: 32, 3: 4 };
@@ -47,13 +44,12 @@ function mockDevice(features: readonly string[] = []) {
 
 type Body = (signal: AbortSignal) => BodyInit;
 
-/** Serves the sidecar and zeroed levels of the right length; `bodies` replaces a route. */
+/** Serves zeroed levels of the right length; `bodies` replaces a route. */
 function serve(
   fetch: { mock: ReturnType<typeof vi.fn> },
   bodies: Partial<Record<string, Body>> = {},
 ): void {
   const routes: Record<string, Body> = {
-    [`${PREFIX}.json`]: () => JSON.stringify(SIDECAR),
     ...Object.fromEntries(
       Object.entries(LEVEL_BYTES).map(([level, n]) => [
         `${PREFIX}.r8.L${level}.bin`,
@@ -71,11 +67,12 @@ function load(
   device: ReturnType<typeof mockDevice>,
   signal = new AbortController().signal,
   baseLevel: 1 | 2 = 1,
+  geometry: VolumePyramidGeometry = GEOMETRY,
 ) {
   const progress: Array<[number, number]> = [];
   const promise = loadVolumePyramid(
     device as unknown as GPUDevice,
-    { binBaseName: 'tiny', baseLevel },
+    { binBaseName: 'tiny', baseLevel, channels: 'r', geometry },
     signal,
     (loaded, total) => progress.push([loaded, total]),
   );
@@ -103,7 +100,6 @@ describe('loadVolumePyramid', () => {
     const volume = await promise;
 
     expect(fetch.mock.mock.calls.map(([url]) => url)).toEqual([
-      `${PREFIX}.json`,
       `${PREFIX}.r8.L3.bin`,
       `${PREFIX}.r8.L2.bin`,
       `${PREFIX}.r8.L1.bin`,
@@ -129,20 +125,19 @@ describe('loadVolumePyramid', () => {
 
   it('an ASTC device writes each level whole in 6×6 blocks: 16 B per block, rows per image in block rows', async () => {
     // Base 2 of a 48×48×8 box: L2 12×12×2 is 2×2 blocks per slice (64 B), L3 6×6×1 one block.
-    const sidecar = {
-      ...SIDECAR,
+    const geometry: VolumePyramidGeometry = {
+      ...GEOMETRY,
       gridDims: [48, 48, 8],
       dataBox: { originVox: [0, 0, 0], dims: [48, 48, 8] },
     };
     serve(fetch, {
-      [`${PREFIX}.json`]: () => JSON.stringify(sidecar),
       [`${PREFIX}.astc6.L2.bin`]: () => new Uint8Array(128),
       [`${PREFIX}.astc6.L3.bin`]: () => new Uint8Array(16),
     });
     const device = mockDevice(['texture-compression-astc', 'texture-compression-astc-sliced-3d']);
-    await load(device, undefined, 2).promise;
+    await load(device, undefined, 2, geometry).promise;
 
-    expect(fetch.mock.mock.calls.map(([url]) => url).slice(1)).toEqual([
+    expect(fetch.mock.mock.calls.map(([url]) => url)).toEqual([
       `${PREFIX}.astc6.L3.bin`,
       `${PREFIX}.astc6.L2.bin`,
     ]);
@@ -208,17 +203,7 @@ describe('loadVolumePyramid', () => {
       process.off('unhandledRejection', unhandled);
     }
     expect(unhandled).not.toHaveBeenCalled();
-    expect(fetch.mock.mock.calls.map(([url]) => url)).toEqual([
-      `${PREFIX}.json`,
-      `${PREFIX}.r8.L3.bin`,
-    ]);
+    expect(fetch.mock.mock.calls.map(([url]) => url)).toEqual([`${PREFIX}.r8.L3.bin`]);
     expect(device.texture.destroy).toHaveBeenCalledOnce();
-  });
-
-  it('a 404 sidecar throws HttpError before any texture exists', async () => {
-    fetch.mock.mockResolvedValue(new Response('', { status: 404 }));
-    const device = mockDevice();
-    await expect(load(device).promise).rejects.toBeInstanceOf(HttpError);
-    expect(device.createTexture).not.toHaveBeenCalled();
   });
 });

@@ -8,7 +8,7 @@ consumer sweep
 
 `youngStars` getter (`tools/galaxy-renderer/src/engine/model/createGalaxyModel.ts:1771`)
 → `invMeanNormFor(readbacks.ismMapData, gamma)` → packed into
-`FieldUniforms.youngStars.y` (`packFieldUniforms.ts:261`) → consumed by
+`FieldUniforms.youngStars.y` (`src/layers/milkyWay/splats/header/utils/splatHeaderValues.ts`) → consumed by
 `youngFragment.wesl:50` (`shaped = pow(stars, gamma) * invMeanNorm`) to
 normalize young-star fragment brightness every frame.
 

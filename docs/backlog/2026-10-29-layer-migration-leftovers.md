@@ -19,7 +19,7 @@ means a pure-move candidate. Core-reached files were then swept by content keywo
 | J10 | Earth places palette (`earthPlaces`, flyTo action) | body | NEEDS-JOINT | ~140 | `LayerSearchEntry` is focus-only; second core reader `nearestEarthPlace` (sky view) |
 | J12 | `starSphereRangeM` in core `deriveView` | starCatalog | NEEDS-JOINT | 38 | NEAR0 range is core-sized; no Layer range contribution |
 | J13 | `bodySlabRosterIds` (which bodies draw on a slab) | body | NEEDS-JOINT | 14 | core assumes every planet or mesh body has a slab; per-body slab on `LayerBody` (backlog) |
-| S1 | v2 analytic Milky Way field + `galaxyField` renderer | milkyWay | DONE | n/a | moved into `src/layers/milkyWay/field/` (#1099), drawn by default (#1227) |
+| S1 | v2 analytic Milky Way field + `galaxyField` renderer | milkyWay | DONE | n/a | moved into `src/layers/milkyWay/models/field/` (#1099), drawn by default (#1227) |
 | S2 | Tool-shared formats/registries (catalog, star, structure, filament, shell-mesh formats; body texture + surface-tile registries) | 9 Layers | DONE | n/a | the formats live in their Layers |
 | S3 | Octree stack (`gpu/octree`, `services/octree`, `utils/octree`, `data/octree`, `@types/octree`) | starCatalog today | STAYS | ~2,600 | engine infrastructure; GLADE octree (#932) is not merged |
 | S4 | `galaxyGenerator` v1 + `shared/` | milkyWay + tools | STAYS | ~2,140 | shared with `tools/galaxy-renderer`; v1 slated for deletion |
@@ -60,7 +60,7 @@ It breaks on a planet body without a slab row. Backlogged as `2026-10-28-per-bod
 
 ## STAYS: shared or infrastructure
 
-- **S1. v2 analytic MW field.** Moved into `src/layers/milkyWay/field/` (#1099) and drawn by default (#1227).
+- **S1. v2 analytic MW field.** Moved into `src/layers/milkyWay/models/field/` (#1099) and drawn by default (#1227).
 - **S2. Tool-shared formats and registries.** Moved into their Layers. `scalarFieldPalettes` is in `packages/shared` (several readers) and `starPhotometryLut` is still in `src/data/starCatalog/`.
 - **S3. Octree stack: ~2,600.** starCatalog is the only user. GLADE galaxy octree (#932) would add galaxyCatalog and is not merged.
 - **S4. `galaxyGenerator` v1 + `shared/`: ~2,140.** Shared with `tools/galaxy-renderer`; v1 is slated for deletion.

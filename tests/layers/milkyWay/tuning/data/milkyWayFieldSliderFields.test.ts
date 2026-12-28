@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { MILKY_WAY_FIELD_SLIDER_FIELDS } from '../../../../../src/layers/milkyWay/tuning/data/milkyWayFieldSliderFields';
 import type { MilkyWayFieldSliderKey } from '../../../../../src/layers/milkyWay/tuning/@types/MilkyWayFieldSliderKey';
-import { MILKY_WAY_FIELD_TUNING_DEFAULTS } from '../../../../../src/layers/milkyWay/field/data/milkyWayFieldTuningDefaults';
+import { MILKY_WAY_FIELD_TUNING_DEFAULTS } from '../../../../../src/layers/milkyWay/models/field/data/milkyWayFieldTuningDefaults';
 
 describe('MILKY_WAY_FIELD_SLIDER_FIELDS', () => {
   const defaults: Record<MilkyWayFieldSliderKey, number> = {

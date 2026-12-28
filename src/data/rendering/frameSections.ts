@@ -116,9 +116,9 @@ export const SCENE: FrameSection = {
     // its own submit, so the bake lands after the previous view's apply and before this
     // view's; no once-scope PRELUDE line could give that ordering.
     { kind: 'compute', name: 'aerial-perspective' },
-    // The v2 Milky Way field into its own `mw-field-*` targets, composited by
-    // `milky-way-field` on the hdr NEAR0 line. Per view for the same reason.
-    { kind: 'compute', name: 'mw-field' },
+    // The Milky Way's active model into its own targets, composited by `milky-way` on the hdr
+    // NEAR0 line. Per view for the same reason.
+    { kind: 'compute', name: 'milky-way-encode' },
     // Reduced-res density raymarch, merged into HDR by `cosmic-web-density-upsample`
     // inside the hdr COSMO step below, so this render must precede that step. Retained,
     // restarted by the accumulation planner.
@@ -164,10 +164,6 @@ export const SCENE: FrameSection = {
     // Survey-star AGGREGATE glows at half res (the fill-bound half of the star pass),
     // through NEAR0. Precedes the hdr NEAR0 step so `star-upsample` can composite it.
     { kind: 'render', target: 'star-aggregates', slab: NEAR0, passes: ['star-aggregates'] },
-    // Milky-Way twin: additive billboards at reduced res (a summed glow field is smooth,
-    // so cost drops by the divisor squared). Precedes the hdr NEAR0 step, where its
-    // consumer `milky-way-upsample` and the dust that extincts it live.
-    { kind: 'render', target: 'mw-aggregate', slab: NEAR0, passes: ['milky-way-aggregate'] },
     // The dust glow at half res, merged into HDR by `interstellar-dust-glow-upsample` on the hdr
     // NEAR0 line below: NEAR0, since COSMO's near plane would clip a field 1.25 kpc across.
     // Retained, restarted by its accumulation planner.
@@ -195,12 +191,6 @@ export const SCENE: FrameSection = {
     // the local starfield (`star-points` / `star-catalog`) sits between camera and disc
     // on descent and must not be darkened, so it draws after.
     //
-    // `milky-way-upsample` precedes `milky-way` so the cloud's own starlight is folded
-    // in before the dust multiplies; swapping them leaves the cloud's stars un-extincted.
-    // `milky-way-field` (the v2 field's targets, written by `mw-field`) sits between
-    // them as placement only: v1 dust is off whenever the field draws, and the
-    // field's own dust is in-shader.
-    //
     // `local-bubble` follows `milky-way` immediately, NOT a listing choice: anything
     // accumulated after the dust multiply escapes it, and the shell's additive Fresnel
     // glow must not be darkened.
@@ -217,8 +207,6 @@ export const SCENE: FrameSection = {
       target: 'hdr',
       slab: NEAR0,
       passes: [
-        'milky-way-upsample',
-        'milky-way-field',
         'milky-way',
         'local-bubble',
         'interstellar-dust-glow-upsample',

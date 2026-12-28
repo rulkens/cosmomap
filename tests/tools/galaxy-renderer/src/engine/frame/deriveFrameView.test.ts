@@ -3,7 +3,7 @@
  * function no test could call. These cover the couplings that are easy to
  * break silently and produce a plausible-looking image: the frustum tracking
  * the DAMPED distance and the lens shift reaching the projection. The field's
- * own lanes are `deriveFieldFrameLanes.test.ts`'s.
+ * own lanes are `deriveSplatFrameLanes.test.ts`'s.
  */
 import { describe, expect, it } from 'vitest';
 

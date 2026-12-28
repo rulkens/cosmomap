@@ -8,7 +8,7 @@
  * panel's view sliders, which sit among non-view rows in their groups.
  */
 
-import type { DebugViewKind } from '../../../../src/layers/milkyWay/field/header/@types/DebugViewKind';
+import type { DebugViewKind } from '../../../../src/layers/milkyWay/splats/header/@types/DebugViewKind';
 import type { DebugViewSpec } from '../../@types/data/DebugViewSpec';
 
 export const DEBUG_VIEWS: Readonly<Record<DebugViewKind, DebugViewSpec>> = {

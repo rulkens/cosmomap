@@ -21,10 +21,12 @@ import { texturedDisksPass } from '../../../src/layers/galaxyCatalog/disks/textu
 import { cosmicWebDensityPass } from '../../../src/layers/cosmicWebDensity/densityCubes/passes/cosmicWebDensityPass';
 import { cosmicWebDensityUpsamplePass } from '../../../src/layers/cosmicWebDensity/densityCubes/passes/cosmicWebDensityUpsamplePass';
 import { cosmicWebDensityAccumulationPlanner } from '../../../src/layers/cosmicWebDensity/frame';
-import { milkyWayAggregatePass } from '../../../src/layers/milkyWay/cloud/passes/milkyWayAggregatePass';
+import { gateComputeByFade } from '../../../src/services/engine/layer/gateComputeByFade';
+import { milkyWayEncodeCompute } from '../../../src/layers/milkyWay/models/computes/milkyWayEncodeCompute';
 import { drawComposite } from '../../../src/services/gpu/renderers/compositor/render/draw/drawComposite';
-import { milkyWayUpsamplePass } from '../../../src/layers/milkyWay/cloud/passes/milkyWayUpsamplePass';
-import { milkyWayPass } from '../../../src/layers/milkyWay/cloud/passes/milkyWayPass';
+import type { GalaxyFrame } from '../../../src/layers/milkyWay/models/@types/GalaxyFrame';
+import { milkyWayPlanner } from '../../../src/layers/milkyWay/frame';
+import { milkyWayPass } from '../../../src/layers/milkyWay/models/passes/milkyWayPass';
 import { INITIAL_SETTINGS } from '../../../src/state/settings/initialSettings';
 import { symmetricFrustum } from '../../../src/utils/camera/frustum/symmetricFrustum';
 import { IDENTITY_MAT3 } from '../../../src/utils/math/identityMat3';
@@ -164,14 +166,24 @@ export function makeRenderFrameFixture(options: RenderFrameFixtureOptions = {}) 
   const milkyWayCloudRenderer = {
     drawStars: logged('milkyWayCloudRenderer.drawStars'),
     drawDust: logged('milkyWayCloudRenderer.drawDust'),
-    // A renderer value with no specs: every row it feeds is ready at once.
-    label: 'milkyWayCloudRenderer',
-    pipelines: {},
-    resources: {},
+  };
+  // Stands for the active model: an offscreen pass of its own, then a target to add and a draw.
+  const milkyWayFrame: GalaxyFrame = {
+    encode(encoder, view) {
+      const offscreen = encoder.beginRenderPass({
+        label: 'mw-aggregate',
+        colorAttachments: [],
+        timestampWrites: view.timestampWrites?.('stars', true),
+      });
+      milkyWayCloudRenderer.drawStars();
+      offscreen.end();
+    },
+    composite(_pass, view, add) {
+      add(view.targets.viewOf('mw-aggregate'));
+      milkyWayCloudRenderer.drawDust();
+    },
   };
   const milkyWayRuntime = fake<MilkyWayRuntime>({
-    cloud: { buffers: { starBuf: fake<GPUBuffer>({}), starCount: 0, dustBuf: null, dustCount: 0 } },
-    cloudRenderer: milkyWayCloudRenderer,
     // A renderer value with no specs is ready at once; the tests mock `drawUpsample`. The fixture
     // samples no extinction row, so the glow composites through the plain upsample.
     upsampleRenderer: {
@@ -188,7 +200,7 @@ export function makeRenderFrameFixture(options: RenderFrameFixtureOptions = {}) 
     compositor.draw.mockReset();
     compositor.draw.mockImplementation(() => void log.push('compositor.draw'));
   }
-  // `milkyWayUpsamplePass` hands its renderer to `drawUpsample`, so that call is the draw to log.
+  // `milkyWayPass` hands its renderer to `drawUpsample`, so that call is the draw to log.
   if (vi.isMockFunction(drawUpsample)) {
     vi.mocked(drawUpsample).mockImplementation((_pass, upsample) => {
       if (upsample.label === 'milkyWayUpsample') log.push('milkyWayUpsample.draw');
@@ -296,26 +308,39 @@ export function makeRenderFrameFixture(options: RenderFrameFixtureOptions = {}) 
       texturedDisksPass(galaxyRuntime),
       cosmicWebDensityPass(densityRuntime, densityPlanner),
       cosmicWebDensityUpsamplePass(densityRuntime),
-      milkyWayAggregatePass(milkyWayRuntime),
-      milkyWayUpsamplePass(milkyWayRuntime),
-      milkyWayPass(milkyWayRuntime),
+      milkyWayPass(milkyWayRuntime, milkyWayPlanner(milkyWayRuntime)),
     ].map((contentPass) => gatePassByFade(contentPass, gateState)),
-    computes: [],
+    computes: [
+      gateComputeByFade(
+        milkyWayEncodeCompute(milkyWayRuntime, milkyWayPlanner(milkyWayRuntime)),
+        gateState,
+      ),
+    ],
     // The density passes read their planner's value, so it plans for real.
     planners: VIEW_RIGS.mono.program.flatMap(stubPlannersFor).map((stub) =>
       stub.name === densityPlanner.name
         ? gatePlannerByFade(densityPlanner, gateState)
-        : stub.name === 'cosmic-web-density-region'
+        : stub.name === 'milky-way'
           ? {
               ...stub,
               plan: () => ({
-                value: { draws: {} },
+                value: milkyWayFrame,
                 awake: false,
                 settling: false,
                 loading: false,
               }),
             }
-          : stub,
+          : stub.name === 'cosmic-web-density-region'
+            ? {
+                ...stub,
+                plan: () => ({
+                  value: { draws: {} },
+                  awake: false,
+                  settling: false,
+                  loading: false,
+                }),
+              }
+            : stub,
     ),
   });
 

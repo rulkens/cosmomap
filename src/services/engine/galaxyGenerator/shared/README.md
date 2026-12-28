@@ -36,7 +36,7 @@ seeded preset are pinned to it — reorder a draw, add one, or skip one and ever
 galaxy in the gallery rerolls. A pinned value (`barAngleDeg`, `armAges[a]`)
 still consumes its draw for exactly that reason.
 
-**The milkyWay Layer's `field/` depends on this folder through DATA, not imports.** Nothing under `src/layers/milkyWay/field/`
+**The milkyWay Layer's `field/` depends on this folder through DATA, not imports.** Nothing under `src/layers/milkyWay/models/field/`
 imports anything here; the wiring happens in the caller
 (`tools/galaxy-renderer/src/engine/sprites/generateGalaxy.ts`).
 Grepping the import graph alone will tell you this folder is v1-only. It is not.
@@ -68,7 +68,7 @@ per-sprite brightness those divide by all live under `v1/`, and
 `GalaxyDescription` carries no sprite quantity — so a re-introduction has to add
 the import edge the landmine above forbids. It is worth the guard: sprite count
 goes as N^(1/3), so the mixture's emission or the HII `tierFlux`
-(`src/layers/milkyWay/field/starFormation/utils/buildHiiShellsAndYoungWithSegments.ts`)
+(`src/layers/milkyWay/models/field/starFormation/utils/buildHiiShellsAndYoungWithSegments.ts`)
 anchored on it would change brightness by 26% per tier step with the structure untouched —
 invisible on screen, since the sprite bag itself drifts by the same factor.
 Both scale off `GalaxyDescription.luminosity`, a function of size alone.

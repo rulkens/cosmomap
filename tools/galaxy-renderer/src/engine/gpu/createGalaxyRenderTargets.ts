@@ -7,18 +7,20 @@
  * tool-only grade trailer reads. Each field target's view is made once per
  * allocation: the field module's bind-group cache keys on view identity.
  */
-import type { DustTransmitTarget } from '../../../../../src/layers/milkyWay/field/dust/@types/DustTransmitTarget';
+import type { DustTransmitTarget } from '../../../../../src/layers/milkyWay/splats/@types/DustTransmitTarget';
 import type { FieldRow } from '../../../@types/engine/FieldRow';
 import type { FieldRowKey } from '../../../@types/engine/FieldRowKey';
-import type { FieldTargetId } from '../../../../../src/layers/milkyWay/field/@types/FieldTargetId';
-import type { GalaxyFieldRenderTargets } from '../../../../../src/layers/milkyWay/field/@types/GalaxyFieldRenderTargets';
-import type { HiiTier } from '../../../../../src/layers/milkyWay/field/starFormation/@types/HiiTier';
+import type { SplatTargetId } from '../../../../../src/layers/milkyWay/splats/@types/SplatTargetId';
+import type { SplatRenderTargets } from '../../../../../src/layers/milkyWay/splats/@types/SplatRenderTargets';
+import type { HiiTier } from '../../../../../src/layers/milkyWay/splats/@types/HiiTier';
 import type { Vec2 } from '../../../../../packages/shared/src/@types/math/Vec2';
 
 import { BLOOM_LEVELS, bloomScale } from '../../../../../src/data/bloomConstants';
-import { mapHiiTiers } from '../../../../../src/layers/milkyWay/field/starFormation/data/hiiTiers';
-import { DUST_TRANSMIT_LAYER_COUNT } from '../../../../../src/layers/milkyWay/field/data/dustTransmitRow';
-import { FIELD_TARGET_IDS } from '../../../../../src/layers/milkyWay/field/data/fieldTargetIds';
+import { mapHiiTiers } from '../../../../../src/layers/milkyWay/splats/data/hiiTiers';
+import { DUST_TRANSMIT_LAYER_COUNT } from '../../../../../src/layers/milkyWay/splats/data/dustTransmitRow';
+import { DUST_TRANSMIT_ROW_ID } from '../../../../../src/layers/milkyWay/models/field/data/dustTransmitRowId.constants';
+import { fieldTargetRowId } from '../../../../../src/layers/milkyWay/models/field/utils/fieldTargetRowId';
+import { FIELD_TARGET_IDS } from '../../../../../src/layers/milkyWay/models/field/data/fieldTargetIds';
 import { reducedTargetSize } from '../../../../../src/utils/gpu/reducedTargetSize';
 import type { TargetDivisors } from '../../../@types/engine/TargetDivisors';
 import type { GalaxyRenderTargets } from '../../../@types/engine/GalaxyRenderTargets';
@@ -36,7 +38,7 @@ export function createGalaxyRenderTargets(
   let ldrTex: GPUTexture;
   let aggregateTex: GPUTexture;
   /**
-   * Every field target, keyed by `FieldTargetId` plus the debug `dustView`:
+   * Every field target, keyed by `SplatTargetId` plus the debug `dustView`:
    * the texture and the ONE view the field
    * module binds. A reallocation replaces both, which is what tells the
    * module's bind-group cache to rebuild.
@@ -44,6 +46,9 @@ export function createGalaxyRenderTargets(
   const fieldRows = new Map<FieldRowKey, FieldRow>();
   // Non-null: every reader runs after `rebuildAll` has allocated every row.
   const row = (key: FieldRowKey) => fieldRows.get(key)!;
+  // The field model asks for its targets by the app's row ids.
+  const rowByRowId = (id: string): FieldRow =>
+    row([...fieldRows.keys()].find((key) => fieldTargetRowId(key) === id)!);
   let dustTransmitTex: GPUTexture | undefined;
   let dustTransmit: DustTransmitTarget;
   let bloomMips: GPUTexture[] = [];
@@ -147,7 +152,7 @@ export function createGalaxyRenderTargets(
     allocateFieldRow(kind, `galaxy:hiiTierTex:${kind}`, w, h, formats.hdr, RA_TB);
   }
 
-  function allocateFieldTarget(id: FieldTargetId, w: number, h: number): void {
+  function allocateFieldTarget(id: SplatTargetId, w: number, h: number): void {
     if (id === 'field') allocateField(w, h);
     // `allocateDust` covers `dustView` too — see its doc.
     else if (id === 'dustMap') allocateDust(w, h);
@@ -227,7 +232,7 @@ export function createGalaxyRenderTargets(
     get aggregateTex(): GPUTexture {
       return aggregateTex;
     },
-    get fieldTargets(): Required<GalaxyFieldRenderTargets> {
+    get fieldTargets(): Required<SplatRenderTargets> {
       return {
         field: row('field').target,
         dustMap: row('dustMap').target,
@@ -236,6 +241,12 @@ export function createGalaxyRenderTargets(
         ...mapHiiTiers((kind) => row(kind).target),
         dustView: row('dustView').target,
       };
+    },
+    fieldRows: {
+      viewOf: (id) =>
+        id === DUST_TRANSMIT_ROW_ID ? dustTransmit.view : rowByRowId(id).target.view,
+      sizeOf: (id) => rowByRowId(id).target.sizePx,
+      layerViewOf: (_id, layer) => dustTransmit.layers[layer]!,
     },
     get bloomMips(): readonly GPUTexture[] {
       return bloomMips;

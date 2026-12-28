@@ -11,7 +11,7 @@ type LayerRowSectionContainerProps = {
 
 /** Store boundary for one layer's settings section: the header and its switch, from the row. */
 function LayerRowSectionContainer({ row }: LayerRowSectionContainerProps): ReactNode {
-  const { toggle, title, Settings } = row;
+  const { toggle, title, Component } = row;
   const dispatch = useAppDispatch();
   const on = useAppSelector((s) => isVisibilityAddressOn(s.settings, toggle));
   return (
@@ -20,7 +20,7 @@ function LayerRowSectionContainer({ row }: LayerRowSectionContainerProps): React
       headerToggle={on}
       onHeaderToggleChange={(next) => setVisibilityActionsFor(toggle, next).forEach(dispatch)}
     >
-      {Settings && <Settings />}
+      {Component && <Component />}
     </CollapsibleSection>
   );
 }

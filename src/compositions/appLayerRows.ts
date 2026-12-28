@@ -9,5 +9,5 @@ export const APP_LAYER_ROWS: readonly LayerRow[] = layerUiContents(
 );
 
 // The panels and the dome remote keep two groups: plain switches, and sections with settings.
-export const APP_GUIDE_ROWS: readonly LayerRow[] = APP_LAYER_ROWS.filter((row) => !row.Settings);
-export const APP_SECTION_ROWS: readonly LayerRow[] = APP_LAYER_ROWS.filter((row) => row.Settings);
+export const APP_GUIDE_ROWS: readonly LayerRow[] = APP_LAYER_ROWS.filter((row) => !row.Component);
+export const APP_SECTION_ROWS: readonly LayerRow[] = APP_LAYER_ROWS.filter((row) => row.Component);

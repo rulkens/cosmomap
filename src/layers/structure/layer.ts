@@ -62,7 +62,7 @@ export const structureLayer = defineLayer({
         toggle: 'structureRing',
         title: 'Clusters and voids',
         Icon: ClusterIcon,
-        Settings: StructuresSectionContainer,
+        Component: StructuresSectionContainer,
       },
     },
     {
@@ -71,7 +71,7 @@ export const structureLayer = defineLayer({
         toggle: 'milkyWayStructureRing',
         title: 'Clusters and nebulae',
         Icon: NebulaIcon,
-        Settings: MilkyWayStructuresSectionContainer,
+        Component: MilkyWayStructuresSectionContainer,
       },
     },
     {

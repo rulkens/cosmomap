@@ -44,7 +44,7 @@ export const asteroidsLayer = defineLayer({
         toggle: 'asteroids',
         title: 'Asteroids',
         Icon: AsteroidIcon,
-        Settings: AsteroidsSectionContainer,
+        Component: AsteroidsSectionContainer,
       },
     },
     { slot: 'debug', content: AsteroidTuningSectionContainer },

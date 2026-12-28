@@ -67,7 +67,7 @@ export const galaxyCatalogLayer = defineLayer({
         toggle: 'survey',
         title: 'Galaxies',
         Icon: SpiralIcon,
-        Settings: GalaxiesSectionContainer,
+        Component: GalaxiesSectionContainer,
       },
     },
     { slot: 'debug', content: GalaxyProvenanceSectionContainer },

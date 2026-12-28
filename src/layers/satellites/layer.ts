@@ -47,7 +47,7 @@ export const satellitesLayer = defineLayer({
         toggle: 'satellites',
         title: 'Satellites',
         Icon: SatelliteIcon,
-        Settings: SatellitesSectionContainer,
+        Component: SatellitesSectionContainer,
       },
     },
     { slot: 'debug', content: SatelliteTuningSectionContainer },

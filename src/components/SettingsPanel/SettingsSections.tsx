@@ -23,7 +23,7 @@ export const SettingsSections = memo(function SettingsSections({
   layers,
 }: SettingsSectionsProps): ReactNode {
   const sectionRows = useMemo(
-    () => layerUiContents(layers, 'layerRow').filter((row) => row.Settings !== undefined),
+    () => layerUiContents(layers, 'layerRow').filter((row) => row.Component !== undefined),
     [layers],
   );
   return (

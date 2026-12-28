@@ -32,7 +32,7 @@ export const cosmicWebFilamentsLayer = defineLayer({
         toggle: 'cosmicWebFilaments',
         title: 'Cosmic web filaments',
         Icon: FilamentsIcon,
-        Settings: CosmicWebFilamentsSectionContainer,
+        Component: CosmicWebFilamentsSectionContainer,
       },
     },
   ],

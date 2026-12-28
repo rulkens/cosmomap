@@ -75,7 +75,7 @@ export const starCatalogLayer = defineLayer({
         toggle: 'starCatalog',
         title: 'Stars',
         Icon: SparkleIcon,
-        Settings: StarsSectionContainer,
+        Component: StarsSectionContainer,
       },
     },
     { slot: 'debug', content: StarCatalogTuningSectionContainer },

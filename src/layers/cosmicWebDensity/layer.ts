@@ -60,7 +60,7 @@ export const cosmicWebDensityLayer = defineLayer({
         toggle: 'cosmicWebDensity',
         title: 'Cosmic web density',
         Icon: CosmicWebIcon,
-        Settings: CosmicWebDensitySectionContainer,
+        Component: CosmicWebDensitySectionContainer,
       },
     },
     { slot: 'debug', content: CosmicWebDensityTuningSectionContainer },

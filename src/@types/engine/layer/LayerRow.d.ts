@@ -12,5 +12,5 @@ export type LayerRow = {
   readonly title: string;
   readonly Icon: ComponentType<{ readonly size: number }>;
   /** Its options, without a header; absent = nothing to set. */
-  readonly Settings?: ComponentType;
+  readonly Component?: ComponentType;
 };

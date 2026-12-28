@@ -36,7 +36,7 @@ export const flowLayer = defineLayer({
         toggle: 'flow',
         title: 'Galaxy flows',
         Icon: FlowIcon,
-        Settings: FlowSectionContainer,
+        Component: FlowSectionContainer,
       },
     },
     { slot: 'debug', content: FlowTuningSectionContainer },

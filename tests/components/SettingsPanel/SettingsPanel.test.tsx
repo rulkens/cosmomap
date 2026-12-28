@@ -42,7 +42,7 @@ describe('SettingsPanel — composition order (D13)', () => {
               toggle: 'survey',
               title: 'Stub',
               Icon: () => null,
-              Settings: () => <div data-testid="stub-layer-section" />,
+              Component: () => <div data-testid="stub-layer-section" />,
             },
           },
         ],

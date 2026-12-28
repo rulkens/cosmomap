@@ -74,7 +74,7 @@ export const interstellarDustLayer = defineLayer({
         toggle: 'interstellarDust',
         title: 'Interstellar dust',
         Icon: DustIcon,
-        Settings: InterstellarDustSectionContainer,
+        Component: InterstellarDustSectionContainer,
       },
     },
     { slot: 'debug', content: InterstellarDustTuningSectionContainer },

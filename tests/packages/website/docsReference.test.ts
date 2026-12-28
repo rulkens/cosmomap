@@ -190,7 +190,7 @@ describe('Settings page', () => {
     const name = file.match(/^src\/layers\/(\w+)\//)?.[1];
     const layer = APP_COMPOSITION.layers.find((candidate) => candidate.name === name);
     return layer
-      ? layerUiContents([layer], 'layerRow').flatMap((row) => (row.Settings ? [row.title] : []))
+      ? layerUiContents([layer], 'layerRow').flatMap((row) => (row.Component ? [row.title] : []))
       : [];
   };
   it('names every slider and heading its component draws, and no other', () => {
@@ -234,7 +234,7 @@ describe('Settings page', () => {
 
   it('covers every section the panel draws', () => {
     const drawn = APP_COMPOSITION.layers.filter((layer) =>
-      layerUiContents([layer], 'layerRow').some((row) => row.Settings),
+      layerUiContents([layer], 'layerRow').some((row) => row.Component),
     ).length;
     const layerFiles = new Set(
       DOCS_SETTINGS.filter((group) => group.file.startsWith('src/layers/')).map((g) => g.file),

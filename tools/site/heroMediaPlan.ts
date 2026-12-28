@@ -14,7 +14,7 @@ import type { HeroMediaPlan } from './@types/HeroMediaPlan';
  * 1600 wide keeps the web's filaments sharper for the same bytes.
  */
 export const HERO_MEDIA: HeroMediaPlan = {
-  videoFile: 'earth-to-universe-v2.mp4',
+  videoFile: 'earth-to-universe-v3.mp4',
   inSec: 0,
   outSec: 41.5,
   width: 1600,

@@ -1,7 +1,7 @@
 import type { FlightStop } from '../@types/FlightStop';
 
 /**
- * The stops on the hero flight, as seconds into `earth-to-universe-v2.mp4`.
+ * The stops on the hero flight, as seconds into `earth-to-universe-v3.mp4`.
  * This table drives the page (captions, scroll pacing, where the film rests)
  * and `npm run site:flight-stills`, which shoots each stop at `atSec`: change a
  * time and re-run the tool, or the still and the film disagree. Each name is

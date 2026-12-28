@@ -4,21 +4,17 @@ import type { FlightStopView } from '../../../../@types/FlightStopView';
 import { FLIGHT_STOPS } from '../../../../data/flightStops.ts';
 import { fact } from '../../../../data/fact.ts';
 
-// What each still shows, by stop id: written from the frames, so re-read them after `npm run site:media`.
+// What each still shows, by stop id: written from the frames, so re-read them after `npm run site:flight-stills`.
 const ALT: Record<string, string> = {
   earth:
-    'Earth seen from space, with labelled stars and galaxies around it. This is the first frame of the flight.',
-  'moon-orbit': 'The Moon’s orbit as a thin ring around a small Earth, against labelled stars.',
-  'outer-planets': 'The orbits of the planets as nested rings around the Sun, against the stars.',
-  'nearby-stars': 'A dense field of stars, some with name labels.',
+    'Earth seen from space, Africa in sunlight, against a sky full of stars. This is the first frame of the flight.',
+  'outer-planets':
+    'The orbits of the planets as thin nested rings around the Sun, against the stars.',
   'milky-way':
-    'A spiral galaxy seen from outside under the label You are here, with two small companion galaxies below it.',
-  'local-group':
-    'A pale disc labelled Local Group among other labelled discs, on a field of points.',
+    'A spiral galaxy seen from outside, its centre bright, with faint smaller companion galaxies beside it.',
   'cosmic-web':
-    'A purple and gold glow across one corner of a field of galaxies, with pale discs marking clusters.',
-  surveys: 'A bright knot of points with dark gaps cut into it, thinning outwards.',
-  universe: 'A thin blue sphere enclosing a small cloud of galaxies in two fans.',
+    'A purple glow threaded with gold filaments that meet in a bright knot, among a field of galaxies.',
+  universe: 'A thin blue sphere enclosing a small cloud of galaxies around one bright point.',
 };
 
 export function flightStopViews(stills: readonly FlightStill[]): FlightStopView[] {

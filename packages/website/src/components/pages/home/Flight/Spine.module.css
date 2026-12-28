@@ -138,11 +138,6 @@
   .dot span {
     display: none;
   }
-
-  /* Nine rings in under 300px: each keeps the full width and the height its slot allows (over the 24px minimum). */
-  .dot::after {
-    inset: -0.5rem calc((100% - var(--tap)) / 2);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

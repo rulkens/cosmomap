@@ -38,14 +38,14 @@ export const milkyWayLayer = defineLayer({
   ],
   create,
   destroy,
-  // The one row: it loads once the camera is far enough from the Sun for the disk to start fading
-  // in, so a sky that never leaves the Solar System never builds a model; `gates` holds the disk
-  // at fade 0 until the slot commits.
+  // The one row. The `approachSun` lead is wide because the field's build takes a second or more
+  // while a zoom crosses a decade of distance per second; loading still starts outside the Solar
+  // System, so booting at Earth builds nothing. `gates` holds the disk at fade 0 until the commit.
   assets: (runtime) => [
     {
       key: 'milkyWayFieldModel' satisfies MilkyWayAssetKey,
       ...runtime.modelAsset,
-      demand: { near: { band: 'approachSun', edge: 'in', lead: 1.5, release: 2.5 } },
+      demand: { near: { band: 'approachSun', edge: 'in', lead: 1000, release: 2000 } },
       priority: 92, // late: after the galaxy catalog (90); 88 is the black-hole LUT, 89 the dust mask
       gates: 'milkyWayDisk',
     },

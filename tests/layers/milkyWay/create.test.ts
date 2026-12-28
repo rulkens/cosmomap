@@ -1,7 +1,7 @@
 import { fake } from '../../helpers/fake';
 /**
  * The Layer's one asset row, over what `create` hands it: the field's model loads once the camera
- * has left the Sun's neighbourhood and not at the home view (the boot freeze), a dust toggle reloads
+ * has left the Solar System and not at the home view (the boot freeze), a dust toggle reloads
  * it in place (the committed model keeps serving until the new one lands), and with another model
  * on the row commits at once, so the disk does not wait for a build.
  */
@@ -71,6 +71,11 @@ describe('milkyWay asset row', () => {
   it('loads when milkyWayDisk becomes visible and not before', () => {
     expect(verdict([0, 0, 0]).demand).toBe(false);
     expect(verdict([0.01, 0, 0]).demand).toBe(true);
+  });
+
+  it('starts building just outside the Solar System, ahead of a fast zoom, and not near Earth', () => {
+    expect(verdict([3e-7, 0, 0]).demand).toBe(true);
+    expect(verdict([4.8e-12, 0, 0]).demand).toBe(false);
   });
 
   it('with the sprites on it commits at once with nothing built, so their disk does not wait', async () => {

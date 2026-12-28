@@ -1,6 +1,6 @@
-// How much larger a still starts than it ends, over the two legs it is on screen: scrolling pulls it back.
-export const PULL_BACK = 0.12;
-// The same for a stop's words, kept small so they stay sharp: they draw back with their picture.
+// How much a still pulls back over one leg (flightStillFrames): slight, and never below full size.
+export const STILL_ZOOM = 1.12;
+// How much larger a stop's words start than they end, kept small so they stay sharp.
 export const WORDS_PULL_BACK = 0.1;
 // As shares of a leg: a stop's caption starts to leave here, and the next one's starts to
 // arrive once it has gone, so two captions never share the corner they are both set in.

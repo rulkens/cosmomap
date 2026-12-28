@@ -2573,20 +2573,20 @@ rewritten only by `npm run build-meshes`, which re-bakes the models.
 
 ## Fonts
 
-All three are under the SIL Open Font License 1.1, whose second condition
+Both are under the SIL Open Font License 1.1, whose second condition
 reads: "Original or Modified Versions of the Font Software may be bundled,
 redistributed and/or sold with any software, provided that each copy contains
 the above copyright notice and this license." Each project's `OFL.txt`, with
 its copyright line, is copied from its repository beside the font files:
-`public/fonts/OFL-CormorantGaramond.txt`, `OFL-Sora.txt` and `OFL-Jost.txt`
+`public/fonts/OFL-CormorantGaramond.txt` and `OFL-Jost.txt`
 (the build copies `public/` as it is, so the deploy serves them at
 `/fonts/OFL-*.txt`, the one deploy that holds both the app and the website),
 and an `OFL.txt` beside each other copy of Cormorant Garamond in the
 repository (`data/raw/fonts/`, `tools/site/fonts/`,
-`packages/website/src/assets/fonts/`). The website's own font files are
-written to `_astro/` under hashed names, away from those texts. Whether the
-font files' own metadata carries the notice was not checked. None of the
-three projects declares a Reserved Font Name in its `OFL.txt`.
+`packages/website/src/assets/fonts/`). The app's and the website's builds
+write their bundled font files under hashed names, away from those texts. Whether the
+font files' own metadata carries the notice was not checked. Neither
+project declares a Reserved Font Name in its `OFL.txt`.
 
 ### Cormorant Garamond
 
@@ -2617,34 +2617,11 @@ three projects declares a Reserved Font Name in its `OFL.txt`.
   atlas.
 - **Checked:** 2026-10-07: <https://raw.githubusercontent.com/CatharsisFonts/Cormorant/master/OFL.txt>
 
-### Sora
-
-<!-- attribution: id=font-sora -->
-
-- **What:** Sora Thin, the face of the exhibit titles in the app.
-- **By:** "Copyright 2019 The Sora Project Authors
-  (https://github.com/sora-xor/sora-font)".
-- **Licence:** SIL Open Font License 1.1. It allows the font to be "bundled,
-  redistributed and/or sold with any software, provided that each copy
-  contains the above copyright notice and this license", and says "The Font
-  Software, modified or unmodified, in part or in whole, must be distributed
-  entirely under this license, and must not be distributed under any other
-  license. The requirement for fonts to remain under this license does not
-  apply to any document created using the Font Software."
-- **Use:** Share-alike
-- **Attribution:** The copyright notice and the licence with each copy of the
-  font; `public/fonts/OFL-Sora.txt` holds them.
-- **Upstream:** <https://github.com/sora-xor/sora-font>
-- **Enters CosmoMap:** `public/fonts/Sora-Thin.woff2` (`@font-face` in
-  `packages/shared/src/styles/tokens.css`).
-- **Modified:** Converted to WOFF2; whether it was subsetted is not recorded.
-- **Checked:** 2026-10-07: <https://raw.githubusercontent.com/sora-xor/sora-font/master/OFL.txt>
-
 ### Jost
 
 <!-- attribution: id=font-jost -->
 
-- **What:** The text face of the website.
+- **What:** The text face of the app, the website and the desktop app.
 - **By:** indestructible type\*. "Copyright 2020 The Jost Project Authors
   (https://github.com/indestructible-type/Jost)".
 - **Licence:** SIL Open Font License 1.1. It allows the font to be "bundled,
@@ -2659,7 +2636,8 @@ three projects declares a Reserved Font Name in its `OFL.txt`.
   font; `public/fonts/OFL-Jost.txt` holds them.
 - **Upstream:** <https://github.com/indestructible-type/Jost>
 - **Enters CosmoMap:** the npm package `@fontsource-variable/jost`
-  (`packages/website/package.json`), bundled by the site build.
+  (`package.json`, `packages/website/package.json`,
+  `packages/desktop/package.json`), bundled by each build.
 - **Modified:** No.
 - **Checked:** 2026-10-07: <https://raw.githubusercontent.com/indestructible-type/Jost/master/OFL.txt>
 
@@ -3235,7 +3213,7 @@ and where they come from".
   each source in the frame as its entry words it.
 - **Upstream:** the app itself; `tools/site/README.md`, `tools/capture/README.md`.
 - **Enters CosmoMap:** `npm run site:shots`, `npm run site:media`,
-  `npm run capture-featured`.
+  `npm run site:flight-stills`, `npm run capture-featured`.
 - **Modified:** Not applicable.
 - **Checked:** 2026-10-07: the entries this one names, on the pages they
   list; no page of its own.

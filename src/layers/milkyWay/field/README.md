@@ -12,6 +12,8 @@ The builders are **pure** `(geometry, tuning, params, seed) → flat data`: no
 Worker or compute-pass port open, and it is worth preserving. The device lives
 only in the GPU halves: the five renderers' `render/` folders and `stages/`.
 
+Maps for a galaxy drawn from its arms: [`dustPatches/README.md`](dustPatches/README.md).
+
 ## The three builders
 
 Dust, arm-cloud and arm-spur-cloud placement moved GPU-side

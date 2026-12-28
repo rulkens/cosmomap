@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 
 const LAYER = 'src/layers/milkyWay';
 /** Folders of `models/` that serve every model; any other folder there is a model. */
-const NOT_A_MODEL = ['@types', 'build', 'computes', 'passes', 'utils'];
+const NOT_A_MODEL = ['@types', 'build', 'computes', 'data', 'passes', 'utils'];
 const MODELS = readdirSync(join(LAYER, 'models'), { withFileTypes: true })
   .filter((entry) => entry.isDirectory() && !NOT_A_MODEL.includes(entry.name))
   .map((entry) => `models/${entry.name}`);

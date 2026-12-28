@@ -14,7 +14,7 @@ import type { SplatHeaderRenderLanes } from '../@types/SplatHeaderRenderLanes';
 
 /**
  * The lanes no `render`/`frame` value can supply — one snapshot per frame.
- * All but `youngStars` are the renderer's own state; `youngStars` the host
+ * All but `youngStars` are the renderer's own state; `youngStars` the caller
  * derives from the CPU-side ISM-map readback.
  */
 type SplatHeaderModelLanes = {

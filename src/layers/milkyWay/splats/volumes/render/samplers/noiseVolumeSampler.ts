@@ -4,7 +4,7 @@ import { samplerSpec } from '../../../../../../services/gpu/resources/samplerSpe
  * `repeat` lets each consumer tile a volume in world space with no manual wrap. The mip filter
  * is inert for the single-level noise volumes and gives the star grain its fractional per-octave LOD.
  */
-export const NOISE_VOLUME_SAMPLER = samplerSpec('galaxy:fieldVolumeSampler', {
+export const NOISE_VOLUME_SAMPLER = samplerSpec('galaxy:noiseVolumeSampler', {
   addressModeU: 'repeat',
   addressModeV: 'repeat',
   addressModeW: 'repeat',

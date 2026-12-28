@@ -18,6 +18,7 @@ import { FIELD_TARGET_ROWS } from './models/field/render/fieldTargetRows';
 import { milkyWayEncodeCompute } from './models/computes/milkyWayEncodeCompute';
 import { milkyWayPass } from './models/passes/milkyWayPass';
 import { rowsWhileModel } from './models/utils/rowsWhileModel';
+import { modelAssetRequestOf } from './models/utils/modelAssetRequestOf';
 import { milkyWayLabelSource } from './card/present/milkyWayLabelSource';
 import { milkyWaySelectionRow } from './selection/milkyWaySelectionRow';
 import { milkyWaySelectionKinds } from './selection/kinds';
@@ -44,7 +45,8 @@ export const milkyWayLayer = defineLayer({
   assets: (runtime) => [
     {
       key: 'milkyWayFieldModel' satisfies MilkyWayAssetKey,
-      ...runtime.modelAsset,
+      slot: runtime.fieldModelSlot,
+      req: ({ settings: { milkyWay } }) => modelAssetRequestOf(milkyWay),
       demand: { near: { band: 'approachSun', edge: 'in', lead: 1000, release: 2000 } },
       priority: 92, // late: after the galaxy catalog (90); 88 is the black-hole LUT, 89 the dust mask
       gates: 'milkyWayDisk',

@@ -24,7 +24,7 @@ export const bakeNoiseVolumes: JobFn<NoiseVolumesDef, [signal?: AbortSignal], vo
     NOISE_VOLUME_NAMES.map((name) => compilePipeline(device, specs[`${name}Bake`]).promise),
   );
   if (signal?.aborted) return;
-  const encoder = device.createCommandEncoder({ label: 'galaxy:fieldVolumeBake' });
+  const encoder = device.createCommandEncoder({ label: 'galaxy:noiseVolumeBake' });
   NOISE_VOLUME_NAMES.forEach((name, i) => {
     if (noiseVolumeTexture(volumes, name) !== undefined) return;
     const { texture } = resourcesFor(device, resources.volumes, name);

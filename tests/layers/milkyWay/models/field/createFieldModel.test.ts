@@ -35,7 +35,7 @@ describe('createFieldModel', () => {
       { hdrFormat: 'rgba16float', dustMapFormat: DUST_MAP_FORMAT },
       { targetIds: APP_FIELD_TARGET_IDS, onLanded: () => {}, onModelLanded: () => {} },
     );
-    const tuning = milkyWayFieldTuningFor()(true, 1);
+    const tuning = milkyWayFieldTuningFor(true, 1);
     model.sync(tuning, [0, 0, 0]);
     await settle();
 

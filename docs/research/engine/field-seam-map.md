@@ -33,17 +33,9 @@
 - Per-frame pass order in `drawFrame` (createGalaxyEngine.ts:820-1051+): `stars` (v1 sprites, gated `render.spriteField`) → if `analytic` gate: `dustMap` (gated on dust count / debug view / stale-latch) → optional `dustPresent` (JWST debug) → `field` splat (unconditional) → each `HII_TIERS` splat with content → `hii:extras` splat → single `scene` pass additively compositing aggregate+field+HII tiers+dust-view via `encodeSceneComposites`, then diagnostic overlays → bloom pyramid → `composite` (exposure+tone curve) → optional `grade` (tool-only).
 - Dust is **multiplicative**, applied in the dust pass, not part of the additive emission mixture — "Emission-only is closed form; emission with self-absorption is not... dust is a separate multiplicative screen."
 
-## 2. APP SIDE — the shipped wiring (v1 cloud and v2 field in one Layer)
+## 2. APP SIDE
 
-Both renderers live in `src/layers/milkyWay/`. `settings.milkyWay.renderer` (`'v1' | 'v2'`, default `'v2'`) picks the parts that draw; `selectMilkyWayParts` (`state/milkyWay/selectors.ts`) is its only reader. Knobs are grouped: `settings.milkyWay.cloud` (v1) and `settings.milkyWay.field` (`exposure`, `dust`, per-target `divisors`; defaults from `FIELD_CALIBRATION`, shared with the tool). The DebugPanel section (`tuning/ui/MilkyWayTuningSection.tsx`) holds the switch and both sets of rows.
-
-- **Host.** `field/host/subsystems/createGalaxyFieldHost.ts` is the narrow `GalaxyFieldHost` (`setTuning`, `ensureFresh`, `plan`, `encode`) that the app and the tool share. `createFieldHostSlot.ts` creates it lazily when the field part first turns on and frees it when it turns off.
-- **Planner.** `frame.ts` `milkyWayPlanner` (scope `'once'`) reconciles the cloud's star count, syncs the host and calls `host.plan()` once per frame. Its `FieldPlannerValue` (`{ host, plan }` or null) is what the compute and the composite both read, so they cannot disagree.
-- **Compute.** `field/computes/milkyWayFieldCompute.ts`, row `mw-field` (scope `'perView'`): encodes every pass the plan names into the `mw-field-*` targets, in every view. It reads fade `milkyWayDisk`.
-- **Targets.** `field/render/fieldTargetRows.ts`: one `mw-field-<id>` row per `FIELD_TARGET_IDS` entry, scaled by the live divisor and allocated only while the field part draws. The field's passes clear them themselves.
-- **Composite.** `field/passes/milkyWayFieldPass.ts`, pass `milky-way-field`: adds the targets into `hdr` right after `milky-way-upsample` and before the v1 dust pass `milky-way`, so cloud dust extincts the field's light.
-- **v1 path.** `cloud/` keeps the sprite cloud: `milkyWayAggregatePass` into `mw-aggregate`, `milkyWayUpsamplePass`, `milkyWayPass` (dust and pick). Tier is scheduled for deletion (`src/services/engine/galaxyGenerator/v1/README.md`).
-- **Timing.** `field/utils/spanTimestampWrites.ts` spans the compute's passes under `mw-field-compute` for `?gpuTimings`.
+See [`src/layers/milkyWay/models/README.md`](../../../src/layers/milkyWay/models/README.md).
 
 ## 3. SHARED/GAP
 

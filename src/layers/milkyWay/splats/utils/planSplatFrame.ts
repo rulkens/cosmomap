@@ -7,7 +7,7 @@ import { findHiiSegment } from './findHiiSegment';
 import { youngDiscFade } from './youngDiscFade';
 
 /**
- * The only gating of field passes, over the targets the host was given (in
+ * The only gating of field passes, over the targets the caller has (in
  * `FIELD_TARGET_IDS` order): the dust map and the field always encode, every
  * HII id iff its `hii:${id}` segment has components, and `young` only while
  * the young disc fade at `eye` is above 0. That fade rides the plan, so the

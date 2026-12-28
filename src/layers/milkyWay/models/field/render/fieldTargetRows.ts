@@ -2,10 +2,8 @@ import type { AppSplatTargetId } from '../../../splats/@types/AppSplatTargetId';
 import type { RenderTargetSpec } from '../../../../../@types/engine/frame/RenderTargetSpec';
 import { HDR_TARGET_FORMAT } from '../../../../../data/renderTargetFormats';
 import { APP_FIELD_TARGET_IDS } from '../data/appFieldTargetIds';
-import {
-  DUST_TRANSMIT_LAYER_COUNT,
-  DUST_TRANSMIT_ROW_ID,
-} from '../../../splats/data/dustTransmitRow';
+import { DUST_TRANSMIT_LAYER_COUNT } from '../../../splats/data/dustTransmitRow';
+import { DUST_TRANSMIT_ROW_ID } from '../data/dustTransmitRowId.constants';
 import { DUST_MAP_FORMAT } from '../data/dustMapFormat.constants';
 import { fieldTargetRowId } from '../utils/fieldTargetRowId';
 

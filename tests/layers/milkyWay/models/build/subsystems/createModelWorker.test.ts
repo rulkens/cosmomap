@@ -7,7 +7,7 @@ import { transferablesOf } from '../../../../../../src/services/taskPool/transfe
 import type { GalaxyFieldMixtureInput } from '../../../../../../src/layers/milkyWay/models/field/mixture/@types/GalaxyFieldMixtureInput';
 
 const input = (): GalaxyFieldMixtureInput =>
-  structuredClone(fieldMixtureInputOf(milkyWayFieldTuningFor()(true, 1)));
+  structuredClone(fieldMixtureInputOf(milkyWayFieldTuningFor(true, 1)));
 
 /** Only the arms moved, the way a drag on `arms.widthScale` sends it: a fresh clone of the rest. */
 const armsMoved = (): GalaxyFieldMixtureInput => {

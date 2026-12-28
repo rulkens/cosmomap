@@ -63,7 +63,7 @@ function expectRaysLandOnNdc(view: GalaxyCamera, vp: FrameView['vp']): void {
   }
 }
 
-describe('deriveFieldView', () => {
+describe('deriveGalaxyCamera', () => {
   it('with the identity, rays built from the GalaxyCamera land on their own NDC under frame.vp', () => {
     const frame = frameFixture();
     const view = deriveGalaxyCamera(frame, mat4.identity());
@@ -104,7 +104,7 @@ describe('deriveFieldView', () => {
     const world = deriveGalaxyCamera(frame, mat4.identity());
     const galaxy = deriveGalaxyCamera(frame, milkyWayInverseModelCached());
 
-    // milkyWayCamPosModel returns f32-rounded components; deriveFieldView stays f64.
+    // milkyWayCamPosModel returns f32-rounded components; deriveGalaxyCamera stays f64.
     const expected = milkyWayCamPosModel(frame.drawCamPos);
     const scale = Math.hypot(...expected);
     for (let i = 0; i < 3; i++)

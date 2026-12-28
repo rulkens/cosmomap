@@ -3,7 +3,7 @@
  * the central galaxy's sprite buffers, the background extras and the ISM
  * readbacks' diagnostics. The analytic field
  * belongs to the field model; this file exposes what the engine puts into its
- * `FieldHostTuning` (`geometry`, `fieldExtras`, `fieldTuning`, `seed`).
+ * `FieldModelTuning` (`geometry`, `fieldExtras`, `fieldTuning`, `seed`).
  * `setParams` / `setFieldTuning` / `setExtras` are the only writers; a tuning
  * slider is a CPU rebuild rather than a regenerate.
  */
@@ -76,7 +76,7 @@ export type GalaxyModel = {
   noteOrientationRebuilt(grid: GalaxyIsmMapGridRadius): void;
 
   readonly starCount: number;
-  /** Null until the first `setParams`; the engine builds no `FieldHostTuning` before it. */
+  /** Null until the first `setParams`; the engine builds no `FieldModelTuning` before it. */
   readonly geometry: GalaxyDescription | null;
   /** A new array identity per `setExtras`, which is how the field's idempotence check sees the move. */
   readonly fieldExtras: readonly GalaxyFieldExtra[];
@@ -265,7 +265,7 @@ export async function createGalaxyModel(deps: GalaxyModelDeps): Promise<GalaxyMo
     setFieldTuning,
     setExtras,
 
-    /** The seeding view's means; the host already holds the landed map for `invMeanNorm`. */
+    /** The seeding view's means; the field model already holds the landed map for `invMeanNorm`. */
     noteIsmMapLanded(): void {
       const map = deps.ismMapData();
       if (map) recomputeIsmMapSeedingMeans(map);

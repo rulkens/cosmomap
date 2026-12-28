@@ -40,7 +40,7 @@ export const bakeStarGrain: JobFn<
   );
   if (signal?.aborted) return;
   const volumes = ready(device, renderer);
-  if (volumes === null) throw new Error('fieldVolumes pipelines did not compile');
+  if (volumes === null) throw new Error('noiseVolumes pipelines did not compile');
   const { texture } = resourcesFor(device, resources.starGrain, STAR_GRAIN_KEY);
   const { packed, params } = resourcesFor(device, resources.starGrainScratch, STAR_GRAIN_KEY);
   writeUniformBuffer(device, params, STAR_GRAIN_BAKE_UNIFORMS, { contrast });

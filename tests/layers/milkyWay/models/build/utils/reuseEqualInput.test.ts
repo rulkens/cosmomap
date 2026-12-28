@@ -4,7 +4,7 @@ import { fieldMixtureInputOf } from '../../../../../../src/layers/milkyWay/model
 import { milkyWayFieldTuningFor } from '../../../../../../src/layers/milkyWay/models/field/utils/milkyWayFieldTuningFor';
 
 it('reuses the previous object for every deep-equal sub-object and only the moved path is new', () => {
-  const prev = structuredClone(fieldMixtureInputOf(milkyWayFieldTuningFor()(true, 1)));
+  const prev = structuredClone(fieldMixtureInputOf(milkyWayFieldTuningFor(true, 1)));
   const next = structuredClone(prev) as { -readonly [K in keyof typeof prev]: (typeof prev)[K] };
   next.fieldTuning = {
     ...next.fieldTuning,

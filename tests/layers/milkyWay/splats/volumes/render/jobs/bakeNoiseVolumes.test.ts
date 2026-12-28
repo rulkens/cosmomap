@@ -13,8 +13,8 @@ describe('field noise volumes', () => {
 
     await bakeNoiseVolumes(volumes);
     expect(device.calls.createTexture.map((d) => d.label)).toEqual([
-      'fieldVolumes.volumes[dustNoise].texture',
-      'fieldVolumes.volumes[warpNoise].texture',
+      'noiseVolumes.volumes[dustNoise].texture',
+      'noiseVolumes.volumes[warpNoise].texture',
     ]);
     expect(device.calls.passes).toHaveLength(2);
     expect(noiseVolumeTexture(volumes, 'dustNoise')).toBeDefined();

@@ -5,7 +5,7 @@ import type { GalaxyFieldExtra } from './GalaxyFieldExtra';
 /**
  * Everything the mixture/ISM rebuild is a function of. The first three are
  * the galaxy itself; `extras` is the rest of the scene (the component buffers
- * are scene-wide, not per-galaxy — see `fieldPack`); the last three are host
+ * are scene-wide, not per-galaxy — see `fieldPack`); the last three are
  * render knobs the orientation chain consumes.
  */
 export type GalaxyFieldMixtureInput = {

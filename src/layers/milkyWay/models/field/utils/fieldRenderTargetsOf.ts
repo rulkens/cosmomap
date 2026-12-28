@@ -2,10 +2,8 @@ import type { SplatTarget } from '../../../splats/@types/SplatTarget';
 import type { SplatTargetId } from '../../../splats/@types/SplatTargetId';
 import type { SplatRenderTargets } from '../../../splats/@types/SplatRenderTargets';
 import type { RenderTargets } from '../../../../../@types/rendering/RenderTargets';
-import {
-  DUST_TRANSMIT_LAYER_COUNT,
-  DUST_TRANSMIT_ROW_ID,
-} from '../../../splats/data/dustTransmitRow';
+import { DUST_TRANSMIT_LAYER_COUNT } from '../../../splats/data/dustTransmitRow';
+import { DUST_TRANSMIT_ROW_ID } from '../data/dustTransmitRowId.constants';
 import { fieldTargetRowId } from './fieldTargetRowId';
 
 /**

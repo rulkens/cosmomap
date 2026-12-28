@@ -47,7 +47,7 @@ describe('planSplatFrame', () => {
   });
 
   // A planned id without a target would throw at encode (`splatTargetOf`).
-  it('plans no target the host was not given, even with components', () => {
+  it('plans no target the caller does not have, even with components', () => {
     const plan = planAt([segment('hii:extras')], ABOVE_DISC, APP_FIELD_TARGET_IDS);
     expect(plan.encodes).toEqual(['dustMap', 'field']);
   });

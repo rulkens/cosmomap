@@ -1,9 +1,6 @@
 import type { LayerCoreDeps } from '../../@types/engine/layer/LayerCoreDeps';
 import type { MilkyWayRuntime } from './@types/MilkyWayRuntime';
 import type { MilkyWaySettings } from './@types/MilkyWaySettings';
-import type { GalaxyModelName } from './models/@types/GalaxyModelName';
-import type { FieldModelTuning } from './models/field/@types/FieldModelTuning';
-import type { GalaxyFieldMixtureInput } from './models/field/mixture/@types/GalaxyFieldMixtureInput';
 
 import { SLAB_REVERSED_Z, NEAR0 } from '../../services/engine/frame/slabs';
 import { HDR_TARGET_FORMAT } from '../../data/renderTargetFormats';
@@ -15,10 +12,8 @@ import { createSpritesModel } from './models/sprites/createSpritesModel';
 import { createFieldModel } from './models/field/createFieldModel';
 import { APP_FIELD_TARGET_IDS } from './models/field/data/appFieldTargetIds';
 import { DUST_MAP_FORMAT } from './models/field/data/dustMapFormat.constants';
-import { fieldMixtureInputOf } from './models/field/stages/utils/fieldMixtureInputOf';
 import { milkyWayFieldTuningFor } from './models/field/utils/milkyWayFieldTuningFor';
 import { tunedModel } from './models/utils/tunedModel';
-import { selectGalaxyModelName } from './state/milkyWay/selectors';
 
 /** The models, each allocating and compiling nothing until it is synced, the composites and the pick. */
 export async function create(deps: LayerCoreDeps): Promise<MilkyWayRuntime> {
@@ -41,27 +36,14 @@ export async function create(deps: LayerCoreDeps): Promise<MilkyWayRuntime> {
       onModelLanded: deps.requestRender,
     },
   );
-  const tuningFor = milkyWayFieldTuningFor();
-  const fieldTuningOf = ({ field: { dust, exposure } }: MilkyWaySettings): FieldModelTuning =>
-    tuningFor(dust, exposure);
-  // Only the field has a CPU build. The disk's fade waits on this slot, so a model with none
-  // asks for 'off', which commits at once.
-  const assetRequestOf: Readonly<
-    Record<GalaxyModelName, (s: MilkyWaySettings) => GalaxyFieldMixtureInput | 'off'>
-  > = {
-    sprites: () => 'off',
-    field: (settings) => fieldMixtureInputOf(fieldTuningOf(settings)),
-  };
   return {
     models: {
       sprites: tunedModel(sprites, (settings: MilkyWaySettings) => settings.cloud),
-      field: tunedModel(field, fieldTuningOf),
+      field: tunedModel(field, ({ field: { dust, exposure } }: MilkyWaySettings) =>
+        milkyWayFieldTuningFor(dust, exposure),
+      ),
     },
-    modelAsset: {
-      slot: field.slot,
-      req: ({ settings: { milkyWay } }) =>
-        assetRequestOf[selectGalaxyModelName(milkyWay)](milkyWay),
-    },
+    fieldModelSlot: field.slot,
     pickRenderer,
     extinctedUpsampleRenderer,
     upsampleRenderer,

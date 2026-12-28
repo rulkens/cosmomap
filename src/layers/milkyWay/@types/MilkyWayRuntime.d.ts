@@ -1,4 +1,4 @@
-import type { AssetWiringRow } from '../../../@types/loading/AssetWiringRow';
+import type { FieldModel } from '../models/field/@types/FieldModel';
 import type { GalaxyModel } from '../models/@types/GalaxyModel';
 import type { GalaxyModelName } from '../models/@types/GalaxyModelName';
 import type { MilkyWaySettings } from './MilkyWaySettings';
@@ -13,8 +13,8 @@ import type { UpsampleRenderer } from '../../../@types/rendering/UpsampleRendere
 export type MilkyWayRuntime = {
   /** Each made at boot, small; only `milkyWayPlanner` syncs and releases them. */
   readonly models: Readonly<Record<GalaxyModelName, GalaxyModel<MilkyWaySettings>>>;
-  /** What the Layer's asset row loads: the active model's CPU build. */
-  readonly modelAsset: Pick<AssetWiringRow, 'slot' | 'req'>;
+  /** The Layer's one asset slot: the field's CPU build (`modelAssetRequestOf`). */
+  readonly fieldModelSlot: FieldModel['slot'];
   readonly pickRenderer: MilkyWayPickRenderer;
   /** A model's targets composite through it where the dust drew a row: its full column dims them (spec R14). */
   readonly extinctedUpsampleRenderer: ExtinctedUpsampleRenderer;

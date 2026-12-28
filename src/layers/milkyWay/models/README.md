@@ -15,17 +15,20 @@ reads nothing else of the frame.
 | -------------------------------- | ---------------------------------------------------------- |
 | `sprites/`, `field/`             | one model each                                             |
 | `build/`                         | what a model with a CPU build uses (worker, stage runner)  |
+| `data/`                          | names the Layer's rows share                               |
 | `passes/`, `computes/`, `utils/` | the Layer's one composite and encode rows, and their gates |
 
 A model imports `splats/`, `build/` and `@types/`, never another model
 (`tests/conventions/galaxyModelBoundary.test.ts`). Only `../create.ts`, `../layer.ts` and the
-workbench (`tools/galaxy-renderer`) name one.
+workbench (`tools/galaxy-renderer`) build or pick one; `../tuning/ui/MilkyWayTuningSection.tsx`
+(each model's sliders) and `../state/milkyWay/selectors.ts` also name them.
 
 ## Adding a model
 
 1. A folder here with a `create<Name>Model.ts` returning a `GalaxyModel`.
 2. Its name in `GalaxyModelName`, and the `renderer` value that picks it
    (`state/milkyWay/selectors.ts`).
-3. In `create.ts`: the model with the settings its tuning is read from, and what the asset row
-   loads for it (`'off'` if it has no CPU build).
+3. In `create.ts`: the model with the settings its tuning is read from. In
+   `utils/modelAssetRequestOf.ts`: `'off'`. The Layer has one loading slot, Field's: a second model
+   with a CPU build first needs that slot to be the Layer's (two rows may not gate one identity).
 4. In `layer.ts`: its target rows, wrapped in `rowsWhileModel`.

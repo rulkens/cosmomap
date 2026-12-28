@@ -1,7 +1,7 @@
 import { ready } from '../../../../../../services/gpu/ready';
 import type { FieldRig } from '../@types/FieldRig';
 import type { FieldState } from '../@types/FieldState';
-import type { FieldSyncResult } from '../@types/FieldSyncResult';
+import type { FieldModelSync } from '../../@types/FieldModelSync';
 import type { FieldRebuilt } from '../@types/FieldRebuilt';
 import { GALAXY_FIELD_STAGES } from '../../data/galaxyFieldStages.constants';
 import type { FieldModelTuning } from '../../@types/FieldModelTuning';
@@ -15,7 +15,7 @@ import { startFieldVolumeBake } from './startFieldVolumeBake';
 import { startStarGrainBake } from './startStarGrainBake';
 
 const LOADING: ReadonlySet<string> = new Set(['loading', 'committing']);
-const NOTHING: FieldSyncResult = { pending: false, rebuilt: {} };
+const NOTHING: Omit<FieldModelSync, 'frame'> = { pending: false, rebuilt: {} };
 
 /**
  * The whole reconcile of a field that is on, once a frame: the
@@ -32,7 +32,7 @@ export function syncField(
   tuning: FieldModelTuning,
   modelSlot: AssetSlot<FieldModelAsset | null, unknown>,
   requestRender: () => void,
-): FieldSyncResult {
+): Omit<FieldModelSync, 'frame'> {
   const committed = modelSlot.current();
   state.committed = committed;
   const { device } = rig.field;

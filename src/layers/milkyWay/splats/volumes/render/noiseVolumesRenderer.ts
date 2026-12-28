@@ -25,7 +25,7 @@ export function createNoiseVolumesRenderer(device: GPUDevice): NoiseVolumesRende
   return createRenderer(
     device,
     rendererDef({
-      label: 'fieldVolumes',
+      label: 'noiseVolumes',
       pipelines: {
         dustNoiseBake: bakeVolumePipeline({ volume: 'dustNoise' }),
         warpNoiseBake: bakeVolumePipeline({ volume: 'warpNoise' }),

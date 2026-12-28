@@ -1,4 +1,4 @@
-import type { DebugViewKind } from '../../../../src/layers/milkyWay/splats/header/@types/DebugViewKind';
+import type { DebugViewKind } from '../../../../src/layers/milkyWay/field/header/@types/DebugViewKind';
 import type { RenderSliderGroup } from '../../@types/data/RenderSliderGroup';
 import type { RenderSliderKey } from '../../@types/data/RenderSliderKey';
 import type { RenderSliderSpec } from '../../@types/data/RenderSliderSpec';

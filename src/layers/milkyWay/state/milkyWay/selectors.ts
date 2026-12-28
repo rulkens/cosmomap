@@ -1,7 +1,7 @@
 import { createSelector } from '@reduxjs/toolkit';
 
 import { selectSettings } from '../../../../state/settings/selectSettings';
-import type { GalaxyModelName } from '../../models/@types/GalaxyModelName';
+import type { MilkyWayParts } from '../../@types/MilkyWayParts';
 import type { MilkyWayRenderer } from '../../@types/MilkyWayRenderer';
 import type { MilkyWaySettings } from '../../@types/MilkyWaySettings';
 
@@ -14,11 +14,11 @@ export const selectRoute = createSelector(
 /** The whole cluster, under the slice's own name. */
 export const selectMilkyWay = selectRoute;
 
-const MODEL_BY_RENDERER: Readonly<Record<MilkyWayRenderer, GalaxyModelName>> = {
-  v1: 'sprites',
-  v2: 'field',
+const PARTS_BY_RENDERER: Readonly<Record<MilkyWayRenderer, MilkyWayParts>> = {
+  v1: { cloud: true, field: false },
+  v2: { cloud: false, field: true },
 };
 
-export function selectGalaxyModelName(settings: MilkyWaySettings): GalaxyModelName {
-  return MODEL_BY_RENDERER[settings.renderer];
+export function selectMilkyWayParts(settings: MilkyWaySettings): MilkyWayParts {
+  return PARTS_BY_RENDERER[settings.renderer];
 }

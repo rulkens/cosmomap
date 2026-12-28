@@ -18,6 +18,8 @@ export const MATTE_HIDDEN_PASSES: readonly string[] = [
   'horizon-shell',
   'structure-markers-cosmo',
   'structure-markers-near',
+  'milky-way-aggregate',
+  'milky-way-upsample',
   'milky-way',
   'local-bubble',
   'light-time-spheres',

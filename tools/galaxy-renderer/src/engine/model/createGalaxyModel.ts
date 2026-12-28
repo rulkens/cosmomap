@@ -2,8 +2,8 @@
  * createGalaxyModel — what a galaxy IS, as opposed to how a frame draws it:
  * the central galaxy's sprite buffers, the background extras and the ISM
  * readbacks' diagnostics. The analytic field
- * belongs to the field model; this file exposes what the engine puts into its
- * `FieldModelTuning` (`geometry`, `fieldExtras`, `fieldTuning`, `seed`).
+ * belongs to the field host; this file exposes what the engine puts into its
+ * `FieldHostTuning` (`geometry`, `fieldExtras`, `fieldTuning`, `seed`).
  * `setParams` / `setFieldTuning` / `setExtras` are the only writers; a tuning
  * slider is a CPU rebuild rather than a regenerate.
  */
@@ -13,26 +13,26 @@ import type { InstanceDraw } from '../../../@types/engine/InstanceDraw';
 import type { LodSettings } from '../../../@types/engine/LodSettings';
 import type { OrientationDiagnostics } from '../../../@types/engine/OrientationDiagnostics';
 import type { RenderSettings } from '../../../@types/engine/RenderSettings';
-import type { IsmMapSeedingLanes } from '../../../../../src/layers/milkyWay/splats/header/@types/IsmMapSeedingLanes';
+import type { IsmMapSeedingLanes } from '../../../../../src/layers/milkyWay/field/header/@types/IsmMapSeedingLanes';
 
 import type { ExtraGalaxySpec } from '../../../../../src/@types/galaxy/ExtraGalaxySpec';
 import type { GalaxyDescription } from '../../../../../src/@types/galaxy/GalaxyDescription';
-import type { GalaxyFieldTuning } from '../../../../../src/layers/milkyWay/models/field/mixture/@types/GalaxyFieldTuning';
+import type { GalaxyFieldTuning } from '../../../../../src/layers/milkyWay/field/mixture/@types/GalaxyFieldTuning';
 import type { GalaxyParams } from '../../../../../src/@types/galaxy/GalaxyParams';
 import type { GalaxyIsmMap } from '../../../../../src/@types/galaxy/GalaxyIsmMap';
-import type { GalaxyIsmMapOrientation } from '../../../../../src/layers/milkyWay/models/field/ismMap/@types/GalaxyIsmMapOrientation';
+import type { GalaxyIsmMapOrientation } from '../../../../../src/layers/milkyWay/field/ismMap/@types/GalaxyIsmMapOrientation';
 
 import { createGenerationPipelines } from '../../../../../src/services/engine/galaxyGenerator/v1/createGenerationPipelines';
 import { GENERATION_UNIFORMS } from '../../../../../src/services/engine/galaxyGenerator/shared/generationUniformsLayout';
-import { DEFAULT_GALAXY_FIELD_TUNING } from '../../../../../src/layers/milkyWay/models/field/mixture/data/defaultGalaxyFieldTuning.constants';
-import type { GalaxyIsmMapGridRadius } from '../../../../../src/layers/milkyWay/models/field/ismMap/@types/GalaxyIsmMapGridRadius';
+import { DEFAULT_GALAXY_FIELD_TUNING } from '../../../../../src/layers/milkyWay/field/mixture/utils/galaxyFieldMixture';
+import type { GalaxyIsmMapGridRadius } from '../../../../../src/layers/milkyWay/field/ismMap/@types/GalaxyIsmMapGridRadius';
 import { normalizeGenerationSeed } from '../../../../../src/utils/galaxy/normalizeGenerationSeed';
 import { ismMapRingMeans } from '../../../../../src/utils/galaxy/ismMapRingMeans';
 import { arrayMean } from '../../../../../src/utils/math/arrayMean';
 
 import { generateGalaxy } from '../sprites/generateGalaxy';
 import { orientationCoherenceStats } from '../ismMap/orientationCoherenceStats';
-import type { GalaxyFieldExtra } from '../../../../../src/layers/milkyWay/models/field/mixture/@types/GalaxyFieldExtra';
+import type { GalaxyFieldExtra } from '../../../../../src/layers/milkyWay/field/mixture/@types/GalaxyFieldExtra';
 
 /**
  * A single generated extra galaxy. The UBO is retained rather than destroyed
@@ -71,12 +71,12 @@ export type GalaxyModel = {
   setParams(params: GalaxyParams): Promise<void>;
   setFieldTuning(patch: Partial<GalaxyFieldTuning>): void;
   setExtras(specs: readonly ExtraGalaxySpec[]): Promise<void>;
-  /** The field model's two hooks: the ISM readback landed; the orientation field was rebuilt. */
+  /** The field host's two hooks: the ISM readback landed; the orientation field was rebuilt. */
   noteIsmMapLanded(): void;
   noteOrientationRebuilt(grid: GalaxyIsmMapGridRadius): void;
 
   readonly starCount: number;
-  /** Null until the first `setParams`; the engine builds no `FieldModelTuning` before it. */
+  /** Null until the first `setParams`; the engine builds no `FieldHostTuning` before it. */
   readonly geometry: GalaxyDescription | null;
   /** A new array identity per `setExtras`, which is how the field's idempotence check sees the move. */
   readonly fieldExtras: readonly GalaxyFieldExtra[];
@@ -160,7 +160,7 @@ export async function createGalaxyModel(deps: GalaxyModelDeps): Promise<GalaxyMo
 
   /**
    * setParams — regenerate the central galaxy; the engine hands the new
-   * geometry to the field model on its next frame.
+   * geometry to the field host on its next frame.
    *
    * Exactly one `writeBuffer`, one encoder and one `submit`, for a buffer
    * nothing else touches concurrently — so queue submission order alone makes
@@ -265,7 +265,7 @@ export async function createGalaxyModel(deps: GalaxyModelDeps): Promise<GalaxyMo
     setFieldTuning,
     setExtras,
 
-    /** The seeding view's means; the field model already holds the landed map for `invMeanNorm`. */
+    /** The seeding view's means; the host already holds the landed map for `invMeanNorm`. */
     noteIsmMapLanded(): void {
       const map = deps.ismMapData();
       if (map) recomputeIsmMapSeedingMeans(map);

@@ -1,4 +1,4 @@
-import type { SplatTargetId } from '../../../../src/layers/milkyWay/splats/@types/SplatTargetId';
+import type { FieldTargetId } from '../../../../src/layers/milkyWay/field/@types/FieldTargetId';
 
 /** A field target the driver prices. Not `extras`: the default scene draws no background galaxies. */
-export type FieldPerfTier = Exclude<SplatTargetId, 'extras'>;
+export type FieldPerfTier = Exclude<FieldTargetId, 'extras'>;

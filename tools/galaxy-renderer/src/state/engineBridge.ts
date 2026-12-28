@@ -38,7 +38,7 @@ import type { GalaxyEngineHandle } from '../../@types/engine/GalaxyEngineHandle'
 import type { GalaxyParams } from '../../../../src/@types/galaxy/GalaxyParams';
 import type { RenderSettings } from '../../@types/engine/RenderSettings';
 import { buildExtraSpecs } from '../data/buildExtraSpecs';
-import { withoutDustCloud } from '../../../../src/layers/milkyWay/models/field/dust/utils/withoutDustCloud';
+import { withoutDustCloud } from '../../../../src/layers/milkyWay/field/dust/utils/withoutDustCloud';
 
 const COMPARE_OPEN_INSET_PX = 390;
 const COMPARE_CLOSED_INSET_PX = 0;

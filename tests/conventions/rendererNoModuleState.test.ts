@@ -14,7 +14,7 @@ import { describe, expect, it } from 'vitest';
 import { parseOnlyProject } from '../helpers/conventions/parseOnlyProject';
 import { walkFiles } from '../helpers/conventions/walkFiles';
 
-const FIELD_FOLDER = 'src/layers/milkyWay/models/field/';
+const FIELD_FOLDER = 'src/layers/milkyWay/field/';
 const ALLOWLIST: ReadonlySet<string> = new Set();
 const TYPED_ARRAYS = [
   'Float32Array',

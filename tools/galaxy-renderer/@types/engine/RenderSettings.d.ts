@@ -65,7 +65,7 @@ export type RenderSettings = {
    * Multiplier on the baked star-grain point's fixed sigma
    * (`hiiSplat/starGrain.wesl`'s `STAR_GRAIN_POINT_SIGMA_FRAC`) that sets
    * the grain point's visible extent, against which `starGrainTerm` picks each octave's mip level. The NEAR end of a pair,
-   * calibrated at close approach: `deriveSplatFrameLanes` blends Near/Far by
+   * calibrated at close approach: `deriveFieldFrameLanes` blends Near/Far by
    * log camera distance (in disc radii) into the one scalar the header carries.
    */
   readonly starGrainFeatureScaleNear: number;
@@ -101,7 +101,7 @@ export type RenderSettings = {
   /**
    * SPIKE, tool-only: whole-field intensity multiplier for the analytic pass.
    * 1.0 is the calibration point the field was tuned at by eye against the
-   * reference gallery (`SPLAT_EXPOSURE_GAUGE`), NOT a parity point with the
+   * reference gallery (`FIELD_EXPOSURE_GAUGE`), NOT a parity point with the
    * sprite field; absolute flux is anchored on `GalaxyDescription.luminosity`.
    */
   readonly analyticExposure: number;

@@ -1,7 +1,7 @@
 /**
  * Parity guard: `milkyWay/field/records.wesl`'s `FieldComponentRec` is the
  * offset authority for the `comps` storage array (`io.wesl`) — every field
- * gets a distinct sentinel value, `packSplats` runs, and each
+ * gets a distinct sentinel value, `packFieldComponents` runs, and each
  * sentinel's byte offset in the packed buffer is asserted against the
  * struct the shader actually declares, so a reorder or a dropped field in
  * either the packer or the WGSL struct fails loudly instead of shipping a
@@ -10,10 +10,10 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  packSplats,
-  SPLAT_FLOATS,
-} from '../../../../src/layers/milkyWay/splats/header/utils/packSplats';
-import type { Splat } from '../../../../src/layers/milkyWay/splats/@types/Splat';
+  packFieldComponents,
+  FIELD_COMPONENT_FLOATS,
+} from '../../../../src/layers/milkyWay/field/header/utils/packFieldUniforms';
+import type { GalaxyFieldComponent } from '../../../../src/layers/milkyWay/field/mixture/@types/GalaxyFieldComponent';
 import PLACE_DUST from '../../../../src/services/gpu/shaders/milkyWay/ismMap/placeDust.wesl?static';
 
 // `FieldComponentRec` as the GPU compiles it (placeDust binds `comps` as `array<FieldComponentRec>`).
@@ -34,7 +34,7 @@ const SENTINEL = {
   starsWeight: 5108,
 } as const;
 
-const component: Splat = {
+const component: GalaxyFieldComponent = {
   invCovDiagonal: [SENTINEL.invCovDiagonal, 0.11, 0.22],
   amplitude: SENTINEL.amplitude,
   invCovOffDiagonal: [SENTINEL.invCovOffDiagonal, 0.33, 0.44],
@@ -45,7 +45,7 @@ const component: Splat = {
   starsWeight: SENTINEL.starsWeight,
 };
 
-const packed = packSplats([component]);
+const packed = packFieldComponents([component]);
 
 /** Byte offset a sentinel landed at (asserting it landed exactly once). */
 function observed(value: number): number {
@@ -55,9 +55,9 @@ function observed(value: number): number {
   return i * 4;
 }
 
-describe('packSplats ↔ milkyWay/field/records.wesl FieldComponentRec', () => {
+describe('packFieldComponents ↔ milkyWay/field/records.wesl FieldComponentRec', () => {
   it('packs a buffer the shader can bind', () => {
-    expect(SPLAT_FLOATS * 4).toBeGreaterThanOrEqual(struct.size);
+    expect(FIELD_COMPONENT_FLOATS * 4).toBeGreaterThanOrEqual(struct.size);
   });
 
   it('puts every member the struct declares where it declares it', () => {

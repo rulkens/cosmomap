@@ -2,15 +2,15 @@
  * deriveFrameView — what one frame's camera and settings determine before any
  * GPU work, on the tool's side: the matrices, the field camera, the
  * visibility fade and the debug-view weights. The field's own header lanes
- * come from `deriveSplatFrameLanes`. Pure, and separated from `drawFrame` for
+ * come from `deriveFieldFrameLanes`. Pure, and separated from `drawFrame` for
  * that reason — the only part of the frame a test can reach without a device.
  */
 import { mat4 } from 'wgpu-matrix';
 
 import type { Vec2 } from '../../../../../packages/shared/src/@types/math/Vec2';
-import type { GalaxyCamera } from '../../../../../src/layers/milkyWay/splats/@types/GalaxyCamera';
+import type { FieldView } from '../../../../../src/layers/milkyWay/field/@types/FieldView';
 import type { Vec3 } from '../../../../../packages/shared/src/@types/math/Vec3';
-import type { DebugViewWeights } from '../../../../../src/layers/milkyWay/splats/header/@types/DebugViewWeights';
+import type { DebugViewWeights } from '../../../../../src/layers/milkyWay/field/header/@types/DebugViewWeights';
 import type { MilkyWayFadeReadout } from '../../../@types/engine/MilkyWayFadeReadout';
 import type { RenderSettings } from '../../../@types/engine/RenderSettings';
 
@@ -24,7 +24,7 @@ export type ToolFrameView = {
   readonly proj: Float32Array;
   readonly viewProj: Float32Array;
   /** The field's camera; the tool's galaxy frame is its world frame, so no transform. */
-  readonly camera: GalaxyCamera;
+  readonly camera: FieldView;
   readonly fade: MilkyWayFadeReadout;
   readonly galaxyWeight: number;
   readonly debugViews: DebugViewWeights;
@@ -57,7 +57,7 @@ export function deriveFrameView(input: {
   // so each row is a stride-4 gather, and row 2 points away from the target.
   // `proj[8] = shiftX` puts the window centre at shiftX half-widths, so the
   // axis lands at −shiftX in `shiftedFrustum`'s terms.
-  const camera: GalaxyCamera = {
+  const camera: FieldView = {
     eye,
     right: [view[0]!, view[4]!, view[8]!],
     up: [view[1]!, view[5]!, view[9]!],

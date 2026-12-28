@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { milkyWayFieldSliderPatch } from '../../../../../src/layers/milkyWay/tuning/utils/milkyWayFieldSliderPatch';
-import { MILKY_WAY_FIELD_TUNING_DEFAULTS } from '../../../../../src/layers/milkyWay/models/field/data/milkyWayFieldTuningDefaults';
+import { MILKY_WAY_FIELD_TUNING_DEFAULTS } from '../../../../../src/layers/milkyWay/field/data/milkyWayFieldTuningDefaults';
 
 describe('milkyWayFieldSliderPatch', () => {
   it('a divisor patch keeps the other divisors of the live record', () => {

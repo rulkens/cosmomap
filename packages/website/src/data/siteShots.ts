@@ -258,7 +258,7 @@ export const SITE_SHOTS: readonly SiteShot[] = [
       ...ONE_GALAXY,
       hideStars: true,
       matte: 'emissive',
-      keepPasses: ['milky-way'],
+      keepPasses: ['milky-way', 'milky-way-aggregate', 'milky-way-upsample'],
       exposure: 2.4,
       settleMs: 4000,
     },
@@ -943,7 +943,7 @@ export const SITE_SHOTS: readonly SiteShot[] = [
       ...ONE_GALAXY,
       hideStars: true,
       matte: 'emissive',
-      keepPasses: ['milky-way'],
+      keepPasses: ['milky-way', 'milky-way-aggregate', 'milky-way-upsample'],
       exposure: 2.4,
       // The square round the galaxy and its clusters; the rest of the frame is empty.
       crop: { left: 400, top: 120, width: 800, height: 800 },

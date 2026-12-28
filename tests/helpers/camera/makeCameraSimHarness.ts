@@ -103,6 +103,7 @@ export function makeCameraSimHarness(options: CameraSimHarnessOptions = {}) {
       clipPlayer: { tick: (clipEpoch: CameraEpochs['clip']) => ({ clipEpoch }) },
     },
     booted: true,
+    visibilityEntries: [],
     terrainHeightAt: datumOnlyTerrainHeight,
     cameraRuntime: seedCameraRuntime({
       state: store.getState(),

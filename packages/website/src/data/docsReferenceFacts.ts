@@ -8,7 +8,7 @@ const SHORTCUTS_LABEL = `the keyboard shortcuts, ${IN_REPO}`;
 const POINTER = `${REPO_BLOB}/src/services/input/createDeviceChannel.ts`;
 const HASH = `${REPO_BLOB}/src/state/url/hashParamSources.ts`;
 const HASH_LABEL = `the address parameters, ${IN_REPO}`;
-const SETTINGS_PANEL = `${REPO_BLOB}/src/components/SettingsPanel/SettingsPanel.tsx`;
+const SETTINGS_PANEL = `${REPO_BLOB}/src/components/HudRail/HudRail.tsx`;
 const SETTINGS_PANEL_LABEL = `the Settings panel, ${IN_REPO}`;
 const NASA_GLOSSARY = 'https://science.nasa.gov/universe/glossary/';
 const NASA_GLOSSARY_LABEL = 'NASA Science, Universe glossary';
@@ -350,7 +350,7 @@ export const DOCS_REFERENCE_FACTS: readonly Fact[] = [
   {
     id: 'ref-settings-place',
     about: 'app',
-    text: 'The Settings panel is at the lower left of the app, under the Navigation panel. A click on its title folds it and opens it again. On a screen narrower than 768 pixels both panels start folded. Each heading inside it opens and folds the same way; all start folded but Galaxy catalogs and Star catalogs, which show once Galaxies or Stars is opened.',
+    text: 'The settings are in a column of icons at the lower left of the app, one for each layer that can be seen from where the camera is, with Labels and View settings under them. The arrow beside a layer opens its settings. On a screen narrower than 768 pixels they are in the Layers sheet.',
     source: SETTINGS_PANEL,
     sourceLabel: SETTINGS_PANEL_LABEL,
     checked: CHECKED,
@@ -414,9 +414,9 @@ export const DOCS_REFERENCE_FACTS: readonly Fact[] = [
   {
     id: 'ref-settings-labels',
     about: 'app',
-    text: 'The first twelve switches of Labels & Guides show and hide names only: the object stays in the scene. The last four show and hide a drawing: the orbit lines, the band of the Zone of Avoidance, the surface of the Local Bubble and the constellation lines. The markers of clusters, superclusters, voids and groups are under Clusters and voids, apart from their names.',
-    source: `${REPO_BLOB}/src/components/containers/LabelsAndGuidesSectionContainer.tsx`,
-    sourceLabel: `the rows of Labels & Guides, ${IN_REPO}`,
+    text: 'The Labels switch shows and hides names only: the object stays in the scene. The switches beside it show and hide a drawing, such as the orbit lines or the band of the Zone of Avoidance. The markers of clusters, superclusters, voids and groups are under Clusters and voids, apart from their names.',
+    source: `${REPO_BLOB}/src/components/containers/LabelsRowContainer.tsx`,
+    sourceLabel: `the Labels switch, ${IN_REPO}`,
     checked: CHECKED,
   },
   {

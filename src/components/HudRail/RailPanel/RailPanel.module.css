@@ -1,0 +1,70 @@
+/* No `display` here: it would override the closed popover's `display: none`. */
+.root {
+  position: fixed;
+  inset: auto;
+  position-area: right span-bottom;
+  /* Down, else up, else whichever scrolls. No `max-height` here: Firefox would shrink it, not flip. */
+  position-try-fallbacks: flip-block, --rail-panel-up, --rail-panel-down;
+  /* Chrome otherwise hides it when its anchor sits in a clipped slot. */
+  position-visibility: always;
+  box-sizing: border-box;
+  width: var(--panel-width);
+  overflow: hidden auto;
+  margin: 0 0 0 var(--space-6);
+  padding: var(--space-6);
+  /* The row around it lets clicks through. */
+  pointer-events: auto;
+  color: var(--color-fg-muted);
+  user-select: none;
+  background: var(--surface-card-strong);
+  backdrop-filter: blur(var(--blur-card));
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-card);
+  /* Closed, it sits against the rail, so it slides out of it. */
+  opacity: 0;
+  translate: calc(-1 * var(--space-6));
+  transition:
+    opacity var(--duration-base) ease-out,
+    translate var(--duration-base) var(--ease-standard);
+}
+
+@position-try --rail-panel-up {
+  position-area: right span-top;
+  min-height: 240px;
+  max-height: 100%;
+}
+
+@position-try --rail-panel-down {
+  position-area: right span-bottom;
+  max-height: 100%;
+}
+
+.root:popover-open {
+  opacity: 1;
+  translate: 0;
+}
+
+@starting-style {
+  .root:popover-open {
+    opacity: 0;
+    translate: calc(-1 * var(--space-6));
+  }
+}
+
+/* Fade out only where `overlay` holds the closing popover in the top layer. */
+@supports (overlay: auto) {
+  .root {
+    transition:
+      opacity var(--duration-base) ease-out,
+      translate var(--duration-base) var(--ease-standard),
+      overlay var(--duration-base) allow-discrete,
+      display var(--duration-base) allow-discrete;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    transition: none;
+  }
+}

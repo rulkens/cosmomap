@@ -1,0 +1,96 @@
+/*
+ * A row is as wide as the wide rail, always: slim, it reaches out past the 42 px box, so the name
+ * is the same element in the same spot in both. `--rail-*` come from `HudRail` when wide.
+ */
+
+.root {
+  position: relative;
+  /* Holds the tip backdrop's `z-index` inside the row. */
+  isolation: isolate;
+  display: flex;
+  width: 240px;
+  height: 32px;
+  padding-bottom: var(--space-1);
+  pointer-events: none;
+  --row-name-opacity: var(--rail-reveal, 0);
+  --row-events: var(--rail-events, none);
+}
+
+/* The name's own ground, past the rail's edge. */
+.root::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(-1 * var(--space-2) - 1px) var(--space-1) calc(32px + var(--space-2) + 1px);
+  border-radius: 0 var(--radius-xl) var(--radius-xl) 0;
+  background: var(--surface-card-strong);
+  backdrop-filter: blur(var(--blur-card));
+  opacity: 0;
+  transition: var(--row-fades, opacity) var(--duration-base) ease-out var(--row-linger);
+}
+
+.root:hover,
+.root:has(:focus-visible),
+.root:has(:popover-open) {
+  --row-name-opacity: 1;
+  --row-events: auto;
+}
+
+.root:hover::before,
+.root:has(:focus-visible)::before,
+.root:has(:popover-open)::before {
+  opacity: var(--rail-tip-opacity, 1);
+}
+
+.main {
+  flex: 1;
+}
+
+.arrow {
+  flex: none;
+  width: 40px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--color-fg-tertiary);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-xl);
+  cursor: pointer;
+  /* Not `visibility`: it must stay in reach of the keyboard. */
+  opacity: var(--row-name-opacity);
+  pointer-events: var(--row-events);
+  /* One `var()` for both: `none` is only valid as the whole list. */
+  transition-property: var(--row-fades, opacity, pointer-events);
+  transition-duration: var(--duration-base), 0s;
+  transition-timing-function: ease-out;
+  transition-delay: var(--row-linger);
+  transition-behavior: allow-discrete;
+}
+
+.arrow:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .arrow:hover {
+    background: var(--surface-control-hover);
+    color: var(--color-fg);
+  }
+}
+
+/* Lit while its panel is open. It never turns: the panel opens where it points. */
+.root:has(:popover-open) .arrow {
+  background: color-mix(in srgb, var(--color-accent) 16%, transparent);
+  color: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root::before,
+  .arrow {
+    transition-duration: 0s;
+  }
+}

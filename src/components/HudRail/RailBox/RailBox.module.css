@@ -1,0 +1,32 @@
+.root {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  /* The icon chip, its inset, the padding and the border: 28 + 2×2 + 2×4 + 2×1. */
+  width: var(--rail-box-width, 42px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--space-2);
+  pointer-events: auto;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-2xl);
+  transition: width var(--duration-base) var(--ease-standard);
+}
+
+/* The glass is not on `.root`: a blur there keeps the sky from the blurs inside it (a name's). */
+.root::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--surface-card-soft);
+  backdrop-filter: blur(var(--blur-card));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    transition: none;
+  }
+}

@@ -230,9 +230,9 @@ export const DOCS_GUIDE_FACTS: readonly Fact[] = [
   {
     id: 'label-switches',
     about: 'app',
-    text: 'Labels & Guides in the Settings panel has a switch for each kind of name: named galaxies, clusters, superclusters, voids, groups, the Milky Way, named stars, planets, Earth, the Sun, the galactic centre and spacecraft. The same heading switches the orbits, the Zone of Avoidance, the Local Bubble and the constellations. The last two are off at first.',
-    source: `${REPO_BLOB}/src/components/SettingsPanel/LabelsAndGuidesSection.tsx`,
-    sourceLabel: `the Labels & Guides section, ${IN_REPO}`,
+    text: 'One Labels switch shows and hides every name. The orbits, the Zone of Avoidance, the Local Bubble and the constellations have switches of their own. The last two are off at first.',
+    source: `${REPO_BLOB}/src/components/containers/LabelsRowContainer.tsx`,
+    sourceLabel: `the Labels switch, ${IN_REPO}`,
     checked: CHECKED,
   },
   {
@@ -944,9 +944,9 @@ export const DOCS_GUIDE_FACTS: readonly Fact[] = [
   {
     id: 'settings-names-off',
     about: 'app',
-    text: 'One click on the switch of the Labels & Guides heading turns every name and guide off. To get them back as they were, reload the page: a second click turns on all sixteen, including the two that are off at first. The markers of clusters and voids and the white ring round the selected object stay.',
-    source: `${REPO_BLOB}/src/components/SettingsPanel/LabelsAndGuidesSection.tsx`,
-    sourceLabel: `the Labels & Guides section, ${IN_REPO}`,
+    text: 'One click on the Labels switch turns every name off, and a second click turns every name on. The markers of clusters and voids and the white ring round the selected object stay.',
+    source: `${REPO_BLOB}/src/components/containers/LabelsRowContainer.tsx`,
+    sourceLabel: `the Labels switch, ${IN_REPO}`,
     checked: CHECKED,
   },
   {

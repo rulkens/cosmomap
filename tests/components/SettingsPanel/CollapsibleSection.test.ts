@@ -29,30 +29,6 @@ describe('CollapsibleSection', () => {
     expect(header).toHaveAttribute('aria-expanded', 'false');
   });
 
-  it('honors the headerToggleIndeterminate prop on the master checkbox', () => {
-    // The DOM IDL for HTMLInputElement.indeterminate is settable but
-    // not reflected as an attribute, so it only shows up in a real DOM.
-    // The component sets it imperatively in useEffect against a ref;
-    // jsdom exercises that effect.
-    //
-    // The master checkbox only renders when BOTH headerToggle and
-    // onHeaderToggleChange are supplied, so this test wires both.
-    render(
-      createElement(CollapsibleSection, {
-        title: 'Display',
-        defaultOpen: true,
-        headerToggle: false,
-        onHeaderToggleChange: () => {},
-        headerToggleIndeterminate: true,
-        children: 'body',
-      }),
-    );
-    const toggle = screen.getByRole('checkbox', {
-      name: /toggle display/i,
-    }) as HTMLInputElement;
-    expect(toggle.indeterminate).toBe(true);
-  });
-
   it('calls onHeaderToggleChange when the master checkbox is flipped', async () => {
     const onChange = vi.fn();
     const user = userEvent.setup();

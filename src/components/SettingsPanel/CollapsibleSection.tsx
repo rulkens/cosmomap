@@ -33,7 +33,7 @@
  * functions across multiple modules.
  */
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import cx from 'classnames';
 import styles from './CollapsibleSection.module.css';
 
@@ -65,20 +65,6 @@ export type CollapsibleSectionProps = {
   readonly headerToggle?: boolean;
   readonly onHeaderToggleChange?: (value: boolean) => void;
   /**
-   * Optional indeterminate visual state for the master checkbox —
-   * rendered as a dash/dot rather than empty or checked.  Used by the
-   * Galaxy catalogs section when SOME but not ALL per-source toggles are on,
-   * to communicate "mixed".
-   *
-   * Why imperative: the HTML `indeterminate` IDL attribute is not the
-   * same as the `checked` attribute.  It's a property on the DOM element,
-   * settable only via JS (`el.indeterminate = true`), with no JSX-level
-   * prop and no CSS pseudo-class that maps to it on its own.  We set it
-   * via `useEffect` against a `ref` after the input has rendered —
-   * standard React pattern for the indeterminate-checkbox case.
-   */
-  readonly headerToggleIndeterminate?: boolean;
-  /**
    * Marks the header toggle non-interactive without hiding or greying it —
    * a sighted user still sees the checkbox (so they know the feature exists),
    * a screen-reader user gets `aria-disabled` instead of silence, and both
@@ -97,7 +83,6 @@ function CollapsibleSection({
   children,
   headerToggle,
   onHeaderToggleChange,
-  headerToggleIndeterminate,
   disabled,
   disabledHint,
 }: CollapsibleSectionProps): ReactNode {
@@ -108,19 +93,6 @@ function CollapsibleSection({
   // convention: an opt-in feature requires *both* value and callback to
   // avoid half-rendered controls (state-without-handler or vice versa).
   const hasHeaderToggle = headerToggle !== undefined && onHeaderToggleChange !== undefined;
-
-  // Imperative `indeterminate` setup — see the docblock on the prop for
-  // why this can't be expressed declaratively in JSX.  The ref points at
-  // the live <input> element after mount; we sync the IDL attribute on
-  // every change of either the indeterminate flag or the underlying
-  // checked state (because some browsers reset `indeterminate` whenever
-  // `checked` is reassigned).
-  const checkboxRef = useRef<HTMLInputElement>(null);
-  useEffect(() => {
-    if (checkboxRef.current) {
-      checkboxRef.current.indeterminate = headerToggleIndeterminate ?? false;
-    }
-  }, [headerToggleIndeterminate, headerToggle]);
 
   return (
     <div>
@@ -147,7 +119,6 @@ function CollapsibleSection({
         */}
         {hasHeaderToggle && (
           <input
-            ref={checkboxRef}
             type="checkbox"
             className={styles.headerToggle}
             checked={headerToggle}

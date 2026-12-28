@@ -142,6 +142,7 @@ function makeState(): EngineState {
     },
     booted: false,
     viewRig: 'mono',
+    visibilityEntries: [],
     terrainHeightAt: datumOnlyTerrainHeight,
     // The real seeder over a default store holding the boot pose, so the orientation
     // and scheme match every test's fresh store and no runtime field is hand-kept.
@@ -206,7 +207,6 @@ function makeReadyState(
   return fake<EngineState>({
     ...base,
     slabRows: [],
-    visibilityEntries: [],
     cubemapCaptures: makeCubemapCaptureRuntimes(),
     previousViews: new Map(),
     gpu: {

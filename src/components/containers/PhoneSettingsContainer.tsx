@@ -1,14 +1,17 @@
-/**
- * PhoneSettingsContainer — composition boundary for the phone Layers sheet.
- * Hands `PhoneSettings` the app's Layers so no presentational file imports the composition.
- */
-
 import { memo } from 'react';
-import { APP_COMPOSITION } from '../../compositions/app';
 import PhoneSettings from '../SettingsPanel/PhoneSettings';
+import SheetRow from '../SheetRow/SheetRow';
+import LayerRowsContainer from './LayerRowsContainer';
+import LabelsRowContainer from './LabelsRowContainer';
 
+/** The phone's Layers sheet: the rail's rows, laid out for a finger. */
 function PhoneSettingsContainer(): React.ReactElement {
-  return <PhoneSettings layers={APP_COMPOSITION.layers} />;
+  return (
+    <PhoneSettings
+      layers={<LayerRowsContainer Row={SheetRow} />}
+      labels={<LabelsRowContainer Row={SheetRow} />}
+    />
+  );
 }
 
 export default memo(PhoneSettingsContainer);

@@ -1,22 +1,25 @@
-/**
- * PhoneSettings — the Layers sheet's content: the Tier chip over the sections.
- * MobileSheet owns the surface and title, so no Panel chrome here.
- */
+/** PhoneSettings: the Layers sheet's content. MobileSheet owns the surface and title. */
 
 import type { ReactNode } from 'react';
-import TierChipContainer from '../containers/TierChipContainer';
-import { SettingsSections } from './SettingsSections';
-import type { Layer } from '../../@types/engine/layer/Layer';
+import SheetRow from '../SheetRow/SheetRow';
+import SlidersIcon from '../icons/SlidersIcon/SlidersIcon';
+import ViewSettingsSections from './ViewSettingsSections';
+import styles from './PhoneSettings.module.css';
 
 export type PhoneSettingsProps = {
-  layers: readonly Layer<string, unknown>[];
+  /** List items. */
+  readonly layers: ReactNode;
+  readonly labels: ReactNode;
 };
 
-function PhoneSettings({ layers }: PhoneSettingsProps): ReactNode {
+function PhoneSettings({ layers, labels }: PhoneSettingsProps): ReactNode {
   return (
     <>
-      <TierChipContainer />
-      <SettingsSections layers={layers} />
+      <ul role="list" aria-label="Layers" className={styles.list}>
+        {layers}
+      </ul>
+      {labels}
+      <SheetRow name="View settings" Icon={SlidersIcon} panel={<ViewSettingsSections />} />
     </>
   );
 }

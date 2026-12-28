@@ -7,19 +7,8 @@ const PANEL = 'src/components/SettingsPanel';
 const GALAXIES = 'src/layers/galaxyCatalog/controls/ui/GalaxiesSection.tsx';
 const STARS = 'src/layers/starCatalog/controls/ui/StarsSection.tsx';
 const STRUCTURES = 'src/layers/structure/controls/ui/StructuresSection/StructuresSection.tsx';
-const LABELS = `${PANEL}/LabelsAndGuidesSection.tsx`;
+const RAIL = 'src/components/HudRail/HudRail.tsx';
 const DISPLAY = `${PANEL}/DisplaySection.tsx`;
-
-const label = (name: string, state: string, of: string) =>
-  ({
-    name,
-    control: 'switch',
-    does: `Shows the names of ${of}.`,
-    values: SWITCH,
-    first: ON,
-    state,
-    firstValue: true,
-  }) as const;
 
 /**
  * Every control of the app's Settings panel, in the panel's order and under
@@ -629,85 +618,16 @@ export const DOCS_SETTINGS: readonly DocsSettingGroup[] = [
   },
   {
     id: 'labels-and-guides',
-    title: 'Labels & Guides',
-    file: LABELS,
+    title: 'Labels and guides',
+    file: RAIL,
     rows: [
       {
-        name: 'Labels & Guides',
+        name: 'Labels',
         control: 'switch',
-        does: 'Sets every switch under it at once. With every one off it switches them all on, the Local Bubble and the constellations included; otherwise it switches them all off.',
-        values: 'On, off, or a dash while they differ',
-        first: 'A dash',
+        does: 'Shows or hides every name in the scene at once. The objects stay.',
+        values: SWITCH,
+        first: ON,
       },
-      label(
-        'Famous Galaxies',
-        'galaxyCatalogs.items.famousGalaxy.labelEnabled',
-        'the named galaxies',
-      ),
-      label('Famous Stars', 'starCatalogs.items.famousStar.labelEnabled', 'the named stars'),
-      {
-        ...label('Sun', 'starCatalogs.items.sun.labelEnabled', ''),
-        does: 'Shows the name of the Sun.',
-      },
-      {
-        ...label('Milky Way', 'milkyWay.labelEnabled', ''),
-        does: 'Shows the name of the Milky Way.',
-      },
-      {
-        ...label('Galactic Centre', 'blackHoles.items.sgr-a-star.labelEnabled', ''),
-        does: 'Shows the name of Sagittarius A*.',
-      },
-      label('Planets', 'bodies.items.planet.labelEnabled', 'the planets and the moons'),
-      {
-        ...label('Earth', 'bodies.items.earth.labelEnabled', ''),
-        does: 'Shows the name of Earth.',
-      },
-      label(
-        'Small bodies',
-        'bodies.items.small-body.labelEnabled',
-        'the asteroids Vesta and Bennu and the dwarf planet Ceres',
-      ),
-      label(
-        'Spacecraft',
-        'missions.items.craft.labelEnabled',
-        'the spacecraft and the other 3D models',
-      ),
-      label(
-        'Galaxy clusters',
-        'cosmicStructures.items.galaxy-cluster.labelEnabled',
-        'the galaxy clusters',
-      ),
-      label(
-        'Superclusters',
-        'cosmicStructures.items.supercluster.labelEnabled',
-        'the superclusters',
-      ),
-      label('Voids', 'cosmicStructures.items.void.labelEnabled', 'the voids'),
-      label(
-        'Galaxy groups',
-        'cosmicStructures.items.galaxy-group.labelEnabled',
-        'the groups of galaxies',
-      ),
-      label(
-        'Open clusters',
-        'milkyWayStructures.items.open-cluster.labelEnabled',
-        'the open clusters',
-      ),
-      label(
-        'Globular clusters',
-        'milkyWayStructures.items.globular-cluster.labelEnabled',
-        'the globular clusters',
-      ),
-      {
-        ...label('Nebulae', 'milkyWayStructures.items.nebula.labelEnabled', 'the nebulae'),
-        first: OFF,
-        firstValue: false,
-      },
-      label(
-        'Galactic Centre',
-        'milkyWayStructures.items.gc-cluster.labelEnabled',
-        'the star clusters near the centre of the Milky Way',
-      ),
       {
         name: 'S-star orbits',
         control: 'switch',

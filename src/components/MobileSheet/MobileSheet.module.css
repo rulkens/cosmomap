@@ -65,6 +65,25 @@
   overflow: hidden;
   flex: 0 1 auto;
   max-height: min(var(--sheet-panel-max-height), calc(100% - var(--mobile-sheet-peek)));
+  /* What a page (`SheetPage`) lies over. */
+  anchor-name: --sheet-panel;
+  /* Rows and their pages inherit it. */
+  -webkit-tap-highlight-color: transparent;
+}
+
+.panel > :is(.header, .body) {
+  transition: translate var(--duration-base) var(--ease-standard);
+}
+
+/* Out to the left while a page comes in from the right; the page itself is in the top layer. */
+.panel:has(:popover-open) > :is(.header, .body) {
+  translate: -100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel > :is(.header, .body) {
+    transition: none;
+  }
 }
 
 /* The panel's scroller: .panel clips, so the content scrolls inside it under the title row. */

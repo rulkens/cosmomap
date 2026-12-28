@@ -5,6 +5,7 @@ import type { PositionedId } from '../../scene/PositionedId';
 import type { SelectionRowBase } from '../selection/SelectionRowBase';
 import type { FramedCameraPose } from '../../camera/pose/FramedCameraPose';
 import type { ViewFrustum } from '../../camera/projection/ViewFrustum';
+import type { VisibilityEntry } from '../layer/VisibilityEntry';
 import type { RootState } from '../../../store/types';
 import type { HostBody } from '../../../services/engine/camera/arms/@types/HostBody';
 
@@ -33,6 +34,8 @@ export type FrameReadoutCtx = {
   readonly altitudeMpc: number;
   readonly focusRow: SelectionRowBase | null;
   readonly bodyStates: ReadonlyMap<PositionedId, BodyState>;
+  /** The composed Layers' switches, with their distance bands. */
+  readonly visibilityEntries: readonly VisibilityEntry[];
   /** The frame's one store snapshot: a row dispatches only news against what it holds. */
   readonly stored: RootState;
 };

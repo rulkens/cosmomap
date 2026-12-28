@@ -3,8 +3,9 @@ import type { ImageMetadata } from 'astro';
 
 import type { FlightStill } from '../@types/FlightStill';
 import type { FlightStillSources } from '../@types/FlightStillSources';
+import { FLIGHT_CUTOUTS } from '../data/flightCutouts.ts';
 
-// Cut by `npm run site:media`, one pair per stop id.
+// Shot by `npm run site:flight-stills`, one pair per stop id.
 const FILES = import.meta.glob<{ default: ImageMetadata }>('../assets/flight/*.avif', {
   eager: true,
 });
@@ -14,15 +15,19 @@ const FILES = import.meta.glob<{ default: ImageMetadata }>('../assets/flight/*.a
 // really has once it covers a full-height stage, which is wider than the screen
 // whenever the screen is narrower than the picture's shape.
 const SHAPES = {
-  portrait: { small: 480, sizes: 'max(100vw, 56.25vh)' },
-  landscape: { small: 960, sizes: 'max(100vw, 177.78vh)' },
+  portrait: { small: 480, sizes: 'max(100vw, 45vh)' },
+  landscape: { small: 1600, sizes: 'max(100vw, 177.78vh)' },
 } as const;
 
 /** Responsive sources for each flight stop's stills; a stop with no committed still fails the build. */
 export async function flightStills(ids: readonly string[]): Promise<FlightStill[]> {
+  const committed = (name: string): ImageMetadata => {
+    const file = FILES[`../assets/flight/${name}.avif`]?.default;
+    if (!file) throw new Error(`No flight picture "${name}": run npm run site:flight-stills`);
+    return file;
+  };
   const sources = async (id: string, shape: keyof typeof SHAPES): Promise<FlightStillSources> => {
-    const file = FILES[`../assets/flight/${id}-${shape}.avif`]?.default;
-    if (!file) throw new Error(`No ${shape} still for flight stop "${id}": run npm run site:media`);
+    const file = committed(`${id}-${shape}`);
     const { small, sizes } = SHAPES[shape];
     const [avifSmall, webpSmall, webpFull] = await Promise.all([
       getImage({ src: file, width: small, format: 'avif', quality: 50 }),
@@ -39,9 +44,19 @@ export async function flightStills(ids: readonly string[]): Promise<FlightStill[
     };
   };
   return Promise.all(
-    ids.map(async (id) => ({
-      portrait: await sources(id, 'portrait'),
-      landscape: await sources(id, 'landscape'),
-    })),
+    ids.map(async (id) => {
+      const scale = FLIGHT_CUTOUTS.scale[id];
+      return {
+        portrait: await sources(id, 'portrait'),
+        landscape: await sources(id, 'landscape'),
+        cutout: scale
+          ? {
+              portrait: committed(`${id}-cutout-portrait`).src,
+              landscape: committed(`${id}-cutout-landscape`).src,
+              scale,
+            }
+          : undefined,
+      };
+    }),
   );
 }

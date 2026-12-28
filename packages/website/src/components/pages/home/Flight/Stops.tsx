@@ -1,14 +1,16 @@
 /*
  * Stops — the flight's stops, each one list item holding its still and its
- * caption, so the words cannot drift from the picture. On the stage they lie on
- * one another and the scroll fades between them; a still two stops away is not
- * fetched yet (`near`). Without script the list reads top to bottom as
- * captioned pictures. The first stop's words are the intro.
+ * caption, so the words cannot drift from the picture. On the stage they lie on one another and the
+ * scroll shrinks each into the next, a cut-out under its still where there is one; a still two stops
+ * away is not fetched yet (`near`). Without script the list reads top to bottom as captioned
+ * pictures. The first stop's words are the intro.
  */
-import type { RefObject } from 'react';
+import type { CSSProperties, RefObject } from 'react';
 
 import type { FlightStopView } from '../../../../@types/FlightStopView';
 import { cx } from '../../../../utils/cx.ts';
+import { FILM_QUERY } from './filmQuery.ts';
+import { BLANK_PIXEL } from './Stops.constants.ts';
 import styles from './Stops.module.css';
 
 type StopsProps = {
@@ -16,10 +18,11 @@ type StopsProps = {
   /** The stops whose still the browser may fetch. */
   near: ReadonlySet<number>;
   pictures: RefObject<(HTMLElement | null)[]>;
+  cutouts: RefObject<(HTMLElement | null)[]>;
   captions: RefObject<(HTMLElement | null)[]>;
 };
 
-function Stops({ stops, near, pictures, captions }: StopsProps) {
+function Stops({ stops, near, pictures, cutouts, captions }: StopsProps) {
   return (
     <ol className={styles.stops}>
       {stops.map(({ id, name, line, alt, still }, i) => (
@@ -28,6 +31,8 @@ function Stops({ stops, near, pictures, captions }: StopsProps) {
             ref={(el) => {
               pictures.current[i] = el;
             }}
+            // The earlier still lies over the later one; below zero, so words and film stay on top.
+            style={{ zIndex: -2 * i }}
           >
             <source
               media="(orientation: portrait)"
@@ -53,6 +58,30 @@ function Stops({ stops, near, pictures, captions }: StopsProps) {
               decoding="async"
             />
           </picture>
+          {/* Only once the page has loaded (until then `near` holds the first stop alone), and never
+              where nobody would see it move: a film over it, or reduced motion. */}
+          {still.cutout && near.size > 1 && near.has(i) && (
+            <picture
+              ref={(el) => {
+                cutouts.current[i] = el;
+              }}
+              className={styles.cutout}
+              style={{ zIndex: -2 * i - 1, '--scale': still.cutout.scale } as CSSProperties}
+            >
+              {/* Client-only from here (`near` above), so the page's own film decision can be read. */}
+              {document.documentElement.hasAttribute('data-flight-film') && (
+                <source media={FILM_QUERY} srcSet={BLANK_PIXEL} />
+              )}
+              <source media="(prefers-reduced-motion: reduce)" srcSet={BLANK_PIXEL} />
+              <source
+                media="(orientation: portrait)"
+                type="image/avif"
+                srcSet={still.cutout.portrait}
+              />
+              <source type="image/avif" srcSet={still.cutout.landscape} />
+              <img alt="" decoding="async" />
+            </picture>
+          )}
           {i > 0 && (
             <div
               ref={(el) => {

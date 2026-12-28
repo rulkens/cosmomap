@@ -103,11 +103,6 @@ describe('website facts', () => {
     );
     expect(Math.round(4_284.7e6 / C_KM_S / 3600)).toBe(plutoNear);
     expect(Math.round(7_528.0e6 / C_KM_S / 3600)).toBe(plutoFar);
-    const [kmS, years, ly] = statedFigures(
-      'voyager1-to-proxima',
-      /speed of (\d+(?:\.\d+)?) km\/s .* about ([\d,]+) years to travel the (\d+(?:\.\d+)?) light-years/,
-    );
-    expect(Math.abs((ly! * C_KM_S) / kmS! - years!)).toBeLessThan(1000);
   });
 
   it('light-years follow from the parsecs or the parallax beside them', () => {

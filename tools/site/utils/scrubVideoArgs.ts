@@ -8,7 +8,7 @@ import type { HeroMediaPlan } from '../@types/HeroMediaPlan';
  * full-range H.264, so it is converted to limited-range BT.709 here.
  */
 export function scrubVideoArgs(
-  plan: Pick<HeroMediaPlan, 'inSec' | 'outSec' | 'width' | 'fps' | 'crf'>,
+  plan: Pick<HeroMediaPlan, 'inSec' | 'outSec' | 'width' | 'fps' | 'crf' | 'holdFrames'>,
   input: string,
   output: string,
 ): string[] {
@@ -16,6 +16,10 @@ export function scrubVideoArgs(
   const scale =
     `scale=${plan.width}:${height}:flags=lanczos:in_range=pc:out_range=tv:` +
     'in_color_matrix=bt601:out_color_matrix=bt709';
+  const hold = plan.holdFrames
+    ? `trim=start_frame=${plan.holdFrames},setpts=PTS-STARTPTS,` +
+      `tpad=start=${plan.holdFrames}:start_mode=clone,`
+    : '';
   return [
     '-y',
     '-ss',
@@ -26,7 +30,7 @@ export function scrubVideoArgs(
     input,
     '-an',
     '-vf',
-    `fps=${plan.fps},${scale},format=yuv420p`,
+    `fps=${plan.fps},${hold}${scale},format=yuv420p`,
     '-c:v',
     'libx264',
     '-preset',

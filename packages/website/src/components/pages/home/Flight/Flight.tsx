@@ -12,6 +12,7 @@ import type { CSSProperties, ReactNode } from 'react';
 
 import type { FlightParts } from '../../../../@types/FlightParts';
 import type { FlightStopView } from '../../../../@types/FlightStopView';
+import { FLIGHT_CUTOUTS } from '../../../../data/flightCutouts.ts';
 import { FLIGHT_STOPS } from '../../../../data/flightStops.ts';
 import Arrive from './Arrive.tsx';
 import styles from './Flight.module.css';
@@ -20,6 +21,7 @@ import Spine from './Spine.tsx';
 import Stops from './Stops.tsx';
 import { useFlight } from './useFlight.ts';
 import { TIMELINE } from './Flight.constants.ts';
+import { FEATHER_BOX } from './useFlight.constants.ts';
 
 /** `stops` come from the page (flightStopViews), which reads the facts: they stay out of the island's script. */
 type FlightProps = {
@@ -58,6 +60,7 @@ function Flight({
     scale: createRef(),
     hint: createRef(),
     pictures: { current: [] },
+    cutouts: { current: [] },
     captions: { current: [] },
   }));
 
@@ -87,13 +90,28 @@ function Flight({
       // The film is its own sky: the page's star field stays off it (site/StarField).
       data-starless
       data-timeline={JSON.stringify(TIMELINE)}
-      style={{ '--units': TIMELINE.units.toFixed(3) } as CSSProperties}
+      style={
+        {
+          '--units': TIMELINE.units.toFixed(3),
+          '--feather-box': FEATHER_BOX,
+          '--wide-x': FLIGHT_CUTOUTS.target.landscape[0],
+          '--wide-y': FLIGHT_CUTOUTS.target.landscape[1],
+          '--tall-x': FLIGHT_CUTOUTS.target.portrait[0],
+          '--tall-y': FLIGHT_CUTOUTS.target.portrait[1],
+        } as CSSProperties
+      }
     >
       <div ref={parts.track} className={styles.track}>
         {/* data-opening: the page's opening section, as the first-screen check (`npm run site:fold`) knows it. */}
         <div className={styles.stage} data-opening>
           <Intro ref={parts.intro} tagline={tagline} />
-          <Stops stops={stops} near={near} pictures={parts.pictures} captions={parts.captions} />
+          <Stops
+            stops={stops}
+            near={near}
+            pictures={parts.pictures}
+            cutouts={parts.cutouts}
+            captions={parts.captions}
+          />
           {/* Rewritten on every scroll frame, so it is kept from screen readers; the stops' captions carry the same story. */}
           <p ref={parts.scale} className={styles.scale} aria-hidden="true">
             <span className={styles.figure} /> {scaleSuffix}

@@ -118,14 +118,6 @@ export const FACTS: readonly Fact[] = [
     figure: { value: '4.25', measure: 'light-years to the nearest star after the Sun' },
   },
   {
-    id: 'voyager1-to-proxima',
-    text: 'At its speed of 17.0 km/s relative to the Sun, Voyager 1 would take about 75,000 years to travel the 4.25 light-years to Proxima Centauri.',
-    source: 'https://science.nasa.gov/mission/voyager/voyager-1/',
-    sourceLabel: 'NASA, Voyager 1',
-    checked: CHECKED,
-    short: 'Voyager 1 would need about 75,000 years to reach Proxima Centauri, the nearest star.',
-  },
-  {
     id: 'galactic-centre-light',
     text: 'The ice sheets of the last glacial maximum were at their greatest extent from about 26,500 years ago to between 19,000 and 20,000 years ago.',
     source: 'https://doi.org/10.1126/science.1172873',
@@ -237,7 +229,7 @@ export const FACTS: readonly Fact[] = [
   {
     id: 'flight-camera-path',
     about: 'app',
-    text: 'The camera distance shown beside the flight is computed from the path the film was recorded on: from 19,140 kilometres from Earth’s centre to 29,500 megaparsecs in 70 seconds, eased at both ends. Earth’s radius of 6,371 kilometres is subtracted, and far out it is a distance in the map, not a light-travel time.',
+    text: 'The camera distance shown beside the flight is computed from the path the film was recorded on: from 19,140 kilometres from Earth’s centre to 31,000 megaparsecs in 40 seconds, slowing and speeding up along the way and at rest at both ends. Earth’s radius of 6,371 kilometres is subtracted, and far out it is a distance in the map, not a light-travel time.',
     source: `${REPO_BLOB}/packages/website/src/data/flightPath.ts`,
     sourceLabel: 'the flight’s camera path, in the CosmoMap repository',
     checked: CHECKED,

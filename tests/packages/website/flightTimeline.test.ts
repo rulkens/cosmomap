@@ -1,14 +1,15 @@
 /**
  * The scroll map is the one thing the stills, the captions and the film all
- * follow. A flat stretch in it is a picture that stops under a moving finger;
- * a jump is a flash; weights that do not sum to one let the black behind the
- * stills through.
+ * follow. A flat stretch in it is a picture that stops under a moving finger, a
+ * change of speed at a stop is a lurch, a jump is a flash, and a see-through
+ * next still under the leaving one is a double exposure.
  */
 import { describe, expect, it } from 'vitest';
 
+import { FLIGHT_CUTOUTS } from '../../../packages/website/src/data/flightCutouts';
 import { FLIGHT_STOPS } from '../../../packages/website/src/data/flightStops';
 import { flightAt } from '../../../packages/website/src/utils/flightAt';
-import { flightStillWeights } from '../../../packages/website/src/utils/flightStillWeights';
+import { flightStillFrames } from '../../../packages/website/src/utils/flightStillFrames';
 import { flightTimeline } from '../../../packages/website/src/utils/flightTimeline';
 import { HERO_MEDIA } from '../../../tools/site/heroMediaPlan';
 
@@ -17,6 +18,11 @@ const timeline = flightTimeline(
   FLIGHT_STOPS.map((s) => s.atSec),
   duration,
 );
+const stills = FLIGHT_STOPS.length;
+const cutouts = FLIGHT_STOPS.map((s) => s.id in FLIGHT_CUTOUTS.scale);
+const framesAt = (p: number) => flightStillFrames(flightAt(timeline, p), timeline, cutouts);
+// The leg a scroll fraction lies in, between two stops.
+const legAt = (p: number) => Math.min(flightAt(timeline, p).index, stills - 1);
 const STEPS = 4000;
 
 describe('flight timeline', () => {
@@ -61,27 +67,84 @@ describe('flight timeline', () => {
     }
   });
 
-  it('the stills’ weights sum to one and never jump, across every stop', () => {
-    const stills = FLIGHT_STOPS.length;
-    let last = flightStillWeights(flightAt(timeline, 0), stills);
-    expect(last[0]).toBe(1);
-    for (let k = 1; k <= STEPS; k++) {
-      const weights = flightStillWeights(flightAt(timeline, k / STEPS), stills);
-      expect(weights.reduce((sum, w) => sum + w, 0)).toBeCloseTo(1, 12);
-      expect(weights.filter((w) => w > 0).length).toBeLessThanOrEqual(2);
-      weights.forEach((w, i) => expect(Math.abs(w - last[i]!)).toBeLessThan(0.02));
-      last = weights;
+  it('the next still lies solid under the leaving one at every point of a leg', () => {
+    for (let k = 0; k <= STEPS; k++) {
+      const from = legAt(k / STEPS);
+      if (from + 1 === stills) continue;
+      const frames = framesAt(k / STEPS);
+      expect(frames[from + 1]!.opacity).toBe(1);
+      expect(frames[from + 1]!.scale).toBeGreaterThanOrEqual(1);
+      // A shrunk picture's straight edges are inside the stage: by the time they show, its rim is in.
+      if (frames[from]!.scale < 0.9) expect(frames[from]!.feather).toBeGreaterThan(0.99);
     }
-    expect(last[stills - 1]).toBe(1);
   });
 
-  it('each still is alone at its own stop', () => {
+  // The last still settles into the arrival, so the last leg between stops is its own case.
+  it('the picture pulls back with every step of scroll, on screen at once, never at rest', () => {
+    for (let from = 0; from + 1 < stills; from++) {
+      const start = timeline.knots[from]!.at;
+      const width = timeline.knots[from + 1]!.at - start;
+      const at = (u: number) => framesAt(start + width * u)[from]!.scale;
+      expect(at(0.1), `leg ${from}`).toBeLessThan(0.93);
+      expect(at(0.2), `leg ${from}`).toBeLessThan(0.82);
+    }
+    const rest = timeline.knots[stills - 1]!.at;
+    for (let k = 0; (k + 1) / STEPS < rest; k++) {
+      const from = legAt(k / STEPS);
+      if (legAt((k + 1) / STEPS) !== from) continue;
+      for (const still of [from, from + 1]) {
+        // The last still slows into its stop, so only the leaving one is held to the floor.
+        const fall =
+          Math.log(framesAt(k / STEPS)[still]!.scale) -
+          Math.log(framesAt((k + 1) / STEPS)[still]!.scale);
+        const floor = still === from ? 1.5 / STEPS : 0;
+        expect(fall, `still ${still} at ${k / STEPS}`).toBeGreaterThan(floor);
+      }
+    }
+  });
+
+  it('a picture passes through a stop without a change of speed', () => {
+    const step = 1e-7;
+    const speed = (p: number, still: number): number =>
+      Math.log(framesAt(p)[still]!.scale / framesAt(p + step)[still]!.scale) / step;
+    for (let stop = 1; stop + 1 < stills; stop++) {
+      const at = timeline.knots[stop]!.at;
+      expect(speed(at, stop) / speed(at - 2 * step, stop), `stop ${stop}`).toBeCloseTo(1, 2);
+    }
+  });
+
+  it('the picture on screen never jumps between scroll steps', () => {
+    // The pictures that show, top down, each still over its cut-out: a full-bleed solid still hides the rest.
+    const shown = (p: number) => {
+      const out = [];
+      for (const [still, frame] of framesAt(p).entries()) {
+        if (frame.opacity > 0) out.push({ ...frame, layer: `still ${still}` });
+        if (frame.opacity === 1 && frame.scale >= 1 && frame.feather === 0) break;
+        if (frame.cutout > 0)
+          out.push({ ...frame, opacity: frame.cutout, layer: `cutout ${still}` });
+      }
+      return out;
+    };
+    let last = shown(0);
+    for (let k = 1; k <= STEPS; k++) {
+      const now = shown(k / STEPS);
+      for (const layer of now) {
+        const before = last.find((f) => f.layer === layer.layer);
+        // A layer that comes into view was hidden under a solid one, or is still all but clear.
+        if (!before) continue;
+        expect(Math.abs(layer.opacity - before.opacity)).toBeLessThan(0.02);
+        expect(Math.abs(Math.log(layer.scale / before.scale))).toBeLessThan(0.03);
+      }
+      expect(last.some((f) => f.layer === now[0]!.layer)).toBe(true);
+      last = now;
+    }
+  });
+
+  it('each still is alone and full-bleed at its own stop', () => {
     FLIGHT_STOPS.forEach((_, i) => {
-      const weights = flightStillWeights(
-        flightAt(timeline, timeline.knots[i]!.at),
-        FLIGHT_STOPS.length,
-      );
-      expect(weights[i]).toBeCloseTo(1, 9);
+      const frames = framesAt(timeline.knots[i]!.at);
+      expect(frames.slice(0, i).every((f) => f.opacity === 0 && f.cutout === 0)).toBe(true);
+      expect(frames[i]).toMatchObject({ opacity: 1, scale: 1, feather: 0 });
     });
   });
 });

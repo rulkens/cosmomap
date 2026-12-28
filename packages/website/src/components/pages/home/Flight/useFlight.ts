@@ -12,12 +12,13 @@ import type { FlightOptions } from '../../../../@types/FlightOptions';
 import { clamp } from '../../../../utils/clamp.ts';
 import { flightAt } from '../../../../utils/flightAt.ts';
 import { flightDistanceKm } from '../../../../utils/flightDistanceKm.ts';
-import { flightStillWeights } from '../../../../utils/flightStillWeights.ts';
+import { flightStillFrames } from '../../../../utils/flightStillFrames.ts';
 import { followDamped } from '../../../../utils/followDamped.ts';
 import { formatScale } from '../../../../utils/formatScale.ts';
 import { useFlightFilm } from './useFlightFilm.ts';
 import {
-  PULL_BACK,
+  FEATHER_BOX,
+  STOP_CUTOUTS,
   WORDS_PULL_BACK,
   CAPTION_LEAVES,
   CAPTION_ARRIVES,
@@ -42,6 +43,7 @@ export function useFlight({
     const count = knots.length - 1;
     const track = parts.track.current!;
     const pictures = parts.pictures.current;
+    const cutouts = parts.cutouts.current;
     const intro = parts.intro.current!;
     const arrive = parts.arrive.current!;
     const scale = parts.scale.current!;
@@ -62,25 +64,38 @@ export function useFlight({
     let ground = -1;
     let handle = 0;
 
+    function draw(el: HTMLElement, opacity: number, scale: number, moving: boolean): void {
+      el.style.opacity = String(opacity);
+      el.style.transform = scale === 1 ? '' : `scale(${scale.toFixed(4)})`;
+      // A compositor layer costs a phone memory, so only the leg's pictures hold one.
+      const hint = moving ? 'transform, opacity' : '';
+      if (el.style.willChange !== hint) el.style.willChange = hint;
+    }
+
     function render(p: number): void {
       const pose = flightAt(timeline, p);
       const snap = still.matches;
       const film = showFilm(pose.sec, knots[count]!.sec);
       const at = pose.index + pose.travel;
 
-      const weights = flightStillWeights(pose, count);
-      const under = Math.min(pose.index, count - 1);
+      // Under a film nobody sees the stills, so they switch like the reduced-motion ones.
+      const travel = snap || film ? Math.round(pose.travel) : pose.travel;
+      const frames = flightStillFrames({ ...pose, travel }, timeline, STOP_CUTOUTS);
       pictures.forEach((el, k) => {
         if (!el) return;
-        const weight = snap ? Math.round(weights[k]!) : weights[k]!;
-        // The earlier still stays solid under the later one, so the pair never thins to the black behind.
-        el.style.opacity = String(k === under && !snap ? 1 : weight);
-        if (weight === 0 || film || snap) {
-          el.style.transform = '';
-          return;
-        }
-        // On screen from the stop before its own to the one after, shrinking all the way.
-        el.style.transform = `scale(${(1 + (PULL_BACK * (k + 1 - at)) / 2).toFixed(4)})`;
+        const { opacity, scale, feather, cutout } = frames[k]!;
+        // The leg's two stops are the only layers that move.
+        const moving = travel > 0 && (k === pose.index || k === pose.index + 1);
+        const under = cutouts[k];
+        // A cut-out that has not arrived leaves the leg to the still, on the cut-out's later fade.
+        const ready = (under?.lastElementChild as HTMLImageElement | undefined)?.naturalWidth! > 1;
+        // The picture's box carries the rim, so it shrinks by less than the image until the rim is in;
+        // the image makes up the difference.
+        const rim = 1 - feather * (1 - 1 / FEATHER_BOX);
+        draw(el, cutout > 0 && !ready ? cutout : opacity, scale * rim, moving);
+        (el.lastElementChild as HTMLElement).style.transform =
+          rim === 1 ? '' : `scale(${(1 / rim).toFixed(4)})`;
+        if (under) draw(under, cutout, scale, moving);
       });
 
       const leaving = snap

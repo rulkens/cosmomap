@@ -38,6 +38,7 @@ import { eccentricAnomalyFromMean } from '../../../../../src/utils/orbit/eccentr
 import { propagateElements } from '../../../../../src/utils/orbit/propagateElements';
 import { keplerianEllipse } from '../../../../../src/utils/orbit/keplerianEllipse';
 import { keplerianPositionMpc } from '../../../../../src/utils/orbit/keplerianPositionMpc';
+import type { BodyRef } from '../../../../../src/@types/engine/selection/BodyRef';
 import type { SampledDepth } from '../../../../../src/@types/engine/frame/SampledDepth';
 import type { SlabView } from '../../../../../src/@types/engine/frame/SlabView';
 import type { Slab } from '../../../../../src/@types/engine/frame/Slab';
@@ -707,39 +708,49 @@ describe('orbitTrailsPass.draw', () => {
     },
   );
 
-  it("brightens only the hovered body's trail", () => {
-    const mercury = BODY_TRAIL_ELEMENTS.find((e) => e.id === 'mercury')!;
-    const venus = BODY_TRAIL_ELEMENTS.find((e) => e.id === 'venus')!;
-    const pickIds = new Map([
-      [mercury.id, 111],
-      [venus.id, 222],
-    ]);
-    const renderer = makeRendererSpy();
-    orbitTrailsPass.draw({
-      sampledDepth: makeDepth(),
-      pass: PASS_STUB,
-      view: makeNear0View(),
-      ctx: makeDrawCtx(),
-      state: makeState(renderer, {
-        groups: [{ show: 'orbitTrails', rows: [mercury, venus], pickIds, fade: () => 1 }],
-        selection: { hover: { type: 'body', id: venus.id } } as never,
-        kindRows: [
-          fake<EngineState['selectionKindRows'][number]>({ type: 'body', encodePick: () => 222 }),
-        ],
-      }),
-      renderers: { orbits: renderer } as never,
-      sampled: {},
-    });
-    const { params } = drawn().mock.calls[0]![2].columns;
-    for (const [row, el, gain] of [
-      [0, mercury, 1],
-      [1, venus, 2.5],
-    ] as const) {
-      for (const i of [0, 1, 2]) {
-        expect(params[row * 4 + i]).toBeCloseTo(el.color[i]! * gain);
+  it.each([
+    ['nothing', {}, [1, 1]],
+    ['venus hovered', { hover: 'venus' }, [1, 2.5]],
+    ['venus selected', { select: 'venus' }, [1, 2.5]],
+    ['venus hovered and selected', { hover: 'venus', select: 'venus' }, [1, 2.5]],
+    ['mercury hovered, venus selected', { hover: 'mercury', select: 'venus' }, [2.5, 2.5]],
+  ] as const)(
+    "brightens the hovered and the selected body's trail, once each (%s)",
+    (_, ids: { hover?: string; select?: string }, gains) => {
+      const mercury = BODY_TRAIL_ELEMENTS.find((e) => e.id === 'mercury')!;
+      const venus = BODY_TRAIL_ELEMENTS.find((e) => e.id === 'venus')!;
+      const pickIds = new Map([
+        [mercury.id, 111],
+        [venus.id, 222],
+      ]);
+      const ref = (id?: string) => (id === undefined ? null : { type: 'body', id });
+      const renderer = makeRendererSpy();
+      orbitTrailsPass.draw({
+        sampledDepth: makeDepth(),
+        pass: PASS_STUB,
+        view: makeNear0View(),
+        ctx: makeDrawCtx(),
+        state: makeState(renderer, {
+          groups: [{ show: 'orbitTrails', rows: [mercury, venus], pickIds, fade: () => 1 }],
+          selection: { hover: ref(ids.hover), select: ref(ids.select) } as never,
+          kindRows: [
+            fake<EngineState['selectionKindRows'][number]>({
+              type: 'body',
+              encodePick: (body) => pickIds.get((body as BodyRef).id)!,
+            }),
+          ],
+        }),
+        renderers: { orbits: renderer } as never,
+        sampled: {},
+      });
+      const { params } = drawn().mock.calls[0]![2].columns;
+      for (const [row, el] of [mercury, venus].entries()) {
+        for (const i of [0, 1, 2]) {
+          expect(params[row * 4 + i]).toBeCloseTo(el.color[i]! * gains[row]!);
+        }
       }
-    }
-  });
+    },
+  );
 
   it('rides a moon trail centre on its propagated parent, not the J2000 centre', () => {
     composeMock.mockClear();

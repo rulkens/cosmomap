@@ -1,7 +1,7 @@
 # Clickable orbit trails
 
 **Goal.** Hovering or clicking the orbit trail of a planet, moon, small body or S-star does what hovering or
-clicking the body does: the info card on hover, the selection on click. The hovered trail brightens.
+clicking the body does: the info card on hover, the selection on click. The hovered and the selected trail brighten.
 
 **Out of scope.** Voyager trails (another renderer), satellite and asteroid orbits (drawn only while selected),
 the finger-sized touch target (its own backlog item).
@@ -15,7 +15,7 @@ the finger-sized touch target (its own backlog item).
   survey stars and the Milky Way.
 - **Not clickable:** a trail whose group is off or faded below 0.1, a `selectedOnly` trail that is not drawn, and
   the part of a trail behind a body.
-- **Hover look.** The hovered body's trail is drawn brighter, also when the hover came from the body or its caption.
+- **Hover and selected look.** The hovered and the selected body's trail are drawn brighter, the same way for now, also when the hover came from the body or its caption.
 
 ## Approach
 

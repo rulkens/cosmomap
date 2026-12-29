@@ -20,5 +20,5 @@ export const FULL_PX = 20;
 export const TRAIL_PICK_HALF_WIDTH_CSS_PX = 6;
 /** A trail drawn below this alpha (group fade times apparent-size ramp) takes no clicks. */
 export const TRAIL_PICK_MIN_FADE = 0.1;
-/** The colour multiplier of the hovered body's trail. */
-export const HOVERED_TRAIL_GAIN = 2.5;
+/** The colour multiplier of the hovered and the selected body's trail. */
+export const HIGHLIGHTED_TRAIL_GAIN = 2.5;

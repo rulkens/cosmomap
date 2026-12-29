@@ -1,12 +1,12 @@
 # Clickable orbit trails
 
-**Goal.** Hover and click on an orbit trail act on the body it belongs to; the hovered trail brightens.
+**Goal.** Hover and click on an orbit trail act on the body it belongs to; the hovered and the selected trail brighten.
 **Spec.** [clickable-orbit-trails-design](../specs/2026-12-29-clickable-orbit-trails-design.md)
 
 **Constraints**
 - `pickIds` is the only approved Layer contract change. Any other new or widened `Layer`, `LayerGuides` or
   `ContentPass` member: STOP and report.
-- The visual trail does not change except for the hover gain: same shader output, same instance record.
+- The visual trail does not change except for the highlight gain: same shader output, same instance record.
 - `.claude/rules/renderers.md` and the `renderer` skill's "Add a pick twin"; `wesl-shaders` before any `.wesl` edit.
 
 ## Task 1: the Layers hand over pick ids, and one function lists the shown trails
@@ -66,14 +66,14 @@ the orbit-trail bullet).
 - [x] Test (`orbitTrailsPass`): under a 1x1 windowed view the packed reach comes from the canvas, the half width from
       `dpr`, and each row carries its own body's id; a group at fade 0.05 stamps nothing.
 
-## Task 3: the hovered trail brightens
+## Task 3: the hovered and the selected trail brighten
 
 **Files:** `src/services/engine/frame/passes/orbitTrailsPass.ts` or `visibleOrbitTrails.ts`,
 `src/@types/engine/frame/PassState.d.ts`, `src/data/bodies/orbitTrailConstants.ts`.
 
-- The trail whose `pickId` equals `encodeSelectionPick(state.selectionKindRows, state.selection.hover)` has its colour
-  multiplied by `HOVERED_TRAIL_GAIN` (start at 2.5; the owner judges it live). `PassState` picks `selectionKindRows`.
-- [x] Test: hovering a body scales only that body's colour.
+- A trail whose `pickId` is the encoded pick of `state.selection.hover` or `state.selection.select` has its colour
+  multiplied by `HIGHLIGHTED_TRAIL_GAIN`, once (start at 2.5; the owner judges it live). `PassState` picks `selectionKindRows`.
+- [x] Test: hovering or selecting a body scales only that body's colour.
 
 ## Definition of Done
 

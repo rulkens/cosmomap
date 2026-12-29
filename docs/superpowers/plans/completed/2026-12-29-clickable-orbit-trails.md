@@ -1,7 +1,7 @@
 # Clickable orbit trails
 
 **Goal.** Hover and click on an orbit trail act on the body it belongs to; the hovered and the selected trail brighten.
-**Spec.** [clickable-orbit-trails-design](../specs/2026-12-29-clickable-orbit-trails-design.md)
+**Spec.** [clickable-orbit-trails-design](../../specs/completed/2026-12-29-clickable-orbit-trails-design.md)
 
 **Constraints**
 - `pickIds` is the only approved Layer contract change. Any other new or widened `Layer`, `LayerGuides` or
@@ -59,7 +59,7 @@ the orbit-trail bullet).
   `frag_depth = PICK_BAND_ORBIT_TRAIL_EPS * (1 + 0.25 * (1 - dist / halfWidth))`.
 - Bands: `PICK_BAND_SCENE_STAR_EPS` 1.5e-4, `PICK_BAND_ORBIT_TRAIL_EPS` 1.0e-4; the table in the file header follows.
 - Pipeline: `r32uint`, no blend, `pickDepthFormat(NEAR0)`, depth write on, `resolveDepthCompare('nearer', ...)`.
-- Row: `drawPick` reads `visibleOrbitTrails`, skips trails with `fade < 0.1` (`TRAIL_PICK_MIN_FADE`), and uses
+- Row: `drawPick` reads `visibleOrbitTrails`, skips trails drawn below alpha 0.1 (`TRAIL_PICK_MIN_FADE`), and uses
   `orbitTrailView(view, null, ctx, state)`: `slabVp` is the cropped f64 `view.slab.vp`.
 - [x] Test (`pickDepthBands.order`): the trail's whole band lies above the survey stars' top (1.9 x their eps) and below
       the scene stars.
@@ -83,4 +83,14 @@ the orbit-trail bullet).
 - A curved stretch of a trail, not only a straight one, answers in a real 1x1 pick, checked in the running app.
 - A click on empty sky between trails still deselects; a planet, star or caption on top of a trail still wins.
 - With "Planet orbits" switched off, the same spots pick nothing.
-- Deferred: Voyager trails, satellite and asteroid orbits, touch target size.
+- Deferred: Voyager trails, satellite and asteroid orbits, touch target size, and the close-up fade
+  ([backlog](../../../backlog/2026-12-29-orbit-trail-close-up-fade.md)).
+
+## As built, beyond the tasks
+
+- **Star discs.** A resolved star's sphere wrote true depth, which could sit under the trail band, so a trail took
+  clicks on the Sun. Star spheres now pick through `fsPickStar`, floored to the scene-star band; body spheres keep true
+  depth, or a rover would lose to the planet under it.
+- **Press.** The hover used to end on pointer down, which dimmed the trail during a click. It now ends on the move that
+  crosses the tap slop (`recognize`, `inputSlice`), for everything hoverable.
+- **Known limit.** Near the tips of an almost edge-on orbit the hit area is narrower than 6 px either side.

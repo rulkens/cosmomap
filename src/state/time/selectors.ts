@@ -47,3 +47,7 @@ export const selectIsLiveTicking = (state: RootState): boolean => {
   const time = selectTimeState(state);
   return time.mode === 'live' && !time.paused;
 };
+
+/** Whether `profile` still drives the clock; any visitor time action drops it. */
+export const selectIsOnClock = (state: RootState, profile: TimeState['profile']): boolean =>
+  selectTimeState(state).profile === profile;

@@ -11,6 +11,7 @@ import cx from 'classnames';
 import { Fragment, useEffect, useState, type ReactElement } from 'react';
 import type { GpuMemorySnapshot } from '../../@types/gpu/memory/GpuMemorySnapshot';
 import type { GpuResourceKind } from '../../@types/gpu/memory/GpuResourceKind';
+import { formatMB } from '../../utils/format/formatMB';
 import { jsHeapBytes } from '../../utils/perf/jsHeapBytes';
 import DebugSection from './DebugSection';
 import colors from './loadStateColors.module.css';
@@ -21,7 +22,6 @@ export type MemorySectionProps = {
 };
 
 const POLL_MS = 1000;
-const mb = (bytes: number): string => (bytes / (1024 * 1024)).toFixed(1);
 
 // Reuses loadStateColors' committing/ready swatches (already proven distinct
 // and readable-on-dark in this panel) rather than adding a third hardcoded
@@ -44,8 +44,8 @@ function MemorySection({ gpuMemory }: MemorySectionProps): ReactElement {
   }, [gpuMemory]);
 
   const title =
-    `Memory — GPU ${mb(snap.totalBytes)} MB` +
-    (heapBytes === null ? '' : ` · heap ${mb(heapBytes)} MB`);
+    `Memory — GPU ${formatMB(snap.totalBytes)} MB` +
+    (heapBytes === null ? '' : ` · heap ${formatMB(heapBytes)} MB`);
 
   return (
     <DebugSection title={title}>
@@ -66,7 +66,7 @@ function MemorySection({ gpuMemory }: MemorySectionProps): ReactElement {
               <Fragment key={`${row.owner}-${row.kind}`}>
                 <span className={cx(styles.name, KIND_COLOR_CLASS[row.kind])}>{row.owner}</span>
                 <span className={styles.number}>{row.count}</span>
-                <span className={styles.number}>{mb(row.bytes)}</span>
+                <span className={styles.number}>{formatMB(row.bytes)}</span>
                 <span className={styles.number}>{row.gcReclaimed > 0 ? row.gcReclaimed : ''}</span>
               </Fragment>
             ))}

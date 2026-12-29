@@ -1,18 +1,12 @@
 import type { SplashError } from './SplashError';
 
 /**
- * UseSplashReturn — the splash hook's public surface.
- *
- * `splashVisible` is the render gate App reads.  `blocked` reports whether
- * CTAs should be disabled (the engine is not drawing yet).  `error` is null
- * on the happy path; any non-null kind forces the error layout.
- *
- * `dismissExplore` dismisses the splash (marks it seen at the current version)
- * and reveals the app.
+ * The welcome screen's state from `useSplash`. `blocked`: the engine is not drawing yet. A non-null
+ * `error` swaps the buttons for its message. `dismiss` closes the screen and marks it seen.
  */
 export type UseSplashReturn = {
   splashVisible: boolean;
   blocked: boolean;
   error: SplashError | null;
-  dismissExplore: () => void;
+  dismiss: () => void;
 };

@@ -1,5 +1,5 @@
 import type { PressKitPlan } from './@types/PressKitPlan';
-import { FADE } from '../../packages/shared/src/data/wordmarkDrawing';
+import { FADE } from '../../packages/shared/src/data/wordmarkDrawing.constants';
 import { PRESS_CREDIT } from '../../packages/website/src/data/pressPictures';
 
 /**

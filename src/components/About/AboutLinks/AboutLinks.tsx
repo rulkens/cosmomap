@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import SceneLink from '../../SceneText/SceneLink/SceneLink';
 import { ABOUT_LINKS } from './AboutLinks.constants';
 import styles from './AboutLinks.module.css';
 
@@ -7,10 +8,10 @@ function AboutLinks(): ReactNode {
   return (
     <div className={styles.root}>
       {ABOUT_LINKS.map(({ href, text, Icon }) => (
-        <a key={href} className={styles.item} href={href} target="_blank" rel="noopener noreferrer">
+        <SceneLink key={href} look="bare" className={styles.item} href={href}>
           <Icon size={18} />
           <span className={styles.text}>{text}</span>
-        </a>
+        </SceneLink>
       ))}
     </div>
   );

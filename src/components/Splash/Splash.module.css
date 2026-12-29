@@ -4,14 +4,14 @@
  * screen takes over from the loading screen.
  */
 
-.column {
+.root {
   max-width: 480px;
   gap: var(--space-12);
 }
 
 /* The top edge of the loading screen's centred 460 px box; the text may run past its bottom. */
-@media (min-width: 769px) {
-  .column {
+@media (min-width: 769px) and (orientation: landscape) {
+  .root {
     --top: max(var(--space-4), 50% - 230px - var(--space-4));
     top: var(--top);
     bottom: auto;
@@ -43,17 +43,13 @@
   margin-bottom: var(--space-5);
 }
 
-.link {
-  composes: link from '../SceneText/link.module.css';
-}
-
 .credits {
   color: var(--color-fg-muted);
   font-size: var(--font-size-text-sm);
 }
 
 .readMore {
-  composes: link;
+  composes: link from '../SceneText/SceneLink/SceneLink.module.css';
   padding: 0;
   border: 0;
   background: none;
@@ -62,54 +58,30 @@
   cursor: pointer;
 }
 
-.error {
-  padding: var(--space-6) var(--space-8);
-  border: 1px solid color-mix(in srgb, var(--color-error) 40%, transparent);
-  background: color-mix(in srgb, var(--color-error) 8%, transparent);
-  color: var(--color-error);
-  font-size: var(--font-size-text-sm);
-}
-
 /* One short fade for what the loading screen did not show already. */
 .body,
-.error,
 .credits {
-  animation: fadeIn 300ms ease-out both;
+  transition: opacity var(--duration-slow) ease-out;
 }
 
-@keyframes fadeIn {
-  from {
+@starting-style {
+  .body,
+  .credits {
     opacity: 0;
   }
 }
 
-/*
- * Under Earth, which the opening view draws 41.2% of the window high in the
- * middle of what the text leaves free. `fixed` holds only while no ancestor has
- * a transform, filter, backdrop-filter or will-change.
- */
-.buttons {
-  position: fixed;
-  top: calc(50% + 20.6svh + var(--space-12));
-  left: calc((100vw + var(--reach, 580px)) / 2);
-  translate: -50%;
-  display: grid;
-  gap: var(--space-6);
-  transition: opacity 600ms ease 400ms;
-}
-
-/* They arrive once they can act. */
-.buttons:has(:disabled) {
-  opacity: 0;
-}
-
-@media (max-width: 768px) {
-  .column {
+/* The phone layout: a phone, and any upright window. */
+@media (max-width: 768px), (orientation: portrait) {
+  .root {
     --body-size: clamp(var(--font-size-text-sm), 4.5vw, var(--font-size-text-md));
-    min-height: min(240.4px + 8.7 * var(--body-size), 100% - 80px);
+    min-height: min(233.6px + 8.7 * var(--body-size), 100% - 80px);
     bottom: calc(var(--space-12) - var(--space-4));
-    max-width: none;
     gap: var(--space-10);
+  }
+
+  .logo {
+    font-size: 24px;
   }
 
   .title {
@@ -120,29 +92,18 @@
     max-width: none;
     font-size: var(--body-size);
   }
+}
 
+/* No room on a phone for "Read more" and its section. */
+@media (max-width: 599px), (max-width: 768px) and (orientation: landscape) {
   .credits {
     display: none;
-  }
-
-  .buttons {
-    position: static;
-    translate: none;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
-    gap: var(--space-4);
-    margin-top: var(--space-2);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .body,
-  .error,
   .credits {
-    animation: none;
-  }
-
-  .buttons {
     transition: none;
   }
 }

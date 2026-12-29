@@ -1,6 +1,4 @@
-/**
- * Splash copy tables.
- */
+// The welcome screen's ids, copy and placeholder progress.
 
 import type { LoadProgressState } from '../../@types/loading/LoadProgressState';
 import type { SplashError } from '../../@types/splash/SplashError';
@@ -23,9 +21,8 @@ export const ERROR_COPY: Record<SplashError['kind'], string> = {
   'data-version-mismatch': 'CosmoMap was updated — reload the page to fetch matching data',
 };
 
-// Before the first download is in flight the engine is still starting: an
-// unknown total keeps the hairline sweeping, carrying on from index.html's
-// boot shell instead of leaving the disabled CTAs unexplained.
+// Before the first download the engine is still starting: an unknown total keeps the hairline
+// sweeping, on from index.html's loading screen, while the buttons are not there yet.
 export const ENGINE_STARTING: LoadProgressState = {
   loadedBytes: 0,
   totalBytes: 0,

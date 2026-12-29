@@ -2893,6 +2893,24 @@ project declares a Reserved Font Name in its `OFL.txt`.
 - **Checked:** 2026-10-07: <https://raw.githubusercontent.com/Cyan4973/xxHash/dev/xxhash.h>
 - **Not verified:** where the function was taken from.
 
+### Feather icons (the GitHub mark)
+
+<!-- attribution: id=feather -->
+
+- **What:** The path of the "github" icon, which the About screen's link to the
+  code draws.
+- **By:** Cole Bemis and the Feather contributors.
+- **Licence:** MIT. "Copyright (c) 2013-2023 Cole Bemis", from the project's
+  `LICENSE`.
+- **Use:** Free with credit
+- **Attribution:** The copyright notice and the MIT licence with each copy;
+  `GitHubIcon.tsx` names the author and the licence.
+- **Upstream:** <https://github.com/feathericons/feather>
+- **Enters CosmoMap:** `src/components/icons/GitHubIcon/`, copied by hand.
+- **Modified:** No. The path is the upstream file's.
+- **Checked:** 2026-12-29: <https://raw.githubusercontent.com/feathericons/feather/main/LICENSE>,
+  <https://raw.githubusercontent.com/feathericons/feather/main/icons/github.svg>
+
 ### DialKit's slider (design reimplemented)
 
 <!-- attribution: id=dialkit -->
@@ -3287,6 +3305,7 @@ and where they come from".
 - **Upstream:** the links themselves.
 - **Enters CosmoMap:** the exhibits' `*.copy.ts` (`src/compositions/exhibits/`,
   `src/layers/*/exhibits/`), `src/components/Splash/`,
+  `src/components/About/`,
   `src/unsupportedPage.ts`, `index.html`.
 - **Modified:** Not applicable.
 - **Checked:** 2026-10-07: no page opened.

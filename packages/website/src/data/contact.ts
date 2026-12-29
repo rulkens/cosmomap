@@ -1,4 +1,4 @@
-import { REPO_URL } from './siteIdentity';
+import { REPO_URL } from '../../../shared/src/data/siteUrls.constants';
 
 // Build-time values; the form exists only when both are set, so no visitor fills in one the server would refuse.
 // Every page that words itself by "is the form open" reads CONTACT_ENDPOINT.

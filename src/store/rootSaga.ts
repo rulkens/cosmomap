@@ -1,13 +1,9 @@
 /**
- * rootSaga — composes every feature watcher saga, forked in the `all([...])`
- * array below; that array IS the watcher list, so this comment doesn't restate it.
+ * rootSaga — forks every feature watcher; the `all([...])` below is the list.
  *
- * Composing before the engine registers the saga context is safe because the
- * watchers that can run earlier wait on `sagaContextRegistered`:
- * `watchHashSaga`'s read half (a URL arrival dispatched at construction),
- * `watchWakeSaga` (UI-mount writes to a wake route, e.g. a view cover) and
- * `watchWelcomeBackdropSaga` (it writes settings on its own at boot). See
- * `sagaContextRegistered`'s header for the full argument.
+ * Composing before the engine registers the saga context is safe because the watchers that can
+ * run earlier wait on `sagaContextRegistered` (see its header): `watchHashSaga`,
+ * `watchWakeSaga` and `watchWelcomeBackdropSaga`.
  */
 
 import { all } from 'typed-redux-saga';

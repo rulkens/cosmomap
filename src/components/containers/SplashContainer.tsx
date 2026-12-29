@@ -1,19 +1,4 @@
-/**
- * SplashContainer — store boundary for the splash overlay.
- *
- * Owns the splash's whole state surface (visibility gate, readiness, error
- * mapping via `useSplash`; load progress from the engine
- * slice) so that splash state changes re-render only this subtree, not the whole
- * App. The presentational `Splash` imports nothing from `store/` or `state/`.
- *
- * The Tour CTA dismisses the splash and launches the grand tour. Dismiss first
- * so the HUD-hide (derived from `tour.active`) starts from a clean base.
- *
- * Renders nothing when the splash is not visible — App mounts this
- * unconditionally and the container gates on its own `splashVisible`.
- */
-
-import { useCallback } from 'react';
+import { memo, useCallback } from 'react';
 import type { ReactNode } from 'react';
 import Splash from '../Splash/Splash';
 import { useSplash } from '../../hooks/useSplash';
@@ -25,6 +10,11 @@ import { startTour } from '../../state/tour/tourActions';
 import { selectAboutOpen } from '../../state/ui/selectors';
 import { setAboutOpen } from '../../state/ui/uiSlice';
 
+/**
+ * Store boundary for the welcome screen, so its state changes re-render only this subtree; renders
+ * nothing while it is not up. The tour button dismisses first, so the HUD-hide the tour derives
+ * starts from a clean base.
+ */
 function SplashContainer(): ReactNode {
   const splash = useSplash();
   const loadProgress = useAppSelector(selectLoadProgress);
@@ -39,7 +29,7 @@ function SplashContainer(): ReactNode {
   const onReadMore = useCallback(() => dispatch(setAboutOpen(true)), [dispatch]);
 
   const onTour = useCallback(() => {
-    splash.dismissExplore();
+    splash.dismiss();
     dispatch(startTour('grandTour'));
   }, [splash, dispatch]);
 
@@ -50,7 +40,7 @@ function SplashContainer(): ReactNode {
       blocked={splash.blocked}
       loadProgress={loadProgress}
       error={splash.error}
-      onExplore={splash.dismissExplore}
+      onExplore={splash.dismiss}
       onTour={onTour}
       onReload={() => window.location.reload()}
       onCover={onCover}
@@ -60,4 +50,4 @@ function SplashContainer(): ReactNode {
   );
 }
 
-export default SplashContainer;
+export default memo(SplashContainer);

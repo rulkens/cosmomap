@@ -45,10 +45,6 @@
   padding-left: calc(var(--cap) + var(--space-5));
 }
 
-.more {
-  composes: link from '../../SceneText/link.module.css';
-}
-
 @media (max-width: 768px) {
   .root {
     display: none;

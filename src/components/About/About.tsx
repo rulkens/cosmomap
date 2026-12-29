@@ -7,10 +7,10 @@ import type { ReactNode } from 'react';
 import AboutKeys from './AboutKeys/AboutKeys';
 import AboutLinks from './AboutLinks/AboutLinks';
 import SceneText from '../SceneText/SceneText';
+import SceneLink from '../SceneText/SceneLink/SceneLink';
 import LogoLink from '../LogoLink/LogoLink';
 import HeartIcon from '../icons/HeartIcon/HeartIcon';
 import type { ViewCover } from '../../@types/layout/ViewCover';
-import linkStyles from '../SceneText/link.module.css';
 import styles from './About.module.css';
 
 export type AboutProps = {
@@ -36,27 +36,17 @@ function About({ version, onClose, onCover }: AboutProps): ReactNode {
       <div className={styles.foot}>
         {/* EOX's licence sets the wording. */}
         <p className={styles.credit}>
-          <a
-            className={linkStyles.quiet}
-            href="https://cloudless.eox.at"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <SceneLink look="quiet" href="https://cloudless.eox.at">
             EOxCloudless
-          </a>{' '}
+          </SceneLink>{' '}
           by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2025)
         </p>
         <p className={styles.maker}>
           <span>
             Made by{' '}
-            <a
-              className={linkStyles.quiet}
-              href="https://rulkens.com/about"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <SceneLink look="quiet" href="https://rulkens.com/about">
               Alexander Rulkens
-            </a>{' '}
+            </SceneLink>{' '}
             with{' '}
             <span className={styles.heart} role="img" aria-label="love">
               <HeartIcon size={14} />

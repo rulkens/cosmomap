@@ -1,30 +1,12 @@
-/**
- * Splash — the welcome screen: the logo, what CosmoMap is, and two buttons,
- * "Start exploring" and "Take the tour".
- *
- * Presentational. All state lives in `useSplash`; this component takes
- * rendered state + handlers as props.
- *
- * Failure modes — all three render the same error box + Reload (no CTAs),
- * copy keyed by `SplashError['kind']` via `ERROR_COPY`. A browser without
- * `navigator.gpu` never gets here (main.tsx).
- */
-
 import type { ReactNode } from 'react';
-import SplashProgress from './SplashProgress/SplashProgress';
+import SplashActions from './SplashActions/SplashActions';
+import SplashFailure from './SplashFailure/SplashFailure';
+import SplashProgress from '../common/SplashProgress/SplashProgress';
 import SceneText from '../SceneText/SceneText';
+import SceneLink from '../SceneText/SceneLink/SceneLink';
 import LogoLink from '../LogoLink/LogoLink';
-import ActionPill from '../common/ActionPill/ActionPill';
-import RocketIcon from '../icons/RocketIcon/RocketIcon';
-import TourIcon from '../icons/TourIcon/TourIcon';
-import {
-  BODY_DATA_ID,
-  BODY_ID,
-  DESCRIBED_BY,
-  ENGINE_STARTING,
-  ERROR_COPY,
-  TITLE_ID,
-} from './Splash.constants';
+import { REPO_URL } from '../../../packages/shared/src/data/siteUrls.constants';
+import { BODY_DATA_ID, BODY_ID, DESCRIBED_BY, ENGINE_STARTING, TITLE_ID } from './Splash.constants';
 import type { SplashError } from '../../@types/splash/SplashError';
 import type { LoadProgressState } from '../../@types/loading/LoadProgressState';
 import type { ViewCover } from '../../@types/layout/ViewCover';
@@ -43,6 +25,10 @@ export type SplashProps = {
   readonly onCover: (cover: ViewCover | null) => void;
 };
 
+/**
+ * The welcome screen: the logo, what CosmoMap is, and "Start exploring" and "Take the tour". An
+ * error swaps those two for a message and "Reload"; a browser without WebGPU never gets here.
+ */
 function Splash({
   blocked,
   loadProgress,
@@ -54,8 +40,6 @@ function Splash({
   covered,
   onCover,
 }: SplashProps): ReactNode {
-  const hardError = error !== null;
-
   return (
     <SceneText
       labelledBy={TITLE_ID}
@@ -63,7 +47,7 @@ function Splash({
       onDismiss={onExplore}
       onCover={onCover}
       covered={covered}
-      className={styles.column}
+      className={styles.root}
     >
       <LogoLink className={styles.logo} />
       <h1 id={TITLE_ID} className={styles.title}>
@@ -77,22 +61,10 @@ function Splash({
       </p>
       <p id={BODY_DATA_ID} className={styles.body}>
         Everything you see here is based on real astronomical data, and the code is open source on{' '}
-        <a
-          className={styles.link}
-          href="https://github.com/rulkens/cosmomap"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          GitHub
-        </a>
-        .
+        <SceneLink href={REPO_URL}>GitHub</SceneLink>.
       </p>
 
-      {error ? (
-        <div className={styles.error} role="alert">
-          {ERROR_COPY[error.kind]}
-        </div>
-      ) : null}
+      {error ? <SplashFailure kind={error.kind} onReload={onReload} /> : null}
 
       <p className={styles.credits}>
         CosmoMap aims to accurately represent data from galaxy surveys, star catalogues, satellites
@@ -102,36 +74,15 @@ function Splash({
         </button>
       </p>
 
-      {/* Last, so on a phone it is the row under the text; a desktop lifts it under Earth. */}
-      <div className={styles.buttons}>
-        {hardError ? (
-          <ActionPill size="large" label="Reload" onClick={onReload} data-splash-primary />
-        ) : (
-          <>
-            <ActionPill
-              size="large"
-              icon={<RocketIcon size={20} />}
-              label="Start exploring"
-              onClick={onExplore}
-              disabled={blocked}
-              data-splash-primary
-            />
-            <ActionPill
-              size="large"
-              icon={<TourIcon size={20} />}
-              label="Take the tour"
-              onClick={onTour}
-              disabled={blocked}
-            />
-          </>
-        )}
-      </div>
-
-      {!hardError ? (
-        <SplashProgress
-          progress={loadProgress ?? (blocked ? ENGINE_STARTING : null)}
-          buttonRow={blocked ? 'waiting' : 'filled'}
-        />
+      {!error ? (
+        <>
+          {/* Last, so on a phone it is the row under the text; a desktop lifts it under Earth. */}
+          <SplashActions blocked={blocked} onExplore={onExplore} onTour={onTour} />
+          <SplashProgress
+            progress={loadProgress ?? (blocked ? ENGINE_STARTING : null)}
+            buttonRow={blocked ? 'waiting' : 'filled'}
+          />
+        </>
       ) : null}
     </SceneText>
   );

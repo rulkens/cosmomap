@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react';
+import SceneLink from '../../SceneText/SceneLink/SceneLink';
+import { CONTROLS_URL } from '../../../../packages/shared/src/data/siteUrls.constants';
 import { ABOUT_KEYS } from './AboutKeys.constants';
 import styles from './AboutKeys.module.css';
 
@@ -18,14 +20,7 @@ function AboutKeys(): ReactNode {
         ))}
       </dl>
       <p className={styles.all}>
-        <a
-          className={styles.more}
-          href="https://cosmomap.org/docs/reference/controls/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          All controls
-        </a>
+        <SceneLink href={CONTROLS_URL}>All controls</SceneLink>
       </p>
     </div>
   );

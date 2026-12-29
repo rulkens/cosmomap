@@ -10,8 +10,8 @@ const STROKE_PX: f32 = 2.5;
 const SEGMENTS: u32 = 96u;    // E-steps around the ribbon; 6 verts each
 const MARGIN_PX: f32 = 2.0;   // f32 vertex noise + per-vertex-normal slack ONLY (see Task 4)
 
-// Radians of eccentric anomaly E within TAU counted as "closed".
-const CLOSED_SPAN_EPS: f32 = 1e-4;
+// Radians of eccentric anomaly within TAU counted as "closed": above the f32 error of 'sinh'.
+const CLOSED_SPAN_EPS: f32 = 1e-3;
 
 // The gap round a trail's own body is only for the stretch beside it: full up to NEAR, gone from
 // FAR, in radians of mean anomaly from the body. The far side of the orbit can pass behind the body

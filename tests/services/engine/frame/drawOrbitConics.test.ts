@@ -98,6 +98,6 @@ describe('drawOrbitConics', () => {
     );
     const args = draw.mock.calls[0]![2];
     expect(args.count).toBe(n);
-    expect(args.columns.arc.length / 2).toBeGreaterThanOrEqual(n);
+    expect(args.columns.arc.length / 4).toBeGreaterThanOrEqual(n);
   });
 });

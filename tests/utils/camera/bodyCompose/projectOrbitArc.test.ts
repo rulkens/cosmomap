@@ -26,20 +26,56 @@ const VP = mat4d.multiply(
   mat4d.lookAt([2, 1, 6], C, [0, 1, 0]),
 ) as Float64Array;
 
-/** One-row columns for `projectOrbitArc` to write into, read back as the three results. */
-function compose(vp: Float64Array, centre: Vec3, major: Vec3, minor: Vec3, origin: Vec3) {
+/** One-row columns for `projectOrbitArc` to write into, read back as the basis and sampling. */
+function compose(
+  vp: Float64Array,
+  centre: Vec3,
+  major: Vec3,
+  minor: Vec3,
+  origin: Vec3,
+  nearAnomaly = 0.4,
+  nearRatio = 0.5,
+) {
   const lanes = () => new Float32Array(3);
   const out = {
-    cc: lanes(),
-    ac: lanes(),
-    bc: lanes(),
-    arc: new Float32Array(2),
+    nearClip: lanes(),
+    tangentClip: lanes(),
+    radialClip: lanes(),
+    arc: new Float32Array(4),
   };
-  projectOrbitArc(vp, centre, major, minor, origin, out as unknown as OrbitTrailColumns, 0);
+  projectOrbitArc(
+    vp,
+    centre,
+    major,
+    minor,
+    origin,
+    nearAnomaly,
+    nearRatio,
+    out as unknown as OrbitTrailColumns,
+    0,
+  );
   return {
-    clipBasis: [out.cc, out.ac, out.bc] as const,
-    arc: [out.arc[0]!, out.arc[1]!] as const,
+    clipBasis: [out.nearClip, out.tangentClip, out.radialClip] as const,
+    arc: [out.arc[0]!, out.arc[1]!, out.arc[2]!, out.arc[3]!] as const,
   };
+}
+
+type Basis = ReturnType<typeof compose>['clipBasis'];
+type Arc = ReturnType<typeof compose>['arc'];
+
+/** The rooted form in f32 arithmetic, lane `lane` of (x, y, w), as the shader evaluates it. */
+function clipAt([near, tangent, radial]: Basis, d: number, lane: number): number {
+  const f = Math.fround;
+  const halfSine = f(Math.sin(f(0.5 * d)));
+  const along = f(f(near[lane]!) + f(f(Math.sin(d)) * tangent[lane]!));
+  return f(along - f(f(2 * f(halfSine * halfSine)) * radial[lane]!));
+}
+
+/** The ribbon's sample `i` of 96 in f32: radians from the nearest point. */
+function sampleD([uStart, uEnd, ratio]: Arc, i: number): number {
+  const f = Math.fround;
+  const u = f(uStart + f(f(uEnd - uStart) * f(i / 96)));
+  return f(ratio * f(Math.sinh(u)));
 }
 
 // Forward-project a world point to a backing-store pixel via the STANDARD
@@ -68,21 +104,18 @@ describe('projectOrbitArc — clip basis', () => {
   }
 
   it('the clip basis reprojects sample orbit points onto their projected pixels', () => {
-    const { clipBasis } = compose(VP, C, A, B, renderOrigin);
-    const [Cc, Ac, Bc] = clipBasis;
+    const nearAnomaly = 0.4;
+    const { clipBasis } = compose(VP, C, A, B, renderOrigin, nearAnomaly);
 
     for (const E of [0, Math.PI / 2, Math.PI, (3 * Math.PI) / 2, 0.7]) {
-      const cosE = Math.cos(E);
-      const sinE = Math.sin(E);
-      const clipX = Cc[0]! + cosE * Ac[0]! + sinE * Bc[0]!;
-      const clipY = Cc[1]! + cosE * Ac[1]! + sinE * Bc[1]!;
-      const clipW = Cc[2]! + cosE * Ac[2]! + sinE * Bc[2]!;
-      const [px, py] = ndcToPixel(clipX / clipW, clipY / clipW);
+      const d = E - nearAnomaly;
+      const clipW = clipAt(clipBasis, d, 2);
+      const [px, py] = ndcToPixel(clipAt(clipBasis, d, 0) / clipW, clipAt(clipBasis, d, 1) / clipW);
 
       const P: Vec3 = [
-        C[0] + cosE * A[0] + sinE * B[0],
-        C[1] + cosE * A[1] + sinE * B[1],
-        C[2] + cosE * A[2] + sinE * B[2],
+        C[0] + Math.cos(E) * A[0] + Math.sin(E) * B[0],
+        C[1] + Math.cos(E) * A[1] + Math.sin(E) * B[1],
+        C[2] + Math.cos(E) * A[2] + Math.sin(E) * B[2],
       ];
       const [expectedPx, expectedPy] = projectToPixel(P);
 
@@ -92,15 +125,86 @@ describe('projectOrbitArc — clip basis', () => {
   });
 });
 
+// ── Eye near the line ───────────────────────────────────────────────
+//
+// A unit circle in the x-z plane; the camera sits on that plane, `ratio` outside the point at
+// `E0`, and looks along the line there (`side` 0) or across it.
+
+const O: Vec3 = [0, 0, 0];
+const X: Vec3 = [1, 0, 0];
+const Z: Vec3 = [0, 0, -1];
+const E0 = 0.7;
+
+function nearLineCamera(ratio: number, forward: 'along' | 'outward' | 'inward'): Float64Array {
+  const radial: Vec3 = [Math.cos(E0), 0, -Math.sin(E0)];
+  const tangent: Vec3 = [-Math.sin(E0), 0, -Math.cos(E0)];
+  const eye = radial.map((v) => v * (1 + ratio)) as Vec3;
+  const look = {
+    along: tangent,
+    outward: radial,
+    inward: radial.map((v) => -v) as Vec3,
+  }[forward];
+  // lookAt about the eye itself, then a separate translation: the eye's own offset would otherwise
+  // swallow `ratio` in the target subtraction.
+  const view = mat4d.lookAt(O, look, [0, 1, 0]);
+  mat4d.translate(view, [-eye[0], -eye[1], -eye[2]], view);
+  const projection = mat4d.perspective(Math.PI / 4, viewportPx[0] / viewportPx[1], ratio / 10, 100);
+  return mat4d.multiply(projection, view) as Float64Array;
+}
+
+function exactPixel(vp: Float64Array, E: number): Vec2 {
+  const p: Vec3 = [Math.cos(E), 0, -Math.sin(E)];
+  const clip = [0, 1, 3].map(
+    (r) => vp[r]! * p[0] + vp[4 + r]! * p[1] + vp[8 + r]! * p[2] + vp[12 + r]!,
+  );
+  return [(clip[0]! / clip[2]!) * 0.5 * viewportPx[0], (clip[1]! / clip[2]!) * 0.5 * viewportPx[1]];
+}
+
+describe('projectOrbitArc — eye near the line', () => {
+  it('the rooted form in f32 stays within 0.1 px of f64 at 1e-6 semi-major axes away', () => {
+    const ratio = 1e-6;
+    const vp = nearLineCamera(ratio, 'along');
+    const { clipBasis } = compose(vp, O, X, Z, O, E0, ratio);
+    // Ahead of the eye, from a few times its distance out: where the line is on screen.
+    let worst = 0;
+    for (const k of [3, 5, 10, 30, 100, 1000]) {
+      const d = k * ratio;
+      const w = clipAt(clipBasis, d, 2);
+      const [px, py] = exactPixel(vp, E0 + d);
+      worst = Math.max(
+        worst,
+        Math.hypot(
+          (clipAt(clipBasis, d, 0) / w) * 0.5 * viewportPx[0] - px,
+          (clipAt(clipBasis, d, 1) / w) * 0.5 * viewportPx[1] - py,
+        ),
+      );
+    }
+    expect(worst).toBeLessThan(0.1);
+  });
+
+  for (const ratio of [1e-3, 1e-6]) {
+    for (const forward of ['along', 'outward', 'inward'] as const) {
+      it(`every sample has w > 0 in f32, ${ratio} away, looking ${forward}`, () => {
+        const vp = nearLineCamera(ratio, forward);
+        const { clipBasis, arc } = compose(vp, O, X, Z, O, E0, ratio);
+        const culled = arc[0] === arc[1];
+        // Looking away from the orbit leaves nothing but what curves back in front.
+        for (let i = 0; !culled && i <= 96; i++) {
+          expect(clipAt(clipBasis, sampleD(arc, i), 2), `sample ${i}`).toBeGreaterThan(0);
+        }
+        if (forward !== 'outward') expect(culled).toBe(false);
+      });
+    }
+  }
+});
+
 // ── Visible arc (CPU closed-form near-plane clip, spec Task 11) ─────────────
 //
-// `w(E) = Cc.z + cos(E)*Ac.z + sin(E)*Bc.z` (index 2 of each padded clip
-// column, per the (x, y, w) lane order) is the same
+// `w(d)` (lane 2 of each (x, y, w) clip column) is the same
 // sinusoid the vertex stage samples. These tests reconstruct it from the
 // returned `clipBasis` rather than asserting numbers — a sign slip in `phi`
-// or a swapped `eStart`/`eSpan` should fail one of these, not just the
-// clip basis test above (which only sample E = 0, pi/2, pi, ...
-// and never look at the arc bounds).
+// or swapped ends should fail one of these, not just the
+// clip basis test above (which samples fixed E and never looks at the arc bounds).
 
 describe('projectOrbitArc — visible arc', () => {
   function perspectiveLookAt(eye: Vec3, target: Vec3): Float64Array {
@@ -110,17 +214,24 @@ describe('projectOrbitArc — visible arc', () => {
     ) as Float64Array;
   }
 
-  function wAt(clipBasis: readonly [Float32Array, Float32Array, Float32Array], E: number): number {
-    const [Cc, Ac, Bc] = clipBasis;
-    return Cc[2]! + Math.cos(E) * Ac[2]! + Math.sin(E) * Bc[2]!;
+  /** clip-w at `d` radians from the nearest point, in f64 over the written basis. */
+  function wAt([near, tangent, radial]: Basis, d: number): number {
+    return near[2]! + Math.sin(d) * tangent[2]! - (1 - Math.cos(d)) * radial[2]!;
+  }
+
+  /** The visible arc's ends, radians from the nearest point. */
+  function ends([uStart, uEnd, ratio]: Arc): Vec2 {
+    return [ratio * Math.sinh(uStart), ratio * Math.sinh(uEnd)];
   }
 
   it('an orbit entirely in front of the camera is fully visible', () => {
     // The shared fixture camera above looks straight at C from outside the
     // ellipse — every sample is in front.
     const { arc } = compose(VP, C, A, B, renderOrigin);
-    // The arc is f32 on the column, so 2π only to f32 precision.
-    expect(arc[1]).toBeCloseTo(2 * Math.PI, 5);
+    // The sampling is f32 on the column, so ±π only to f32 precision.
+    const [from, to] = ends(arc);
+    expect(from).toBeCloseTo(-Math.PI, 5);
+    expect(to).toBeCloseTo(Math.PI, 5);
   });
 
   it('an orbit entirely behind the camera is culled', () => {
@@ -129,7 +240,7 @@ describe('projectOrbitArc — visible arc', () => {
     const eye: Vec3 = [C[0] + 5 * A[0], C[1] + 5 * A[1], C[2] + 5 * A[2]];
     const target: Vec3 = [eye[0] + A[0], eye[1] + A[1], eye[2] + A[2]];
     const { arc } = compose(perspectiveLookAt(eye, target), C, A, B, renderOrigin);
-    expect(arc[1]).toBe(0);
+    expect(arc[1]).toBe(arc[0]);
   });
 
   it("a straddling orbit's arc is exactly the in-front interval", () => {
@@ -140,18 +251,18 @@ describe('projectOrbitArc — visible arc', () => {
     const eye: Vec3 = [C[0] + 0.5 * A[0], C[1] + 0.5 * A[1], C[2] + 0.5 * A[2]];
     const target: Vec3 = [eye[0] + A[0] * 10, eye[1] + A[1] * 10, eye[2] + A[2] * 10];
     const { arc, clipBasis } = compose(perspectiveLookAt(eye, target), C, A, B, renderOrigin);
-    const [eStart, eSpan] = arc;
+    const [from, to] = ends(arc);
 
     // Genuinely straddling — neither the fully-open nor fully-closed branch.
-    expect(eSpan).toBeGreaterThan(0);
-    expect(eSpan).toBeLessThan(2 * Math.PI - 1e-3);
+    expect(to - from).toBeGreaterThan(0);
+    expect(to - from).toBeLessThan(2 * Math.PI - 1e-3);
 
     const delta = 1e-3;
     // In front at both ends and at interior samples.
-    expect(wAt(clipBasis, eStart)).toBeGreaterThan(0);
-    expect(wAt(clipBasis, eStart + eSpan)).toBeGreaterThan(0);
+    expect(wAt(clipBasis, from)).toBeGreaterThan(0);
+    expect(wAt(clipBasis, to)).toBeGreaterThan(0);
     for (const t of [0.25, 0.5, 0.75]) {
-      expect(wAt(clipBasis, eStart + t * eSpan)).toBeGreaterThan(0);
+      expect(wAt(clipBasis, from + t * (to - from))).toBeGreaterThan(0);
     }
     // `w` decreasing just past either end is NOT enough to pin the endpoints:
     // any sub-interval of the true arc also satisfies "positive inside,
@@ -159,7 +270,7 @@ describe('projectOrbitArc — visible arc', () => {
     // side). The property that actually locates the crossing is that w has
     // gone NON-POSITIVE just outside — behind the camera — which a truncated
     // arc (e.g. eSpan cut in half) would fail here.
-    expect(wAt(clipBasis, eStart - delta)).toBeLessThanOrEqual(0);
-    expect(wAt(clipBasis, eStart + eSpan + delta)).toBeLessThanOrEqual(0);
+    expect(wAt(clipBasis, from - delta)).toBeLessThanOrEqual(0);
+    expect(wAt(clipBasis, to + delta)).toBeLessThanOrEqual(0);
   });
 });

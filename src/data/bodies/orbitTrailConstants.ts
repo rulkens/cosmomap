@@ -18,10 +18,7 @@ export const MAX_ORBIT_OCCLUDERS = 16; // MUST equal MAX_OCCLUDERS in lib/trailO
 export const CULL_PX = 10;
 export const FULL_PX = 20;
 
-/**
- * A body's own trail, over camera distance to the body / orbit semi-major axis: nearer than
- * this f32 noise roughens the line and the arc cut (`projectOrbitArc`) shows.
- */
+/** A body's own trail, faded over camera distance to the body / orbit semi-major axis. */
 export const TRAIL_CLOSE_UP_FADE: FadeBand = { goneAt: 1e-4, fullAt: 2e-4 };
 
 /**

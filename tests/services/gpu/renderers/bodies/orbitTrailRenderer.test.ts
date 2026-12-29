@@ -3,7 +3,7 @@
  *
  * Vitest runs in Node without a WebGPU surface, so every `create*` call the
  * renderer issues at construction returns a plausibly-shaped stand-in. These
- * tests pin the `Renderer` contract, the 128-byte instance
+ * tests pin the `Renderer` contract, the 136-byte instance
  * record, the one-pipeline-one-module-
  * one-VBO construction (every orbit is CPU-clipped to its in-front-of-
  * camera arc, so there is no fallback pipeline), the single-count `draw`
@@ -80,7 +80,7 @@ describe('createOrbitTrailRenderer', () => {
     const buffers = device.calls.createBuffer.filter((b) => b.label === 'orbitTrails.instances');
     expect(buffers).toHaveLength(1);
     expect(buffers[0]!.size).toBe(ORBIT_TRAIL_INITIAL_TRAILS * INSTANCE_STRIDE);
-    expect(INSTANCE_STRIDE).toBe(128);
+    expect(INSTANCE_STRIDE).toBe(136);
   });
 
   it('pins the FULL instance attribute layout — ONE instance buffer, no position VBO', async () => {
@@ -94,14 +94,14 @@ describe('createOrbitTrailRenderer', () => {
     const expectedAttributes = [
       { shaderLocation: 1, offset: 0, format: 'float32x4' }, // color + eccentricity
       { shaderLocation: 2, offset: 16, format: 'float32x4' }, // meanAnomaly + fade + viewportPx
-      { shaderLocation: 3, offset: 32, format: 'float32x3' }, // clip basis centre Cc
-      { shaderLocation: 4, offset: 44, format: 'float32x3' }, // clip basis semi-major Ac
-      { shaderLocation: 5, offset: 56, format: 'float32x3' }, // clip basis semi-minor Bc
-      { shaderLocation: 6, offset: 68, format: 'float32x2' }, // visible arc eStart, eSpan
-      { shaderLocation: 7, offset: 76, format: 'float32x3' }, // eye-relative centre (km)
-      { shaderLocation: 8, offset: 88, format: 'float32x3' }, // eye-relative A (km)
-      { shaderLocation: 9, offset: 100, format: 'float32x3' }, // eye-relative B (km)
-      { shaderLocation: 10, offset: 112, format: 'float32x4' }, // gap round the body (px)
+      { shaderLocation: 3, offset: 32, format: 'float32x3' }, // clip basis near point
+      { shaderLocation: 4, offset: 44, format: 'float32x3' }, // clip basis tangent
+      { shaderLocation: 5, offset: 56, format: 'float32x3' }, // clip basis radial
+      { shaderLocation: 6, offset: 68, format: 'float32x4' }, // uStart, uEnd, nearRatio, nearAnomaly
+      { shaderLocation: 7, offset: 84, format: 'float32x3' }, // eye-relative near point (km)
+      { shaderLocation: 8, offset: 96, format: 'float32x3' }, // eye-relative tangent (km)
+      { shaderLocation: 9, offset: 108, format: 'float32x3' }, // eye-relative radial (km)
+      { shaderLocation: 10, offset: 120, format: 'float32x4' }, // gap round the body (px)
     ];
     const desc = renderPipelines[0]!;
     const vbs = Array.from(desc.vertex.buffers!);

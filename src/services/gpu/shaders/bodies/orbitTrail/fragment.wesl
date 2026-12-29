@@ -18,8 +18,8 @@ const TRAIL_FLOOR: f32 = 0.3;
 
 @fragment
 fn fs(in: VSOut) -> @location(0) vec4<f32> {
-  let hit = conicHit(in.pxCentre, in.pxMajor, in.pxMinor, in.eccentricAnomaly, in.clip.xy, STROKE_PX);
-  let delta = anomalyBehindBody(hit.eccentricAnomaly, in.eccentricity, in.meanAnomaly);
+  let hit = conicHit(in.pxNear, in.pxTangent, in.pxRadial, in.nearest, in.fromNearest, in.clip.xy, STROKE_PX);
+  let delta = anomalyBehindBody(in.nearest.x + hit.fromNearest, in.eccentricity, in.meanAnomaly);
 
   let stroke = 1.0 - smoothstep(0.0, STROKE_PX, hit.dist);
 
@@ -30,7 +30,7 @@ fn fs(in: VSOut) -> @location(0) vec4<f32> {
 
   // The orbit point behind this fragment, eye-relative: hidden where a resolved body sits on the
   // segment back to the eye.
-  let orbitPointRelEye = orbitPoint(hit.eccentricAnomaly, in.occCentre, in.occMajor, in.occMinor);
+  let orbitPointRelEye = orbitPoint(hit.fromNearest, in.nearKm, in.tangentKm, in.radialKm);
   let clear = trailClearance(orbitPointRelEye, in.clip.xy);
 
   if (clear <= 0.0) {

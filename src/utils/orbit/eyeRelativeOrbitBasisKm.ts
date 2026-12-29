@@ -5,9 +5,9 @@ import { SCALE_UNITS } from '../../data/scaleUnits';
 const MPC_TO_KM = SCALE_UNITS.MPC_TO_M * SCALE_UNITS.M_TO_KM;
 
 /**
- * one orbit's 3D ellipse basis as three vec3s, row `row` of the `occCentre`, `occMajor` and
- * `occMinor` columns, for the conic fragment's occlusion test, which rebuilds the orbit point
- * behind a pixel as `centre + cos E·A + sin E·B`.
+ * one orbit's 3D ellipse, rooted at the anomaly nearest the eye, as row `row` of the `nearKm`,
+ * `tangentKm` and `radialKm` columns, for the conic fragment's occlusion test, which rebuilds the
+ * orbit point behind a pixel as `near + sin d·tangent − (1 − cos d)·radial`.
  *
  * The eye is subtracted in f64 Mpc BEFORE the unit change — the seam
  * `bodyRelativePose` relies on: the shared heliocentric magnitude cancels
@@ -20,20 +20,22 @@ export function eyeRelativeOrbitBasisKm(
     readonly centerMpc: Readonly<Vec3>;
     readonly semiMajorMpc: Readonly<Vec3>;
     readonly semiMinorMpc: Readonly<Vec3>;
+    readonly nearAnomaly: number;
   },
-  out: Pick<OrbitTrailColumns, 'occCentre' | 'occMajor' | 'occMinor'>,
+  out: Pick<OrbitTrailColumns, 'nearKm' | 'tangentKm' | 'radialKm'>,
   row: number,
 ): void {
-  const { eyeMpc, centerMpc, semiMajorMpc, semiMinorMpc } = input;
-  const at = row * 3;
-  const { occCentre, occMajor, occMinor } = out;
-  occCentre[at] = (centerMpc[0] - eyeMpc[0]) * MPC_TO_KM;
-  occCentre[at + 1] = (centerMpc[1] - eyeMpc[1]) * MPC_TO_KM;
-  occCentre[at + 2] = (centerMpc[2] - eyeMpc[2]) * MPC_TO_KM;
-  occMajor[at] = semiMajorMpc[0] * MPC_TO_KM;
-  occMajor[at + 1] = semiMajorMpc[1] * MPC_TO_KM;
-  occMajor[at + 2] = semiMajorMpc[2] * MPC_TO_KM;
-  occMinor[at] = semiMinorMpc[0] * MPC_TO_KM;
-  occMinor[at + 1] = semiMinorMpc[1] * MPC_TO_KM;
-  occMinor[at + 2] = semiMinorMpc[2] * MPC_TO_KM;
+  const { eyeMpc, centerMpc, semiMajorMpc, semiMinorMpc, nearAnomaly } = input;
+  const c = Math.cos(nearAnomaly);
+  const s = Math.sin(nearAnomaly);
+  const { nearKm, tangentKm, radialKm } = out;
+  for (let axis = 0; axis < 3; axis++) {
+    const major = semiMajorMpc[axis]!;
+    const minor = semiMinorMpc[axis]!;
+    const radial = c * major + s * minor;
+    const at = row * 3 + axis;
+    nearKm[at] = (centerMpc[axis]! - eyeMpc[axis]! + radial) * MPC_TO_KM;
+    tangentKm[at] = (c * minor - s * major) * MPC_TO_KM;
+    radialKm[at] = radial * MPC_TO_KM;
+  }
 }

@@ -18,6 +18,7 @@ import { distance3 } from '../math/distance3';
 import { fadeBand } from '../math/fadeBand';
 import { bodyApparentDiameterPx } from '../scene/bodyApparentDiameterPx';
 import { eyeRelativeOrbitBasisKm } from './eyeRelativeOrbitBasisKm';
+import { nearestOrbitAnomaly } from './nearestOrbitAnomaly';
 
 /**
  * writes one conic as row `row` of the orbit-trail columns (one per
@@ -53,16 +54,26 @@ export function writeOrbitTrailRecord(
   if (diameterPx < CULL_PX) return false;
   const alpha = Math.min(1, (diameterPx - CULL_PX) / (FULL_PX - CULL_PX)) * input.fade;
 
+  const nearAnomaly = nearestOrbitAnomaly(eyeMpc, centerMpc, semiMajorMpc, semiMinorMpc);
+  eyeRelativeOrbitBasisKm(
+    { eyeMpc, centerMpc, semiMajorMpc, semiMinorMpc, nearAnomaly },
+    columns,
+    row,
+  );
+  const { nearKm } = columns;
+  const nearKmLen = Math.hypot(nearKm[row * 3]!, nearKm[row * 3 + 1]!, nearKm[row * 3 + 2]!);
   projectOrbitArc(
     input.slabVp,
     centerMpc,
     semiMajorMpc,
     semiMinorMpc,
     RENDER_ORIGIN_MPC,
+    nearAnomaly,
+    nearKmLen / (semiMajorLenMpc * SCALE_UNITS.MPC_TO_M * SCALE_UNITS.M_TO_KM),
     columns,
     row,
   );
-  if (columns.arc[row * 2 + 1]! <= 0) return false;
+  if (columns.arc[row * 4]! >= columns.arc[row * 4 + 1]!) return false;
   const v4 = row * 4;
   const { params, phase } = columns;
   params[v4] = input.color[0];
@@ -73,7 +84,6 @@ export function writeOrbitTrailRecord(
   phase[v4 + 1] = alpha;
   phase[v4 + 2] = viewportPx[0]; // ribbon vertex stage's divisor
   phase[v4 + 3] = viewportPx[1];
-  eyeRelativeOrbitBasisKm({ eyeMpc, centerMpc, semiMajorMpc, semiMinorMpc }, columns, row);
   // All four lanes every time: the columns are reused across frames.
   const { gapPx } = columns;
   gapPx.fill(0, v4, v4 + 4);

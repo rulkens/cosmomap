@@ -11,17 +11,18 @@ fn vsPick(@builtin(vertex_index) vid: u32, inst: OrbitInstance, pick: OrbitPickI
   let ribbon = ribbonVertex(vid, inst, pick.pickPx.x, pick.pickPx.y);
   return PickVSOut(
     ribbon.clip,
-    ribbon.pxCentre,
-    ribbon.pxMajor,
-    ribbon.pxMinor,
-    ribbon.occCentre,
-    ribbon.occMajor,
-    ribbon.occMinor,
+    ribbon.pxNear,
+    ribbon.pxTangent,
+    ribbon.pxRadial,
+    ribbon.nearKm,
+    ribbon.tangentKm,
+    ribbon.radialKm,
     pick.pickId,
     pick.pickPx.x,
     ribbon.gapPx,
-    ribbon.eccentricAnomaly,
+    ribbon.fromNearest,
     ribbon.eccentricity,
     ribbon.meanAnomaly,
+    ribbon.nearest,
   );
 }

@@ -4,24 +4,39 @@ The reasoning behind `orbitTrail/conic.wesl` (which point of the orbit a pixel
 is on) and `orbitTrail/fragment.wesl`, moved here under the project's comment
 budget (`docs/superpowers/conventions/comments.md`).
 
-## Forward evaluation from the ribbon's own E
+## The curve is rooted at the point nearest the eye
 
-A point of the orbit at eccentric anomaly `E` has the homogeneous pixel
-`h(E) = centre + cos E · major + sin E · minor`, the CPU's f64 clip basis taken
-to pixels in the vertex stage. The ribbon knows the `E` of each of its samples
-and interpolates it, so a fragment starts at most about a segment from the orbit
-point nearest its pixel and refines `E` in three steps, each clamped to one
-segment. The pixel's distance to `h.xy / h.z` at that `E` is the stroke
-distance, and the same `E` gives the trail brightness, the gap's stretch and the
-3D point tested for occlusion.
+With `E0` the eccentric anomaly of the orbit point nearest the eye
+(`nearestOrbitAnomaly`) and `d = E − E0`, the orbit is
+
+`point(d) = near + sin d · tangent − (1 − cos d) · radial`, `1 − cos d = 2 sin²(d/2)`
+
+with `radial = cos E0 · A + sin E0 · B`, `tangent = cos E0 · B − sin E0 · A` and
+`near = centre + radial`. All three are composed on the CPU in f64, in clip
+space and in eye-relative km, so f32 error shrinks with `d`. Rooted at the
+ellipse centre instead, `centre + cos E · A` cancels to a tiny eye-relative
+value and the noise shows near the eye.
+
+The ribbon samples `d = r · sinh u` in equal steps of `u`, `r` being the nearest
+distance over the semi-major axis: log-spaced near the eye, where the line turns
+sharply on screen, and nearly uniform from far off.
+
+## Forward evaluation from the ribbon's own d
+
+The vertex stage takes the basis to homogeneous pixels, `h(d)`. The ribbon
+interpolates the `d` of its samples, so a fragment starts at most about a
+segment from the orbit point nearest its pixel and refines `d` in three steps,
+each clamped to one segment, `sqrt(r² + d²) · du`. The pixel's distance to
+`h.xy / h.z` at that `d` is the stroke distance, and `E = E0 + d` gives the
+trail brightness and the gap's stretch.
 
 ## Why the step uses the homogeneous residual
 
 Each step zeroes `g = h.xy − pixel · h.z` along the screen tangent. `g` is linear
-in `E` along a straight 3D line, while the pixel position is projective there: a
+in `d` along a straight 3D line, while the pixel position is projective there: a
 Newton step in pixels did not converge in three steps on a stretch running from
 near the eye into a sharp turn, and left a break in the line. The denominator is
-floored at a fraction of `h.z · |dp/dE|`, because `dg · t` changes sign for a
+floored at a fraction of `h.z · |dp/dd|`, because `dg · t` changes sign for a
 pixel beyond the line's vanishing point.
 
 ## Why there is no inverse projection
@@ -39,7 +54,7 @@ closed-form direction, with no root-find on the GPU.
 
 ## Why the off-stroke discard is a `discard`, not a zero write
 
-A degenerate step can leave `E` non-finite, and an additive NaN write paints a
+A degenerate step can leave `d` non-finite, and an additive NaN write paints a
 black smear. The keep-form `!(h.z > 0 && dist < halfWidthPx)` is true for NaN, so
 it discards both the off-stroke pixels and any non-finite one.
 

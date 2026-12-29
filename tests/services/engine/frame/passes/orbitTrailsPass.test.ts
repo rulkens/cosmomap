@@ -22,6 +22,7 @@ import { createOrbitTrailRenderer } from '../../../../../src/services/gpu/render
 import { createOrbitTrailPickRenderer } from '../../../../../src/services/gpu/renderers/bodies/render/orbitTrailPickRenderer';
 import { columnsFor } from '../../../../../src/services/gpu/resources/columnsFor';
 import { windowedSlabView } from '../../../../../src/services/engine/frame/windowedSlabView';
+import { apparentSizePx } from '../../../../../src/utils/math/apparentSizePx';
 import { fakeGpuDevice } from '../../../../helpers/gpu/fakeGpuDevice';
 import { orbitTrailsPass } from '../../../../../src/services/engine/frame/passes/orbitTrailsPass';
 import { gateTrailGroup } from '../../../../../src/services/engine/layer/gateTrailGroup';
@@ -1193,7 +1194,7 @@ describe('orbitTrailsPass.drawPick', () => {
     [venus.id, 222],
   ]);
 
-  function stamp(fade: number) {
+  function stamp(fade: number, drawPxPerRad = FIXTURE_PX_PER_RAD) {
     const device = fakeGpuDevice();
     const picks = createOrbitTrailPickRenderer(device, true);
     const pass = {
@@ -1208,7 +1209,7 @@ describe('orbitTrailsPass.drawPick', () => {
     orbitTrailsPass.drawPick!({
       pass: pass as unknown as GPURenderPassEncoder,
       view: windowedSlabView(makeNear0View(), { originPx: [10, 20], sizePx: [1, 1] }, [1280, 720]),
-      ctx: { ...makeDrawCtx(), canvasSize: { width: 1280, height: 720 }, dpr: 2 },
+      ctx: { ...makeDrawCtx(), canvasSize: { width: 1280, height: 720 }, dpr: 2, drawPxPerRad },
       state: makeState(makeRendererSpy(), { groups }),
       renderers: { picks } as never,
     });
@@ -1224,6 +1225,21 @@ describe('orbitTrailsPass.drawPick', () => {
       expect(columns.pickPx[row * 2 + 1]).toBeCloseTo(4 * Math.hypot(1280, 720), 2);
       expect([...columns.phase.subarray(row * 4 + 2, row * 4 + 4)]).toEqual([1, 1]);
     }
+  });
+
+  it('stamps nothing for an orbit so small on screen that its trail is nearly invisible', () => {
+    // Mercury at 10.5 px across, just above CULL_PX: drawn at alpha 0.05. Venus is larger.
+    const { centerMpc, semiMajorMpc } = MERCURY_CONIC;
+    const pxPerRadFor1px =
+      1 /
+      apparentSizePx({
+        diameterKpc: 2 * Math.hypot(...semiMajorMpc) * 1000,
+        distanceMpc: Math.hypot(centerMpc[0] - 1e-13, centerMpc[1], centerMpc[2]),
+        pxPerRad: 1,
+      });
+    const { columns, pass } = stamp(1, 10.5 * pxPerRadFor1px);
+    expect(pass.draw.mock.calls[0]![1]).toBe(1);
+    expect(columns.pickId[0]).toBe(222);
   });
 
   it('stamps nothing for a group faded below 0.1', () => {

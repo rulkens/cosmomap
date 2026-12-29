@@ -1,7 +1,10 @@
 import type { DrawFn } from '../../../../../../@types/rendering/DrawFn';
 import type { OrbitTrailPickDef } from '../../@types/OrbitTrailPickDef';
 import type { OrbitTrailPickDrawArgs } from '../../@types/OrbitTrailPickDrawArgs';
-import { RIBBON_SEGMENTS } from '../../../../../../data/bodies/orbitTrailConstants';
+import {
+  RIBBON_SEGMENTS,
+  TRAIL_PICK_MIN_FADE,
+} from '../../../../../../data/bodies/orbitTrailConstants';
 import { columnsFor } from '../../../../resources/columnsFor';
 import { ensureBufferBytes } from '../../../../resources/ensureBufferBytes';
 import { writeOrbitTrailRecord } from '../../../../../../utils/orbit/writeOrbitTrailRecord';
@@ -11,7 +14,7 @@ import { uploadTrailOcclusion } from '../../uploadTrailOcclusion';
 import { ORBIT_TRAIL_PICK_VERTEX_LAYOUT } from '../layouts/orbitTrailPickVertexLayout';
 import { ORBIT_TRAIL_PICK_LAYOUT } from '../layouts/orbitTrailPickLayout';
 
-/** Stamp the trails that survive the visual draw's culling, each with its body's pick id. */
+/** Stamp the trails that are drawn visibly enough, each with its body's pick id. */
 export const drawOrbitTrailPicks: DrawFn<OrbitTrailPickDef, [args: OrbitTrailPickDrawArgs]> = (
   pass,
   picks,
@@ -21,18 +24,9 @@ export const drawOrbitTrailPicks: DrawFn<OrbitTrailPickDef, [args: OrbitTrailPic
   const columns = columnsFor(device, resources.columns, trails.length);
   let count = 0;
   for (const trail of trails) {
-    const wrote = writeOrbitTrailRecord(
-      {
-        slabVp: at.slabVp,
-        viewportPx: at.viewportPx,
-        eyeMpc: at.eyeMpc,
-        pxPerRad: at.pxPerRad,
-        ...trail,
-      },
-      columns,
-      count,
-    );
-    if (!wrote) continue;
+    const wrote = writeOrbitTrailRecord({ ...at, ...trail }, columns, count);
+    // `phase.y` is the drawn alpha: the group fade times the apparent-size ramp.
+    if (!wrote || columns.phase[count * 4 + 1]! < TRAIL_PICK_MIN_FADE) continue;
     columns.pickId[count] = trail.pickId;
     columns.pickPx[count * 2] = halfWidthPx;
     columns.pickPx[count * 2 + 1] = maxReachPx;

@@ -4,7 +4,6 @@ import {
   CULL_PX,
   HOVERED_TRAIL_GAIN,
   TRAIL_PICK_HALF_WIDTH_CSS_PX,
-  TRAIL_PICK_MIN_FADE,
 } from '../../../../data/bodies/orbitTrailConstants';
 import { regionRelativeDistanceMpc } from '../../../../utils/regions/regionRelativeDistanceMpc';
 import { apparentSizePx } from '../../../../utils/math/apparentSizePx';
@@ -76,7 +75,7 @@ export const orbitTrailsPass = passDef<
   drawPick({ pass, view, ctx, state, renderers: { picks } }) {
     const { width, height } = ctx.canvasSize;
     drawOrbitTrailPicks(pass, picks, {
-      trails: visibleOrbitTrails(state, ctx).filter((trail) => trail.fade >= TRAIL_PICK_MIN_FADE),
+      trails: visibleOrbitTrails(state, ctx),
       at: orbitTrailView(view, null, ctx, state),
       halfWidthPx: TRAIL_PICK_HALF_WIDTH_CSS_PX * ctx.dpr,
       // The canvas's, not the view's: a pick's viewport is 1x1, which would shrink the ribbon's

@@ -13,6 +13,7 @@ export type PassState = Pick<
   | 'selection'
   | 'selectionRows'
   | 'orbitTrailGroups'
+  | 'trailHighlights'
   | 'sampledTrailGroups'
   | 'gpu'
   | 'subsystems'

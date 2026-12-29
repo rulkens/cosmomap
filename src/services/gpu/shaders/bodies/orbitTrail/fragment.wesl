@@ -1,11 +1,10 @@
-// orbitTrail/fragment.wesl — analytic screen-space conic stroke with a
-// mean-anomaly trail falloff, for the additive HDR target (spec 3.3). One
-// matrix 'Ginv' (pixel -> orbital plane) back-projects the fragment's own
-// pixel; every quantity below reads off that one product. Full derivations
-// (Sampson vs plane-space distance, dpdx/dpdy vs analytic gradient, forward
-// Kepler, f32 safety, discard-vs-zero) live in
+// orbitTrail/fragment.wesl — the conic stroke ('conic.wesl') with a
+// mean-anomaly trail falloff, for the additive HDR target (spec 3.3). Full
+// derivations (forward Kepler, f32 safety) live in
 // docs/references/orbit-trail-fragment-math.md.
 
+import package::bodies::orbitTrail::conic::conicHit;
+import package::bodies::orbitTrail::conic::orbitPoint;
 import package::bodies::orbitTrail::constants::STROKE_PX;
 import package::bodies::orbitTrail::io::VSOut;
 import package::lib::math::TAU;
@@ -14,52 +13,17 @@ import package::lib::trailOcclusion::trailClearance;
 // TRAIL_FLOOR keeps the far arc legible instead of fading to black.
 const TRAIL_DECAY: f32 = 1.2;
 const TRAIL_FLOOR: f32 = 0.3;
-// Newton-consistency tolerance for the horizon rejection below.
-const REFINE_TOL: f32 = 0.25;
 
 @fragment
 fn fs(in: VSOut) -> @location(0) vec4<f32> {
-  let ginv = mat3x3<f32>(in.ginv0, in.ginv1, in.ginv2);
-  // '@builtin(position)': top-left origin, y-down — composeOrbitConic's viewport convention.
-  let planePoint = ginv * vec3<f32>(in.clip.xy, 1.0);
+  let hit = conicHit(in.ginv0, in.ginv1, in.ginv2, in.clip.xy, STROKE_PX);
+  let ecc = atan2(hit.plane.y, hit.plane.x); // eccentric anomaly E
 
-  // planePoint.z = 1/clip-w; the conic's projective image includes the behind-camera arc (w < 0).
-  if (planePoint.z <= 0.0) {
-    discard;
-  }
-
-  // atan2 is scale-invariant, so 'ecc' needs no divide; only 'conicRadius' below does (doc: f32 safety).
-  let planeXy = planePoint.xy;
-  let projectiveWeight = planePoint.z;
-  let planeXyLength = length(planeXy);
-  let ecc = atan2(planeXy.y, planeXy.x); // eccentric anomaly E
-
-  // Gradient measured with dpdx/dpdy, not derived analytically (doc: why the gradient...).
-  // Do NOT reintroduce Dekker/TwoSum here: this toolchain's fast-math breaks it, hardware-verified.
-  let conicRadius = planeXyLength / projectiveWeight;
-  let gradPx = vec2<f32>(dpdx(conicRadius), dpdy(conicRadius));
-  let dist = abs(conicRadius - 1.0) / max(length(gradPx), 1e-30);
-
-  // NaN fails closed: '!(dist < STROKE_PX)' is also true for NaN, so a degenerate Ginv discards.
-  if (!(dist < STROKE_PX)) {
-    discard;
-  }
-
-  // Horizon rejection: 'dist' is first-order and collapses near the horizon; verify by stepping.
-  let gradDir = gradPx / max(length(gradPx), 1e-30);
-  let steppedPx = in.clip.xy - sign(conicRadius - 1.0) * dist * gradDir;
-  let steppedPlanePoint = ginv * vec3<f32>(steppedPx, 1.0);
-  let steppedConicRadius = length(steppedPlanePoint.xy / steppedPlanePoint.z);
-  // Keep-form: a NaN comparison is always false, so requiring KEEP true (not reject-form) routes a non-finite steppedConicRadius into this discard too.
-  if (!(steppedPlanePoint.z > 0.0 && abs(steppedConicRadius - 1.0) < REFINE_TOL)) {
-    discard;
-  }
-
-  let stroke = 1.0 - smoothstep(0.0, STROKE_PX, dist);
+  let stroke = 1.0 - smoothstep(0.0, STROKE_PX, hit.dist);
 
   // The orbit point behind this fragment, eye-relative: hidden where a resolved
   // body sits on the segment back to the eye, so a body's own trail stops at its limb.
-  let orbitPointRelEye = in.occCentre + (planeXy.x / projectiveWeight) * in.occMajor + (planeXy.y / projectiveWeight) * in.occMinor;
+  let orbitPointRelEye = orbitPoint(hit.plane, in.occCentre, in.occMajor, in.occMinor);
   let clear = trailClearance(orbitPointRelEye, in.clip.xy);
 
   if (clear <= 0.0) {

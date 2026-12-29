@@ -1,20 +1,22 @@
 import { passDef } from '../passDef';
 import { ORBIT_REACH_BY_REGION } from '../../../../data/bodies/orbitReachByRegion';
-import { CULL_PX } from '../../../../data/bodies/orbitTrailConstants';
+import {
+  CULL_PX,
+  HIGHLIGHTED_TRAIL_GAIN,
+  TRAIL_PICK_HALF_WIDTH_CSS_PX,
+} from '../../../../data/bodies/orbitTrailConstants';
 import { regionRelativeDistanceMpc } from '../../../../utils/regions/regionRelativeDistanceMpc';
-import { keplerianPositionMpc } from '../../../../utils/orbit/keplerianPositionMpc';
-import { keplerianEllipse } from '../../../../utils/orbit/keplerianEllipse';
 import { apparentSizePx } from '../../../../utils/math/apparentSizePx';
 import { sceneBodyStates } from '../sceneBodyStates';
 import { drawOrbitConics } from '../drawOrbitConics';
+import { visibleOrbitTrails } from '../visibleOrbitTrails';
+import { drawOrbitTrailPicks } from '../../../gpu/renderers/bodies/render/draw/drawOrbitTrailPicks';
+import type { OrbitTrailPickRenderer } from '../../../gpu/renderers/bodies/@types/OrbitTrailPickRenderer';
 import { orbitImpostorRenderers } from '../orbitImpostorRenderers';
 import type { ShowKey } from '../../../../@types/animation/ShowKey';
 import type { OrbitTrailImpostorRenderer } from '../../../gpu/renderers/bodies/@types/OrbitTrailImpostorRenderer';
 import type { OrbitTrailRenderer } from '../../../gpu/renderers/bodies/@types/OrbitTrailRenderer';
 import { orbitTrailView } from '../orbitTrailView';
-import { isKind } from '../../../../utils/selection/isKind';
-import type { OrbitTrail } from '../../../../@types/rendering/orbitTrailRenderer/OrbitTrail';
-import type { BodyRef } from '../../../../@types/engine/selection/BodyRef';
 
 /**
  * Keplerian orbit trails as additive screen-space conics, drawn through NEAR0
@@ -24,7 +26,8 @@ import type { BodyRef } from '../../../../@types/engine/selection/BodyRef';
  */
 export const orbitTrailsPass = passDef<
   ShowKey,
-  { orbits: OrbitTrailRenderer | null; impostor?: OrbitTrailImpostorRenderer }
+  { orbits: OrbitTrailRenderer | null; impostor?: OrbitTrailImpostorRenderer },
+  { picks: OrbitTrailPickRenderer | null }
 >({
   name: 'orbit-trails',
 
@@ -32,6 +35,8 @@ export const orbitTrailsPass = passDef<
     orbits: state.gpu.orbitTrailRenderer,
     ...orbitImpostorRenderers(state, state.gpu.orbitTrailImpostorRenderer),
   }),
+
+  pickRenderers: (state) => ({ picks: state.gpu.orbitTrailPickRenderer }),
 
   enabled({ ctx, state }) {
     if (state.gpu.orbitTrailRenderer === null) return false;
@@ -56,45 +61,25 @@ export const orbitTrailsPass = passDef<
   },
 
   draw({ pass, view, sampledDepth, ctx, state, renderers: { orbits, impostor } }) {
-    // The shared snapshot, never a re-derivation, welds each trail to its body's instant.
-    const states = sceneBodyStates(state, ctx);
-    const { select, focus } = state.selection;
-
-    const trails: OrbitTrail[] = [];
-    for (const group of state.orbitTrailGroups) {
-      const fade = group.fade(ctx);
-      if (fade === 0) continue;
-      for (const elements of group.rows) {
-        if (
-          group.selectedOnly?.includes(elements.id) &&
-          !(isKind<BodyRef>(select, 'body') && select.id === elements.id) &&
-          !(isKind<BodyRef>(focus, 'body') && focus.id === elements.id)
-        ) {
-          continue;
-        }
-        const body = states.get(elements.id)!;
-        // `keplerianEllipse` returns FRESH vectors, so the in-place anchoring below cannot alias
-        // across orbits. `deriveBodyStates` sets `orbit` for every element row.
-        const orbit = body.orbit!;
-        const { centerOffsetMpc, semiMajorMpc, semiMinorMpc } = keplerianEllipse(orbit);
-        // Centre = snapshot position - Kepler position + ellipse offset, so the body sits on its trail.
-        const bodyMpc = body.positionMpc;
-        const keplerMpc = keplerianPositionMpc(orbit);
-        const centerMpc = centerOffsetMpc;
-        centerMpc[0] += bodyMpc[0] - keplerMpc[0];
-        centerMpc[1] += bodyMpc[1] - keplerMpc[1];
-        centerMpc[2] += bodyMpc[2] - keplerMpc[2];
-        trails.push({
-          centerMpc,
-          semiMajorMpc,
-          semiMinorMpc,
-          eccentricity: orbit.eccentricity,
-          meanAnomalyRad: orbit.meanAnomalyRad,
-          color: elements.color,
-          fade,
-        });
-      }
-    }
+    const trails = visibleOrbitTrails(state, ctx).map((trail) => {
+      const highlight = state.trailHighlights.get(trail.pickId);
+      if (highlight === undefined) return trail;
+      const gain = 1 + (HIGHLIGHTED_TRAIL_GAIN - 1) * highlight.blend;
+      const [r, g, b] = trail.color;
+      return { ...trail, color: [r * gain, g * gain, b * gain] as const };
+    });
     drawOrbitConics(pass, orbits, trails, orbitTrailView(view, sampledDepth, ctx, state), impostor);
+  },
+
+  drawPick({ pass, view, ctx, state, renderers: { picks } }) {
+    const { width, height } = ctx.canvasSize;
+    drawOrbitTrailPicks(pass, picks, {
+      trails: visibleOrbitTrails(state, ctx),
+      at: orbitTrailView(view, null, ctx, state),
+      halfWidthPx: TRAIL_PICK_HALF_WIDTH_CSS_PX * ctx.dpr,
+      // The canvas's, not the view's: a pick's viewport is 1x1, which would shrink the ribbon's
+      // sag and leave a curved stretch outside its own hit area.
+      maxReachPx: 4 * Math.hypot(width, height),
+    });
   },
 });

@@ -46,6 +46,7 @@ import { bodySelectionKinds } from './selection/kinds';
 import { bodySearch } from './selection/present/bodySearch';
 import { BODY_TRAIL_ELEMENTS } from './orbitTrails/data/bodyTrailElements';
 import { SMALL_BODY_TRAIL_IDS } from './orbitTrails/data/smallBodyTrailIds';
+import { bodyTrailPickIds } from './orbitTrails/utils/bodyTrailPickIds';
 import { bodyLabelSource } from './labels/present/bodyLabelSource';
 import { bodyLayerExhibits } from './exhibits/exhibits';
 import SceneBodyDetailCard from './card/ui/SceneBodyDetailCard';
@@ -110,6 +111,7 @@ export const bodyLayer = defineLayer({
     orbitTrails: {
       show: 'orbitTrails',
       rows: BODY_TRAIL_ELEMENTS,
+      pickIds: bodyTrailPickIds(runtime.pickCodes),
       selectedOnly: SMALL_BODY_TRAIL_IDS,
     },
   }),

@@ -367,7 +367,7 @@ fn starVertexOut(
   // Way backdrop. Within the band the apparently brighter star wins, because the
   // cut lists nodes in no fixed order and a constant depth would let the draw
   // order pick between overlapping dots. The rank spreads the band over
-  // [1, 1.9) x eps, under the scene band at 2 x eps; log2 of apparent flux spans
+  // [1, 1.9) x eps, under the orbit-trail band at 2 x eps; log2 of apparent flux spans
   // about -100..+21, so (log2 + 100) / 128 stays inside [0, 1].
   let pickRank = 0.9 * clamp((log2(max(fluxApp, 1e-30)) + 100.0) / 128.0, 0.0, 1.0);
   let pickZ = out.clip.w * PICK_BAND_SURVEY_STAR_EPS * (1.0 + pickRank);

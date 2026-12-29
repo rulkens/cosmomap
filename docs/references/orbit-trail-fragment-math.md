@@ -1,6 +1,7 @@
 # Orbit-trail fragment math — derivations
 
-The hard-won reasoning behind `orbitTrail/fragment.wesl`'s `fs`, moved here
+The hard-won reasoning behind `orbitTrail/conic.wesl` (distance, gradient,
+Dekker) and `orbitTrail/fragment.wesl`'s `fs` (the rest), moved here
 under the project's comment budget (`docs/superpowers/conventions/comments.md`):
 this is derivation and rejected-alternative history, not a landmine a reader
 hits at the call site. The shader itself keeps one-line pointers into the
@@ -80,6 +81,10 @@ reject-form test (`abs(rStep - 1.0) >= REFINE_TOL`) let a non-finite `rStep`
 fall through and paint at full brightness, because a NaN comparison is always
 false in EITHER direction — only requiring the KEEP condition true routes
 every non-finite path into the discard.
+
+Known limit: with `REFINE_TOL` at 0.25 the pick's hit area narrows below its 6
+CSS px near the ends of an almost edge-on orbit (projected semi-minor axis of
+about 1–2 px); the visible line stays clickable.
 
 ## Why occlusion is an eye→point segment test against the opaque bodies
 

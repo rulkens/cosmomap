@@ -209,9 +209,21 @@ declare module '*/bodies/orbitTrail/fragment.wesl?static' {
   export default shader;
 }
 
+declare module '*/bodies/orbitTrail/fragmentPick.wesl?static' {
+  type L<V> = import('../../packages/shared/src/@types/rendering/pipelines/StructLayout').StructLayout<V>;
+  const shader: import('../../packages/shared/src/@types/rendering/pipelines/ShaderSource').ShaderSource & { readonly structs: { readonly OcclusionUniforms: { readonly uniform: L<{ readonly count: number; readonly spheres: readonly (readonly [number, number, number, number] | Float32Array)[]; readonly invMvp: readonly number[] | Float32Array; readonly camPosKm: readonly [number, number, number] | Float32Array; readonly viewportPx: readonly [number, number] | Float32Array }> } }; readonly bindings: { readonly 0: { readonly occ: { readonly binding: 0; readonly entries: "fsPick"; readonly kind: "uniform"; readonly type: "OcclusionUniforms" }; readonly sceneDepth: { readonly binding: 1; readonly entries: "fsPick"; readonly kind: "texture"; readonly viewDimension: "2d"; readonly sampleType: "depth"; readonly multisampled: false } } }; readonly vertexInputs: {  } };
+  export default shader;
+}
+
 declare module '*/bodies/orbitTrail/vertex.wesl?static' {
   type L<V> = import('../../packages/shared/src/@types/rendering/pipelines/StructLayout').StructLayout<V>;
   const shader: import('../../packages/shared/src/@types/rendering/pipelines/ShaderSource').ShaderSource & { readonly structs: {  }; readonly bindings: {  }; readonly vertexInputs: { readonly vsRibbon: { readonly ginv0: { readonly location: 1; readonly type: "vec4<f32>" }; readonly ginv1: { readonly location: 2; readonly type: "vec4<f32>" }; readonly ginv2: { readonly location: 3; readonly type: "vec4<f32>" }; readonly params: { readonly location: 4; readonly type: "vec4<f32>" }; readonly phase: { readonly location: 5; readonly type: "vec4<f32>" }; readonly cc: { readonly location: 6; readonly type: "vec4<f32>" }; readonly ac: { readonly location: 7; readonly type: "vec4<f32>" }; readonly bc: { readonly location: 8; readonly type: "vec4<f32>" }; readonly arc: { readonly location: 9; readonly type: "vec2<f32>" }; readonly occCentre: { readonly location: 10; readonly type: "vec4<f32>" }; readonly occMajor: { readonly location: 11; readonly type: "vec4<f32>" }; readonly occMinor: { readonly location: 12; readonly type: "vec4<f32>" } } } };
+  export default shader;
+}
+
+declare module '*/bodies/orbitTrail/vertexPick.wesl?static' {
+  type L<V> = import('../../packages/shared/src/@types/rendering/pipelines/StructLayout').StructLayout<V>;
+  const shader: import('../../packages/shared/src/@types/rendering/pipelines/ShaderSource').ShaderSource & { readonly structs: {  }; readonly bindings: {  }; readonly vertexInputs: { readonly vsPick: { readonly ginv0: { readonly location: 1; readonly type: "vec4<f32>" }; readonly ginv1: { readonly location: 2; readonly type: "vec4<f32>" }; readonly ginv2: { readonly location: 3; readonly type: "vec4<f32>" }; readonly params: { readonly location: 4; readonly type: "vec4<f32>" }; readonly phase: { readonly location: 5; readonly type: "vec4<f32>" }; readonly cc: { readonly location: 6; readonly type: "vec4<f32>" }; readonly ac: { readonly location: 7; readonly type: "vec4<f32>" }; readonly bc: { readonly location: 8; readonly type: "vec4<f32>" }; readonly arc: { readonly location: 9; readonly type: "vec2<f32>" }; readonly occCentre: { readonly location: 10; readonly type: "vec4<f32>" }; readonly occMajor: { readonly location: 11; readonly type: "vec4<f32>" }; readonly occMinor: { readonly location: 12; readonly type: "vec4<f32>" }; readonly pickId: { readonly location: 13; readonly type: "u32" }; readonly pickPx: { readonly location: 14; readonly type: "vec2<f32>" } } } };
   export default shader;
 }
 
@@ -259,7 +271,7 @@ declare module '*/bodies/sampledTrail/vertex.wesl?static' {
 
 declare module '*/bodies/spherePick.wesl?static' {
   type L<V> = import('../../packages/shared/src/@types/rendering/pipelines/StructLayout').StructLayout<V>;
-  const shader: import('../../packages/shared/src/@types/rendering/pipelines/ShaderSource').ShaderSource & { readonly structs: { readonly SpherePickUniforms: { readonly uniform: L<{ readonly mvp: readonly number[] | Float32Array; readonly camPosLocal: readonly [number, number, number] | Float32Array; readonly packedId: number }> } }; readonly bindings: { readonly 0: { readonly uniforms: { readonly binding: 0; readonly entries: "vs" | "fsPick"; readonly kind: "uniform"; readonly type: "SpherePickUniforms" } } }; readonly vertexInputs: { readonly vs: { readonly position: { readonly location: 0; readonly type: "vec3<f32>" } } } };
+  const shader: import('../../packages/shared/src/@types/rendering/pipelines/ShaderSource').ShaderSource & { readonly structs: { readonly SpherePickUniforms: { readonly uniform: L<{ readonly mvp: readonly number[] | Float32Array; readonly camPosLocal: readonly [number, number, number] | Float32Array; readonly packedId: number }> } }; readonly bindings: { readonly 0: { readonly uniforms: { readonly binding: 0; readonly entries: "vs" | "fsPick" | "fsPickStar"; readonly kind: "uniform"; readonly type: "SpherePickUniforms" } } }; readonly vertexInputs: { readonly vs: { readonly position: { readonly location: 0; readonly type: "vec3<f32>" } } } };
   export default shader;
 }
 

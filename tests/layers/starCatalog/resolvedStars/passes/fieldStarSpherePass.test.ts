@@ -379,6 +379,7 @@ describe('fieldStarSpherePass.drawPick', () => {
     });
 
     expect(pickSphereSpy).toHaveBeenCalledTimes(1);
+    expect(pickSphereSpy.mock.calls[0]![1]).toMatchObject({ onStarBand: true });
     // The nearest resolvable record is the middle star, index 1.
     const decoded = unpackPick(pickSphereSpy.mock.calls[0]![1].packedId)!;
     expect(decoded.sourceCode).toBe(PICK_CODES.pickCodeOf('gaiaStars'));

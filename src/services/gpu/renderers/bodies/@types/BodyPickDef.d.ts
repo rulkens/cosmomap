@@ -5,9 +5,15 @@ import type { MeshBuffersSpec } from '../../../../../@types/rendering/resources/
 import type { BodyPickSphereCallRecord } from './BodyPickSphereCallRecord';
 import type { BodyPickPointCallRecord } from './BodyPickPointCallRecord';
 
-/** The body pick renderer's definition: a sphere pipeline and two point pipelines, and the GPU bytes of each pick draw. */
+/** The body pick renderer's definition: two sphere pipelines and two point pipelines, and the GPU bytes of each pick draw. */
 export type BodyPickDef = RendererDef<
-  { sphere: RenderPipelineSpec; points: RenderPipelineSpec; glints: RenderPipelineSpec },
+  {
+    sphere: RenderPipelineSpec;
+    /** The same sphere, floored onto the scene-star pick band. */
+    starSphere: RenderPipelineSpec;
+    points: RenderPipelineSpec;
+    glints: RenderPipelineSpec;
+  },
   {
     /** The unit sphere a picked body is drawn as: positions and triangle indices. */
     sphereMesh: MeshBuffersSpec;

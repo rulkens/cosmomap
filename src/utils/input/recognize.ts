@@ -26,6 +26,9 @@ const lenPx = (s: RecognizerState, dx: number, dy: number): number =>
 const distSqPx = (s: RecognizerState, a: UnitPoint, b: UnitPoint): number =>
   lenPx(s, a.x - b.x, a.y - b.y) ** 2;
 
+const isBeyondTapSlop = (s: RecognizerState, from: UnitPoint, at: UnitPoint): boolean =>
+  distSqPx(s, from, at) >= TAP_SLOP_PX ** 2;
+
 const midOf = ([a, b]: readonly [UnitPoint, UnitPoint]): UnitPoint => ({
   x: (a.x + b.x) / 2,
   y: (a.y + b.y) / 2,
@@ -119,9 +122,12 @@ function onMove(s: RecognizerState, e: PointerDeviceEvent): RecognizeResult {
     return onPairMove({ ...s, pointers }, s.pair, [a[1], b[1]]);
   }
   if (!s.held || s.held.driver !== e.pointer) return { state: { ...s, pointers }, gestures: [] };
+  const drag: Gesture = { kind: 'drag', dx: e.at.x - prev.x, dy: e.at.y - prev.y, at: e.at };
+  // Only the move that crosses the slop ends the hover; the ones after it would repeat that.
+  const crosses = !isBeyondTapSlop(s, s.held.from, prev) && isBeyondTapSlop(s, s.held.from, e.at);
   return {
     state: { ...s, pointers },
-    gestures: [{ kind: 'drag', dx: e.at.x - prev.x, dy: e.at.y - prev.y, at: e.at }],
+    gestures: crosses ? [drag, { kind: 'hover', at: null }] : [drag],
   };
 }
 
@@ -140,16 +146,11 @@ function onUp(s: RecognizerState, e: PointerDeviceEvent): RecognizeResult {
     pairBroken: false,
   };
   const gestures: Gesture[] = [{ kind: 'heldEnd' }];
-  // The start dropped the hover, and a mouse that now rests sends no move to bring it back.
+  // A drag dropped the hover, and a mouse that now rests sends no move to bring it back.
   const rehover: Gesture[] =
     e.kind === 'up' && e.pointerType === 'mouse' ? [{ kind: 'hover', at: e.at }] : [];
   const held = s.held;
-  if (
-    e.kind !== 'up' ||
-    s.pair !== null ||
-    !held ||
-    distSqPx(s, held.from, e.at) >= TAP_SLOP_PX ** 2
-  ) {
+  if (e.kind !== 'up' || s.pair !== null || !held || isBeyondTapSlop(s, held.from, e.at)) {
     return { state: ended, gestures: [...gestures, ...rehover] };
   }
   gestures.push({ kind: 'tap', press: held.press, at: e.at });

@@ -83,7 +83,7 @@ export const DOCS_REFERENCE_FACTS: readonly Fact[] = [
   {
     id: 'ref-keys-welcome',
     about: 'app',
-    text: 'The welcome screen closes on Esc and on a click beside its text, as it does on the Start exploring button.',
+    text: 'The welcome screen closes on Esc and on a click beside its text, as it does on the Start exploring button. The About screen closes the same two ways.',
     source: `${REPO_BLOB}/src/components/Splash/Splash.tsx`,
     sourceLabel: `the welcome screen, ${IN_REPO}`,
     checked: CHECKED,

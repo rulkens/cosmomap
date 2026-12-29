@@ -18,6 +18,9 @@ export const MAX_ORBIT_OCCLUDERS = 16; // MUST equal MAX_OCCLUDERS in lib/trailO
 export const CULL_PX = 10;
 export const FULL_PX = 20;
 
+/** A body's own trail, faded over camera distance to the body / orbit semi-major axis. */
+export const TRAIL_CLOSE_UP_FADE: FadeBand = { goneAt: 1e-4, fullAt: 2e-4 };
+
 /**
  * A trail's gap round its own body, over the body's on-screen DIAMETER in px: whole at
  * `fullAt`, closed at `goneAt`, so a far body's trail runs right up to it.

@@ -60,6 +60,8 @@ export function createKeyboardListener(
   return eventChannel<string>((emit) => {
     for (const shortcut of shortcuts) {
       hotkeys(shortcut.keys, (event, handler) => {
+        // A modal dialog keeps every key, and Tab must reach it unprevented.
+        if (document.querySelector('dialog:modal')) return;
         // An open popover takes Esc for itself; the browser closes it after this listener.
         if (handler.key === 'escape' && document.querySelector(':popover-open')) return;
         if (shortcut.preventDefault) event.preventDefault();

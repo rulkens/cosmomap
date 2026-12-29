@@ -8,10 +8,10 @@ import {
   LETTER_SPACING_EM,
   WORD,
   WORD_OUTLINE,
-} from '../../../packages/website/src/data/wordmarkDrawing';
+} from '../../../packages/shared/src/data/wordmarkDrawing.constants';
 
 describe('WORD_OUTLINE', () => {
-  // To remake it, paste this test's "expected" path into wordmarkDrawing.ts.
+  // To remake it, paste this test's "expected" path into wordmarkDrawing.constants.ts.
   it('is WORD set in the display face, as the press kit logo draws it', () => {
     const font = readFileSync('tools/site/fonts/CormorantGaramond-SemiBold.ttf');
     const face = parse(

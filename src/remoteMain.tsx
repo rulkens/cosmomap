@@ -6,6 +6,7 @@
 
 import { createRoot } from 'react-dom/client';
 import RemotePage from './components/RemotePage/RemotePage';
+import '../packages/shared/src/styles/fonts.css';
 import '../packages/shared/src/styles/tokens.css';
 import './styles/remote.css';
 

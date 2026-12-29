@@ -5,7 +5,7 @@
  */
 
 import type { ReactNode } from 'react';
-import Wordmark from '../../../../../../website/src/components/shared/text/Wordmark/Wordmark';
+import Wordmark from '../../../../../../shared/src/components/Wordmark/Wordmark';
 import type { ControlView } from '../../../../@types/ControlView';
 import chrome from '../../../controlChrome.module.css';
 import styles from './ControlHeader.module.css';

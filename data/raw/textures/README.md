@@ -377,7 +377,7 @@ supplies the limb, the colour and the twilight.
 
 ## Attribution
 
-The runtime credits Solar System Scope (CC BY 4.0), NASA Earth Observatory
-(Blue Marble), and NASA/USGS (moon mosaics) in the Splash footer. The raw
+The website's credits page, built from `ATTRIBUTIONS.md`, names Solar System Scope (CC BY 4.0), NASA Earth Observatory
+(Blue Marble), and NASA/USGS (moon mosaics). The raw
 `.jpg`/`.png`/`.tif` files are gitignored build inputs; only this README and
 the `textures.sha256` sidecar are committed.

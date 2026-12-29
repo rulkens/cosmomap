@@ -83,7 +83,7 @@ export const DOCS_REFERENCE_FACTS: readonly Fact[] = [
   {
     id: 'ref-keys-welcome',
     about: 'app',
-    text: 'The welcome screen closes on Esc and on a click beside its text, as it does on the Explore button.',
+    text: 'The welcome screen closes on Esc and on a click beside its text, as it does on the Start exploring button. The About screen closes the same two ways.',
     source: `${REPO_BLOB}/src/components/Splash/Splash.tsx`,
     sourceLabel: `the welcome screen, ${IN_REPO}`,
     checked: CHECKED,
@@ -159,14 +159,6 @@ export const DOCS_REFERENCE_FACTS: readonly Fact[] = [
     source: SHORTCUTS,
     sourceLabel: SHORTCUTS_LABEL,
     checked: CHECKED,
-  },
-  {
-    id: 'ref-keys-under-welcome',
-    about: 'app',
-    text: 'Tab hides the interface while the welcome screen is up as well. If the buttons are missing, press Tab.',
-    source: `${REPO_BLOB}/src/components/App/App.tsx`,
-    sourceLabel: `where the interface is hidden, ${IN_REPO}`,
-    checked: RAIL_CHECKED,
   },
 
   // URL parameters

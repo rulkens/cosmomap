@@ -17,9 +17,10 @@ import { startCameraTween } from '../camera/cameraIntentSlice';
 import { homePose } from '../../services/engine/camera/framing/homePose';
 import { ORIENTATION_FRAMES } from '../../data/orientation/orientationFrames';
 import { selectFocusMoves, selectOrientation } from '../settings/selectors';
+import { selectTimeState } from '../time/selectors';
 import { deriveSimDays } from '../../utils/time/deriveSimDays';
 import { resolveFocusMotion } from '../../utils/camera/focusMotion/resolveFocusMotion';
-import type { RootState, SagaContext } from '../../store/types';
+import type { SagaContext } from '../../store/types';
 
 export function* watchGoHomeSaga() {
   while (true) {
@@ -31,9 +32,9 @@ export function* watchGoHomeSaga() {
     const home = yield* getContext<SagaContext['home']>('home');
 
     // Home framing comes from the LIVE sim instant, derived canonically from the
-    // time-intent slice (`deriveSimDays(state.time, now)` — the same derivation
+    // time-intent slice (`deriveSimDays(time, now)` — the same derivation
     // `runFrame` performs each frame), so home lands where its body IS now.
-    const time = yield* select((state: RootState) => state.time);
+    const time = yield* select(selectTimeState);
     const simDays = deriveSimDays(time, performance.now());
 
     // The steady committed orientation basis, so the home pose encodes its aim

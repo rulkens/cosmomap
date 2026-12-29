@@ -44,8 +44,6 @@ export const APP_COMPONENT_FOLDER_DEBT: Readonly<Record<string, number>> = {
   'src/components/LoadingBar/LoadingBar.tsx': 1,
   'src/components/PairingOverlay/DomePairingCard.tsx': 1,
   'src/components/ScaleBar/ScaleBar.tsx': 1,
-  'src/components/Splash/AboutPill.tsx': 1,
-  'src/components/Splash/SplashProgress.tsx': 1,
   'src/components/StatusBar/StatusBar.tsx': 1,
   'src/components/TourOverlay/NavButton.tsx': 1,
   'src/components/TourOverlay/TourCaption.tsx': 1,

@@ -1,5 +1,5 @@
 import { FOOTER_GROUPS } from '../../../data/nav.ts';
-import { REPO_URL } from '../../../data/siteIdentity.ts';
+import { REPO_URL } from '../../../../../shared/src/data/siteUrls.constants.ts';
 import { sitePath } from '../../../utils/sitePath.ts';
 
 export const GROUND = 'lesson-universe';

@@ -1,7 +1,7 @@
 /**
  * Core-cluster settings selectors — orientation, camera, tonemap, hdr,
- * bloom, film, debug, timeline, and the eleven clip-path-tuning leaves. Every Layer's own
- * cluster selectors live in `src/layers/<layer>/state/<slice>/selectors.ts`
+ * bloom, film, extinction, debug, timeline, and the eleven clip-path-tuning leaves. Every
+ * Layer's own cluster selectors live in `src/layers/<layer>/state/<slice>/selectors.ts`
  * instead; this module is the one-file-per-cluster-group override of the
  * repo's one-function-per-file rule.
  */
@@ -19,6 +19,8 @@ import type { CameraControlsSettings } from '../../@types/settings/CameraControl
 import type { FocusMoveSettings } from '../../@types/settings/FocusMoveSettings';
 import type { FocusMoveStyle } from '../../@types/camera/focusMotion/FocusMoveStyle';
 import type { FilmSettings } from '../../@types/settings/FilmSettings';
+import type { ExtinctionSettings } from '../../@types/settings/ExtinctionSettings';
+import type { MeshShadowTuning } from '../../@types/settings/MeshShadowTuning';
 
 // --- orientation (bare scalar) ------------------------------------------------
 
@@ -75,6 +77,11 @@ export const selectFilm = (state: RootState): FilmSettings => selectSettings(sta
 
 export const selectFilmEnabled = (state: RootState): boolean => selectFilm(state).enabled;
 
+// --- extinction cluster -------------------------------------------------------
+
+export const selectExtinction = (state: RootState): ExtinctionSettings =>
+  selectSettings(state).extinction;
+
 // --- debug cluster ------------------------------------------------------------
 
 export const selectDebugOverlays = (state: RootState): Record<DebugOverlayKey, boolean> =>
@@ -82,6 +89,18 @@ export const selectDebugOverlays = (state: RootState): Record<DebugOverlayKey, b
 
 export const selectDisabledPasses = (state: RootState): Record<string, boolean> =>
   selectSettings(state).debug.disabledPasses;
+
+export const selectMeshNoShadows = (state: RootState): boolean =>
+  selectSettings(state).debug.meshNoShadows;
+
+export const selectMeshShadowTuning = (state: RootState): MeshShadowTuning =>
+  selectSettings(state).debug.meshShadowTuning;
+
+export const selectMeshSelfBounce = (state: RootState): number =>
+  selectSettings(state).debug.meshSelfBounce;
+
+export const selectSiteSeatOffsetM = (state: RootState, siteId: string): number =>
+  selectSettings(state).debug.siteSeatOffsetsM[siteId] ?? 0;
 
 export const selectClipPathInspectId = (state: RootState): ClipId | null =>
   selectSettings(state).debug.clipPathInspect.clipId;

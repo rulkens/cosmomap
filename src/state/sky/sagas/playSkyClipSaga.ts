@@ -7,9 +7,9 @@
 import { cancelled, put, race, select, take } from 'typed-redux-saga';
 
 import { clipEnded, clipStarted } from '../../camera/cameraIntentSlice';
+import { selectClip } from '../../camera/selectors';
 import type { ClipData } from '../../../@types/animation/ClipData';
 import type { OrientationFrameId } from '../../../@types/camera/orientation/OrientationFrameId';
-import type { RootState } from '../../../store/types';
 
 export function* playSkyClipSaga(data: ClipData, frame: OrientationFrameId) {
   yield* put(clipStarted({ data, frame, by: 'skyFlight' }));
@@ -18,7 +18,7 @@ export function* playSkyClipSaga(data: ClipData, frame: OrientationFrameId) {
     return ended !== undefined;
   } finally {
     if (yield* cancelled()) {
-      const clip = yield* select((state: RootState) => state.camera.intent.clip);
+      const clip = yield* select(selectClip);
       if (clip?.data === data) yield* put(clipEnded());
     }
   }

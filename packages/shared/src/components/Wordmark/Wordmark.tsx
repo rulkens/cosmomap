@@ -1,12 +1,6 @@
-/*
- * Wordmark — "cosmomap" in outlines of the display face, its second o a planet with a thin tilted ring: the back
- * arc hidden behind the letter by a mask, the front arc laid over it on a dark halo. One drawing in em, so the nav,
- * the footer and the hero set it with font-size alone. The press kit's logo draws the same ring from these constants.
- */
 import { useId } from 'react';
 
-import { wordmarkRingArc as arc } from '../../../../utils/wordmarkRingArc.ts';
-import styles from './Wordmark.module.css';
+import { wordmarkRingArc as arc } from '../../utils/wordmark/wordmarkRingArc.ts';
 import {
   FADE,
   FADE_STOPS,
@@ -15,14 +9,33 @@ import {
   RING_TRANSFORM,
   VIEW_BOX,
   WORD_OUTLINE,
-} from '../../../../data/wordmarkDrawing.ts';
+} from '../../data/wordmarkDrawing.constants.ts';
 
+/**
+ * "cosmomap" in outlines of the display face, its second o a planet with a thin tilted ring, the back
+ * arc masked behind the letter. One drawing in em, so `font-size` alone sets it; the press kit's logo draws
+ * the same ring from the same constants.
+ *
+ * @note No stylesheet: `wordmarkHtmlPlugin` also renders it into app/index.html, which paints
+ * before any CSS arrives.
+ */
 function Wordmark() {
   // An id per drawing: the nav and the footer both hold one.
   const id = useId().replace(/[^\w-]/g, '');
   const [x, y, width, height] = VIEW_BOX;
   return (
-    <svg className={styles.root} viewBox={VIEW_BOX.join(' ')} role="img" aria-label="CosmoMap">
+    <svg
+      viewBox={VIEW_BOX.join(' ')}
+      role="img"
+      aria-label="CosmoMap"
+      style={{
+        display: 'block',
+        // The view box in em: it is drawn with the face at 100.
+        width: `${width / 100}em`,
+        height: `${height / 100}em`,
+        overflow: 'visible',
+      }}
+    >
       <defs>
         <linearGradient
           id={`ring-${id}`}
@@ -49,21 +62,28 @@ function Wordmark() {
         </mask>
       </defs>
       <g
-        className={styles.ring}
+        fill="none"
+        strokeLinecap="round"
         transform={RING_TRANSFORM}
         stroke={`url(#ring-${id})`}
         strokeWidth={RING.stroke}
       >
         <path d={arc(1)} mask={`url(#planet-${id})`} />
       </g>
-      <path className={styles.word} d={WORD_OUTLINE} />
+      <path fill="currentColor" d={WORD_OUTLINE} />
       <g
-        className={styles.ring}
+        fill="none"
+        strokeLinecap="round"
         transform={RING_TRANSFORM}
         stroke={`url(#ring-${id})`}
         strokeWidth={RING.stroke}
       >
-        <path className={styles.halo} d={arc(0)} strokeWidth={RING.halo} />
+        {/* The front arc's dark edge, so it reads where it crosses the white strokes. */}
+        <path
+          d={arc(0)}
+          strokeWidth={RING.halo}
+          style={{ stroke: 'color-mix(in srgb, var(--color-bg) 70%, transparent)' }}
+        />
         <path d={arc(0)} />
       </g>
     </svg>

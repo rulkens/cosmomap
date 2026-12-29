@@ -1,8 +1,9 @@
 /*
  * global.css — the app's page rules (full-viewport reset, canvas).
- * Design tokens and font faces live in tokens.css so the website can share
- * them without inheriting `overflow: hidden` on the body.
+ * Design tokens live in tokens.css and font faces in fonts.css, so the website
+ * can share them without inheriting `overflow: hidden` on the body.
  */
+@import './fonts.css';
 @import './tokens.css';
 
 /* ─────────────────────────────────────────────────────────────────────────

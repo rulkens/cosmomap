@@ -1,4 +1,4 @@
-import { PLANET, RING } from '../data/wordmarkDrawing.ts';
+import { PLANET, RING } from '../../data/wordmarkDrawing.constants.ts';
 
 /** One half of the ring ellipse, tip to tip through the planet's centre; `sweep` picks back (1) or front (0). */
 export const wordmarkRingArc = (sweep: 0 | 1) =>

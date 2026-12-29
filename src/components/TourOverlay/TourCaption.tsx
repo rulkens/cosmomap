@@ -11,6 +11,7 @@ import cx from 'classnames';
 import type { BeatCaption } from '../../@types/animation/tour/BeatCaption';
 import { lineSchedule } from '../../utils/animation/lineSchedule';
 import { useDwellElapsed } from '../../hooks/useDwellElapsed';
+import { prefersReducedMotion } from '../../utils/browser/prefersReducedMotion';
 import { subtitleOpacity } from '../../utils/animation/subtitleOpacity';
 import styles from './TourOverlay.module.css';
 
@@ -32,8 +33,7 @@ function TourCaption({
 }: TourCaptionProps): ReactNode {
   const schedule = lineSchedule(caption.lines, dwellSec);
   const elapsed = useDwellElapsed(dwellNonce, paused);
-  // jsdom has no matchMedia.
-  const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+  const reduced = prefersReducedMotion();
 
   return (
     <div className={cx(styles.caption, !hasChrome && styles.captionNoChrome)}>

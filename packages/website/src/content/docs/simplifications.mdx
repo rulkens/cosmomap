@@ -6,7 +6,7 @@ facts: [sim-redshift-space, sim-frames, depart-frame-size, sim-horizon-h0, sim-s
 ---
 
 import RedshiftSpace from '../../components/docs/RedshiftSpace/RedshiftSpace.tsx';
-import { REPO_URL } from '../../data/siteIdentity';
+import { ISSUES_URL } from '../../../../shared/src/data/siteUrls.constants';
 import { fact } from '../../data/fact';
 
 export const HEAD = ['Departure', 'What we do, and what is true', 'How large', 'Who would notice', 'Choice or limit', 'Method'];
@@ -216,6 +216,6 @@ For anything you mean to measure, set Density correction to None: the [Settings 
 
 The scene has no comets, no planets of other stars, and no centaurs or objects beyond Neptune apart from Pluto; Saturn has the only rings: [What is in the scene](/docs/start/scene/) has the list. Beyond the Solar System the scene holds only what a catalogue we read holds: a galaxy too faint for those surveys is not in the map. No nebula and no star cluster is an object of its own, though a cluster’s stars are there one by one where <Source id="gaia">Gaia</Source> has them.
 
-If you find a departure that is not on this page, <a href={`${REPO_URL}/issues`}>open an issue in the repository</a>.
+If you find a departure that is not on this page, <a href={ISSUES_URL}>open an issue in the repository</a>.
 
 <Note>Each entry was read against the code on 7 October 2026.</Note>

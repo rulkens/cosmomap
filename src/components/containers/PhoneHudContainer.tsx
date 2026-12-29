@@ -19,12 +19,13 @@ import TimeBarContainer from './TimeBarContainer';
 import ScaleBracketContainer from './ScaleBracketContainer';
 import SkyEntryButtonContainer from './SkyEntryButtonContainer';
 import SkyHudContainer from './SkyHudContainer';
+import WelcomeHintContainer from './WelcomeHintContainer';
 import LazyInfoCardContainer from './LazyInfoCardContainer';
 import LazyPhoneLayersContainer from './LazyPhoneLayersContainer';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { selectSelectedFocusable } from '../../state/selection/selectors';
 import { selectPaletteOpen, selectUiStackHidden } from '../../state/ui/selectors';
-import { reopenSplash, setPaletteOpen } from '../../state/ui/uiSlice';
+import { setAboutOpen, setPaletteOpen } from '../../state/ui/uiSlice';
 import { goHome } from '../../state/selection/goHome';
 import { viewCoverSet } from '../../state/viewCover/viewCoverSlice';
 import { refKey } from '../../utils/selection/refKey';
@@ -48,6 +49,8 @@ function PhoneHudContainer({ hidden }: PhoneHudContainerProps): ReactNode {
   const searchRef = useRef<HTMLButtonElement>(null);
   const layersRef = useRef<HTMLButtonElement>(null);
   const searchedFromDock = useRef(false);
+  // The welcome hint sits close above the drawer, over the scale bracket's corner.
+  const [welcomeHint, setWelcomeHint] = useState<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (selectionKey !== null) setLayersOpen(false);
@@ -76,7 +79,7 @@ function PhoneHudContainer({ hidden }: PhoneHudContainerProps): ReactNode {
     searchedFromDock.current = true;
     dispatch(setPaletteOpen(true));
   }, [dispatch]);
-  const onAbout = useCallback(() => dispatch(reopenSplash()), [dispatch]);
+  const onAbout = useCallback(() => dispatch(setAboutOpen(true)), [dispatch]);
   const onTime = useCallback(() => setTimeOpen((cur) => !cur), []);
   const onCover = useCallback(
     (cover: ViewCover | null) => dispatch(viewCoverSet({ id: 'phoneBottom', cover })),
@@ -109,11 +112,12 @@ function PhoneHudContainer({ hidden }: PhoneHudContainerProps): ReactNode {
       coverActive={!uiStackHidden}
       onCover={onCover}
       sheet={sheet}
-      scale={<ScaleBracketContainer />}
+      scale={<ScaleBracketContainer yielding={welcomeHint !== null} />}
       sky={
         <>
           <SkyEntryButtonContainer phone />
           <SkyHudContainer phone />
+          <WelcomeHintContainer phone hintRef={setWelcomeHint} />
         </>
       }
       timeRow={<TimeBarContainer hidden={hidden} row />}

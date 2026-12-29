@@ -15,7 +15,7 @@ import { sitePath } from '../../../utils/sitePath.ts';
 import ObjLink from '../../shared/links/ObjLink/ObjLink.tsx';
 import OpenApp from '../../shared/links/OpenApp/OpenApp.tsx';
 import Shot from '../../shared/media/Shot/Shot.tsx';
-import Wordmark from '../../shared/text/Wordmark/Wordmark.tsx';
+import Wordmark from '../../../../../shared/src/components/Wordmark/Wordmark.tsx';
 import { GROUND, groups } from './Footer.constants.ts';
 import styles from './Footer.module.css';
 

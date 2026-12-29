@@ -471,7 +471,7 @@ export const DOCS_GUIDE_FACTS: readonly Fact[] = [
   {
     id: 'tour-start',
     about: 'app',
-    text: 'The Tour button on the welcome screen starts “The Long Way Out”. Both tours start from their cards on the Tours tab of the search, from their names typed into the search, and from a link.',
+    text: 'The Take the tour button on the welcome screen starts “The Long Way Out”. Both tours start from their cards on the Tours tab of the search, from their names typed into the search, and from a link.',
     source: `${REPO_BLOB}/src/data/palette/featuredTabs.ts`,
     sourceLabel: `the search’s cards, ${IN_REPO}`,
     checked: CHECKED,
@@ -905,7 +905,7 @@ export const DOCS_GUIDE_FACTS: readonly Fact[] = [
   {
     id: 'settings-phone',
     about: 'app',
-    text: 'On a phone the foot of the screen is a dock of five buttons: Home, Search, Time, Layers and About. About reopens the welcome screen. Layers opens the Layers sheet above the dock: the same rows as the rail on a computer, with their names always shown. A tap on a row switches its layer. The arrow on a row slides its options in from the right, and the row at the top of that page goes back. The cross at the sheet’s top right, or Layers again, closes it. Time opens the clock’s row above the dock; off real time, or while the clock is paused, its button shows the date. An open card sits above the dock too: drag it up by the bar at its top to read the rest, and tap the cross in its header to close it. While the Layers sheet is open it covers the card, and choosing another object brings the card back.',
+    text: 'On a phone the foot of the screen is a dock of five buttons: Home, Search, Time, Layers and About. About opens the About screen. Layers opens the Layers sheet above the dock: the same rows as the rail on a computer, with their names always shown. A tap on a row switches its layer. The arrow on a row slides its options in from the right, and the row at the top of that page goes back. The cross at the sheet’s top right, or Layers again, closes it. Time opens the clock’s row above the dock; off real time, or while the clock is paused, its button shows the date. An open card sits above the dock too: drag it up by the bar at its top to read the rest, and tap the cross in its header to close it. While the Layers sheet is open it covers the card, and choosing another object brings the card back.',
     source: `${REPO_BLOB}/src/components/containers/PhoneHudContainer.tsx`,
     sourceLabel: `the phone layout, ${IN_REPO}`,
     checked: RAIL_CHECKED,

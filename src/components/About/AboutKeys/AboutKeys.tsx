@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { ABOUT_KEYS } from './About.constants';
+import { ABOUT_KEYS } from './AboutKeys.constants';
 import styles from './AboutKeys.module.css';
 
 /** The keys worth knowing, and where the rest are. A phone has none, so it shows nothing. */

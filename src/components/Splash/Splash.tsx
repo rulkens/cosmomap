@@ -11,7 +11,7 @@
  */
 
 import type { ReactNode } from 'react';
-import SplashProgress from './SplashProgress';
+import SplashProgress from './SplashProgress/SplashProgress';
 import SceneText from '../SceneText/SceneText';
 import LogoLink from '../LogoLink/LogoLink';
 import ActionPill from '../common/ActionPill/ActionPill';

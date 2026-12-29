@@ -4,8 +4,8 @@
  */
 
 import type { ReactNode } from 'react';
-import AboutKeys from './AboutKeys';
-import AboutLinks from './AboutLinks';
+import AboutKeys from './AboutKeys/AboutKeys';
+import AboutLinks from './AboutLinks/AboutLinks';
 import SceneText from '../SceneText/SceneText';
 import LogoLink from '../LogoLink/LogoLink';
 import HeartIcon from '../icons/HeartIcon/HeartIcon';

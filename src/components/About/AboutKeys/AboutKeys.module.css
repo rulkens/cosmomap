@@ -46,7 +46,7 @@
 }
 
 .more {
-  composes: link from '../SceneText/link.module.css';
+  composes: link from '../../SceneText/link.module.css';
 }
 
 @media (max-width: 768px) {

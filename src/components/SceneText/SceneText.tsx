@@ -8,7 +8,7 @@
 import { useCallback, useRef, useState } from 'react';
 import type { CSSProperties, MouseEvent, ReactNode } from 'react';
 import cx from 'classnames';
-import SoftBlur from './SoftBlur';
+import SoftBlur from './SoftBlur/SoftBlur';
 import { useIsMobile } from '../../hooks/useIsMobile';
 import { useModalKeyboard } from '../../hooks/useModalKeyboard';
 import { useViewCover } from '../../hooks/useViewCover';

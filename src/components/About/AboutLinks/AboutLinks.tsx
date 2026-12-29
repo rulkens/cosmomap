@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
-import BugIcon from '../../../packages/shared/src/components/icons/BugIcon/BugIcon';
-import DatabaseIcon from '../icons/DatabaseIcon/DatabaseIcon';
-import GitHubIcon from '../icons/GitHubIcon/GitHubIcon';
-import GlobeIcon from '../icons/GlobeIcon/GlobeIcon';
+import BugIcon from '../../../../packages/shared/src/components/icons/BugIcon/BugIcon';
+import DatabaseIcon from '../../icons/DatabaseIcon/DatabaseIcon';
+import GitHubIcon from '../../icons/GitHubIcon/GitHubIcon';
+import GlobeIcon from '../../icons/GlobeIcon/GlobeIcon';
 import styles from './AboutLinks.module.css';
 
 const LINKS = [

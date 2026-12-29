@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { ABOUT_KEYS } from '../../../src/components/About/About.constants';
+import { ABOUT_KEYS } from '../../../src/components/About/AboutKeys/AboutKeys.constants';
 import { SHORTCUTS_BY_KEY } from '../../../src/state/input/keyboardShortcuts';
 
 describe('the About screen keys', () => {

@@ -13,7 +13,7 @@
 
 import type { ReactNode } from 'react';
 import cx from 'classnames';
-import type { LoadProgressState } from '../../@types/loading/LoadProgressState';
+import type { LoadProgressState } from '../../../@types/loading/LoadProgressState';
 import styles from './SplashProgress.module.css';
 
 export type SplashProgressProps = {

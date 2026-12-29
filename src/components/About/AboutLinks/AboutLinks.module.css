@@ -19,7 +19,7 @@
 }
 
 .text {
-  composes: link from '../SceneText/link.module.css';
+  composes: link from '../../SceneText/link.module.css';
 }
 
 .item:is(:hover, :focus-visible) .text {

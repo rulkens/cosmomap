@@ -2,7 +2,7 @@
  * Build the press kit the About page offers: `public/data/site/cosmomap-press-kit.zip` (gitignored; it ships to
  * R2, see docs/DEPLOY.md "Site media") and `packages/website/src/data/pressKit.json`, its name and size for the
  * page (committed). The pictures come from the shot masters (`data/shots/site/`), the film from the owner's
- * `earthUniverseLoop` recording, which lives only in the main checkout: a worktree run passes its absolute path.
+ * `heroFlight` recording (HERO_RECORDING), which lives only in the main checkout: a worktree run passes its absolute path.
  *
  *   npm run site:press-kit -- [--recording path/to/recording.mp4]
  */
@@ -25,11 +25,14 @@ import sharp from 'sharp';
 import { PRESS_PICTURES } from '../../packages/website/src/data/pressPictures';
 import { siteShot } from '../../packages/website/src/data/siteShot';
 import { cosmoMapIcon } from '../../packages/website/src/utils/cosmoMapIcon';
+import { launchChromium } from '../utils/browser/launchChromium';
+import { HERO_RECORDING } from './HERO_RECORDING';
 import { PRESS_KIT } from './pressKitPlan';
 import { SITE_SHOTS_DIR } from './SITE_SHOTS_DIR';
 import { pressCredits } from './utils/pressCredits';
 import { pressFactSheet } from './utils/pressFactSheet';
 import { pressPicturePath } from './utils/pressPicturePath';
+import { renderEndCard } from './utils/renderEndCard';
 import { shotFileIndex } from './utils/shotFileIndex';
 import { scrubVideoArgs } from './utils/scrubVideoArgs';
 import { wordmarkSvg } from './utils/wordmarkSvg';
@@ -44,7 +47,7 @@ const { values } = parseArgs({
   options: {
     recording: {
       type: 'string',
-      default: 'recordings/earthUniverseLoop-3840x2160-60fps-20260817-152155-60M.mp4',
+      default: HERO_RECORDING,
     },
   },
 });
@@ -56,6 +59,7 @@ if (!existsSync(values.recording)) {
 }
 
 const kit = mkdtempSync(join(tmpdir(), 'cosmomap-press-kit-'));
+const endCardPng = `${kit}-end-card.png`; // beside the kit, so the zip leaves it out
 const put = (path: string, data: string | Buffer) => {
   mkdirSync(dirname(join(kit, path)), { recursive: true });
   writeFileSync(join(kit, path), data);
@@ -122,10 +126,19 @@ try {
   put(PRESS_KIT.portraitFile, await sharp(PRESS_KIT.portrait).jpeg(jpeg).toBuffer());
 
   mkdirSync(join(kit, dirname(PRESS_KIT.filmFile)), { recursive: true });
+  const browser = await launchChromium();
+  try {
+    writeFileSync(endCardPng, await renderEndCard(browser));
+  } finally {
+    await browser.close();
+  }
   execFileSync('ffmpeg', [
     '-v',
     'error',
-    ...scrubVideoArgs(PRESS_KIT.film, values.recording, join(kit, PRESS_KIT.filmFile)),
+    ...scrubVideoArgs(PRESS_KIT.film, values.recording, join(kit, PRESS_KIT.filmFile), {
+      ...PRESS_KIT.endCard,
+      png: endCardPng,
+    }),
   ]);
 
   put('fact-sheet.md', pressFactSheet(PRESS_KIT));
@@ -151,4 +164,5 @@ try {
   );
 } finally {
   rmSync(kit, { recursive: true, force: true });
+  rmSync(endCardPng, { force: true });
 }

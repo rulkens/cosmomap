@@ -15,7 +15,10 @@ import { pressPicturePath } from './pressPicturePath';
  */
 export function pressCredits(
   pictures: readonly PressPicture[],
-  plan: Pick<PressKitPlan, 'filmFile' | 'filmCredit' | 'portraitFile' | 'portraitCredit'>,
+  plan: Pick<
+    PressKitPlan,
+    'filmFile' | 'filmCredit' | 'filmTerms' | 'portraitFile' | 'portraitCredit'
+  >,
 ): string {
   const terms = ['about-picture-licence', 'about-picture-reuse', 'gaia-licence'].map(
     (id) => fact(id).text,
@@ -40,8 +43,9 @@ export function pressCredits(
     '',
     ...blocks.flatMap((block) => [block, '']),
     plan.filmFile,
-    '  A cut of the flight on the CosmoMap website, recorded from the app.',
+    '  The flight on the CosmoMap website, from Earth to the edge of the observable universe, recorded from the app.',
     `  Credit to print: ${plan.filmCredit}.`,
+    `  Terms: ${plan.filmTerms}`,
     '',
     plan.portraitFile,
     `  Credit to print: ${plan.portraitCredit}.`,

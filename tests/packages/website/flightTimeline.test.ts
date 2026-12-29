@@ -13,7 +13,7 @@ import { flightStillFrames } from '../../../packages/website/src/utils/flightSti
 import { flightTimeline } from '../../../packages/website/src/utils/flightTimeline';
 import { HERO_MEDIA } from '../../../tools/site/heroMediaPlan';
 
-const duration = HERO_MEDIA.outSec - HERO_MEDIA.inSec;
+const duration = HERO_MEDIA.outSec;
 const timeline = flightTimeline(
   FLIGHT_STOPS.map((s) => s.atSec),
   duration,

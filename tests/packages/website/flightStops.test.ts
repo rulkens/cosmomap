@@ -19,7 +19,7 @@ describe('flight stops', () => {
     expect(FLIGHT_STOPS[0]!.atSec).toBe(0);
     FLIGHT_STOPS.forEach((stop, i) => {
       if (i > 0) expect(stop.atSec, stop.name).toBeGreaterThan(FLIGHT_STOPS[i - 1]!.atSec);
-      expect(stop.atSec, stop.name).toBeLessThan(HERO_MEDIA.outSec - HERO_MEDIA.inSec);
+      expect(stop.atSec, stop.name).toBeLessThan(HERO_MEDIA.outSec);
     });
   });
 

@@ -1,7 +1,7 @@
 # Orbit trail / trajectory rendering — annotated prior art
 
 Compiled 2026-08-01 for the orbit-trail ribbon-impostor work (analytic screen-space
-conic impostor: f64 CPU homography, exact conic distance in the fragment, ribbon-hull
+conic impostor: f64 CPU clip basis, per-fragment distance to the conic, ribbon-hull
 bounding geometry). Every link fetched and verified live at compile time; dead links
 were dropped rather than cited unread. Headline finding: **no public write-up combines
 orbit rendering with an analytic conic impostor — the field uniformly tessellates

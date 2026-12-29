@@ -1396,7 +1396,6 @@ export const DOC_ABOVE_DECLARATION_DEBT: ReadonlySet<string> = new Set([
   'src/utils/camera/bodyCompose/composeBodyMvp.ts',
   'src/utils/camera/bodyCompose/composeBodySlabMvp.ts',
   'src/utils/camera/bodyCompose/composeMeshMvp.ts',
-  'src/utils/camera/bodyCompose/composeOrbitConic.ts',
   'src/utils/camera/bodyCompose/sampledDepthKmFrame.ts',
   'src/utils/camera/bodyCompose/sunDirLocal.ts',
   'src/utils/camera/focusMotion/geodesicPath.ts',

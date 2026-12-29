@@ -30,7 +30,7 @@ describe('eyeRelativeOrbitBasisKm', () => {
     );
 
     const x = [0, 1, 2].map(
-      (i) => out.occCentre[4 + i]! + 1 * out.occMajor[4 + i]! + 0.5 * out.occMinor[4 + i]!,
+      (i) => out.occCentre[3 + i]! + 1 * out.occMajor[3 + i]! + 0.5 * out.occMinor[3 + i]!,
     );
     expect(x[0]).toBeCloseTo(5, 4); // (12 + 3 − 10) km
     expect(x[1]).toBeCloseTo(2, 4); // (−3 + 1 + 4) km

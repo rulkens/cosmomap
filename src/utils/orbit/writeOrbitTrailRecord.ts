@@ -12,7 +12,7 @@ import {
   TRAIL_GAP_SIZE_PX,
 } from '../../data/bodies/orbitTrailConstants';
 import { SCALE_UNITS } from '../../data/scaleUnits';
-import { composeOrbitConic } from '../camera/bodyCompose/composeOrbitConic';
+import { projectOrbitArc } from '../camera/bodyCompose/projectOrbitArc';
 import { apparentSizePx } from '../math/apparentSizePx';
 import { distance3 } from '../math/distance3';
 import { fadeBand } from '../math/fadeBand';
@@ -22,8 +22,8 @@ import { eyeRelativeOrbitBasisKm } from './eyeRelativeOrbitBasisKm';
 /**
  * writes one conic as row `row` of the orbit-trail columns (one per
  * `OrbitInstance` field), or writes nothing and returns false when the orbit is deep sub-pixel or
- * wholly behind the camera. Every 3-vector field is padded to four lanes: the fourth is unused.
- * HARD INVARIANT: `slabVp` is `view.slab.vp`, NOT `view.vp` (see `composeOrbitConic`).
+ * wholly behind the camera.
+ * HARD INVARIANT: `slabVp` is `view.slab.vp`, NOT `view.vp` (see `projectOrbitArc`).
  */
 export function writeOrbitTrailRecord(
   input: OrbitConic & {
@@ -53,12 +53,11 @@ export function writeOrbitTrailRecord(
   if (diameterPx < CULL_PX) return false;
   const alpha = Math.min(1, (diameterPx - CULL_PX) / (FULL_PX - CULL_PX)) * input.fade;
 
-  composeOrbitConic(
+  projectOrbitArc(
     input.slabVp,
     centerMpc,
     semiMajorMpc,
     semiMinorMpc,
-    viewportPx,
     RENDER_ORIGIN_MPC,
     columns,
     row,
@@ -84,7 +83,7 @@ export function writeOrbitTrailRecord(
   const sizePx = bodyApparentDiameterPx({ positionMpc, radiusM, camPosMpc: eyeMpc, pxPerRad });
   const unitMpc = radiusM * SCALE_UNITS.M_TO_MPC * fadeBand(TRAIL_GAP_SIZE_PX, sizePx);
   if (unitMpc === 0) return true;
-  // The body's centre as `composeOrbitConic` maps the conic: origin-relative, f64.
+  // The body's centre as `projectOrbitArc` maps the conic: origin-relative, f64.
   const x = positionMpc[0] - RENDER_ORIGIN_MPC[0];
   const y = positionMpc[1] - RENDER_ORIGIN_MPC[1];
   const z = positionMpc[2] - RENDER_ORIGIN_MPC[2];

@@ -2,8 +2,8 @@ import { fake } from '../../../../helpers/fake';
 /**
  * orbitTrailsPass — the conic orbit-trails content row.
  *
- * Load-bearing: (1) the f64 seam, every conic's Ginv composes from `view.slab.vp`, NOT the
- * f32-narrowed `view.vp` (identity-pinned via a mocked `composeOrbitConic`); (2) ONE
+ * Load-bearing: (1) the f64 seam, every conic's clip basis composes from `view.slab.vp`, NOT the
+ * f32-narrowed `view.vp` (identity-pinned via a mocked `projectOrbitArc`); (2) ONE
  * `drawOrbitTrails` paints every VISIBLE conic at as one row of the renderer's columns, with sub-cull orbits dropped from the batch.
  *
  * Plus the handle gates: `enabled` is renderer presence AND the foreground distance gate AND the
@@ -55,13 +55,10 @@ import { SCALE_UNITS } from '../../../../../src/data/scaleUnits';
 import { findByIdOrThrow } from '../../../../../src/utils/object/findByIdOrThrow';
 import { innerBoundRadiusM } from '../../../../../src/utils/occlusion/innerBoundRadiusM';
 
-// Mock composeOrbitConic to assert which vp it consumed by identity and write each conic's
-// row with recognisable sentinels (Ginv zero; clip basis (Cc, Ac, Bc); arc). Distinct values pin
+// Mock projectOrbitArc to assert which vp it consumed by identity and write each conic's
+// row with recognisable sentinels (clip basis (Cc, Ac, Bc); arc). Distinct values pin
 // the packing offsets.
 type ComposeWrites = {
-  ginv0: Float32Array;
-  ginv1: Float32Array;
-  ginv2: Float32Array;
   cc: Float32Array;
   ac: Float32Array;
   bc: Float32Array;
@@ -71,19 +68,19 @@ const writeSentinels = vi.hoisted(
   () =>
     (arc: readonly [number, number]) =>
     (...args: unknown[]): void => {
-      const out = args[6] as ComposeWrites;
-      const row = args[7] as number;
-      const at = row * 4;
-      out.cc.set([301, 302, 303, 0], at);
-      out.ac.set([401, 402, 403, 0], at);
-      out.bc.set([501, 502, 503, 0], at);
+      const out = args[5] as ComposeWrites;
+      const row = args[6] as number;
+      const at = row * 3;
+      out.cc.set([301, 302, 303], at);
+      out.ac.set([401, 402, 403], at);
+      out.bc.set([501, 502, 503], at);
       out.arc.set(arc, row * 2);
     },
 );
-vi.mock('../../../../../src/utils/camera/bodyCompose/composeOrbitConic', () => ({
-  composeOrbitConic: vi.fn(writeSentinels([601, 602])),
+vi.mock('../../../../../src/utils/camera/bodyCompose/projectOrbitArc', () => ({
+  projectOrbitArc: vi.fn(writeSentinels([601, 602])),
 }));
-import { composeOrbitConic } from '../../../../../src/utils/camera/bodyCompose/composeOrbitConic';
+import { projectOrbitArc } from '../../../../../src/utils/camera/bodyCompose/projectOrbitArc';
 import { asSceneBodyId } from '../../../../../src/utils/scene/asSceneBodyId';
 
 // Lets one test hand the pass a snapshot that differs from raw Kepler; unset, the
@@ -101,7 +98,7 @@ vi.mock('../../../../../src/services/engine/frame/sceneBodyStates', async (impor
   };
 });
 
-const composeMock = composeOrbitConic as unknown as ReturnType<typeof vi.fn>;
+const composeMock = projectOrbitArc as unknown as ReturnType<typeof vi.fn>;
 
 // The J2000 oracle, hand-derived with its own helpers (`keplerianEllipse`; the snapshot body less
 // its raw Kepler offset for the trail's focus) so expected values never come from the layer.
@@ -224,7 +221,7 @@ function makeDepthRow(): Slab {
 /**
  * A SlabView whose f64 `slab.vp` and f32 `vp` are deliberately DIFFERENT
  * arrays, so a first-arg identity check unambiguously reveals which one the
- * layer fed to composeOrbitConic. `makeDepth`'s row carries a THIRD vp for the
+ * layer fed to projectOrbitArc. `makeDepth`'s row carries a THIRD vp for the
  * same reason: the depth frame must ride the sampled row, not this view.
  */
 function makeDepth(row: Slab | null = makeDepthRow()): SampledDepth {
@@ -266,24 +263,21 @@ function makeRendererSpy() {
   return createOrbitTrailRenderer(fakeGpuDevice(), 'rgba16float');
 }
 
-// The 50-float record of each row, the columns laid end to end in `OrbitInstance` order: the
-// asserts below address floats by that position (colour 12..15, phase 16..19, occluder basis 34..45, gap 46..49).
-const RECORD_FLOATS = 50;
+// The 32-float record of each row, the columns laid end to end in `OrbitInstance` order: the
+// asserts below address floats by that position (colour 0..3, phase 4..7, occluder basis 19..27, gap 28..31).
+const RECORD_FLOATS = 32;
 function recordsOf({ columns, count }: OrbitTrailDrawArgs): Float32Array {
   const out = new Float32Array(count * RECORD_FLOATS);
   const order = [
-    ['ginv0', 4],
-    ['ginv1', 4],
-    ['ginv2', 4],
     ['params', 4],
     ['phase', 4],
-    ['cc', 4],
-    ['ac', 4],
-    ['bc', 4],
+    ['cc', 3],
+    ['ac', 3],
+    ['bc', 3],
     ['arc', 2],
-    ['occCentre', 4],
-    ['occMajor', 4],
-    ['occMinor', 4],
+    ['occCentre', 3],
+    ['occMajor', 3],
+    ['occMinor', 3],
     ['gapPx', 4],
   ] as const;
   for (let row = 0; row < count; row++) {
@@ -485,8 +479,7 @@ describe('orbitTrailsPass.draw', () => {
     expect(semiMinor0[0]).toBeCloseTo(first.semiMinorMpc[0], 20);
     expect(semiMinor0[1]).toBeCloseTo(first.semiMinorMpc[1], 20);
     expect(semiMinor0[2]).toBeCloseTo(first.semiMinorMpc[2], 20);
-    expect(call0[4]).toBe(view.viewportPx);
-    expect(call0[5]).toBe(RENDER_ORIGIN_MPC);
+    expect(call0[4]).toBe(RENDER_ORIGIN_MPC);
 
     expect(drawn()).toHaveBeenCalledTimes(1);
     const [passArg, , args] = drawn().mock.calls[0]!;
@@ -496,16 +489,16 @@ describe('orbitTrailsPass.draw', () => {
     expect(count).toBe(n);
 
     // Staging layout for the first conic (instance 0, stride 34): colour + eccentricity at floats
-    // 12..15, mean anomaly at 16, fade alpha at 17 (saturated: Mercury's orbit is large from the Sun),
+    // 0..3, mean anomaly at 4, fade alpha at 5 (saturated: Mercury's orbit is large from the Sun),
     // viewport at 18..19, clip basis at 20..31, visible arc at 32..33.
-    expect(staging[12]).toBeCloseTo(first.color[0]);
-    expect(staging[13]).toBeCloseTo(first.color[1]);
-    expect(staging[14]).toBeCloseTo(first.color[2]);
-    expect(staging[15]).toBeCloseTo(first.eccentricity);
-    expect(staging[16]).toBeCloseTo(first.meanAnomalyRad);
-    expect(staging[17]).toBe(1);
-    expect(staging[18]).toBe(view.viewportPx[0]);
-    expect(staging[19]).toBe(view.viewportPx[1]);
+    expect(staging[0]).toBeCloseTo(first.color[0]);
+    expect(staging[1]).toBeCloseTo(first.color[1]);
+    expect(staging[2]).toBeCloseTo(first.color[2]);
+    expect(staging[3]).toBeCloseTo(first.eccentricity);
+    expect(staging[4]).toBeCloseTo(first.meanAnomalyRad);
+    expect(staging[5]).toBe(1);
+    expect(staging[6]).toBe(view.viewportPx[0]);
+    expect(staging[7]).toBe(view.viewportPx[1]);
   });
 
   it('the clip basis and viewport reach the packed record', () => {
@@ -529,13 +522,13 @@ describe('orbitTrailsPass.draw', () => {
 
     const [, , args] = drawn().mock.calls[0]!;
     const staging = recordsOf(args);
-    expect(staging[18]).toBe(view.viewportPx[0]);
-    expect(staging[19]).toBe(view.viewportPx[1]);
-    expect(Array.from(staging.slice(20, 24))).toEqual([301, 302, 303, 0]);
-    expect(Array.from(staging.slice(24, 28))).toEqual([401, 402, 403, 0]);
-    expect(Array.from(staging.slice(28, 32))).toEqual([501, 502, 503, 0]);
-    expect(staging[32]).toBe(601);
-    expect(staging[33]).toBe(602);
+    expect(staging[6]).toBe(view.viewportPx[0]);
+    expect(staging[7]).toBe(view.viewportPx[1]);
+    expect(Array.from(staging.slice(8, 11))).toEqual([301, 302, 303]);
+    expect(Array.from(staging.slice(11, 14))).toEqual([401, 402, 403]);
+    expect(Array.from(staging.slice(14, 17))).toEqual([501, 502, 503]);
+    expect(staging[17]).toBe(601);
+    expect(staging[18]).toBe(602);
   });
 
   it('packs the eye-relative basis and hands the renderer the opaque bodies as occluders', () => {
@@ -563,9 +556,9 @@ describe('orbitTrailsPass.draw', () => {
     const first = MERCURY_CONIC;
     const cam = ctx.drawCamPos;
     const kmPerMpc = 1 / SCALE_UNITS.KM_TO_MPC;
-    expect(staging[34]).toBeCloseTo((first.centerMpc[0] - cam[0]) * kmPerMpc, 0);
-    expect(staging[35]).toBeCloseTo((first.centerMpc[1] - cam[1]) * kmPerMpc, 0);
-    expect(staging[36]).toBeCloseTo((first.centerMpc[2] - cam[2]) * kmPerMpc, 0);
+    expect(staging[19]).toBeCloseTo((first.centerMpc[0] - cam[0]) * kmPerMpc, 0);
+    expect(staging[20]).toBeCloseTo((first.centerMpc[1] - cam[1]) * kmPerMpc, 0);
+    expect(staging[21]).toBeCloseTo((first.centerMpc[2] - cam[2]) * kmPerMpc, 0);
 
     expect(occluders.count).toBe(1);
     const sunRadiusM = innerBoundRadiusM(findByIdOrThrow(SCENE_SUN, 'sun', 'test').surface);
@@ -669,8 +662,8 @@ describe('orbitTrailsPass.draw', () => {
     const { count } = args;
     const staging = recordsOf(args);
     expect(count).toBe(2);
-    expect(staging[17]).toBeCloseTo(0.5);
-    expect(staging[RECORD_FLOATS + 17]).toBeCloseTo(0.25);
+    expect(staging[5]).toBeCloseTo(0.5);
+    expect(staging[RECORD_FLOATS + 5]).toBeCloseTo(0.25);
   });
 
   it.each([
@@ -872,7 +865,7 @@ describe('orbitTrailsPass.draw', () => {
       const kmPerMpc = 1 / SCALE_UNITS.KM_TO_MPC;
       for (let axis = 0; axis < 3; axis++) {
         const bodyKm =
-          staging[34 + axis]! + staging[38 + axis]! * cosE + staging[42 + axis]! * sinE;
+          staging[19 + axis]! + staging[22 + axis]! * cosE + staging[25 + axis]! * sinE;
         expect(Math.abs(bodyKm - (stubbed[axis]! - eye[axis]!) * kmPerMpc)).toBeLessThan(0.1);
       }
     } finally {
@@ -936,9 +929,9 @@ describe('orbitTrailsPass.draw', () => {
       const kmPerMpc = 1 / SCALE_UNITS.KM_TO_MPC;
       for (let axis = 0; axis < 3; axis++) {
         const expectedKm = (expectedCentre[axis]! - eye[axis]!) * kmPerMpc;
-        expect(Math.abs(staging[34 + axis]! - expectedKm)).toBeLessThan(1e-3);
+        expect(Math.abs(staging[19 + axis]! - expectedKm)).toBeLessThan(1e-3);
       }
-      expect(staging[16]).toBe(Math.fround(stubbedOrbit.meanAnomalyRad));
+      expect(staging[4]).toBe(Math.fround(stubbedOrbit.meanAnomalyRad));
     } finally {
       snapshotOverride.states = undefined;
     }
@@ -979,16 +972,16 @@ describe('orbitTrailsPass.draw', () => {
       const staging = recordsOf(args);
       expect(count).toBe(1);
       const centreOff = [0, 1, 2].map(
-        (a) => staging[34 + a]! - (saturnMpc[a]! + offset[a]! - eye[a]!) * kmPerMpc,
+        (a) => staging[19 + a]! - (saturnMpc[a]! + offset[a]! - eye[a]!) * kmPerMpc,
       );
       expect(Math.hypot(...centreOff) / semiMajorKm, id).toBeLessThan(0.06);
 
       const eAnom = eccentricAnomalyFromMean(orbit!.meanAnomalyRad, orbit!.eccentricity);
       const bodyOff = [0, 1, 2].map(
         (a) =>
-          staging[34 + a]! +
-          staging[38 + a]! * Math.cos(eAnom) +
-          staging[42 + a]! * Math.sin(eAnom) -
+          staging[19 + a]! +
+          staging[22 + a]! * Math.cos(eAnom) +
+          staging[25 + a]! * Math.sin(eAnom) -
           (bodyMpc[a]! - eye[a]!) * kmPerMpc,
       );
       expect(Math.hypot(...bodyOff), id).toBeLessThan(5e-7 * semiMajorKm);
@@ -1108,12 +1101,12 @@ describe('orbitTrailsPass.draw', () => {
       sampled: {},
     });
     expect(drawn()).not.toHaveBeenCalled();
-    expect(composeMock).not.toHaveBeenCalled(); // culled before composing Ginv
+    expect(composeMock).not.toHaveBeenCalled(); // culled before projecting
   });
 
   it('an eSpan <= 0 arc (whole orbit behind the camera) drops that one instance from the packed count', () => {
     // The mock normally hands back a constant [601, 602] arc, so this pins
-    // the layer's OWN `if (arc[1] <= 0) continue`, not composeOrbitConic's
+    // the layer's OWN `if (arc[1] <= 0) continue`, not projectOrbitArc's
     // real math (covered separately).
     const renderer = makeRendererSpy();
     const view = makeNear0View();

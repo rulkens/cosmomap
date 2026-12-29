@@ -5,9 +5,9 @@ import { SCALE_UNITS } from '../../data/scaleUnits';
 const MPC_TO_KM = SCALE_UNITS.MPC_TO_M * SCALE_UNITS.M_TO_KM;
 
 /**
- * one orbit's 3D ellipse basis as three padded
- * vec4s, row `row` of the `occCentre`, `occMajor` and `occMinor` columns, for the conic fragment's occlusion test, which
- * rebuilds the orbit point behind a pixel as `centre + s·A + t·B`.
+ * one orbit's 3D ellipse basis as three vec3s, row `row` of the `occCentre`, `occMajor` and
+ * `occMinor` columns, for the conic fragment's occlusion test, which rebuilds the orbit point
+ * behind a pixel as `centre + cos E·A + sin E·B`.
  *
  * The eye is subtracted in f64 Mpc BEFORE the unit change — the seam
  * `bodyRelativePose` relies on: the shared heliocentric magnitude cancels
@@ -25,7 +25,7 @@ export function eyeRelativeOrbitBasisKm(
   row: number,
 ): void {
   const { eyeMpc, centerMpc, semiMajorMpc, semiMinorMpc } = input;
-  const at = row * 4;
+  const at = row * 3;
   const { occCentre, occMajor, occMinor } = out;
   occCentre[at] = (centerMpc[0] - eyeMpc[0]) * MPC_TO_KM;
   occCentre[at + 1] = (centerMpc[1] - eyeMpc[1]) * MPC_TO_KM;

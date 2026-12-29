@@ -272,7 +272,6 @@ Not counted in the summary. All are in `docs/BACKLOG.md`.
 | A hidden label takes the click over a planet's disc; Earth's label out-picks a transiting Moon | `ready` | `docs/backlog/2026-09-11-caption-pick-hidden-subject-takes-click.md`, `docs/backlog/2026-07-29-earth-caption-stamp-outpicks-occluders.md` | 2026-09-11 |
 | Picking fills the screen from inside a body | `needs-design` | `docs/backlog/2026-07-29-analytic-pick-inside-body.md` | 2026-07-29 |
 | Labels stay full-bright over a hazy daytime sky | `needs-design` | `docs/backlog/2026-09-22-weight-0-captions-skip-sky-washout.md` | 2026-09-22 |
-| Orbit trails look dashed when seen edge-on | `deferred` | `docs/backlog/2026-07-18-orbit-trail-residual-speckle.md` | 2026-07-18 |
 | A 20-notch wheel burst can roll the view 115° in one frame | `awaiting-decision` | `docs/backlog/2026-09-11-camera-absolute-arm-wheel-burst-unclamped.md` | 2026-09-11 |
 | Occasional jitter with autorotate and mouse movement | `needs-repro` | `docs/backlog/2026-08-20-autorotate-mousemove-jitter.md` | 2026-08-20 |
 | M90 and similar infalling galaxies sit at the wrong distance | `needs-design` | `docs/backlog/2026-07-24-famous-seed-redshift-distance-fallback.md` | 2026-07-24 |

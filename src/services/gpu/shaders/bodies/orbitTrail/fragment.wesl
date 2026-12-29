@@ -3,6 +3,7 @@
 // derivations (forward Kepler, f32 safety) live in
 // docs/references/orbit-trail-fragment-math.md.
 
+import package::bodies::orbitTrail::conic::anomalyBehindBody;
 import package::bodies::orbitTrail::conic::bodyGap;
 import package::bodies::orbitTrail::conic::conicHit;
 import package::bodies::orbitTrail::conic::orbitPoint;
@@ -17,29 +18,25 @@ const TRAIL_FLOOR: f32 = 0.3;
 
 @fragment
 fn fs(in: VSOut) -> @location(0) vec4<f32> {
-  let hit = conicHit(in.ginv0, in.ginv1, in.ginv2, in.clip.xy, STROKE_PX);
-  let ecc = atan2(hit.plane.y, hit.plane.x); // eccentric anomaly E
+  let hit = conicHit(in.pxCentre, in.pxMajor, in.pxMinor, in.eccentricAnomaly, in.clip.xy, STROKE_PX);
+  let delta = anomalyBehindBody(hit.eccentricAnomaly, in.eccentricity, in.meanAnomaly);
 
   let stroke = 1.0 - smoothstep(0.0, STROKE_PX, hit.dist);
 
-  let gap = bodyGap(in.clip.xy, in.gapPx, in.fromBody);
+  let gap = bodyGap(in.clip.xy, in.gapPx, min(delta, TAU - delta));
   if (gap <= 0.0) {
     discard;
   }
 
   // The orbit point behind this fragment, eye-relative: hidden where a resolved body sits on the
   // segment back to the eye.
-  let orbitPointRelEye = orbitPoint(hit.plane, in.occCentre, in.occMajor, in.occMinor);
+  let orbitPointRelEye = orbitPoint(hit.eccentricAnomaly, in.occCentre, in.occMajor, in.occMinor);
   let clear = trailClearance(orbitPointRelEye, in.clip.xy);
 
   if (clear <= 0.0) {
     discard;
   }
 
-  // Forward Kepler M = E - e*sin(E): closed-form, no GPU root-find (doc: why forward Kepler).
-  let fragMeanAnomaly = ecc - in.eccentricity * sin(ecc);
-  let raw = in.meanAnomaly - fragMeanAnomaly;
-  let delta = raw - TAU * floor(raw / TAU);
   let brightness = TRAIL_FLOOR + (1.0 - TRAIL_FLOOR) * exp(-TRAIL_DECAY * delta);
 
   // 'in.alpha': per-orbit apparent-size fade, ramping to 0 as the orbit nears the cull threshold.

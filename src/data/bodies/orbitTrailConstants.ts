@@ -20,7 +20,7 @@ export const FULL_PX = 20;
 
 /**
  * A body's own trail, over camera distance to the body / orbit semi-major axis: nearer than
- * this f32 noise roughens the line and the arc cut (`composeOrbitConic`) shows.
+ * this f32 noise roughens the line and the arc cut (`projectOrbitArc`) shows.
  */
 export const TRAIL_CLOSE_UP_FADE: FadeBand = { goneAt: 1e-4, fullAt: 2e-4 };
 

@@ -5,8 +5,6 @@
 // (composeOrbitConic, closed-form near-plane clip), so every sample here has
 // clip.w > 0 by construction. A closed orbit (eSpan == TAU) wraps its strip
 // exactly; an open arc runs end to end with one-sided tangents at its ends.
-// Ribbon widening is bounded by clamping each neighbour's reach before use,
-// not by any fold/clamp on the samples themselves — see clampReach below.
 
 import package::bodies::orbitTrail::constants::CLOSED_SPAN_EPS;
 import package::bodies::orbitTrail::constants::MARGIN_PX;

@@ -44,7 +44,7 @@
  * (`s = q.x/q.z`, `t = q.y/q.z`, `E = atan2(t, s)`) and the stroke `r = √(s²+t²)`.
  * The pixel gradient of `r` that the antialiasing needs is measured
  * EMPIRICALLY on the GPU with screen-space derivatives (`dpdx`/`dpdy` of `r` in
- * the fragment), not derived analytically here — see `fragment.wesl`'s header
+ * the fragment), not derived analytically here — see `orbitTrail/conic.wesl`
  * for why that sidesteps the f32 cancellation an analytic gradient hit for a
  * hugely-projected orbit.
  *
@@ -171,7 +171,7 @@ export function composeOrbitConic(
   // = Cw + R·cos(E − φ); the arc is where w exceeds epsW, the same threshold
   // the vertex stage's unguarded clip.w divide depends on staying positive.
   // epsW is a RELATIVE fraction of the clip-w swing (|cw| + wAmp), unrelated
-  // to vertex.wesl's CLOSED_SPAN_EPS (radians of E) despite the coincident
+  // to ribbon.wesl's use of CLOSED_SPAN_EPS (radians of E) despite the coincident
   // 1e-4 magnitude. 1e-4, not 1e-6: at the worst pose (cw ≈ 0) f32-narrowing
   // eStart/eSpan alone spends ~75% of a 1e-6 budget, leaving ~50-180× margin
   // (measured, worst to best endpoint) against the shader re-sampling w(E)

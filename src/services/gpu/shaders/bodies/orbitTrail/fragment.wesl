@@ -18,7 +18,6 @@ const TRAIL_FLOOR: f32 = 0.3;
 fn fs(in: VSOut) -> @location(0) vec4<f32> {
   let hit = conicHit(in.ginv0, in.ginv1, in.ginv2, in.clip.xy, STROKE_PX);
   let dist = hit.dist;
-  // atan2 is scale-invariant, so 'ecc' needs no divide by the projective weight (doc: f32 safety).
   let ecc = atan2(hit.plane.y, hit.plane.x); // eccentric anomaly E
 
   let stroke = 1.0 - smoothstep(0.0, STROKE_PX, dist);

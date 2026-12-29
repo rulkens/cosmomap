@@ -35,8 +35,8 @@
 //
 // So at any pixel where the classes overlap: the Earth glint beats a planet
 // glint beats a moon glint beats a structure ring beats scene/famous stars
-// beat orbit trails beat survey stars beat the Milky Way backdrop — pure importance, independent
-// of true distance. (Classes
+// beat orbit trails beat survey stars beat the Milky Way backdrop — pure
+// importance, independent of true distance. (Classes
 // that keep TRUE depth — resolved spheres, and within-far scene stars — sit in
 // front of every band automatically because their z/w is well above 0.00050 at
 // foreground range (reversed-Z: nearer = larger z); that is the resolved-sphere +
@@ -70,8 +70,8 @@
 // All eight stay strictly above the 0.0 clear (positive z/w), so a banded fragment
 // always survives the clip test (the same clip-survival property the visual
 // clamp needs). depth32float resolves far finer than 6e-8 near the 0.0 clear, and
-// the tightest gap here is 5e-6 (survey-star top to orbit trail) — still many resolvable steps —
-// so the bands never collapse into one another through float rounding. The three
+// the tightest gap here is 5e-6 (survey-star top to orbit trail) — still many
+// resolvable steps — so the bands never collapse into one another through float rounding. The three
 // glint bands sit HIGHEST in the true-depth headroom (0.00040–0.00050), which is
 // deliberate: a resolved sphere must rise above the highest glint band to
 // out-pick a glint, and a foreground sphere's true z/w is far above it (reversed-Z:
@@ -99,8 +99,8 @@
 //                                structure is selected before the stars inside
 //                                its disc, as its label is.
 //   - bodies/orbitTrail/fragmentPick.wesl — writes frag_depth in
-//                                [1, 1.25] x PICK_BAND_ORBIT_TRAIL_EPS, higher
-//                                nearer the line.
+//                                [1, 1 + PICK_BAND_ORBIT_TRAIL_SPREAD] x
+//                                PICK_BAND_ORBIT_TRAIL_EPS, higher nearer the line.
 //   - milkyWay/pick/vertex.wesl — FORCES clip.z to PICK_BAND_BACKDROP_EPS (the
 //                                impostor is the ultimate fallback).
 //
@@ -130,8 +130,9 @@ const PICK_BAND_MOON_EPS: f32 = 4.0e-4; // z/w 0.00040
 const PICK_BAND_SCENE_STAR_EPS: f32 = 1.5e-4;
 
 // Orbit trails — below the scene stars, above the survey stars' whole band. The
-// pick writes up to 1.25 x this, the closer line higher.
+// pick writes up to (1 + SPREAD) x this, the closer line higher.
 const PICK_BAND_ORBIT_TRAIL_EPS: f32 = 1.0e-4;
+const PICK_BAND_ORBIT_TRAIL_SPREAD: f32 = 0.25;
 
 // Gaia survey stars — deeper than the scene band, so a survey star always loses
 // a contested pixel to a scene/famous star, orbit trail, glint, or sphere.

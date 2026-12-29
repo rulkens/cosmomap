@@ -121,8 +121,8 @@ fn vs(
   // among themselves and sit in front of every survey star and the backdrop. A
   // scene star whose true z/w has fallen below the band (closer to the 0.0 clear
   // than the band, on a deep descent) is lifted exactly onto the scene band
-  // 'z = w * PICK_BAND_SCENE_STAR_EPS' — the HIGHEST-z of the three star/backdrop
-  // bands, so it beats every survey star while staying pickable instead of being
+  // 'z = w * PICK_BAND_SCENE_STAR_EPS' — the HIGHEST-z of the four star, trail and
+  // backdrop bands, so it beats every survey star while staying pickable instead of being
   // driven down toward the clear. This is the shared scene-star clamp value the
   // survey pick stage names as its front band too, single-sourced so the two can
   // never diverge. This 'vs' entry is scene-star ONLY; glints (planets, moons,

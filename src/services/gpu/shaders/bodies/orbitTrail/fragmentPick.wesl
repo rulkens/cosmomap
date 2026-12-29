@@ -19,7 +19,7 @@ fn fsPick(in: PickVSOut) -> PickOut {
   let hit = conicHit(in.ginv0, in.ginv1, in.ginv2, in.clip.xy, in.halfWidthPx);
   let orbitPointRelEye = orbitPoint(hit.plane, in.occCentre, in.occMajor, in.occMinor);
   // A trail that cannot be seen takes no clicks: in the gap round its body, or behind one.
-  if (bodyGap(orbitPointRelEye, in.gapSphere) < 0.5) {
+  if (bodyGap(orbitPointRelEye, in.gapSphere, in.occMajor) < 0.5) {
     discard;
   }
   if (trailClearance(orbitPointRelEye, in.clip.xy) < 0.5) {

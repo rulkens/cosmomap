@@ -17,3 +17,8 @@ const CLOSED_SPAN_EPS: f32 = 1e-4;
 // large on screen): hidden inside GONE, whole beyond FULL.
 const BODY_GAP_GONE: f32 = 4.0;
 const BODY_GAP_FULL: f32 = 6.0;
+// The gap is only for the stretch beside the body: full up to NEAR, gone from FAR, as the orbit
+// point's 3D distance to the body in semi-major axes. The far side of the orbit can pass behind the
+// body on screen and must stay whole.
+const BODY_GAP_NEAR: f32 = 0.25;
+const BODY_GAP_FAR: f32 = 0.5;

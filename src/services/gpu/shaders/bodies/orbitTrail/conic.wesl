@@ -5,8 +5,10 @@
 // (Sampson vs plane-space distance, dpdx/dpdy vs analytic gradient, f32
 // safety, discard-vs-zero) live in docs/references/orbit-trail-fragment-math.md.
 
+import package::bodies::orbitTrail::constants::BODY_GAP_FAR;
 import package::bodies::orbitTrail::constants::BODY_GAP_FULL;
 import package::bodies::orbitTrail::constants::BODY_GAP_GONE;
+import package::bodies::orbitTrail::constants::BODY_GAP_NEAR;
 
 // Newton-consistency tolerance for the horizon rejection below.
 const REFINE_TOL: f32 = 0.25;
@@ -61,10 +63,11 @@ fn orbitPoint(plane: vec2<f32>, centre: vec3<f32>, major: vec3<f32>, minor: vec3
   return centre + plane.x * major + plane.y * minor;
 }
 
-// Visibility of the eye-relative trail point past the trail's own body, judged as seen from the eye
-// so a line heading at the camera cannot cross the disc either. 'gapSphere' is the body's
-// eye-relative centre (km) and the gap unit (km).
-fn bodyGap(pointKm: vec3<f32>, gapSphere: vec4<f32>) -> f32 {
+// Visibility of the eye-relative trail point past the trail's own body. The gap is judged as seen
+// from the eye, so a line heading at the camera cannot cross the disc either, and applies only to
+// points near the body in 3D. 'gapSphere' is the body's eye-relative centre (km) and the gap unit
+// (km); 'major' is the orbit's semi-major vector (km).
+fn bodyGap(pointKm: vec3<f32>, gapSphere: vec4<f32>, major: vec3<f32>) -> f32 {
   // No gap; smoothstep with equal edges is undefined.
   if (gapSphere.w <= 0.0) {
     return 1.0;
@@ -72,5 +75,7 @@ fn bodyGap(pointKm: vec3<f32>, gapSphere: vec4<f32>) -> f32 {
   let dir = normalize(pointKm);
   // The max() keeps rays pointing away from the body out of the gap.
   let missKm = length(max(dot(dir, gapSphere.xyz), 0.0) * dir - gapSphere.xyz);
-  return smoothstep(BODY_GAP_GONE * gapSphere.w, BODY_GAP_FULL * gapSphere.w, missKm);
+  let gap = smoothstep(BODY_GAP_GONE * gapSphere.w, BODY_GAP_FULL * gapSphere.w, missKm);
+  let along = length(pointKm - gapSphere.xyz) / length(major);
+  return mix(gap, 1.0, smoothstep(BODY_GAP_NEAR, BODY_GAP_FAR, along));
 }

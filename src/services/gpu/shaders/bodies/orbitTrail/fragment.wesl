@@ -25,7 +25,7 @@ fn fs(in: VSOut) -> @location(0) vec4<f32> {
   // The orbit point behind this fragment, eye-relative: hidden near the trail's own body, and
   // where a resolved body sits on the segment back to the eye.
   let orbitPointRelEye = orbitPoint(hit.plane, in.occCentre, in.occMajor, in.occMinor);
-  let gap = bodyGap(orbitPointRelEye, in.gapSphere);
+  let gap = bodyGap(orbitPointRelEye, in.gapSphere, in.occMajor);
   if (gap <= 0.0) {
     discard;
   }

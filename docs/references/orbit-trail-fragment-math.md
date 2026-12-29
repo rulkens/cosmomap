@@ -112,7 +112,8 @@ near-arc point's closest approach is `x` itself, outside every sphere it
 passes in front of, while a far-arc point's lands mid-segment, inside the
 sphere it hides behind. A body's own trail runs INTO its sphere, but stops
 short of it: `bodyGap` fades it by how near the pixel's eye ray passes the
-body's centre.
+body's centre, only where the orbit point is also near the body in 3D, so the
+far side stays whole where it passes behind the body on screen.
 
 Kilometres, because eye-relative Mpc magnitudes are denormal in f32 and some
 GPUs flush them to zero (the same landmine that painted a black nadir disc).

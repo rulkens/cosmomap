@@ -25,6 +25,7 @@ import { windowedSlabView } from '../../../../../src/services/engine/frame/windo
 import { apparentSizePx } from '../../../../../src/utils/math/apparentSizePx';
 import { fakeGpuDevice } from '../../../../helpers/gpu/fakeGpuDevice';
 import { orbitTrailsPass } from '../../../../../src/services/engine/frame/passes/orbitTrailsPass';
+import { visibleOrbitTrails } from '../../../../../src/services/engine/frame/visibleOrbitTrails';
 import { gateTrailGroup } from '../../../../../src/services/engine/layer/gateTrailGroup';
 import { APP_VISIBILITY_REGISTRY } from '../../../../../src/compositions/appVisibility';
 import { FOREGROUND_MAX_DISTANCE_MPC } from '../../../../../src/data/rendering/foregroundMaxDistance';
@@ -842,10 +843,10 @@ describe('orbitTrailsPass.draw', () => {
       positionMpc: stubbed,
     });
     try {
-      // Eye 100 km off the body. The basis is packed in f32, whose ulp at the Moon's
+      // Eye a hundredth of the orbit off the body, clear of the close-up fade. The basis is packed in f32, whose ulp at the Moon's
       // ~4e5 km semi-major axis is 30 m, so 0.1 km is the tightest honest bound; the
       // injected 1e6 km offset is four orders above it.
-      const eye: Vec3 = [stubbed[0] + 100 * SCALE_UNITS.KM_TO_MPC, stubbed[1], stubbed[2]];
+      const eye: Vec3 = [stubbed[0] + 0.01 * moonEl.semiMajorMpc, stubbed[1], stubbed[2]];
       const ctx = makeEyeCtx(simDays, eye);
       const renderer = makeRendererSpy();
       orbitTrailsPass.draw({
@@ -956,7 +957,7 @@ describe('orbitTrailsPass.draw', () => {
       const { positionMpc: bodyMpc, orbit } = states.get(asSceneBodyId(id))!;
       const semiMajorKm = orbit!.semiMajorMpc * kmPerMpc;
       const offset = keplerianEllipse(orbit!).centerOffsetMpc;
-      const eye: Vec3 = [bodyMpc[0] + 100 * SCALE_UNITS.KM_TO_MPC, bodyMpc[1], bodyMpc[2]];
+      const eye: Vec3 = [bodyMpc[0] + 0.01 * orbit!.semiMajorMpc, bodyMpc[1], bodyMpc[2]];
       const ctx = makeEyeCtx(simDays, eye);
       const renderer = makeRendererSpy();
       drawn().mockClear();
@@ -1246,5 +1247,33 @@ describe('orbitTrailsPass.drawPick', () => {
 
   it('stamps nothing for a group faded below 0.1', () => {
     expect(stamp(0.05).pass.draw).not.toHaveBeenCalled();
+  });
+});
+
+describe('visibleOrbitTrails', () => {
+  it("drops a body's own trail while the eye is close to it, and no other", () => {
+    const venus = BODY_TRAIL_ELEMENTS.find((e) => e.id === 'venus')!;
+    const mercury = BODY_TRAIL_ELEMENTS.find((e) => e.id === 'mercury')!;
+    const groups = [
+      {
+        show: 'orbitTrails' as const,
+        rows: [mercury, venus],
+        pickIds: new Map([
+          [mercury.id, 1],
+          [venus.id, 2],
+        ]),
+        fade: () => 1,
+      },
+    ];
+    const state = makeState(null, { groups });
+    const [x, y, z] = deriveBodyStates(CONST_J2000).get(venus.id)!.positionMpc;
+    const idsFrom = (semiMajorAxes: number) =>
+      visibleOrbitTrails(
+        state,
+        makeEyeCtx(CONST_J2000, [x + semiMajorAxes * venus.semiMajorMpc, y, z]),
+      ).map((trail) => trail.pickId);
+
+    expect(idsFrom(1e-5)).toEqual([1]);
+    expect(idsFrom(0.1)).toEqual([1, 2]);
   });
 });

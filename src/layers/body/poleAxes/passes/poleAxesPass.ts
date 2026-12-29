@@ -18,8 +18,8 @@ import type { poleAxisFadePlanner } from '../subsystems/poleAxisFadePlanner';
 export function poleAxesPass(
   runtime: BodyRuntime,
   planner: ReturnType<typeof poleAxisFadePlanner>,
-): ContentPass<'poleAxes'> {
-  const axesIn = ({ state, ctx, view }: PassGateProps<'poleAxes'>) =>
+): ContentPass {
+  const axesIn = ({ state, ctx, view }: PassGateProps) =>
     poleAxesOf({
       states: sceneBodyStates(state, ctx),
       eyeMpc: view.camPos,
@@ -30,13 +30,12 @@ export function poleAxesPass(
 
   return passDef({
     name: 'pole-axes',
-    fade: 'poleAxes',
     drawRenderers: () => ({ axes: runtime.poleAxisRenderer }),
 
-    enabled: (props: PassGateProps<'poleAxes'>) => axesIn(props).length > 0,
+    enabled: (props: PassGateProps) => axesIn(props).length > 0,
 
     draw(props) {
-      const { pass, view, sampledDepth, ctx, state, renderers, fade } = props;
+      const { pass, view, sampledDepth, ctx, state, renderers } = props;
       drawPoleAxes(pass, renderers.axes, axesIn(props), {
         vp: near0OverlayVpF32(
           rebaseViewProj(view.slab.vp, view.camPos),
@@ -47,7 +46,6 @@ export function poleAxesPass(
         occluders: sceneOccluderSpheres(state, ctx),
         depth: sampledDepthBinding(sampledDepth, ctx.bodyPose, ctx.snapshot.renderTargets),
         ringStrip: runtime.ringRenderer.resources.maps.committed.get('ring'),
-        fade,
       });
     },
   });

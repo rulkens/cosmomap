@@ -18,7 +18,7 @@ export const drawPoleAxes: DrawFn<
 > = (pass, poleAxes, axes, frame) => {
   if (axes.length === 0) return;
   const { device, pipelines, resources } = poleAxes;
-  const { vp, viewportPx, pxPerRad, occluders, depth, ringStrip, fade } = frame;
+  const { vp, viewportPx, pxPerRad, occluders, depth, ringStrip } = frame;
 
   uploadTrailOcclusion(device, resources.occluders, occluders, depth.frame, viewportPx);
   writeUniformBuffer(device, resources.uniforms, VERTEX.structs.PoleAxisUniforms.uniform, {
@@ -31,7 +31,7 @@ export const drawPoleAxes: DrawFn<
     south.set(axis.southRelEyeMpc, i * 3);
     north.set(axis.northRelEyeMpc, i * 3);
     color.set(axis.color, i * 3);
-    opacity[i] = axis.opacity * fade;
+    opacity[i] = axis.opacity;
     ringRadii.set(axis.ringRadii, i * 2);
   }
   writeVertices(

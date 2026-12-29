@@ -13,18 +13,16 @@ import type { PoleAxisFades } from '../@types/PoleAxisFades';
  * frame, and nothing else would draw the rest.
  */
 export function poleAxisFadePlanner(): Extract<
-  FrameContentPlanner<PoleAxisFades, 'poleAxes'>,
+  FrameContentPlanner<PoleAxisFades>,
   { scope: 'once' }
 > {
   const ramps = new Map<SceneBodyId, FadeController>();
   return {
     name: 'pole-axis-fades',
     scope: 'once',
-    fade: 'poleAxes',
-    plan({ nowMs }, _views, state, shown) {
-      if (shown === 0) ramps.clear();
+    plan({ nowMs }, _views, state) {
       const pointed = state.selection.held ?? state.selection.hover;
-      const pointedId = shown > 0 && isKind<BodyRef>(pointed, 'body') ? pointed.id : null;
+      const pointedId = isKind<BodyRef>(pointed, 'body') ? pointed.id : null;
       if (pointedId !== null && !ramps.has(pointedId)) {
         ramps.set(pointedId, createFadeController(0, nowMs));
       }

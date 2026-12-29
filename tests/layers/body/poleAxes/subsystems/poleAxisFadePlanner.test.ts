@@ -9,18 +9,13 @@ const EARTH = asSceneBodyId('earth');
 
 function harness() {
   const planner = poleAxisFadePlanner();
-  return (nowMs: number, hovered: typeof MARS | null, shown = 1, held: typeof MARS | null = null) =>
-    planner.plan(
-      { nowMs } as ReadyFrameContext,
-      [],
-      {
-        selection: {
-          hover: hovered && { type: 'body', id: hovered },
-          held: held && { type: 'body', id: held },
-        },
-      } as unknown as PassState,
-      shown,
-    );
+  return (nowMs: number, hovered: typeof MARS | null, held: typeof MARS | null = null) =>
+    planner.plan({ nowMs } as ReadyFrameContext, [], {
+      selection: {
+        hover: hovered && { type: 'body', id: hovered },
+        held: held && { type: 'body', id: held },
+      },
+    } as unknown as PassState);
 }
 
 describe('poleAxisFadePlanner', () => {
@@ -58,11 +53,7 @@ describe('poleAxisFadePlanner', () => {
     const at = harness();
     at(0, MARS);
     at(5000, MARS);
-    at(5001, null, 1, MARS);
-    expect(at(9000, null, 1, MARS).value.get(MARS)).toBe(1);
-  });
-
-  it('is idle while the switch is off', () => {
-    expect(harness()(0, MARS, 0)).toMatchObject({ awake: false, value: new Map() });
+    at(5001, null, MARS);
+    expect(at(9000, null, MARS).value.get(MARS)).toBe(1);
   });
 });

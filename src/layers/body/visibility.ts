@@ -13,7 +13,6 @@ const LABEL_BEARING_BODY_IDS = SOURCE_ENTRIES.filter((e) => e.type === 'body' &&
 
 export const bodyVisibility = [
   { key: 'orbitTrails', bands: { foreground: SOLAR_SYSTEM_TRAIL_RECEDE } },
-  { key: 'poleAxes', bands: { foreground: SOLAR_SYSTEM_TRAIL_RECEDE } },
   {
     label: 'body',
     cluster: 'bodies',

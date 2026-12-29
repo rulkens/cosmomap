@@ -12,6 +12,4 @@ export type PoleAxisFrame = {
   readonly depth: SampledDepthBinding;
   /** The ring renderer's radial strip; absent until it has loaded. */
   readonly ringStrip: GPUTexture | undefined;
-  /** The show entry's value, over each axis's own opacity. */
-  readonly fade: number;
 };

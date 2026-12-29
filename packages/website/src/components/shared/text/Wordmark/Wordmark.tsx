@@ -1,7 +1,7 @@
 /*
- * Wordmark — "cosmomap" in the display face, its second o a planet with a thin tilted ring: the back arc hidden
- * behind the letter by a mask, the front arc laid over it on a dark halo. One drawing in em, so the nav, the
- * footer and the hero set it with font-size alone. The press kit's logo draws the same ring from these constants.
+ * Wordmark — "cosmomap" in outlines of the display face, its second o a planet with a thin tilted ring: the back
+ * arc hidden behind the letter by a mask, the front arc laid over it on a dark halo. One drawing in em, so the nav,
+ * the footer and the hero set it with font-size alone. The press kit's logo draws the same ring from these constants.
  */
 import { useId } from 'react';
 
@@ -10,12 +10,11 @@ import styles from './Wordmark.module.css';
 import {
   FADE,
   FADE_STOPS,
-  LETTER_SPACING_EM,
   PLANET,
   RING,
   RING_TRANSFORM,
   VIEW_BOX,
-  WORD,
+  WORD_OUTLINE,
 } from '../../../../data/wordmarkDrawing.ts';
 
 function Wordmark() {
@@ -57,16 +56,7 @@ function Wordmark() {
       >
         <path d={arc(1)} mask={`url(#planet-${id})`} />
       </g>
-      <text
-        className={styles.word}
-        x="0"
-        y="0"
-        fontSize="100"
-        letterSpacing={LETTER_SPACING_EM * 100}
-        aria-hidden="true"
-      >
-        {WORD}
-      </text>
+      <path className={styles.word} d={WORD_OUTLINE} />
       <g
         className={styles.ring}
         transform={RING_TRANSFORM}

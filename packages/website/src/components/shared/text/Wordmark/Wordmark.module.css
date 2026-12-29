@@ -7,8 +7,6 @@
 }
 
 .word {
-  font-family: var(--font-family-display);
-  font-weight: var(--weight-display);
   fill: currentColor;
 }
 

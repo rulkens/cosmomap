@@ -22,7 +22,5 @@ export const TRAIL_PICK_HALF_WIDTH_CSS_PX = 6;
 export const TRAIL_PICK_MIN_FADE = 0.1;
 /** The colour multiplier of the hovered and the selected body's trail. */
 export const HIGHLIGHTED_TRAIL_GAIN = 2.5;
-/** How long a trail's highlight takes to fade in; shorter than out, so a hover answers at once. */
-export const TRAIL_HIGHLIGHT_FADE_IN_MS = 100;
-/** How long a trail's highlight takes to fade out. */
-export const TRAIL_HIGHLIGHT_FADE_OUT_MS = 200;
+/** How long a trail's highlight takes to fade; in is shorter, so a hover answers at once. */
+export const TRAIL_HIGHLIGHT_FADE_MS = { in: 100, out: 200 } as const;

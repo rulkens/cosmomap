@@ -28,7 +28,7 @@ function axisSeenFrom(id: string, offsetMpc: number) {
     eyeMpc,
     pxPerRad: PX_PER_RAD,
     viewportPx: VIEWPORT_PX,
-    fades: new Map([[asSceneBodyId(id), 1]]),
+    fades: new Map([[asSceneBodyId(id), { from: 0, to: 1, sinceMs: 0, blend: 1 }]]),
   });
   return axes[0];
 }

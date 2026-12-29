@@ -1,5 +1,8 @@
 import { createFadeController } from '../../animation/fadeController';
-import { TRAIL_HIGHLIGHT_FADE_MS } from '../../../data/bodies/orbitTrailConstants';
+import {
+  TRAIL_HIGHLIGHT_FADE_IN_MS,
+  TRAIL_HIGHLIGHT_FADE_OUT_MS,
+} from '../../../data/bodies/orbitTrailConstants';
 import type { FadeController } from '../../../@types/animation/FadeController';
 import type { TrailHighlightSubsystem } from '../../../@types/engine/subsystems/TrailHighlightSubsystem';
 
@@ -22,7 +25,8 @@ export function createTrailHighlightSubsystem(deps: {
       for (const [pickId, fade] of fades) {
         const target = highlighted.includes(pickId) ? 1 : 0;
         if (fade.targetOf() !== target) {
-          fade.fadeTo(target, TRAIL_HIGHLIGHT_FADE_MS, nowMs);
+          const ms = target === 1 ? TRAIL_HIGHLIGHT_FADE_IN_MS : TRAIL_HIGHLIGHT_FADE_OUT_MS;
+          fade.fadeTo(target, ms, nowMs);
           deps.requestRender();
         }
         if (target === 0 && !fade.isAnimating(nowMs)) fades.delete(pickId);

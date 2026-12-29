@@ -13,11 +13,17 @@ import { selectSkyView } from '../../state/sky/selectors/selectSkyView';
 
 const SCALE_VISIBLE_MS = 2000;
 
-function ScaleBracketContainer(): React.ReactElement | null {
+export type ScaleBracketContainerProps = {
+  readonly yielding: boolean;
+};
+
+function ScaleBracketContainer({
+  yielding,
+}: ScaleBracketContainerProps): React.ReactElement | null {
   const scale = useAppSelector(selectScale);
   const standing = useAppSelector(selectSkyView) !== null;
   const changing = useRecentlyChanged(`${scale.label}|${scale.widthPx}`, SCALE_VISIBLE_MS);
-  return standing ? null : <ScaleBracket scale={scale} visible={changing} />;
+  return standing ? null : <ScaleBracket scale={scale} visible={changing} yielding={yielding} />;
 }
 
 export default memo(ScaleBracketContainer);

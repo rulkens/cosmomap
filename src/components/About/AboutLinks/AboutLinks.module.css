@@ -2,6 +2,14 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, max-content));
   gap: var(--space-3) var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* No line box around the link, which would add height. */
+.root > li {
+  display: flex;
 }
 
 /* The underline belongs to the words, not to the icon beside them. */
@@ -22,7 +30,13 @@
   composes: link from '../../SceneText/SceneLink/SceneLink.module.css';
 }
 
-.item:is(:hover, :focus-visible) .text {
+@media (hover: hover) {
+  .item:hover .text {
+    text-decoration-color: currentColor;
+  }
+}
+
+.item:focus-visible .text {
   text-decoration-color: currentColor;
 }
 

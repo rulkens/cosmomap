@@ -5,9 +5,15 @@
   letter-spacing: normal;
   color: inherit;
   text-decoration: none;
-  transition: color var(--duration-color) ease;
+  transition: var(--transition-color);
 }
 
-.root:is(:hover, :focus-visible) {
+@media (hover: hover) {
+  .root:hover {
+    color: var(--color-accent);
+  }
+}
+
+.root:focus-visible {
   color: var(--color-accent);
 }

@@ -75,7 +75,7 @@
 @media (max-width: 768px), (orientation: portrait) {
   .root {
     --body-size: clamp(var(--font-size-text-sm), 4.5vw, var(--font-size-text-md));
-    min-height: min(233.6px + 8.7 * var(--body-size), 100% - 80px);
+    min-height: min(233.62px + 8.7 * var(--body-size), 100% - 80px);
     bottom: calc(var(--space-12) - var(--space-4));
     gap: var(--space-10);
   }
@@ -91,6 +91,13 @@
   .body {
     max-width: none;
     font-size: var(--body-size);
+  }
+}
+
+/* An upright tablet has room for "Read more", so the column is its height with it. */
+@media (min-width: 600px) and (orientation: portrait) {
+  .root {
+    min-height: min(430.5px, 100% - 80px);
   }
 }
 

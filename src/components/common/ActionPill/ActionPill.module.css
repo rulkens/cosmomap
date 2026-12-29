@@ -15,7 +15,6 @@
   border: 2px solid var(--border-hover);
   border-radius: 999px;
   background: var(--surface-soft);
-  -webkit-backdrop-filter: blur(var(--blur-card));
   backdrop-filter: blur(var(--blur-card));
   color: var(--color-fg-base);
   font: var(--font-size-sm) / 1 var(--font-family-mono);
@@ -76,13 +75,6 @@
   text-transform: none;
 }
 
-@media (max-width: 768px) {
-  .root {
-    height: var(--touch-target);
-  }
-}
-
-/* After the phone rule above, so a large pill keeps its own height there. */
 .root.large {
   justify-content: center;
   gap: var(--space-4);
@@ -96,8 +88,12 @@
   height: var(--space-10);
 }
 
-/* A large pill shares a phone's row with another: it has to fit half of 360 px. */
 @media (max-width: 768px) {
+  .root {
+    height: var(--touch-target);
+  }
+
+  /* A large pill shares a phone's row with another: it has to fit half of 360 px. */
   .root.large {
     gap: var(--space-3);
     padding: 0;

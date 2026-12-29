@@ -251,6 +251,9 @@
   --duration-fast: 120ms;
   --duration-base: 200ms;
   --duration-color: 150ms;
+  /* Entrances over the scene. */
+  --duration-slow: 300ms;
+  --duration-slower: 500ms;
 
   --transition-color: color var(--duration-color) ease;
   --transition-collapse: grid-template-rows var(--duration-base) var(--ease-standard);

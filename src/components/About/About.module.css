@@ -1,14 +1,35 @@
-.column {
+.root {
   width: 420px;
   gap: calc(var(--space-12) + var(--space-4));
   font-size: var(--font-size-text-md);
-  animation: fadeIn var(--duration-base) ease-out;
 }
 
-@keyframes fadeIn {
-  from {
+/* `section`, to beat `SceneText`'s own `.column` whatever the stylesheet order. */
+@starting-style {
+  section.root {
     opacity: 0;
   }
+}
+
+/* Out of sight until a screen reader or the keyboard reaches it. */
+.close {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+}
+
+.close:not(:focus) {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.title {
+  margin: 0;
+  font-size: inherit;
 }
 
 /* The logo is a drawing sized by its font size. */
@@ -40,30 +61,24 @@
 
 .maker {
   display: flex;
+  justify-content: space-between;
   gap: var(--space-4);
 }
 
-.version {
-  margin-left: auto;
-}
-
 .heart {
-  display: inline-block;
+  display: inline-flex;
   vertical-align: -0.1em;
   color: var(--color-heart);
 }
 
-.heart svg {
-  display: block;
-}
-
-@media (max-width: 768px) {
-  .column {
+/* The phone layout; see `PHONE_LAYOUT_QUERY`. */
+@media (max-width: 768px), (orientation: portrait) {
+  .root {
     width: auto;
     gap: var(--space-10);
   }
 
   .logo {
-    font-size: 56px;
+    font-size: 36px;
   }
 }

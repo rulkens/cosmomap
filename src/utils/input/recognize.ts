@@ -140,6 +140,9 @@ function onUp(s: RecognizerState, e: PointerDeviceEvent): RecognizeResult {
     pairBroken: false,
   };
   const gestures: Gesture[] = [{ kind: 'heldEnd' }];
+  // The start dropped the hover, and a mouse that now rests sends no move to bring it back.
+  const rehover: Gesture[] =
+    e.kind === 'up' && e.pointerType === 'mouse' ? [{ kind: 'hover', at: e.at }] : [];
   const held = s.held;
   if (
     e.kind !== 'up' ||
@@ -147,7 +150,7 @@ function onUp(s: RecognizerState, e: PointerDeviceEvent): RecognizeResult {
     !held ||
     distSqPx(s, held.from, e.at) >= TAP_SLOP_PX ** 2
   ) {
-    return { state: ended, gestures };
+    return { state: ended, gestures: [...gestures, ...rehover] };
   }
   gestures.push({ kind: 'tap', press: held.press, at: e.at });
   const last = s.lastTap;
@@ -160,7 +163,7 @@ function onUp(s: RecognizerState, e: PointerDeviceEvent): RecognizeResult {
   if (pairs) gestures.push({ kind: 'doubleTap', press: held.press, at: e.at });
   return {
     state: { ...ended, lastTap: pairs ? null : { t: e.t, at: e.at, press: held.press } },
-    gestures,
+    gestures: [...gestures, ...rehover],
   };
 }
 

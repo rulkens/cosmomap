@@ -12,8 +12,11 @@ import type { SelectionRefBase } from './selection/SelectionRefBase';
  * `pending`, which is in-flight request ids rather than a resolved-ref slot, and
  * none of the three surfaces above can do anything with it. Selecting by value
  * type rather than excluding the name by hand keeps that automatic for the next
- * non-ref field.
+ * non-ref field. `held` is a ref but no slot: it copies `hover` for one drag, so it has no row
+ * to extract and nothing writes it from outside.
  */
 export type SelectionSlot = {
-  [K in keyof SelectionState]: SelectionState[K] extends SelectionRefBase | null ? K : never;
-}[keyof SelectionState];
+  [K in Exclude<keyof SelectionState, 'held'>]: SelectionState[K] extends SelectionRefBase | null
+    ? K
+    : never;
+}[Exclude<keyof SelectionState, 'held'>];

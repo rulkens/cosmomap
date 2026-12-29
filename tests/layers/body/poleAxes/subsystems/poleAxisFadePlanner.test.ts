@@ -9,12 +9,15 @@ const EARTH = asSceneBodyId('earth');
 
 function harness() {
   const planner = poleAxisFadePlanner();
-  return (nowMs: number, hovered: typeof MARS | null, shown = 1) =>
+  return (nowMs: number, hovered: typeof MARS | null, shown = 1, held: typeof MARS | null = null) =>
     planner.plan(
       { nowMs } as ReadyFrameContext,
       [],
       {
-        selection: { hover: hovered && { type: 'body', id: hovered } },
+        selection: {
+          hover: hovered && { type: 'body', id: hovered },
+          held: held && { type: 'body', id: held },
+        },
       } as unknown as PassState,
       shown,
     );
@@ -49,6 +52,14 @@ describe('poleAxisFadePlanner', () => {
     at(0, MARS);
     const before = at(100, MARS).value.get(MARS)!;
     expect(at(100, null).value.get(MARS)).toBeCloseTo(before, 6);
+  });
+
+  it('keeps the axis of a dragged body, whose hover is gone', () => {
+    const at = harness();
+    at(0, MARS);
+    at(5000, MARS);
+    at(5001, null, 1, MARS);
+    expect(at(9000, null, 1, MARS).value.get(MARS)).toBe(1);
   });
 
   it('is idle while the switch is off', () => {

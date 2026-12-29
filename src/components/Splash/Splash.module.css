@@ -26,8 +26,8 @@
 
 .title {
   margin: 0;
-  color: #fff;
-  font: 600 48px / 1.04 var(--font-family-display);
+  color: var(--color-fg);
+  font: var(--font-weight-title) var(--font-size-title-lg) / 1.04 var(--font-family-display);
   letter-spacing: 0.005em;
 }
 
@@ -43,43 +43,31 @@
   margin-bottom: var(--space-5);
 }
 
-.body a {
-  color: var(--color-accent);
-  text-decoration: underline 1px color-mix(in srgb, currentColor 40%, transparent);
-  text-underline-offset: 0.22em;
-}
-
-.body a:is(:hover, :focus-visible) {
-  text-decoration-color: currentColor;
+.link {
+  composes: link from '../SceneText/link.module.css';
 }
 
 .credits {
   color: var(--color-fg-muted);
-  font-size: 16px;
+  font-size: var(--font-size-text-sm);
 }
 
 .readMore {
+  composes: link;
   padding: 0;
   border: 0;
   background: none;
   font: inherit;
   letter-spacing: inherit;
-  color: var(--color-accent);
-  text-decoration: underline 1px color-mix(in srgb, currentColor 40%, transparent);
-  text-underline-offset: 0.22em;
   cursor: pointer;
-}
-
-.readMore:is(:hover, :focus-visible) {
-  text-decoration-color: currentColor;
 }
 
 .error {
   padding: var(--space-6) var(--space-8);
-  border: 1px solid rgba(255, 120, 120, 0.4);
-  background: rgba(255, 80, 80, 0.08);
-  color: #ffb3b3;
-  font-size: 16px;
+  border: 1px solid color-mix(in srgb, var(--color-error) 40%, transparent);
+  background: color-mix(in srgb, var(--color-error) 8%, transparent);
+  color: var(--color-error);
+  font-size: var(--font-size-text-sm);
 }
 
 /* One short fade for what the loading screen did not show already. */
@@ -117,19 +105,20 @@
 
 @media (max-width: 768px) {
   .column {
-    min-height: min(240.4px + 8.7 * clamp(16px, 4.5vw, 18px), 100% - 80px);
-    bottom: calc(24px - var(--space-4));
+    --body-size: clamp(var(--font-size-text-sm), 4.5vw, var(--font-size-text-md));
+    min-height: min(240.4px + 8.7 * var(--body-size), 100% - 80px);
+    bottom: calc(var(--space-12) - var(--space-4));
     max-width: none;
     gap: var(--space-10);
   }
 
   .title {
-    font-size: 32px;
+    font-size: var(--font-size-title-md);
   }
 
   .body {
     max-width: none;
-    font-size: clamp(16px, 4.5vw, 18px);
+    font-size: var(--body-size);
   }
 
   .credits {

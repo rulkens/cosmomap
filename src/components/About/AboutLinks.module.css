@@ -19,8 +19,7 @@
 }
 
 .text {
-  composes: link from './link.module.css';
-  color: inherit;
+  composes: link from '../SceneText/link.module.css';
 }
 
 .item:is(:hover, :focus-visible) .text {
@@ -31,6 +30,6 @@
 @media (max-width: 380px) {
   .root {
     column-gap: var(--space-6);
-    font-size: 16px;
+    font-size: var(--font-size-text-sm);
   }
 }

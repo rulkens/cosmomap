@@ -16,7 +16,7 @@
   position: absolute;
   inset: 0;
   opacity: var(--shown);
-  transition: opacity 200ms ease;
+  transition: opacity var(--duration-base) ease;
 }
 
 @starting-style {

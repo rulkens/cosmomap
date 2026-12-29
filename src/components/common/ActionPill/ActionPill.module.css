@@ -88,7 +88,7 @@
   gap: var(--space-4);
   height: 46px;
   padding: 0 var(--space-12) 0 var(--space-7);
-  font-size: 14px;
+  font-size: var(--font-size-2xl);
 }
 
 .large .icon {
@@ -101,7 +101,7 @@
   .root.large {
     gap: var(--space-3);
     padding: 0;
-    font-size: clamp(12px, 3.2vw, 14px);
+    font-size: clamp(var(--font-size-lg), 3.2vw, var(--font-size-2xl));
     letter-spacing: 0;
   }
 

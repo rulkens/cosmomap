@@ -63,6 +63,7 @@
   --color-accent: #a8d0ff;
   /* The About screen's "made with love". */
   --color-heart: #e5647a;
+  --color-error: #ffb3b3;
 
   --color-accent-control: rgba(180, 220, 255, 0.85);
 
@@ -156,7 +157,19 @@
   --font-size-md: 11px; /* default body text in panels */
   --font-size-lg: 12px; /* info-card body, status bar */
   --font-size-xl: 13px; /* info-card headline */
+  --font-size-2xl: 14px; /* large pill buttons */
   --font-size-input: 16px; /* form input text (CommandPalette) */
+
+  /* The app's reading text (`--font-body`) and its titles (`--font-family-display`). */
+  --font-size-text-sm: 16px;
+  --font-size-text-md: 18px;
+  --font-size-text-lg: 20px;
+  --font-size-text-xl: 22px;
+  --font-size-title-sm: 24px;
+  --font-size-title-md: 32px;
+  --font-size-title-lg: 48px;
+  --font-weight-text: 200;
+  --font-weight-title: 600;
 
   /* Wide tracking is for uppercase eyebrows / titles only. */
   --letter-spacing-zero: 0;

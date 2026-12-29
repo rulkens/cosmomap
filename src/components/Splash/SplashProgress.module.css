@@ -8,12 +8,13 @@
   z-index: 101;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-3);
   padding-bottom: var(--space-3);
 }
 
 .text {
-  font: 200 16px / 1.45 var(--font-body);
+  font: var(--font-weight-text) var(--font-size-text-sm) / var(--line-height-relaxed)
+    var(--font-body);
   letter-spacing: var(--letter-spacing-tight);
   color: var(--color-fg-muted);
   text-align: center;
@@ -22,7 +23,7 @@
 .line {
   position: relative;
   height: 1px;
-  background: rgba(255, 255, 255, 0.06);
+  background: color-mix(in srgb, var(--color-fg) 6%, transparent);
 }
 
 .fill {

@@ -10,6 +10,7 @@ import SceneText from '../SceneText/SceneText';
 import LogoLink from '../LogoLink/LogoLink';
 import HeartIcon from '../icons/HeartIcon/HeartIcon';
 import type { ViewCover } from '../../@types/layout/ViewCover';
+import linkStyles from '../SceneText/link.module.css';
 import styles from './About.module.css';
 
 export type AboutProps = {
@@ -36,7 +37,7 @@ function About({ version, onClose, onCover }: AboutProps): ReactNode {
         {/* EOX's licence sets the wording. */}
         <p className={styles.credit}>
           <a
-            className={styles.link}
+            className={linkStyles.quiet}
             href="https://cloudless.eox.at"
             target="_blank"
             rel="noopener noreferrer"
@@ -49,7 +50,7 @@ function About({ version, onClose, onCover }: AboutProps): ReactNode {
           <span>
             Made by{' '}
             <a
-              className={styles.link}
+              className={linkStyles.quiet}
               href="https://rulkens.com/about"
               target="_blank"
               rel="noopener noreferrer"

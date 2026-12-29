@@ -1,10 +1,15 @@
-/* The underlined link of the About screen's text. */
+/* The underlined links of a scene text: `link`, and `quiet` inside a dim line. */
 .link {
-  color: var(--color-fg-base);
+  color: var(--color-accent);
   text-decoration: underline 1px color-mix(in srgb, currentColor 40%, transparent);
   text-underline-offset: 0.22em;
 }
 
 .link:is(:hover, :focus-visible) {
   text-decoration-color: currentColor;
+}
+
+.quiet {
+  composes: link;
+  color: var(--color-fg-base);
 }

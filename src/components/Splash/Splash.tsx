@@ -75,7 +75,12 @@ function Splash({
       </p>
       <p id={BODY_DATA_ID} className={styles.body}>
         Everything you see here is based on real astronomical data, and the code is open source on{' '}
-        <a href="https://github.com/rulkens/cosmomap" target="_blank" rel="noopener noreferrer">
+        <a
+          className={styles.link}
+          href="https://github.com/rulkens/cosmomap"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           GitHub
         </a>
         .

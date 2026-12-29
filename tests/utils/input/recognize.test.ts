@@ -45,6 +45,19 @@ const slopUnit = TAP_SLOP_PX / W;
 const dtSlopUnit = DOUBLE_TAP_SLOP_PX / W;
 
 describe('recognize', () => {
+  it('a press ends the hover once, when it first reaches the tap slop', () => {
+    const moveTo = (t: number, slops: number) => move(t, 0.5 + slopUnit * slops, 0.5);
+    const g = run([
+      down(0, 0.5, 0.5),
+      moveTo(10, 0.5),
+      moveTo(20, 2),
+      moveTo(30, 0),
+      moveTo(40, 3),
+    ]);
+    expect(kinds(g)).toEqual(['heldStart', 'drag', 'drag', 'hover', 'drag', 'drag']);
+    expect(g.find((x) => x.kind === 'hover')).toEqual({ kind: 'hover', at: null });
+  });
+
   it('a press then a release within the slop is heldStart, heldEnd, tap', () => {
     expect(kinds(run([down(0, 0.5, 0.5), up(50, 0.5 + slopUnit / 2, 0.5)]))).toEqual([
       'heldStart',
@@ -231,7 +244,7 @@ describe('recognize', () => {
 
   it('drag dx and dy are unit deltas since the last point', () => {
     const g = run([down(0, 0.5, 0.5), move(1, 0.6, 0.45), move(2, 0.55, 0.5)]);
-    const [, d1, d2] = g as Extract<Gesture, { kind: 'drag' }>[];
+    const [d1, d2] = g.filter((x) => x.kind === 'drag');
     expect(d1!.dx).toBeCloseTo(0.1, 12);
     expect(d1!.dy).toBeCloseTo(-0.05, 12);
     expect(d2!.dx).toBeCloseTo(-0.05, 12);
@@ -271,6 +284,6 @@ describe('recognize', () => {
       down(1000, 0.2, 0.2, { id: 2 }),
       move(1001, 0.3, 0.2, { id: 2 }),
     ]);
-    expect(kinds(g)).toEqual(['heldStart', 'heldStart', 'drag']);
+    expect(kinds(g)).toEqual(['heldStart', 'heldStart', 'drag', 'hover']);
   });
 });

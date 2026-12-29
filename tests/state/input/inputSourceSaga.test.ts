@@ -111,6 +111,7 @@ describe('inputSourceSaga', () => {
       inputSourceAttached.type,
       inputGestureStarted.type,
       inputMoved.type,
+      inputHovered.type,
       inputGestureEnded.type,
     ]);
   });

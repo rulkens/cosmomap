@@ -60,7 +60,6 @@ const inputSlice = createSlice({
       }
       input.owner = source;
       input.pending.push({ kind: 'start', source });
-      input.pick.hover = { at: null, seq: ++input.pickSeq };
     },
     inputGestureEnded: (input, action: PayloadAction<{ source: InputSourceId }>) => {
       if (input.owner !== action.payload.source) return;
@@ -116,7 +115,8 @@ const inputSlice = createSlice({
       input,
       action: PayloadAction<{ source: InputSourceId; at: UnitPoint | null }>,
     ) => {
-      if (input.owner !== null) return;
+      // A gesture takes no new hover point, but may end the hover: a drag, or the pointer leaving.
+      if (input.owner !== null && action.payload.at !== null) return;
       input.pick.hover = { at: action.payload.at, seq: ++input.pickSeq };
     },
     inputTapped: (input, action: PayloadAction<{ source: InputSourceId; at: UnitPoint }>) => {

@@ -131,22 +131,20 @@ describe('inputSlice', () => {
     expect(store.getState()[inputRoute].owner).toBe('canvas');
   });
 
-  it('a gesture start replaces the hover request with at null', () => {
+  it('a press keeps the hover request', () => {
     const store = build();
     store.dispatch(inputHovered({ source: 'canvas', at: { x: 0.2, y: 0.3 } }));
     store.dispatch(inputGestureStarted({ source: 'canvas', intent: 'orbit' }));
-    expect(selectPickRequests(store.getState()).hover).toEqual({
-      at: null,
-      seq: 2,
-    });
+    expect(selectPickRequests(store.getState()).hover).toEqual({ at: { x: 0.2, y: 0.3 }, seq: 1 });
   });
 
-  it('hover is stored only while no source owns a gesture', () => {
+  it('during a gesture a hover point is ignored and a null hover is stored', () => {
     const store = build();
     store.dispatch(inputGestureStarted({ source: 'canvas', intent: 'orbit' }));
-    const during = selectPickRequests(store.getState()).hover;
     store.dispatch(inputHovered({ source: 'canvas', at: { x: 0.2, y: 0.3 } }));
-    expect(selectPickRequests(store.getState()).hover).toBe(during);
+    expect(selectPickRequests(store.getState()).hover).toBeNull();
+    store.dispatch(inputHovered({ source: 'canvas', at: null }));
+    expect(selectPickRequests(store.getState()).hover?.at).toBeNull();
 
     store.dispatch(inputGestureEnded({ source: 'canvas' }));
     store.dispatch(inputHovered({ source: 'canvas', at: { x: 0.2, y: 0.3 } }));

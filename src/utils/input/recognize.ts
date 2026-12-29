@@ -26,6 +26,10 @@ const lenPx = (s: RecognizerState, dx: number, dy: number): number =>
 const distSqPx = (s: RecognizerState, a: UnitPoint, b: UnitPoint): number =>
   lenPx(s, a.x - b.x, a.y - b.y) ** 2;
 
+/** A press this far from where it landed is a drag: it ends the hover and can no longer tap. */
+const isBeyondTapSlop = (s: RecognizerState, from: UnitPoint, at: UnitPoint): boolean =>
+  distSqPx(s, from, at) >= TAP_SLOP_PX ** 2;
+
 const midOf = ([a, b]: readonly [UnitPoint, UnitPoint]): UnitPoint => ({
   x: (a.x + b.x) / 2,
   y: (a.y + b.y) / 2,
@@ -43,7 +47,7 @@ function onDown(s: RecognizerState, e: PointerDeviceEvent): RecognizeResult {
       state: {
         ...base,
         pointers,
-        held: { press, driver: e.pointer, from: e.at },
+        held: { press, driver: e.pointer, from: e.at, dragged: false },
         pair: null,
         pairBroken: false,
       },
@@ -119,9 +123,12 @@ function onMove(s: RecognizerState, e: PointerDeviceEvent): RecognizeResult {
     return onPairMove({ ...s, pointers }, s.pair, [a[1], b[1]]);
   }
   if (!s.held || s.held.driver !== e.pointer) return { state: { ...s, pointers }, gestures: [] };
+  const drag: Gesture = { kind: 'drag', dx: e.at.x - prev.x, dy: e.at.y - prev.y, at: e.at };
+  if (s.held.dragged || !isBeyondTapSlop(s, s.held.from, e.at))
+    return { state: { ...s, pointers }, gestures: [drag] };
   return {
-    state: { ...s, pointers },
-    gestures: [{ kind: 'drag', dx: e.at.x - prev.x, dy: e.at.y - prev.y, at: e.at }],
+    state: { ...s, pointers, held: { ...s.held, dragged: true } },
+    gestures: [drag, { kind: 'hover', at: null }],
   };
 }
 
@@ -141,12 +148,7 @@ function onUp(s: RecognizerState, e: PointerDeviceEvent): RecognizeResult {
   };
   const gestures: Gesture[] = [{ kind: 'heldEnd' }];
   const held = s.held;
-  if (
-    e.kind !== 'up' ||
-    s.pair !== null ||
-    !held ||
-    distSqPx(s, held.from, e.at) >= TAP_SLOP_PX ** 2
-  ) {
+  if (e.kind !== 'up' || s.pair !== null || !held || isBeyondTapSlop(s, held.from, e.at)) {
     return { state: ended, gestures };
   }
   gestures.push({ kind: 'tap', press: held.press, at: e.at });

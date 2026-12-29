@@ -17,6 +17,7 @@ import { selectTimeState } from '../../state/time/selectors';
 import { exitTakeover } from '../../state/takeover/takeoverActions';
 import { manualPausedAtActions } from '../../state/time/enterManualPausedAt';
 import { skyClockTo } from '../../state/sky/actions/skyClockTo';
+import { prefersReducedMotion } from '../../utils/browser/prefersReducedMotion';
 import { deriveSimDays } from '../../utils/time/deriveSimDays';
 import { julianDaysToUnixMs } from '../../utils/time/julianDaysToUnixMs';
 import { unixMsToJulianDays } from '../../utils/time/unixMsToJulianDays';
@@ -56,7 +57,7 @@ function SkyHudContainer({ phone }: SkyHudContainerProps): ReactNode {
 
   const jumpTo = useCallback(
     (simDays: number) => {
-      if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      if (!prefersReducedMotion()) {
         dispatch(skyClockTo({ simDays }));
         return;
       }

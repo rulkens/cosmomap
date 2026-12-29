@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
+import { SLOW_SPIN_RATE } from '../../../src/data/camera/slowSpinRate.constants';
 import { createAppStore } from '../../../src/store/createAppStore';
 import { setVisibility } from '../../../src/state/settings/setVisibilityAction';
 import { dismissSplash, reopenSplash } from '../../../src/state/ui/uiSlice';
@@ -55,6 +56,16 @@ describe('watchWelcomeBackdropSaga', () => {
     expect(switches().rings).toBe(false);
     store.dispatch(dismissSplash(1));
     expect(switches()).toEqual({ starNames: true, rings: true, ownRings: false });
+  });
+
+  it('turns the view while the screen is up, then puts the earlier spin back', async () => {
+    const { store, register } = makeStore(true);
+    const spin = () => store.getState().camera.intent.autoRotate;
+    const earlier = spin();
+    await register();
+    expect(spin()).toEqual({ active: true, rate: SLOW_SPIN_RATE });
+    store.dispatch(dismissSplash(1));
+    expect(spin()).toEqual(earlier);
   });
 
   it('restores before a tour takes its snapshot, so names are back when the tour ends', async () => {

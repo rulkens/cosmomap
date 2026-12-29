@@ -88,7 +88,7 @@ export type SceneTextProps = {
 
 ### Task 5: Earth turns
 
-- [x] `EXHIBIT_SPIN_RATE` moves to a data file as `SLOW_SPIN_RATE`, used by the exhibits and by `src/hooks/useWelcomeSpin.ts`: `useWelcomeSpin(active: boolean): void`, which sets the turn while active and puts the earlier `autoRotate` back afterwards. Never on a phone or with reduced motion.
+- [x] `EXHIBIT_SPIN_RATE` moves to a data file as `SLOW_SPIN_RATE`, used by the exhibits and by `watchWelcomeBackdropSaga`, which sets the turn while the welcome screen is up and puts the earlier `autoRotate` back afterwards. Never on a touch device or with reduced motion.
 
 ### Task 6: the hint
 
@@ -96,6 +96,6 @@ export type SceneTextProps = {
 
 ## Joining
 
-- [x] `SplashContainer` calls `useWelcomeSpin(splashVisible && error === null)`; `App` mounts `AboutContainer` and `WelcomeHintContainer`.
+- [x] `App` mounts `AboutContainer` and `WelcomeHintContainer`.
 - [x] Click through at 1728 and 400: Start exploring, tour, Read more and back, About button, Esc, click beside, hint.
 - [ ] Measure the welcome screen on the owner's phone: four blur layers while the data loads.

@@ -31,24 +31,20 @@ function setup() {
   return { onDismiss, dialog: screen.getByRole('dialog'), text: screen.getByText('Title') };
 }
 
-const press = (on: Element, releasedOn: Element = on) => {
-  fireEvent.pointerDown(on);
-  // The browser sends a click to the two ends' common ancestor.
-  fireEvent.click(releasedOn);
-};
-
 describe('SceneText', () => {
   it('a click beside the text dismisses, a click on it does not', () => {
     const { onDismiss, dialog, text } = setup();
-    press(text);
+    fireEvent.click(text);
     expect(onDismiss).not.toHaveBeenCalled();
-    press(dialog);
+    fireEvent.click(dialog);
     expect(onDismiss).toHaveBeenCalledOnce();
   });
 
   it('a selection dragged out of the text and released beside it does not dismiss', () => {
     const { onDismiss, dialog, text } = setup();
-    press(text, dialog);
+    // The browser sends that click to the two ends' common ancestor.
+    getSelection()!.selectAllChildren(text);
+    fireEvent.click(dialog);
     expect(onDismiss).not.toHaveBeenCalled();
   });
 });

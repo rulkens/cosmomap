@@ -13,12 +13,12 @@ import { existsSync, mkdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { HERO_MEDIA } from './heroMediaPlan';
+import { HERO_RECORDING } from './HERO_RECORDING';
 import { scrubVideoArgs } from './utils/scrubVideoArgs';
 
-const DEFAULT_RECORDING = 'recordings/heroFlight-3840x2160-24fps-20261228-162001.mp4';
 const VIDEO_DIR = 'public/data/site';
 
-const input = process.argv[2] ?? DEFAULT_RECORDING;
+const input = process.argv[2] ?? HERO_RECORDING;
 if (!existsSync(input)) {
   console.error(`Recording not found: ${input}\nPass the path as the first argument.`);
   process.exit(1);

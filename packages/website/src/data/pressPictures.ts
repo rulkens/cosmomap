@@ -5,12 +5,12 @@ import { MAKER_NAME } from './siteIdentity';
 export const PRESS_CREDIT = `CosmoMap / ${MAKER_NAME}`;
 
 const STARS = 'Stars: ESA/Gaia/DPAC, Hipparcos';
-const STAR_TERMS =
+export const STAR_TERMS =
   'The stars behind it are Gaia data, CC BY-NC 3.0 IGO (non-commercial; ESA asks for a request before any commercial use), and the brightest are from the Hipparcos catalogue, which states no licence.';
 const CATALOGUES = 'Data: SDSS, 2MRS, GLADE, DESI, Milliquas, Cosmicflows-4, HyperLEDA';
-const CATALOGUE_TERMS =
+export const CATALOGUE_TERMS =
   'DESI is CC BY 4.0 and SDSS calls its data public domain. 2MRS, GLADE, Milliquas, Cosmicflows-4 and HyperLEDA state no licence. For the three we take from CDS (2MRS, GLADE and Cosmicflows-4), CDS says its data are free to use in a scientific context and that commercial use follows rules that depend on where the data come from.';
-const NASA_TERMS =
+export const NASA_TERMS =
   'which NASA says is generally not subject to copyright in the United States and may be used editorially in works that are not promotional';
 
 /**

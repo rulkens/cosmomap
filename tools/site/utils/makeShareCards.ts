@@ -7,17 +7,15 @@ import { SHARE_CARDS } from '../../../packages/website/src/data/shareCards';
 import { pageLabel } from '../../../packages/website/src/utils/pageLabel';
 import { shareCardFile } from '../../../packages/website/src/utils/shareCardFile';
 import { PRESS_KIT } from '../pressKitPlan';
+import { SITE_CARD_LINE } from '../SITE_CARD_LINE';
+import { dataUrl } from './dataUrl';
 import { wordmarkSvg } from './wordmarkSvg';
 
 // The app's card (index.html, a root-absolute public file) and the site's card for every page without its own.
 const SITE_CARD_OUTS = ['public/og-image.jpg', 'packages/website/src/assets/og-card.jpg'];
-const SITE_CARD_LINE = 'The mapped universe at true scale';
 const PAGE_CARDS_DIR = 'packages/website/src/assets/cards';
 const FONT = join(import.meta.dirname, '../fonts/CormorantGaramond-SemiBold.ttf');
 const { width: W, height: H } = SHARE_CARD_SIZE;
-
-const dataUrl = (data: string | Buffer, mime: string) =>
-  `data:${mime};base64,${Buffer.from(data).toString('base64')}`;
 
 /**
  * The link-preview cards: a render, the site's Wordmark (the press kit's light logo) and one line, the site's

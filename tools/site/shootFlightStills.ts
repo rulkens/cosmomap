@@ -60,7 +60,7 @@ try {
     const stop = PLAN.stops[id];
     if (!stop) throw new Error(`no flight shot plan for stop "${id}"`);
     // The recorder steps the clip before it captures, so film frame n shows the clip at (n + 1) / fps.
-    const shown = Math.max(Math.round(atSec * HERO_MEDIA.fps), HERO_MEDIA.holdFrames ?? 0);
+    const shown = Math.max(Math.round(atSec * HERO_MEDIA.fps), HERO_MEDIA.holdFrames);
     const clipSec = (shown + 1) / HERO_MEDIA.fps;
     const pose = encodeFramedPose({ frame: 'absolute', pose: evaluateClip(clip, clipSec) });
     const link = `pose=${pose}&t=${PLAN.simTime}&layers=${layers}`;

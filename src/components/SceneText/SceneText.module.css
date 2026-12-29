@@ -1,20 +1,28 @@
+/* The user agent's dialog box undone: the whole view, nothing drawn. */
 .root {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: transparent;
+  color: inherit;
   --shown: 1;
   --edge: 80px;
+}
+
+.root::backdrop {
+  background: transparent;
 }
 
 .root:focus-visible {
   outline: none;
 }
 
-/* Hidden only once the fade is over. */
 .covered {
-  visibility: hidden;
-  pointer-events: none;
-  transition: visibility 0s var(--duration-base);
   --shown: 0;
 }
 

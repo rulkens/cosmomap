@@ -21,7 +21,7 @@
 ## Ground preparation
 
 - `Wordmark` lives in `packages/website` and the desktop app already reaches into it. The app would be the third user, so it moves to `packages/shared` first, as its own commit.
-- Both screens are the same thing with other contents: a dialog of text over the live scene. That is one component, `SceneText`, not two copies of a focus trap, a blur and a cover.
+- Both screens are the same thing with other contents: a dialog of text over the live scene. That is one component, `SceneText`, not two copies of a dialog, a blur and a cover.
 - Names and rings are switched off and back on by a saga, through the ordinary visibility switches, as an exhibit does [owner: no such logic in the engine's fade code]. A switch the viewer had off stays off. No new field on `VisibilityEntry` or `ReconcileEffects`.
 - Jost is a file in `public/fonts/` with an `@font-face` in `tokens.css`, like Cormorant; no npm font package [owner].
 
@@ -61,7 +61,7 @@ export type SceneTextProps = {
 };
 ```
 
-  It owns the dialog role, the focus trap and Esc (from `Splash.tsx`), the blur, the column and the cover (`left` on a desktop, `bottom` on a phone). Focus lands on the dialog itself, not on a link. The column scrolls when the window is shorter than it.
+  It is a native `<dialog>` opened with `showModal()`, so focus containment, Esc, stacking and the inert rest are the browser's; it owns the blur, the column and the cover (`left` on a desktop, `bottom` on a phone). Focus lands on the dialog itself, not on a link. The column scrolls when the window is shorter than it.
   The fade sits on the text and on each blur layer, never on their parent: opacity on a parent cuts `backdrop-filter` off from the scene.
 - [x] `Splash` becomes contents for it. The column box is 460 px high on a desktop and the text's own height plus the button row (`240.4px + 8.7 * clamp(16px, 4.5vw, 18px)`), 24 px from the bottom, on a phone: the same box as `#boot .boot-column`. Logo and title have no entrance, the rest one 300 ms fade. The error branch keeps its copy and its Reload. `data-splash-primary` stays on the main button (`loadMarksScript.ts` reads it).
 - [x] `ActionPill` gets `size?: 'default' | 'large'`: large is 46 px high with 14 px text and a 20 px icon.
@@ -75,7 +75,7 @@ export type SceneTextProps = {
 - [x] `src/components/About/` (`About.tsx`, `AboutLinks.tsx`, `AboutKeys.tsx`) and `AboutContainer`. The version comes from the root `package.json`. The key rows are data; a test checks every key on the list is in `SHORTCUTS_BY_KEY`.
 - [x] `AboutIcon`, `GlobeIcon`, `GitHubIcon` in `src/components/icons/`. `InfoIcon` stays for `ParamSlider`.
 - [x] `AboutPill` moves to its own folder; pill and dock open About. `reopenSplash` stays for the version alert. `useSplash` loses `reopen` and `dismissTour`, which nothing needs.
-- [x] Global shortcuts must not act underneath: with About open, Esc closes About and nothing else.
+- [x] Global shortcuts must not act underneath: `createKeyboardListener` ignores every key while a modal dialog is open, so Esc closes About and nothing else.
 - [x] Credit line: "EOxCloudless" (linked to https://cloudless.eox.at) "by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2025)".
 - [x] `ATTRIBUTIONS.md` and the website docs and facts that describe the welcome screen's buttons, credits or the About button say what is true now.
 

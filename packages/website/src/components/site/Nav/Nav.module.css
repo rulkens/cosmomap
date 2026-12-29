@@ -86,6 +86,26 @@ button.toggle {
   cursor: pointer;
 }
 
+/*
+ * With every drawing the bar is 1034px of content, so below 66rem (1056px, room for a scrollbar) its links
+ * wrap: only the current page keeps its drawing. Before the narrow block, whose gap wins.
+ */
+@media not all and (--full-bar) {
+  .root,
+  .links {
+    gap: var(--site-space-m);
+  }
+
+  .links a:not([aria-current='page']) svg {
+    display: none;
+  }
+
+  /* The ring is drawn round the drawing, so without one the pointer lights the words. */
+  .links a:not([aria-current='page']):hover {
+    color: var(--color-accent);
+  }
+}
+
 /* Same breakpoint as site.css. */
 @media (--narrow) {
   .root {

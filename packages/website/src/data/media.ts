@@ -9,6 +9,8 @@ export const MEDIA = {
   /** The one layout break: one column, the phone's type and gutters (site.css). */
   narrow: '(max-width: 900px)',
   wide: '(min-width: 901px)',
+  /** The top bar has room for every link's drawing; in rem, as its words grow with the reader's text size. */
+  'full-bar': '(min-width: 66rem)',
   /** Tables and lists fold their columns. */
   phone: '(max-width: 699px)',
   tablet: '(min-width: 700px)',

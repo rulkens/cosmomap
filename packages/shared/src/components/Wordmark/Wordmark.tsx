@@ -4,17 +4,16 @@ import { wordmarkRingArc as arc } from '../../utils/wordmark/wordmarkRingArc.ts'
 import {
   FADE,
   FADE_STOPS,
-  LETTER_SPACING_EM,
   PLANET,
   RING,
   RING_TRANSFORM,
   VIEW_BOX,
-  WORD,
+  WORD_OUTLINE,
 } from '../../data/wordmarkDrawing.constants.ts';
 
 /**
- * "cosmomap" in the display face, its second o a planet with a thin tilted ring, the back arc masked
- * behind the letter. One drawing in em, so `font-size` alone sets it; the press kit's logo draws
+ * "cosmomap" in outlines of the display face, its second o a planet with a thin tilted ring, the back
+ * arc masked behind the letter. One drawing in em, so `font-size` alone sets it; the press kit's logo draws
  * the same ring from the same constants.
  *
  * @note No stylesheet: `wordmarkHtmlPlugin` also renders it into app/index.html, which paints
@@ -71,20 +70,7 @@ function Wordmark() {
       >
         <path d={arc(1)} mask={`url(#planet-${id})`} />
       </g>
-      <text
-        x="0"
-        y="0"
-        fill="currentColor"
-        fontSize="100"
-        style={{
-          fontFamily: 'var(--font-family-display)',
-          fontWeight: 'var(--weight-display, 600)',
-        }}
-        letterSpacing={LETTER_SPACING_EM * 100}
-        aria-hidden="true"
-      >
-        {WORD}
-      </text>
+      <path fill="currentColor" d={WORD_OUTLINE} />
       <g
         fill="none"
         strokeLinecap="round"

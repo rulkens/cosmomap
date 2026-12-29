@@ -7,7 +7,7 @@
  */
 import { CITATION } from '../../../../data/citation.ts';
 import { fact } from '../../../../data/fact.ts';
-import { REPO_URL } from '../../../../data/siteIdentity.ts';
+import { REPO_URL } from '../../../../../../shared/src/data/siteUrls.constants.ts';
 import { citationBibtex } from '../../../../utils/citationBibtex.ts';
 import { citationText } from '../../../../utils/citationText.ts';
 import { sitePath } from '../../../../utils/sitePath.ts';

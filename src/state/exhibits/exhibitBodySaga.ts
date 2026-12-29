@@ -9,6 +9,7 @@
 import { call, getContext, put, race, select, take } from 'typed-redux-saga';
 
 import { flyToPoseClip } from '../../data/animation/clips/makers/flyToPoseClip';
+import { SLOW_SPIN_RATE } from '../../data/camera/slowSpinRate.constants';
 import { clearSelection } from '../selection/selectionSlice';
 import { mergeSnapshot } from '../settings/mergeSnapshotAction';
 import { applyLayerSwitchesSaga } from '../navigation/applyLayerSwitchesSaga';
@@ -17,22 +18,11 @@ import { exitTakeover } from '../takeover/takeoverActions';
 import { selectOrientation } from '../settings/selectors';
 import { sphereFitDistance } from '../../utils/camera/orbitCamera/sphereFitDistance';
 import { absoluteArm } from '../../utils/camera/arms/absoluteArm';
-import type { RootState } from '../../store/types';
+import { selectAutoRotateIntent } from '../camera/selectors';
 import type { Exhibit } from '../../@types/exhibits/Exhibit';
 import type { SagaContext } from '../../store/types';
 import type { Transition } from '../../@types/navigation/Transition';
 import type { LayerSwitch } from '../../@types/url/LayerSwitch';
-
-/**
- * The held exhibit's yaw drift, in radians per assumed-60-fps frame
- * (`spinAutoRotate`'s unit) — about 1 deg/s, a full turn in six minutes. Far
- * slower than the slice default (0.000873, ~3 deg/s), which is authored for a
- * viewer who asked for a spin; here it is ambient, meant to be noticed only
- * after a few seconds of looking. NEGATIVE so the drift continues the
- * direction the fly-in's pivot slide was already travelling, instead of
- * reversing it the moment the camera lands.
- */
-const EXHIBIT_SPIN_RATE = -0.0003;
 
 export function* exhibitBodySaga(
   exhibit: Exhibit,
@@ -98,8 +88,8 @@ export function* exhibitBodySaga(
   // orientation and focus), so the restore is this body's own — in a `finally`,
   // which a generator runs on cancellation too, so a supersede winds it back
   // as surely as an exit does.
-  const priorSpin = yield* select((s: RootState) => s.camera.intent.autoRotate);
-  yield* put(setAutoRotate({ active: true, rate: EXHIBIT_SPIN_RATE }));
+  const priorSpin = yield* select(selectAutoRotateIntent);
+  yield* put(setAutoRotate({ active: true, rate: SLOW_SPIN_RATE }));
   try {
     yield* take(exitTakeover);
   } finally {

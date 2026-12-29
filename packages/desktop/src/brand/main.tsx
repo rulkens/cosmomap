@@ -1,12 +1,12 @@
 /**
  * Entry of the brand page: one installer or icon picture per load, picked by `?asset=` (and an icon's
- * `?drawing=`), drawn with the website's Wordmark and mark and the control window's star field so the
+ * `?drawing=`), drawn with the shared Wordmark, the website's mark and the control window's star field so the
  * art stays one family with them.
  */
 
 import type { ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource-variable/jost/wght.css';
+import '../../../shared/src/styles/fonts.css';
 import '../../../shared/src/styles/tokens.css';
 import '../control/control.css';
 import './brand.css';

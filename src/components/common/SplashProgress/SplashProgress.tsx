@@ -1,36 +1,30 @@
-/**
- * SplashProgress — 1 px hairline at the viewport's bottom edge plus a
- * single line of mono text above it. Replaces the inline ProgressRow
- * that lived inside the old splash card.
- *
- * Lives at the viewport edge, not inside the splash column, so the
- * bar spans the full width of the screen and the count text sits
- * centred regardless of the splash's bottom-left placement.
- *
- * Indeterminate when the aggregator hasn't reported a non-zero total
- * yet — falls back to a sliding gradient and a bare "Loading…" label.
- */
-
 import type { ReactNode } from 'react';
-import type { LoadProgressState } from '../../@types/loading/LoadProgressState';
+import cx from 'classnames';
+import { formatMB } from '../../../utils/format/formatMB';
+import type { LoadProgressState } from '../../../@types/loading/LoadProgressState';
 import styles from './SplashProgress.module.css';
 
 export type SplashProgressProps = {
   readonly progress: LoadProgressState | null | undefined;
+  /**
+   * The welcome screen's buttons share a phone's bottom edge: `waiting` stands the text where
+   * they will be, `filled` leaves only the line under them.
+   */
+  readonly buttonRow?: 'waiting' | 'filled';
 };
 
-function formatMB(bytes: number): string {
-  return (bytes / 1_048_576).toFixed(1);
-}
-
-function SplashProgress({ progress }: SplashProgressProps): ReactNode {
+/**
+ * The loading bar of the welcome screen and the arrival veil: a hairline along the bottom of the
+ * window with the megabytes above it, or a sweep while the total is unknown.
+ */
+function SplashProgress({ progress, buttonRow }: SplashProgressProps): ReactNode {
   if (!progress) return null;
   const indeterminate = progress.totalBytes === 0;
   const fraction = indeterminate ? 0 : Math.min(1, progress.loadedBytes / progress.totalBytes);
   const pct = Math.round(fraction * 100);
   return (
     <div
-      className={styles.root}
+      className={cx(styles.root, buttonRow && styles[buttonRow])}
       role="progressbar"
       aria-label="Loading galaxy data"
       aria-valuemin={0}

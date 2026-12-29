@@ -166,7 +166,7 @@ Every constant that is specific to the Pillars moves out of the prototype script
 the P1a polygon, the haze cut-outs, the bright-star list, the extinction peak, the thickness cap.
 
 The image comes through `rawDataRegistry.ts` and a fetch script. The Webb credit line goes in
-`src/data/creditGroups.ts`. It is "NASA, ESA, CSA, STScI; J. DePasquale, A. Koekemoer, A. Pagan
+`packages/desktop/src/control/shell/data/creditGroups.constants.ts`. It is "NASA, ESA, CSA, STScI; J. DePasquale, A. Koekemoer, A. Pagan
 (STScI)", CC BY 4.0.
 
 ### Depths for the Pillars

@@ -15,13 +15,13 @@ const plainScript: Plugin = {
   },
 };
 
-// tokens.css names its faces at the web app's /fonts/; from file:// that is the disk's root. Rebased
-// onto the repo's public/fonts (relative to tokens.css), Vite bundles the files into build/control.
+// fonts.css names its faces at the web app's /fonts/; from file:// that is the disk's root. Rebased
+// onto the repo's public/fonts (relative to fonts.css), Vite bundles the files into build/control.
 export const bundledFonts: Plugin = {
   name: 'bundled-fonts',
   enforce: 'pre',
   transform: (code, id) =>
-    id.endsWith('/packages/shared/src/styles/tokens.css')
+    id.endsWith('/packages/shared/src/styles/fonts.css')
       ? code.replaceAll("url('/fonts/", "url('../../../../public/fonts/")
       : undefined,
 };

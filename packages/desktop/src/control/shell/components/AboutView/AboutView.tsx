@@ -1,13 +1,13 @@
 /**
  * AboutView — a title card: the app's icon, the wordmark, what CosmoMap is, the surveys it is built
- * from (the Splash's credit groups) and, small at the foot, version, data date, licence and site as
+ * from (`CREDIT_GROUPS`) and, small at the foot, version, data date, licence and site as
  * text. The control window shows it as a view; the shell can show it alone (AboutWindow), without Back.
  */
 
 import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
-import Wordmark from '../../../../../../website/src/components/shared/text/Wordmark/Wordmark';
-import { CREDIT_GROUPS } from '../../../../../../../src/data/creditGroups';
+import Wordmark from '../../../../../../shared/src/components/Wordmark/Wordmark';
+import { CREDIT_GROUPS } from '../../data/creditGroups.constants';
 import type { AboutInfo } from '../../../../@types/AboutInfo';
 import { APP_LICENCE } from '../../data/appLicence';
 import { APP_SUMMARY } from '../../data/appSummary';

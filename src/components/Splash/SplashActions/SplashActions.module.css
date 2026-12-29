@@ -1,0 +1,41 @@
+/*
+ * Under Earth, which the opening view draws 41.2% of the window high in the middle of what the
+ * text leaves free; the `translate` keeps the pair inside a short window. `fixed` holds only while
+ * no ancestor has a transform, filter, backdrop-filter or will-change.
+ */
+.root {
+  position: fixed;
+  top: calc(50% + 20.6svh + var(--space-12));
+  inset-inline: var(--reach) 0;
+  width: fit-content;
+  margin-inline: auto;
+  translate: 0 min(0px, 29.4svh - var(--space-12) - var(--space-4) - 100%);
+  display: grid;
+  gap: var(--space-6);
+  transition: opacity var(--duration-slower) ease 400ms;
+}
+
+/* They arrive once they can act. */
+.root:has(:disabled) {
+  opacity: 0;
+}
+
+/* The phone layout; `sticky` keeps the row on screen when the column has to scroll. */
+@media (max-width: 768px), (orientation: portrait) {
+  .root {
+    position: sticky;
+    inset: auto 0 0;
+    width: auto;
+    margin: var(--space-2) 0 0;
+    translate: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    transition: none;
+  }
+}

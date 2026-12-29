@@ -4,7 +4,7 @@
  */
 
 import type { ReactNode } from 'react';
-import Wordmark from '../../../../../website/src/components/shared/text/Wordmark/Wordmark';
+import Wordmark from '../../../../../shared/src/components/Wordmark/Wordmark';
 import ControlSky from '../../../control/sky/components/ControlSky/ControlSky';
 import styles from './InstallerHeader.module.css';
 

@@ -62,6 +62,7 @@ export function buildInitialUiState(): UiState {
       visible: splashVisible,
       dismissedVersion: seen,
     },
+    aboutOpen: false,
     learnedGestures: { look: false, zoom: false },
   };
 }

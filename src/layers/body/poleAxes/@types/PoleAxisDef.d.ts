@@ -1,6 +1,8 @@
 import type { RenderPipelineSpec } from '../../../../../packages/shared/src/@types/rendering/pipelines/RenderPipelineSpec';
 import type { RendererDef } from '../../../../@types/rendering/RendererDef';
 import type { FloatScratchSpec } from '../../../../@types/rendering/resources/FloatScratchSpec';
+import type { SamplerSpec } from '../../../../@types/rendering/resources/SamplerSpec';
+import type { TextureSpec } from '../../../../@types/rendering/resources/TextureSpec';
 import type { UniformBufferSpec } from '../../../../@types/rendering/resources/UniformBufferSpec';
 import type { VertexBufferSpec } from '../../../../@types/rendering/resources/VertexBufferSpec';
 
@@ -12,6 +14,9 @@ export type PoleAxisDef = RendererDef<
     occluders: UniformBufferSpec;
     uniforms: UniformBufferSpec;
     instances: VertexBufferSpec;
+    ringSampler: SamplerSpec;
+    /** Bound until the ring renderer holds a strip: 1x1 transparent. */
+    placeholderRing: TextureSpec;
     /** Instance column: each axis's south tip. */
     south: FloatScratchSpec;
     /** Instance column: each axis's north tip. */
@@ -20,5 +25,7 @@ export type PoleAxisDef = RendererDef<
     color: FloatScratchSpec;
     /** Instance column: each axis's opacity. */
     opacity: FloatScratchSpec;
+    /** Instance column: each axis's ring span. */
+    ringRadii: FloatScratchSpec;
   }
 >;

@@ -62,6 +62,16 @@ describe('poleAxesOf', () => {
     expect(Math.min(Math.abs(tiltDeg - 97.8), Math.abs(tiltDeg - 82.2))).toBeLessThan(1);
   });
 
+  it('saturn’s axis carries its ring span in half-lengths, a ringless planet none', () => {
+    const saturn = axisSeenFrom('saturn', 500_000 * SCALE_UNITS.KM_TO_MPC)!;
+    const earth = axisSeenFrom('earth', 60_000 * SCALE_UNITS.KM_TO_MPC)!;
+
+    // Half-length 2 × 58 232 = 116 464 km; the rings run from 74 500 to 140 220 km.
+    expect(saturn.ringRadii[0]).toBeCloseTo(0.6397, 4);
+    expect(saturn.ringRadii[1]).toBeCloseTo(1.204, 4);
+    expect(earth.ringRadii).toEqual([0, 0]);
+  });
+
   it('a body under the size gate has no axis', () => {
     expect(axisSeenFrom('phobos', 200 * SCALE_UNITS.KM_TO_MPC)).toBeDefined();
     expect(axisSeenFrom('phobos', SCALE_UNITS.AU_TO_MPC)).toBeUndefined();

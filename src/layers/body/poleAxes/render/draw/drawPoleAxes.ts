@@ -18,26 +18,27 @@ export const drawPoleAxes: DrawFn<
 > = (pass, poleAxes, axes, frame) => {
   if (axes.length === 0) return;
   const { device, pipelines, resources } = poleAxes;
-  const { vp, viewportPx, pxPerRad, occluders, depth, fade } = frame;
+  const { vp, viewportPx, pxPerRad, occluders, depth, ringStrip, fade } = frame;
 
   uploadTrailOcclusion(device, resources.occluders, occluders, depth.frame, viewportPx);
   writeUniformBuffer(device, resources.uniforms, VERTEX.structs.PoleAxisUniforms.uniform, {
     cam: { viewProj: vp, viewportPx, pxPerRad },
     widthPx: SAMPLED_TRAIL_WIDTH_PX,
   });
-  const { south, north, color, opacity } = resources;
+  const { south, north, color, opacity, ringRadii } = resources;
   for (let i = 0; i < axes.length; i++) {
     const axis = axes[i]!;
     south.set(axis.southRelEyeMpc, i * 3);
     north.set(axis.northRelEyeMpc, i * 3);
     color.set(axis.color, i * 3);
     opacity[i] = axis.opacity * fade;
+    ringRadii.set(axis.ringRadii, i * 2);
   }
   writeVertices(
     device,
     resources.instances,
     POLE_AXIS_VERTEX_LAYOUT[0],
-    { south, north, color, opacity },
+    { south, north, color, opacity, ringRadii },
     axes.length,
   );
 
@@ -48,6 +49,8 @@ export const drawPoleAxes: DrawFn<
       occ: resources.occluders,
       sceneDepth: depth.view,
       uniforms: resources.uniforms,
+      ringSampler: resources.ringSampler,
+      ringTexture: ringStrip ?? resources.placeholderRing,
     }),
   );
   pass.setVertexBuffer(0, resources.instances);

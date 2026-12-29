@@ -45,6 +45,7 @@ export function poleAxesPass(
         pxPerRad: ctx.drawPxPerRad,
         occluders: sceneOccluderSpheres(state, ctx),
         depth: sampledDepthBinding(sampledDepth, ctx.bodyPose, ctx.snapshot.renderTargets),
+        ringStrip: runtime.ringRenderer.resources.maps.committed.get('ring'),
         fade,
       });
     },

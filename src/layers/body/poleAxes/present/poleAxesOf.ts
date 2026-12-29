@@ -18,7 +18,7 @@ export function poleAxesOf(input: {
 }): readonly PoleAxis[] {
   const { states, eyeMpc, pxPerRad, fades } = input;
   const axes: PoleAxis[] = [];
-  for (const { id, radiusM, color } of POLE_AXIS_ROWS) {
+  for (const { id, radiusM, color, ringRadii } of POLE_AXIS_ROWS) {
     const fade = fades.get(id);
     if (!fade) continue;
     const { positionMpc, orientation } = states.get(id)!;
@@ -41,7 +41,7 @@ export function poleAxesOf(input: {
       southRelEyeMpc[k] = centre - reach;
       northRelEyeMpc[k] = centre + reach;
     }
-    axes.push({ southRelEyeMpc, northRelEyeMpc, color, opacity });
+    axes.push({ southRelEyeMpc, northRelEyeMpc, color, opacity, ringRadii });
   }
   return axes;
 }

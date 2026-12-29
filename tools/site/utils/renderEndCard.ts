@@ -1,5 +1,4 @@
 import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import type { Browser } from '@playwright/test';
 
@@ -12,9 +11,7 @@ import { dataUrl } from './dataUrl';
 import { wordmarkSvg } from './wordmarkSvg';
 
 const FONT = join(import.meta.dirname, '../fonts/CormorantGaramond-SemiBold.ttf');
-const TEXT_FONT = createRequire(import.meta.url).resolve(
-  '@fontsource-variable/jost/files/jost-latin-wght-normal.woff2',
-);
+const TEXT_FONT = join(import.meta.dirname, '../../../public/fonts/Jost-Variable.woff2');
 
 /**
  * The press film's end card, a 1920x1080 PNG to lay over the flight's last frame: its black scrim is

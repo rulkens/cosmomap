@@ -2,10 +2,10 @@
 title: Browser support and troubleshooting
 description: CosmoMap runs in any browser that has WebGPU. Which browsers those are, what you see in one that does not, and what to try when the app will not start.
 job: "Why does the app not start or run well on my device, and what do I try?"
-facts: [webgpu-what, webgpu-required, webgpu-browsers, app-browser-advice, ref-keys-under-welcome, phone-data-size]
+facts: [webgpu-what, webgpu-required, webgpu-browsers, app-browser-advice, phone-data-size]
 ---
 
-import { ISSUES_URL } from '../../../data/contact';
+import { ISSUES_URL } from '../../../../../shared/src/data/siteUrls.constants';
 
 ## What CosmoMap needs
 
@@ -41,11 +41,7 @@ What to do about each:
 - **The galaxy data failed to load.** Check the connection, then reload.
 - **CosmoMap was updated.** Reload the page. The reload fetches data that matches the new version.
 
-<Fact id="app-continue-anyway" inline /> The link closes the welcome screen while the data is still arriving.
-
-## When the buttons are missing
-
-Press <Keys of="Tab" />. That key hides the interface and brings it back; see [Controls](/docs/reference/controls/#interface).
+<Fact id="app-welcome-buttons" inline />
 
 ## Phones and small screens
 

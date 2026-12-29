@@ -1,5 +1,5 @@
 /*
- * tokens.css — cosmomap design tokens + font faces, imported by global.css and the website.
+ * tokens.css — cosmomap design tokens, imported by global.css and the website beside fonts.css.
  *
  * Raw rgba/hex values appear here once; CSS modules reference the semantic name
  * (`--surface-panel`) or the scalar rung (`--space-4`). A deviation (the scale bar's
@@ -7,15 +7,6 @@
  * Not here: component layout (thumbnail sizes, palette dimensions), shader colours,
  * and the pinned-badge gold `#ffd97a` — one use, and a token would imply a reusable accent.
  */
-
-/* Self-hosted (no Google Fonts request): subset to Latin + general
- * punctuation, matching the glyphs the DOM actually sets in this face. */
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-weight: 600;
-  font-display: swap;
-  src: url('/fonts/CormorantGaramond-SemiBold.woff2') format('woff2');
-}
 
 :root {
   /* ── Color palette ──────────────────────────────────────────────────────
@@ -50,6 +41,9 @@
   /* ── Accent (interactive highlights) ─────────────────────────────────── */
 
   --color-accent: #a8d0ff;
+  /* The About screen's "made with love". */
+  --color-heart: #e5647a;
+  --color-error: #ffb3b3;
 
   --color-accent-control: rgba(180, 220, 255, 0.85);
 
@@ -134,7 +128,7 @@
   /* Display serif: the face baked into the MSDF label atlas (src/data/fonts.ts), for marquee text echoing the in-scene labels. */
   --font-family-display: 'Cormorant Garamond', ui-serif, Georgia, serif;
 
-  /* Reading text. The face comes from npm: an entry that sets text in it imports `@fontsource-variable/jost/wght.css`. */
+  /* Reading text. */
   --font-body: 'Jost Variable', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
 
   --font-size-xxs: 8px; /* chevrons */
@@ -143,7 +137,23 @@
   --font-size-md: 11px; /* default body text in panels */
   --font-size-lg: 12px; /* info-card body, status bar */
   --font-size-xl: 13px; /* info-card headline */
+  --font-size-2xl: 14px; /* large pill buttons */
   --font-size-input: 16px; /* form input text (CommandPalette) */
+
+  /* The app's reading text (`--font-body`) and its titles (`--font-family-display`). */
+  --font-size-text-sm: 16px;
+  --font-size-text-md: 18px;
+  --font-size-text-lg: 20px;
+  --font-size-text-xl: 22px;
+  --font-size-title-sm: 24px;
+  --font-size-title-md: 32px;
+  --font-size-title-lg: 48px;
+  /* The wordmark's own sizes; app/index.html repeats the welcome screen's. */
+  --font-size-logo-sm: 30px;
+  --font-size-logo-md: 36px;
+  --font-size-logo-lg: 72px;
+  --font-weight-text: 200;
+  --font-weight-title: 600;
 
   /* Wide tracking is for uppercase eyebrows / titles only. */
   --letter-spacing-zero: 0;
@@ -245,6 +255,9 @@
   --duration-fast: 120ms;
   --duration-base: 200ms;
   --duration-color: 150ms;
+  /* Entrances over the scene. */
+  --duration-slow: 300ms;
+  --duration-slower: 500ms;
 
   --transition-color: color var(--duration-color) ease;
   --transition-collapse: grid-template-rows var(--duration-base) var(--ease-standard);

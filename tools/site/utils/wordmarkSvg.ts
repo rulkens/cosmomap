@@ -1,6 +1,6 @@
 import { parse } from 'opentype.js';
 
-import { wordmarkRingArc } from '../../../packages/website/src/utils/wordmarkRingArc';
+import { wordmarkRingArc } from '../../../packages/shared/src/utils/wordmark/wordmarkRingArc';
 import type { WordmarkInk } from '../@types/WordmarkInk';
 import {
   FADE_STOPS,
@@ -10,7 +10,7 @@ import {
   RING_TRANSFORM,
   VIEW_BOX,
   WORD,
-} from '../../../packages/website/src/data/wordmarkDrawing';
+} from '../../../packages/shared/src/data/wordmarkDrawing.constants';
 
 /**
  * The site's Wordmark as a file of its own: the word as outlines, so it draws the same with no font installed,

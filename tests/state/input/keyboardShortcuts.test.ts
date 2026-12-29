@@ -42,6 +42,7 @@ const ui = (paletteOpen: boolean): UiState => ({
   debugPanelOpen: false,
   paletteTab: 'highlights',
   splash: { visible: false, dismissedVersion: null },
+  aboutOpen: false,
   learnedGestures: { look: false, zoom: false },
 });
 

@@ -1,5 +1,5 @@
 import type { PressKitPlan } from './@types/PressKitPlan';
-import { FADE } from '../../packages/website/src/data/wordmarkDrawing';
+import { FADE } from '../../packages/shared/src/data/wordmarkDrawing.constants';
 import {
   CATALOGUE_TERMS,
   NASA_TERMS,

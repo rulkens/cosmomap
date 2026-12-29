@@ -24,9 +24,8 @@ source URL, download the **glTF** variant, and save its `.glb` here as
 
 ## Attribution — required
 
-CC BY 4.0 obliges credit wherever the model is shown. The runtime carries it in
-the Splash footer's credits paragraph; `ATTRIBUTIONS.md` and the README imagery
-table carry the long form. `npm run build-meshes` copies the string below onto
+CC BY 4.0 obliges credit wherever the model is shown. The website's credits
+page, built from `ATTRIBUTIONS.md`, carries it, as does the README imagery table. `npm run build-meshes` copies the string below onto
 the generated `MESH_ASSETS.whale` row, which is the machine-readable original:
 
 > This work is based on "Livyatan melvillei" (https://sketchfab.com/3d-models/livyatan-melvillei-8313bd7fde514b108c9ef469817b62ba) by Major (https://sketchfab.com/majorgalah) licensed under CC-BY-4.0

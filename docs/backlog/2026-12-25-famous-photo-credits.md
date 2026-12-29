@@ -10,8 +10,8 @@ CC BY-SA, which require credit; NOIRLab asks for it "in a visible way"
   `src/layers/galaxyCatalog/card/ui/GalaxyDetailCard/GalaxyDetailCard.tsx:56-63`.
 - The sidecar type the card reads has no author, licence or source field:
   `src/@types/loading/FamousGalaxyMetaEntry.d.ts`.
-- The splash screen credits data sources, not these pictures:
-  `src/components/Splash/Splash.tsx:176-195`.
+- The About screen credits the satellite images and links to the website for the
+  rest: `src/components/About/About.tsx`.
 - The website's credits page is generated from `ATTRIBUTIONS.md`, whose entry
   says "Many authors" and points at the override file
   (`ATTRIBUTIONS.md:1256-1257`); no photograph is named.

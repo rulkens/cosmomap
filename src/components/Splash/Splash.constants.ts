@@ -1,7 +1,6 @@
-/**
- * Splash copy tables.
- */
+// The welcome screen's ids, copy and placeholder progress.
 
+import type { LoadProgressState } from '../../@types/loading/LoadProgressState';
 import type { SplashError } from '../../@types/splash/SplashError';
 
 export const TITLE_ID = 'splash-title';
@@ -20,4 +19,12 @@ export const ERROR_COPY: Record<SplashError['kind'], string> = {
   'catalog-fetch-failed':
     'Failed to load the galaxy data. Check your connection and try reloading.',
   'data-version-mismatch': 'CosmoMap was updated — reload the page to fetch matching data',
+};
+
+// Before the first download the engine is still starting: an unknown total keeps the hairline
+// sweeping, on from index.html's loading screen, while the buttons are not there yet.
+export const ENGINE_STARTING: LoadProgressState = {
+  loadedBytes: 0,
+  totalBytes: 0,
+  inFlightCount: 0,
 };

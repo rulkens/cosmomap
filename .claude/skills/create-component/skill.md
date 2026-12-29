@@ -226,8 +226,8 @@ component's module instead.
 
 ### 9. Comments: minimal, timeless, didactic
 
-Default to no comments. A module-header docblock is welcome when the
-component's _purpose_ or _non-obvious constraint_ is worth recording; the
+Default to no comments. A doc comment directly above the component is welcome
+when its _purpose_ or _non-obvious constraint_ is worth recording; the
 rest of the file should be self-explanatory through naming.
 
 When you do write a comment, follow the project's comment style:
@@ -373,14 +373,6 @@ Concrete example first, abstract template below.
 
 ```tsx
 // src/components/Splash/ProgressRow.tsx
-/**
- * ProgressRow — determinate or indeterminate load-progress strip.
- *
- * Renders a thin track with a fill bar plus a "%/Loading…" label.
- * Determinate when `totalBytes > 0`; otherwise an animated
- * indeterminate sweep.
- */
-
 import type { ReactNode } from 'react';
 import type { LoadProgressState } from '../../@types/loading/LoadProgressState';
 import styles from './ProgressRow.module.css';
@@ -389,6 +381,7 @@ export type ProgressRowProps = {
   readonly progress: LoadProgressState | null;
 };
 
+/** The load-progress strip: a fill bar and its percentage, or a sweep while the total is unknown. */
 function ProgressRow({ progress }: ProgressRowProps): ReactNode {
   if (!progress) return null;
   const indeterminate = progress.totalBytes === 0;
@@ -477,14 +470,6 @@ or `<ComponentName>` into the final files.
 
 ```tsx
 // src/components/ComponentName/ComponentName.tsx
-/**
- * ComponentName — one-line purpose.
- *
- * 2–4 line module header explaining why it exists, what it owns,
- * and what it deliberately doesn't own. Match the rest of the
- * codebase's didactic comment style — see CLAUDE.md.
- */
-
 import type { ReactNode } from 'react';
 import styles from './ComponentName.module.css';
 
@@ -492,6 +477,10 @@ export type ComponentNameProps = {
   readonly /* fields */: /* types */;
 };
 
+/**
+ * What it draws, for the parent that places it. Directly above the declaration, never above the
+ * imports.
+ */
 function ComponentName({ /* destructure inline */ }: ComponentNameProps): ReactNode {
   return (
     <div className={styles.root}>

@@ -1,0 +1,39 @@
+/*
+ * Places the gesture hint where SkyEntryButton sits. It fades in on the chip itself: opacity on a
+ * parent would cut its `backdrop-filter` off from the scene.
+ */
+
+.root {
+  composes: bottomCentre from '../common/bottomCentre.module.css';
+  width: max-content;
+  transition: opacity var(--duration-base) var(--ease-standard) 400ms;
+}
+
+@starting-style {
+  .root {
+    opacity: 0;
+  }
+}
+
+.phone {
+  bottom: calc(var(--bottom-stack-height) + var(--sheet-lift) + var(--space-4));
+  z-index: var(--z-bottom-stack);
+}
+
+/*
+ * Below 886 px the band between the panel and the scale bar is narrower than the chip (349 px):
+ * one gesture a line.
+ */
+@media (min-width: 769px) and (max-width: 885px) {
+  .root {
+    flex-direction: column;
+    height: auto;
+    padding-block: var(--space-4);
+    border-radius: var(--radius-2xl);
+  }
+
+  /* Stacked, the chip's divider between two gestures divides nothing. */
+  .root > span::before {
+    display: none;
+  }
+}

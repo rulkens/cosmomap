@@ -1,0 +1,68 @@
+.root {
+  position: fixed;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+}
+
+.text {
+  font: var(--font-weight-text) var(--font-size-text-sm) / var(--line-height-relaxed)
+    var(--font-body);
+  letter-spacing: var(--letter-spacing-tight);
+  color: var(--color-fg-muted);
+  text-align: center;
+}
+
+.line {
+  height: 1px;
+  background: color-mix(in srgb, var(--color-fg) 6%, transparent);
+}
+
+.fill {
+  height: 100%;
+  background: var(--color-accent);
+  width: 0;
+  transition: width var(--duration-base) ease-out;
+}
+
+.indeterminate {
+  height: 100%;
+  width: 30%;
+  background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+  animation: splashProgressSweep 1.4s ease-in-out infinite;
+}
+
+@keyframes splashProgressSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(400%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indeterminate {
+    animation: none;
+  }
+}
+
+/* A phone's bottom edge is the welcome screen's button row. */
+@media (max-width: 768px), (orientation: portrait) {
+  .filled {
+    padding-bottom: 0;
+  }
+
+  .filled .text {
+    display: none;
+  }
+
+  /* The row's own box, as `.root` places it in Splash.module.css. */
+  .waiting {
+    bottom: var(--space-12);
+    height: var(--touch-target);
+    justify-content: center;
+  }
+}

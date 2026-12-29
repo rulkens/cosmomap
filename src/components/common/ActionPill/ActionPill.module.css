@@ -15,7 +15,6 @@
   border: 2px solid var(--border-hover);
   border-radius: 999px;
   background: var(--surface-soft);
-  -webkit-backdrop-filter: blur(var(--blur-card));
   backdrop-filter: blur(var(--blur-card));
   color: var(--color-fg-base);
   font: var(--font-size-sm) / 1 var(--font-family-mono);
@@ -76,8 +75,35 @@
   text-transform: none;
 }
 
+.root.large {
+  justify-content: center;
+  gap: var(--space-4);
+  height: 46px;
+  padding: 0 var(--space-12) 0 var(--space-7);
+  font-size: var(--font-size-2xl);
+}
+
+.large .icon {
+  width: var(--space-10);
+  height: var(--space-10);
+}
+
 @media (max-width: 768px) {
   .root {
     height: var(--touch-target);
+  }
+
+  /* A large pill shares a phone's row with another: it has to fit half of 360 px. */
+  .root.large {
+    gap: var(--space-3);
+    padding: 0;
+    font-size: clamp(var(--font-size-lg), 3.2vw, var(--font-size-2xl));
+    letter-spacing: 0;
+  }
+
+  .large .icon,
+  .large .icon svg {
+    width: var(--space-8);
+    height: var(--space-8);
   }
 }

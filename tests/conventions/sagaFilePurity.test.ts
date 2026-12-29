@@ -14,7 +14,6 @@ const DEBT: Readonly<Record<string, number>> = {
   'src/state/arrival/arrivalSaga.ts': 2,
   'src/state/camera/watchClipPathInspectSaga.ts': 1,
   'src/state/camera/watchOrientationChangeSaga.ts': 1,
-  'src/state/exhibits/exhibitBodySaga.ts': 1,
   'src/state/exhibits/timeline/timelineHoldSaga.ts': 5,
   'src/state/exhibits/timeline/timelinePlaySaga.ts': 1,
   'src/state/input/watchKeyboardEventsSaga.ts': 1,

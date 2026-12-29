@@ -74,6 +74,9 @@ import { hashNavigationStarted } from './hashNavigationStarted';
 import { arrivalPending } from '../arrival/arrivalSlice';
 import { navigateSaga } from '../navigation/navigateSaga';
 import { selectTakeoverSource } from '../takeover/selectors';
+import { selectSplashVisible } from '../ui/selectors';
+import { dismissSplash } from '../ui/uiSlice';
+import { CURRENT_SPLASH_VERSION } from '../ui/splashStorage';
 import { exitTakeover, takeoverEnded } from '../takeover/takeoverActions';
 import { linkIntentFrom } from '../../utils/url/linkIntentFrom';
 import { createHashChangeChannel } from '../../services/url/createHashChangeChannel';
@@ -82,7 +85,7 @@ import { parseHashParams } from '../../utils/url/parseHashParams';
 
 /**
  * Apply one navigation to the store: leave the running play the entry drops,
- * what the link says (`navigateSaga`, which flies), then each ABSENT row's
+ * close the welcome screen, what the link says (`navigateSaga`, which flies), then each ABSENT row's
  * default.
  */
 function* applyNavigation(body: string) {
@@ -98,6 +101,13 @@ function* applyNavigation(body: string) {
   // such as Back to the pre-tour URL. The play's exit restores the scene and
   // clock it captured, so the link's `t` and `layers` land only after it ends.
   if (takeover !== null && !keepsTakeover) yield* all([take(takeoverEnded), put(exitTakeover())]);
+  // A link someone opens ends the welcome screen first: what it hid comes back before a tour
+  // or exhibit snapshots the scene. The restore is several puts, which the scheduler
+  // interleaves with ours, so wait a microtask for all of them.
+  if (yield* select(selectSplashVisible)) {
+    yield* put(dismissSplash(CURRENT_SPLASH_VERSION));
+    yield* call(() => Promise.resolve());
+  }
   // The app's own writes push silently, so an entry naming what runs is
   // Back/Forward across that play's own history (a tour pushes one per
   // focus); navigating would restart it.

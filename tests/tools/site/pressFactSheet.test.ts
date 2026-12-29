@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
 import { CONTACT_EMAIL } from '../../../packages/website/src/data/contact';
-import { MAKER_SITE, REPO_URL } from '../../../packages/website/src/data/siteIdentity';
+import { REPO_URL } from '../../../packages/shared/src/data/siteUrls.constants';
+import { MAKER_SITE } from '../../../packages/website/src/data/siteIdentity';
 import { PRESS_KIT } from '../../../tools/site/pressKitPlan';
 import { pressDescription } from '../../../tools/site/utils/pressDescription';
 import { pressFactSheet } from '../../../tools/site/utils/pressFactSheet';

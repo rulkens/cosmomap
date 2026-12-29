@@ -44,10 +44,10 @@ import { clearSelection } from '../selection/selectionSlice';
 import { pause } from '../time/timeSlice';
 import { mergeSnapshot } from '../settings/mergeSnapshotAction';
 import { mergeSettingsSnapshot } from '../settings/mergeSettingsSnapshot';
+import { selectSettings } from '../settings/selectSettings';
 import { captureSettings } from '../scene/captureSettings';
 import { setFovYRad } from '../camera/cameraIntentSlice';
 import { DEFAULT_FOV_Y_RAD } from '../../services/engine/camera/framing/cameraFraming';
-import type { RootState } from '../../store/types';
 import type { Tour } from '../../@types/animation/tour/Tour';
 import type { BeatRange } from '../../@types/animation/tour/BeatRange';
 
@@ -120,7 +120,7 @@ export function* tourBodySaga(tour: Tour, range?: BeatRange): Generator {
           // the live state (non-tour clusters pass through untouched). Under a
           // range the fold is also what makes a mid-tour take faithful: it
           // applies the scene cues of beats 0..i-1 even though they never played.
-          const live = yield* select((s: RootState) => s.settings);
+          const live = yield* select(selectSettings);
           const baseline = mergeSettingsSnapshot(live, baselineSettings);
           yield* put(mergeSnapshot(computeSceneEntering(baseline, tour.beats, i)));
           // Beats are authored at the default lens, which left the settings

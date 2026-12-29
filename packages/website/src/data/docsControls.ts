@@ -179,8 +179,13 @@ export const DOCS_CONTROLS: readonly DocsControlGroup[] = [
       },
       {
         input: ['Esc'],
-        does: 'Closes the welcome screen, as the Explore button does.',
+        does: 'Closes the welcome screen, as the Start exploring button does.',
         where: 'The welcome screen',
+      },
+      {
+        input: ['Esc'],
+        does: 'Closes the About screen.',
+        where: 'The About screen',
       },
     ],
   },

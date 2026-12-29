@@ -45,6 +45,7 @@ export function shouldKeepTicking(
     selectCameraActive(s) ||
     state.subsystems.fades.isAnyAnimating(nowMs) ||
     state.subsystems.recedingFocus.isAwake(nowMs) ||
+    [...state.trailHighlights.values()].some(({ blend, to }) => blend !== to) ||
     selectIsManualPlaying(s) ||
     followApproachEaseActive(state, drivers) ||
     anim.labelsAnimating ||

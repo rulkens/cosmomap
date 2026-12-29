@@ -10,9 +10,9 @@
  * The shape follows the base + derived `createSelector` split used by
  * `settings/selectors.ts`:
  *
- *  - `selectSelection` and `selectSelectionRows` are the private base selectors
- *    — they lift each slice out of `RootState`. Every derived selector composes
- *    through them.
+ *  - `selectSelection` and `selectSelectionRows` are the base selectors — they
+ *    lift each slice out of `RootState`. Every derived selector composes through
+ *    them.
  *  - The leaf slot selectors (`selectHoverRef`, `selectSelectedRef`,
  *    `selectFocusRef`, `selectHoverRow`, `selectSelectRow`, `selectFocusRow`)
  *    are plain composed arrows. Each returns a stable reference or null;
@@ -41,10 +41,12 @@ import type { SelectionRowsState } from '../../@types/store/SelectionRowsState';
 import type { FocusableTargetBase } from '../../@types/engine/selection/FocusableTargetBase';
 import type { SelectionRefBase } from '../../@types/engine/selection/SelectionRefBase';
 import type { SelectionRowBase } from '../../@types/engine/selection/SelectionRowBase';
+import type { SelectionAnchor } from '../../@types/engine/selection/SelectionAnchor';
+import type { SelectionSlot } from '../../@types/engine/SelectionSlot';
 
 // --- base selectors -----------------------------------------------------------
 
-const selectSelection = (state: RootState): SelectionState => state[selectionRoute];
+export const selectSelection = (state: RootState): SelectionState => state[selectionRoute];
 
 const selectSelectionRows = (state: RootState): SelectionRowsState => state[selectionRowsRoute];
 
@@ -54,6 +56,9 @@ export const selectSelectedRef = (state: RootState): SelectionRefBase | null =>
 
 export const selectFocusRef = (state: RootState): SelectionRefBase | null =>
   selectSelection(state).focus;
+
+export const selectSlotRef = (state: RootState, slot: SelectionSlot): SelectionRefBase | null =>
+  selectSelection(state)[slot];
 
 // --- pending request reads (in-flight Intent) ---------------------------------
 
@@ -79,6 +84,16 @@ const selectSelectRow = (state: RootState): SelectionRowBase | null =>
 
 export const selectFocusRow = (state: RootState): SelectionRowBase | null =>
   selectSelectionRows(state).focus;
+
+export const selectSlotRow = (state: RootState, slot: SelectionSlot): SelectionRowBase | null =>
+  selectSelectionRows(state)[slot];
+
+/** Each slot's durable id with the ref it was encoded from. */
+export const selectSlotAnchors = (state: RootState): SelectionRowsState['ids'] =>
+  selectSelectionRows(state).ids;
+
+export const selectSlotAnchor = (state: RootState, slot: SelectionSlot): SelectionAnchor | null =>
+  selectSlotAnchors(state)[slot];
 
 /**
  * The focus row's `#focus=` id; null when nothing is focused, the kind has no

@@ -166,6 +166,7 @@ export function createEngine(
     occlusionMaskRenderer: null,
     bodyPickRenderer: null,
     orbitTrailRenderer: null,
+    orbitTrailPickRenderer: null,
     orbitTrailImpostorRenderer: null,
     sampledTrailRenderer: null,
     // The one exception to the null rule: always non-null, a no-op stub until
@@ -267,6 +268,7 @@ export function createEngine(
     frameIndex: 0,
     perViewPlanMemory: new Map(),
     previousViews: new Map(),
+    trailHighlights: new Map(),
     // Both empty until `createLayers` runs. `selectionKindRows` is not `selectionRows`:
     // that getter, above, is the unrelated saga display cache.
     layers: [],

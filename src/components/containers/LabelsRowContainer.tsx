@@ -2,7 +2,7 @@ import { memo, type ComponentType, type ReactNode } from 'react';
 import LabelsIcon from '../icons/LabelsIcon/LabelsIcon';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { APP_VISIBILITY_REGISTRY } from '../../compositions/appVisibility';
-import { isVisibilityAddressOn } from '../../utils/visibility/isVisibilityAddressOn';
+import { selectIsVisibilityOn } from '../../state/settings/selectIsVisibilityOn';
 import { setVisibilityActionsFor } from '../../utils/visibility/setVisibilityActionsFor';
 import { visibilityAddressOf } from '../../utils/visibility/visibilityAddressOf';
 import type { RowProps } from '../../@types/ui/RowProps';
@@ -19,7 +19,7 @@ type LabelsRowContainerProps = {
 function LabelsRowContainer({ Row }: LabelsRowContainerProps): ReactNode {
   const dispatch = useAppDispatch();
   const on = useAppSelector((s) =>
-    LABEL_ADDRESSES.some((address) => isVisibilityAddressOn(s.settings, address)),
+    LABEL_ADDRESSES.some((address) => selectIsVisibilityOn(s, address)),
   );
   return (
     <Row

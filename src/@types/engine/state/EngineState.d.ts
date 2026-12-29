@@ -1,3 +1,4 @@
+import type { FadeRamp } from '../../animation/FadeRamp';
 import type { Task } from 'redux-saga';
 import type { Tier } from '../../../../packages/shared/src/@types/data/Tier';
 import type { ViewRigKey } from '../frame/ViewRigKey';
@@ -56,6 +57,8 @@ export type EngineState = {
   perViewPlanMemory: PerViewPlanMemory;
   /** Each view id's `StillAnchor`; `runFrame` is its only reader and writer. */
   previousViews: ReadonlyMap<string, StillAnchor>;
+  /** Each orbit trail's highlight by pick id, stepped once a frame; absent is unlit. */
+  trailHighlights: ReadonlyMap<number, FadeRamp>;
   /** A getter onto `store.getState().selection`; the pick path dispatches the writes. */
   selection: SelectionState;
   /** A getter onto `store.getState().selectionRows` — the saga-reconciled display rows. */

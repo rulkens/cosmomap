@@ -23,6 +23,7 @@ describe('frameBodyStates', () => {
       {
         selection: {
           hover: REF,
+          held: null,
           select: null,
           focus: null,
           pending: { select: null, focus: null },

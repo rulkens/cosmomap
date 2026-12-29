@@ -17,6 +17,7 @@ import { requestSelect } from './requestSelect';
 import { setSelectionRow } from '../selectionRows/selectionRowsSlice';
 import type { SelectionState } from '../../@types/store/SelectionState';
 import type { RequestRetiredPayload } from '../../@types/store/RequestRetiredPayload';
+import { inputGestureEnded, inputGestureStarted } from '../input/inputSlice';
 import type { Transition } from '../../@types/navigation/Transition';
 import type { SelectionRefBase } from '../../@types/engine/selection/SelectionRefBase';
 
@@ -30,6 +31,7 @@ const selectionSlice = createSlice({
   name: selectionRoute,
   initialState: {
     hover: null,
+    held: null,
     select: null,
     focus: null,
     pending: { select: null, focus: null },
@@ -60,6 +62,12 @@ const selectionSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
+      .addCase(inputGestureStarted, (selection) => {
+        selection.held = selection.hover;
+      })
+      .addCase(inputGestureEnded, (selection) => {
+        selection.held = null;
+      })
       .addCase(requestFocus, (selection, action) => {
         selection.pending.focus = action.payload.id;
       })

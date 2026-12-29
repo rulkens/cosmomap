@@ -1,7 +1,7 @@
 import type { SelectionRefBase } from '../engine/selection/SelectionRefBase';
 
 /**
- * SelectionState — the three identity-Intent slots. Hover precedes select
+ * SelectionState — the three identity-Intent slots, and `held`. Hover precedes select
  * precedes focus; each holds a SelectionRefBase or null. This is the durable,
  * persistable/restorable Intent layer (sibling to the volatile SelectionRowsState).
  *
@@ -17,6 +17,8 @@ import type { SelectionRefBase } from '../engine/selection/SelectionRefBase';
  */
 export type SelectionState = {
   readonly hover: SelectionRefBase | null;
+  /** What a drag took hold of: the hover at its start, kept until it ends, since the drag clears hover. */
+  readonly held: SelectionRefBase | null;
   readonly select: SelectionRefBase | null;
   readonly focus: SelectionRefBase | null;
   readonly pending: { readonly select: string | null; readonly focus: string | null };

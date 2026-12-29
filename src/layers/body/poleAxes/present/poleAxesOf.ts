@@ -25,7 +25,7 @@ export function poleAxesOf(input: {
   const fillSidePx = Math.min(...viewportPx, pxPerRad * FILL_SPAN_RAD);
   const axes: PoleAxis[] = [];
   for (const { id, radiusM, color, ringRadii } of POLE_AXIS_ROWS) {
-    const fade = fades.get(id);
+    const fade = fades.get(id)?.blend;
     if (!fade) continue;
     const { positionMpc, orientation } = states.get(id)!;
     const diameterPx = bodyApparentDiameterPx({

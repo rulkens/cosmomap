@@ -157,7 +157,6 @@ function makeCtx(distance: number): FrameView {
   return fake<FrameView>({
     snapshot: {
       nowMs: 0,
-      trailHighlights: new Map(),
       meshBodies: [],
       sceneBodies: sceneBodiesAt(CONST_J2000),
       bodyStates: deriveBodyStates(CONST_J2000),
@@ -182,7 +181,6 @@ function makeDrawCtx(): FrameView {
       simDays: CONST_J2000,
       focusBlend: 0,
       nowMs: 0,
-      trailHighlights: new Map(),
       // Distinct from the sampled depth view so a null-frame draw's depthView is
       // pinned to THIS, never the sampled row's texture.
       renderTargets: { farDepthView: () => FAR_DEPTH_VIEW_STUB },
@@ -254,7 +252,6 @@ function makeEyeCtx(simDays: number, eye: Vec3): FrameView {
       simDays,
       focusBlend: 0,
       nowMs: 0,
-      trailHighlights: new Map(),
       renderTargets: { farDepthView: () => FAR_DEPTH_VIEW_STUB },
     },
     bodyPose: () => null,
@@ -305,11 +302,13 @@ function makeState(
     impostorOn?: boolean;
     groups?: EngineState['orbitTrailGroups'];
     selection?: Partial<EngineState['selection']>;
+    highlights?: EngineState['trailHighlights'];
   } = {},
 ): EngineState {
   return fake<EngineState>({
     gpu: { orbitTrailRenderer },
     selection: { select: null, focus: null, ...opts.selection },
+    trailHighlights: opts.highlights ?? new Map(),
     settings: {
       debug: {
         overlays: { 'orbit-trail-impostor': opts.impostorOn ?? false },
@@ -721,7 +720,6 @@ describe('orbitTrailsPass.draw', () => {
     ]);
     const renderer = makeRendererSpy();
     const ctx = makeDrawCtx();
-    ctx.snapshot.trailHighlights = new Map([[222, blend]]);
     orbitTrailsPass.draw({
       sampledDepth: makeDepth(),
       pass: PASS_STUB,
@@ -729,6 +727,7 @@ describe('orbitTrailsPass.draw', () => {
       ctx,
       state: makeState(renderer, {
         groups: [{ show: 'orbitTrails', rows: [mercury, venus], pickIds, fade: () => 1 }],
+        highlights: new Map([[222, { from: 0, to: 1, sinceMs: 0, blend }]]),
       }),
       renderers: { orbits: renderer } as never,
       sampled: {},
@@ -767,7 +766,6 @@ describe('orbitTrailsPass.draw', () => {
         simDays,
         focusBlend: 0,
         nowMs: 0,
-        trailHighlights: new Map(),
         renderTargets: { farDepthView: () => FAR_DEPTH_VIEW_STUB },
       },
       bodyPose: () => null,
@@ -1012,7 +1010,6 @@ describe('orbitTrailsPass.draw', () => {
         simDays,
         focusBlend: 0,
         nowMs: 0,
-        trailHighlights: new Map(),
         renderTargets: { farDepthView: () => FAR_DEPTH_VIEW_STUB },
       },
       bodyPose: () => null,
@@ -1088,7 +1085,6 @@ describe('orbitTrailsPass.draw', () => {
         simDays: CONST_J2000,
         focusBlend: 0,
         nowMs: 0,
-        trailHighlights: new Map(),
         meshBodies: [],
         sceneBodies: sceneBodiesAt(CONST_J2000),
         renderTargets: { farDepthView: () => FAR_DEPTH_VIEW_STUB },

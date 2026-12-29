@@ -125,10 +125,10 @@ export function deriveFrameContext(
     if (!isPlanetBody(body) && !isMeshBody(body)) admit(body);
   }
 
-  // `focus`, `focusBlend`, `focusPickId` and `trailHighlights` are at-rest placeholders that
-  // `runFrame` overwrites the moment the ready gate passes, before any consumer reads them:
-  // deriving them here would tick fade controllers, a once-per-frame side effect this
-  // (speculatively callable) function must not have.
+  // `focus`, `focusBlend` and `focusPickId` are at-rest placeholders that `runFrame`
+  // overwrites the moment the ready gate passes, before any consumer reads them:
+  // deriving them here would tick the recedingFocus fade controller, a once-per-frame
+  // side effect this (speculatively callable) function must not have.
   return {
     isReady: true,
     camBasisWorld,
@@ -144,7 +144,6 @@ export function deriveFrameContext(
     focus: ZERO_FOCUS,
     focusBlend: 0,
     focusPickId: null,
-    trailHighlights: new Map(),
     plans: createFramePlannerResultStore(),
     // Empty: `renderFrame` unions into it as every view's program opens a pass.
     renderedTargets,

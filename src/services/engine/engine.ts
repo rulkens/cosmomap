@@ -22,7 +22,6 @@ import { createFadeRegistry } from '../animation/fadeRegistry';
 import { createLabelDirectorState } from './labels/createLabelDirectorState';
 import { LABEL_DIRECTORS } from '../../data/labels/labelDirectors';
 import { createRecedingFocusSubsystem } from './subsystems/recedingFocusSubsystem';
-import { createTrailHighlightSubsystem } from './subsystems/trailHighlightSubsystem';
 import { createClipPlayer } from './subsystems/clipPlayer';
 import { createClipPathInspector } from './subsystems/clipPathInspector';
 import { datumOnlyTerrainHeight } from '../../utils/camera/terrain/datumOnlyTerrainHeight';
@@ -215,10 +214,6 @@ export function createEngine(
         requestRender: () => state.subsystems.scheduler.requestRender(),
       }),
 
-      trailHighlight: createTrailHighlightSubsystem({
-        requestRender: () => state.subsystems.scheduler.requestRender(),
-      }),
-
       clipPlayer: createClipPlayer({
         store: cb.store,
         requestRender: () => state.subsystems.scheduler.requestRender(),
@@ -273,6 +268,7 @@ export function createEngine(
     frameIndex: 0,
     perViewPlanMemory: new Map(),
     previousViews: new Map(),
+    trailHighlights: new Map(),
     // Both empty until `createLayers` runs. `selectionKindRows` is not `selectionRows`:
     // that getter, above, is the unrelated saga display cache.
     layers: [],
@@ -408,7 +404,6 @@ export function createEngine(
     state.layers = [];
 
     state.subsystems.recedingFocus.destroy();
-    state.subsystems.trailHighlight.destroy();
     state.subsystems.pickDriver?.destroy();
     state.subsystems.pickDriver = null;
     state.subsystems.loadProgress?.destroy();

@@ -27,6 +27,7 @@ import { reevaluateDemand } from '../wiring/reevaluateDemand';
 import { deriveSimDays } from '../../../utils/time/deriveSimDays';
 import { selectTimeState, selectIsLiveTicking } from '../../../state/time/selectors';
 import { cpuSpans } from '../../../utils/perf/cpuSpans';
+import { stepTrailHighlights } from '../../../utils/animation/stepTrailHighlights';
 import { encodeSelectionPick } from '../../../utils/selection/encodeSelectionPick';
 import { pendingToInputSteps } from '../../../utils/input/pendingToInputSteps';
 import { selectPendingInput } from '../../../state/input/selectors';
@@ -225,7 +226,8 @@ export function runFrame(state: EngineState, deps: RunFrameDeps, nowMs: number):
   snapshot.focusBlend = focus.blend;
   snapshot.focusPickId = encodeSelectionPick(state.selectionKindRows, focus.ref);
   const { hover, select } = state.selection;
-  snapshot.trailHighlights = state.subsystems.trailHighlight.update(
+  state.trailHighlights = stepTrailHighlights(
+    state.trailHighlights,
     [hover, select]
       .map((ref) => encodeSelectionPick(state.selectionKindRows, ref))
       .filter((pickId) => pickId !== null),

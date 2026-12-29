@@ -62,9 +62,9 @@ export const orbitTrailsPass = passDef<
 
   draw({ pass, view, sampledDepth, ctx, state, renderers: { orbits, impostor } }) {
     const trails = visibleOrbitTrails(state, ctx).map((trail) => {
-      const blend = ctx.snapshot.trailHighlights.get(trail.pickId);
-      if (blend === undefined) return trail;
-      const gain = 1 + (HIGHLIGHTED_TRAIL_GAIN - 1) * blend;
+      const highlight = state.trailHighlights.get(trail.pickId);
+      if (highlight === undefined) return trail;
+      const gain = 1 + (HIGHLIGHTED_TRAIL_GAIN - 1) * highlight.blend;
       const [r, g, b] = trail.color;
       return { ...trail, color: [r * gain, g * gain, b * gain] as const };
     });

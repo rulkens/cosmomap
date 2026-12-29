@@ -90,10 +90,12 @@ function makeState(over: {
           ? null
           : { saturated: over.followSaturated },
     },
+    trailHighlights: new Map(
+      over.highlightAwake ? [[1, { from: 0, to: 1, sinceMs: 0, blend: 0.5 }]] : [],
+    ),
     subsystems: {
       fades: { isAnyAnimating: () => over.fadesAnimating ?? false },
       recedingFocus: { isAwake: () => over.focusAwake ?? false },
-      trailHighlight: { isAwake: () => over.highlightAwake ?? false },
     },
   });
 }

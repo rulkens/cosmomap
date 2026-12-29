@@ -99,8 +99,6 @@ export type ReadyFrameContext = {
    * `emphasisOf` compares records against it.
    */
   focusPickId: number | null;
-  /** Each orbit trail's highlight blend (0..1) by pick id, ticked once a frame; absent is 0. */
-  trailHighlights: ReadonlyMap<number, number>;
   /**
    * This frame's `plan` rows' answers, one store shared by every `FrameView`
    * (`createFramePlannerResultStore()`, minted once by `deriveFrameContext`). `runPlanSteps`

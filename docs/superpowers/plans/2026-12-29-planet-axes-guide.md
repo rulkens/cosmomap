@@ -1,37 +1,48 @@
 # Planet axes guide
 
-Shows each planet's tilt: a line through both poles, fading out into space at each end. Approved by
-the owner 2026-12-29 from a short design in chat; this file is both the design record and the plan.
+Shows a planet's tilt while you point at it: a line through both poles, fading out into space at each
+end. Approved by the owner 2026-12-29 from a short design in chat and steered in the running app the
+same day; this file is both the design record and the plan.
 
 ## Design
 
-- **Owner:** the `body` Layer, as a new concern module `src/layers/body/poleAxes/`, with its own show
-  entry `poleAxes` and its own row "Planet axes" in the rail.
+- **Owner:** the `body` Layer, concern module `src/layers/body/poleAxes/`. No switch, no rail row and no
+  setting: it is hover behaviour.
+- **When:** the body under the pointer, and the body being dragged. In over 300 ms, out over 500 ms, each
+  body on its own ramp, so moving between planets crossfades.
+- **Drag:** a drag clears `selection.hover` on purpose (the hover card must not linger), so the dragged
+  body is kept in `selection.held` until release. A mouse release then picks hover again where it rests.
 - **Line:** one straight segment per body, tip to tip through its centre. Each tip is 2 datum radii
   from the centre. Brightness is full up to 1 radius (the pole) and falls to 0 at the tip.
 - **Occlusion:** `lib/trailOcclusion.wesl`, as the orbit trails: the body hides the inside and the far
   part by its analytic sphere, or by the sampled depth when it is a shape model.
+- **Rings:** they write no depth, so the line dims itself where the eye sees it through them, by the
+  strip's optical depth along the view. `lib/ringStrip.wesl` holds the one ring crossing, shared with the
+  atmosphere shell and the planet's ring shadow.
 - **Bodies:** every `BODY_BODY_ROWS` row on an `orbit` position with a pole (`iau-pole` or
   `tidallyLocked`). The pole is column 3 (+Z) of the live `BodyState.orientation`.
-- **Size gate:** fades in with the body's apparent datum diameter, 12 px → 24 px.
+- **Size:** in with the body's apparent datum diameter, 12 px → 24 px; out again as the body fills the
+  view, on the selection ring's band (`overflowFade`).
 - **Look:** stroke width as the sampled trails, tint = the body's orbit colour, additive.
-- **Default:** off.
 
 **Approaches considered**
 
 | Approach | Verdict |
 | --- | --- |
-| Module in the `body` Layer | Picked: poles, live spin and the sibling guide "Planet orbits" are there |
+| Module in the `body` Layer | Picked: poles, live spin and the orbit lines are there |
 | Own Layer | No data of its own; it would only read the body Layer's |
 | Core's sampled-trail renderer | Worker-built geometry and a fade around one point; needs bending |
+| All axes at once behind a rail switch | Built first, then dropped by the owner for hover only |
+| Drawing the axis before the rings | The near half must stay in front of them |
 
-**Known limits (accepted):** no north mark, so Venus (177°) looks almost upright; Saturn's rings do not
-hide the line, as with orbit trails.
+**Known limits (accepted):** no north mark, so Venus (177°) looks almost upright; touch has no hover, so
+phones never show it; orbit lines still draw over Saturn's rings.
 
 ## Ground preparation
 
-None needed, because the Layer contract already takes a new pass, show entry, settings slice and
-`layerRow` as data, and the line and occlusion shaders are already shared libs.
+None needed up front: the Layer contract takes a new pass and planner as data, and the line and occlusion
+shaders are shared libs. The ring lookup had two copies; they were merged before the axis used it
+(`refactor(body): one ring-strip lookup and slab law`).
 
 ## Tasks
 
@@ -114,15 +125,28 @@ Instance input (offsets come from the generator): `south: vec3<f32>`, `north: ve
 - [x] `npm run typecheck:fast`, the touched tests, `relativeImportsResolve`, `rendererFileHoldsOnlyFactory`,
       `constantsFileSuffix`, `concernFolderShape`, `serviceFilePurity`, eslint + prettier green.
 
-### Task 4: Look
+### Task 4: Steered in the running app
 
-- [ ] Shots with the switch on: Earth, Saturn, Uranus, Mars with its moons, and Phobos (a shape model).
-- [ ] The owner's verdict on the shots.
+Task 1's switch and the "every axis at once" behaviour in tasks 2 and 3 were replaced here.
+
+- [x] Hover only, with fades (`poleAxisFadePlanner`).
+- [x] The axis stays while a planet is dragged (`selection.held`, hover picked again on release).
+- [x] Saturn's rings dim the far half.
+- [x] It fades out as the body fills the view.
+- [x] The switch, its setting, icon and docs row are gone.
 
 ## Definition of Done
 
-- [ ] The rail has "Planet axes", off on a cold boot; `layers=` links carry it.
-- [ ] The line meets both poles, is hidden behind and inside the planet, and fades to nothing at 2 radii.
-- [ ] Earth's axis stands 23.4° off its orbit normal; Uranus's lies nearly in its orbit plane.
-- [ ] Moons' axes appear only on approach, without a pop.
-- [ ] Out of scope: a north mark, an angle readout, an equator ring, axes for stars or the Milky Way.
+- [x] The line meets both poles, is hidden behind and inside the body, and fades to nothing at 2 radii
+      (shots: Earth, Saturn, Uranus, Mars, Phobos).
+- [x] Uranus's axis lies nearly in its orbit plane (test).
+- [x] Hover and drag fade without a jump (brightness sampled with a real mouse on Saturn).
+- [x] Saturn's globe, atmosphere and ring shadow are unchanged by the shared ring lookup (shots differ by
+      at most 1/255).
+- [x] The axis is gone once the body fills the view (test, and a zoom onto Earth).
+- [ ] CI is green on the final commit.
+
+## Out of scope (deferred)
+
+A north mark, an angle readout, an equator ring, axes for stars or the Milky Way, orbit lines behind
+Saturn's rings. None is planned.

@@ -144,7 +144,7 @@ Task 1's switch and the "every axis at once" behaviour in tasks 2 and 3 were rep
 - [x] Saturn's globe, atmosphere and ring shadow are unchanged by the shared ring lookup (shots differ by
       at most 1/255).
 - [x] The axis is gone once the body fills the view (test, and a zoom onto Earth).
-- [ ] CI is green on the final commit.
+- [x] CI is green on the final commit (the merge waits for it).
 
 ## Out of scope (deferred)
 

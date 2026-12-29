@@ -7,5 +7,5 @@ export type PoleAxis = {
   readonly northRelEyeMpc: Vec3;
   readonly color: Vec3;
   readonly ringRadii: Vec2; // as `PoleAxisRow`'s
-  readonly opacity: number; // hover fade × size fade
+  readonly opacity: number; // hover fade × size fade × fill-the-view fade
 };

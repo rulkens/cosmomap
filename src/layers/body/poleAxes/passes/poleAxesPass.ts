@@ -24,6 +24,7 @@ export function poleAxesPass(
       states: sceneBodyStates(state, ctx),
       eyeMpc: view.camPos,
       pxPerRad: ctx.drawPxPerRad,
+      viewportPx: view.viewportPx,
       fades: ctx.snapshot.plans.get(planner),
     });
 

@@ -1,22 +1,28 @@
+import type { Vec2 } from '../../../../../packages/shared/src/@types/math/Vec2';
 import type { Vec3 } from '../../../../../packages/shared/src/@types/math/Vec3';
 import type { BodyState } from '../../../../@types/scene/BodyState';
+import { FILL_SPAN_RAD } from '../../../../data/labels/fillSpanRad';
 import { SCALE_UNITS } from '../../../../data/scaleUnits';
 import { fadeBand } from '../../../../utils/math/fadeBand';
 import { bodyApparentDiameterPx } from '../../../../utils/scene/bodyApparentDiameterPx';
+import { overflowFade } from '../../../../utils/scene/overflowFade';
 import { POLE_AXIS_REACH_RADII } from '../data/poleAxisReachRadii.constants';
 import { POLE_AXIS_ROWS } from '../data/poleAxisRows.constants';
 import { POLE_AXIS_SIZE_FADE_PX } from '../data/poleAxisSizeFadePx.constants';
 import type { PoleAxis } from '../@types/PoleAxis';
 import type { PoleAxisFades } from '../@types/PoleAxisFades';
 
-/** The axes that are faded in and big enough to show from `eyeMpc`, ready to draw. */
+/** The axes to draw from `eyeMpc`: faded in, of a body neither too small nor filling the view. */
 export function poleAxesOf(input: {
   readonly states: ReadonlyMap<string, BodyState>;
   readonly eyeMpc: Readonly<Vec3>;
   readonly pxPerRad: number;
+  readonly viewportPx: Readonly<Vec2>;
   readonly fades: PoleAxisFades;
 }): readonly PoleAxis[] {
-  const { states, eyeMpc, pxPerRad, fades } = input;
+  const { states, eyeMpc, pxPerRad, viewportPx, fades } = input;
+  // The dome's short side is 180°, which no body fills (as `subjectSizeFade`).
+  const fillSidePx = Math.min(...viewportPx, pxPerRad * FILL_SPAN_RAD);
   const axes: PoleAxis[] = [];
   for (const { id, radiusM, color, ringRadii } of POLE_AXIS_ROWS) {
     const fade = fades.get(id);
@@ -28,7 +34,8 @@ export function poleAxesOf(input: {
       camPosMpc: eyeMpc,
       pxPerRad,
     });
-    const opacity = fade * fadeBand(POLE_AXIS_SIZE_FADE_PX, diameterPx);
+    const opacity =
+      fade * fadeBand(POLE_AXIS_SIZE_FADE_PX, diameterPx) * overflowFade(diameterPx, fillSidePx);
     if (opacity === 0) continue;
     const reachMpc = POLE_AXIS_REACH_RADII * radiusM * SCALE_UNITS.M_TO_MPC;
     const southRelEyeMpc: Vec3 = [0, 0, 0];

@@ -7,6 +7,8 @@ import { asSceneBodyId } from '../../../../../src/utils/scene/asSceneBodyId';
 import type { Vec3 } from '../../../../../packages/shared/src/@types/math/Vec3';
 
 const PX_PER_RAD = 1000;
+// Short side 900: the axis is whole up to 600 px of body and gone at 750.
+const VIEWPORT_PX = [1600, 900] as const;
 
 const sub = (a: Readonly<Vec3>, b: Readonly<Vec3>): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const unit = (a: Vec3): Vec3 => {
@@ -25,6 +27,7 @@ function axisSeenFrom(id: string, offsetMpc: number) {
     states: deriveBodyStates(CONST_J2000),
     eyeMpc,
     pxPerRad: PX_PER_RAD,
+    viewportPx: VIEWPORT_PX,
     fades: new Map([[asSceneBodyId(id), 1]]),
   });
   return axes.find((axis) => {
@@ -70,6 +73,16 @@ describe('poleAxesOf', () => {
     expect(saturn.ringRadii[0]).toBeCloseTo(0.6397, 4);
     expect(saturn.ringRadii[1]).toBeCloseTo(1.204, 4);
     expect(earth.ringRadii).toEqual([0, 0]);
+  });
+
+  it('earth’s axis fades out as the planet fills the view', () => {
+    const seenFromKm = (km: number) => axisSeenFrom('earth', km * SCALE_UNITS.KM_TO_MPC);
+
+    expect(seenFromKm(60_000)!.opacity).toBe(1);
+    const partway = seenFromKm(19_000)!.opacity;
+    expect(partway).toBeGreaterThan(0);
+    expect(partway).toBeLessThan(1);
+    expect(seenFromKm(12_000)).toBeUndefined();
   });
 
   it('a body under the size gate has no axis', () => {

@@ -170,20 +170,17 @@ export function composeOrbitConic(
   // Visible arc in closed form, in f64. w(E) = Cw + Aw·cosE + Bw·sinE
   // = Cw + R·cos(E − φ); the arc is where w exceeds epsW, the same threshold
   // the vertex stage's unguarded clip.w divide depends on staying positive.
-  // epsW is a RELATIVE fraction of the clip-w swing (|cw| + wAmp), unrelated
-  // to ribbon.wesl's use of CLOSED_SPAN_EPS (radians of E) despite the coincident
-  // 1e-4 magnitude. 1e-4, not 1e-6: at the worst pose (cw ≈ 0) f32-narrowing
-  // eStart/eSpan alone spends ~75% of a 1e-6 budget, leaving ~50-180× margin
-  // (measured, worst to best endpoint) against the shader re-sampling w(E)
-  // from the narrowed basis. That margin rests on real hardware trig being
-  // ~1 ulp, NOT on WGSL's guaranteed-but-loose 2^-11 sin/cos floor, which
-  // this epsW would not clear — at the cost of ≤1e-4 rad of arc that was
-  // already >1e4 px off-screen.
+  // epsW is a RELATIVE fraction of the clip-w swing (|cw| + wAmp). Not 1e-6:
+  // f32-narrowing eStart/eSpan alone spends ~75% of that budget, so 1e-5 leaves
+  // ~5-18× margin against the shader re-sampling w(E), and only on real
+  // hardware trig (~1 ulp), not WGSL's guaranteed 2^-11 sin/cos floor. Not
+  // larger: the cut shows, as a trail ending in mid-screen where it passes
+  // nearer than 2 * eps semi-major axes.
   const cw = cCw;
   const aw = cSw;
   const bw = cTw;
   const wAmp = Math.hypot(aw, bw);
-  const epsW = 1e-4 * (Math.abs(cw) + wAmp);
+  const epsW = 1e-5 * (Math.abs(cw) + wAmp);
   const TAU = 2 * Math.PI;
   let eStart = 0;
   let eSpan = TAU;

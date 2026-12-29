@@ -20,9 +20,9 @@ export const FULL_PX = 20;
 
 /**
  * A body's own trail, over camera distance to the body / orbit semi-major axis: nearer than
- * this the conic breaks up into stray dashes and gaps.
+ * this f32 noise roughens the line and the arc cut (`composeOrbitConic`) shows.
  */
-export const TRAIL_CLOSE_UP_FADE: FadeBand = { goneAt: 3e-4, fullAt: 6e-4 };
+export const TRAIL_CLOSE_UP_FADE: FadeBand = { goneAt: 1e-4, fullAt: 2e-4 };
 
 /** A trail's hit half width, CSS px either side of the line. */
 export const TRAIL_PICK_HALF_WIDTH_CSS_PX = 6;

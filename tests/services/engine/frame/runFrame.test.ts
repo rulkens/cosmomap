@@ -209,6 +209,7 @@ function makeReadyState(
     slabRows: [],
     cubemapCaptures: makeCubemapCaptureRuntimes(),
     previousViews: new Map(),
+    trailHighlights: new Map(),
     gpu: {
       renderTargets: { reconcile: vi.fn(), reconcileViews: vi.fn() },
       ...STUB_COMPOSITORS,

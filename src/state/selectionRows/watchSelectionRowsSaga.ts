@@ -28,13 +28,19 @@ import { reanchorWrites } from '../../utils/selection/reanchorWrites';
 import { shallowEqualRef } from '../../utils/object/shallowEqualRef';
 import { selectTimeState } from '../time/selectors';
 import { deriveSimDays } from '../../utils/time/deriveSimDays';
-import { selectionRoute, selectionRowsRoute } from '../../store/constants';
-import type { RootState, SagaContext } from '../../store/types';
+import {
+  selectSelection,
+  selectSlotAnchor,
+  selectSlotAnchors,
+  selectSlotRef,
+  selectSlotRow,
+} from '../selection/selectors';
+import type { SagaContext } from '../../store/types';
 import type { SelectionSlot } from '../../@types/engine/SelectionSlot';
 
 function* reextract(slot: SelectionSlot) {
   const selection = yield* getContext<SagaContext['selection']>('selection');
-  const ref = yield* select((state: RootState) => state[selectionRoute][slot]);
+  const ref = yield* select(selectSlotRef, slot);
   // Off-frame resolve — derive the sim instant from the time-intent slice the
   // same way `watchGoHomeSaga` does, so a body row's position matches where the
   // render path draws it rather than a fixed epoch.
@@ -43,7 +49,7 @@ function* reextract(slot: SelectionSlot) {
   // An id is encoded only from a resolved row (ref-only encoders would publish
   // an unresolvable ref); an unresolved row keeps the previous id while its ref
   // is unchanged, so a released source can still be re-anchored by id.
-  const prev = yield* select((state: RootState) => state[selectionRowsRoute].ids[slot]);
+  const prev = yield* select(selectSlotAnchor, slot);
   const encoded = ref && row ? selection.focusIdOf(ref) : null;
   const id =
     ref && encoded
@@ -79,8 +85,8 @@ export function* watchSelectionRowsSaga() {
     function* () {
       const selection = yield* getContext<SagaContext['selection']>('selection');
       // A pending request owns its slot until it resolves or retires.
-      const anchors = yield* select((state: RootState) => state[selectionRowsRoute].ids);
-      const refs = yield* select((state: RootState) => state[selectionRoute]);
+      const anchors = yield* select(selectSlotAnchors);
+      const refs = yield* select(selectSelection);
       const pending: Partial<Record<SelectionSlot, string | null>> = refs.pending;
       const ids = Object.fromEntries(
         (Object.keys(anchors) as SelectionSlot[]).map((slot) => [
@@ -92,8 +98,8 @@ export function* watchSelectionRowsSaga() {
         yield* put(SELECTION_WRITE_BY_SLOT[slot](ref));
       }
       for (const slot of ['hover', 'select', 'focus'] as const) {
-        const row = yield* select((state: RootState) => state[selectionRowsRoute][slot]);
-        const ref = yield* select((state: RootState) => state[selectionRoute][slot]);
+        const row = yield* select(selectSlotRow, slot);
+        const ref = yield* select(selectSlotRef, slot);
         if (row === null && ref !== null) yield* reextract(slot);
       }
     },

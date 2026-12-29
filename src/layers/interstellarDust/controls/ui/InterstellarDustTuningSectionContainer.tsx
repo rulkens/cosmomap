@@ -2,6 +2,7 @@ import { memo, useCallback, useMemo } from 'react';
 import DebugSelectRow from '../../../../components/DebugPanel/DebugSelectRow';
 import DebugTuningSection from '../../../../components/DebugPanel/DebugTuningSection';
 import { useAppDispatch, useAppSelector } from '../../../../store/hooks';
+import { selectExtinction } from '../../../../state/settings/selectors';
 import { selectInterstellarDust } from '../../state/interstellarDust/selectors';
 import { writeInterstellarDust } from '../../state/interstellarDust/slice';
 import { DUST_SELECT_ROWS } from './dustSelectRows.constants';
@@ -13,7 +14,7 @@ import type { InterstellarDustView } from '../../@types/InterstellarDustView';
 function InterstellarDustTuningSectionContainer(): React.ReactElement {
   const dispatch = useAppDispatch();
   const dust = useAppSelector(selectInterstellarDust);
-  const extinction = useAppSelector((state) => state.settings.extinction);
+  const extinction = useAppSelector(selectExtinction);
 
   const sliders = DUST_TUNING_FIELDS[dust.view];
   const state = useMemo(() => ({ dust, extinction }), [dust, extinction]);

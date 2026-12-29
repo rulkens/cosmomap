@@ -138,4 +138,16 @@ describe('drawBodyPickSphere', () => {
     expect(a![1]).not.toBe(b![1]);
     expect(second.argsOf('setBindGroup')[0]![1]).toBe(a![1]);
   });
+
+  it('draws a star sphere on the depth-floored pipeline, a body sphere on the true-depth one', async () => {
+    const { renderer, pick, newPass } = await build();
+    const { pass, argsOf } = newPass();
+    drawBodyPickSphere(pass, pick, sphere(1));
+    drawBodyPickSphere(pass, pick, { ...sphere(2), onStarBand: true });
+    const [body, star] = argsOf('setPipeline');
+    expect(body![0]).toBe(pick.pipelines.sphere);
+    expect(star![0]).toBe(pick.pipelines.starSphere);
+    expect(renderer.pipelines.sphere.fragment!.entryPoint).toBe('fsPick');
+    expect(renderer.pipelines.starSphere.fragment!.entryPoint).toBe('fsPickStar');
+  });
 });

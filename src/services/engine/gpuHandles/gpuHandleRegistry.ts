@@ -9,6 +9,7 @@ import { createDomeResampleRenderer } from '../../gpu/renderers/domeResample/ren
 import { createOcclusionMaskRenderer } from '../../gpu/renderers/occlusionMask/render/occlusionMaskRenderer';
 import { createBodyPickRenderer } from '../../gpu/renderers/bodies/render/bodyPickRenderer';
 import { createOrbitTrailRenderer } from '../../gpu/renderers/bodies/render/orbitTrailRenderer';
+import { createOrbitTrailPickRenderer } from '../../gpu/renderers/bodies/render/orbitTrailPickRenderer';
 import { createOrbitTrailImpostorRenderer } from '../../gpu/renderers/bodies/render/orbitTrailImpostorRenderer';
 import { createSampledTrailRenderer } from '../../gpu/renderers/bodies/render/sampledTrailRenderer';
 import { SLAB_REVERSED_Z, NEAR0, COSMO } from '../frame/slabs';
@@ -197,6 +198,11 @@ export const GPU_HANDLE_ROWS = [
     key: 'orbitTrailRenderer',
     construct: async (state: EngineState, deps: GpuHandleConstructDeps) =>
       createOrbitTrailRenderer(deps.ctx.device, HDR_TARGET_FORMAT),
+  },
+  {
+    key: 'orbitTrailPickRenderer',
+    construct: async (_state: EngineState, deps: GpuHandleConstructDeps) =>
+      createOrbitTrailPickRenderer(deps.ctx.device, SLAB_REVERSED_Z[NEAR0]!),
   },
   {
     key: 'orbitTrailImpostorRenderer',

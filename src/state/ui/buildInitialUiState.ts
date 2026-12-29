@@ -45,9 +45,6 @@ export function buildInitialUiState(): UiState {
   let splashVisible: boolean;
   if (isCinemaSearch(search) || searchHasGate(search, 'dome') || searchHasGate(search, 'remote')) {
     splashVisible = false;
-    // TEMPORARY, out before #1307 merges: `?splash` always shows the welcome screen, to iterate on it.
-  } else if (searchHasGate(search, 'splash')) {
-    splashVisible = true;
   } else if (hasDeepLink({ hash, search })) {
     splashVisible = false;
   } else if (seen !== null && seen >= CURRENT_SPLASH_VERSION) {

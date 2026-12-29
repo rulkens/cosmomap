@@ -24,7 +24,7 @@ import { bodyPickSpherePipeline } from './pipelines/bodyPickSpherePipeline';
  * the seeded scene stars). It owns no pass, texture or readback. Two geometries: one body sphere per
  * `drawBodyPickSphere`, and a sub-pixel point partition per `drawBodyPickPoints`.
  *
- * `reversedZ` is the NEAR0 slab's depth convention (`SLAB_REVERSED_Z`), shared by all three pipelines.
+ * `reversedZ` is the NEAR0 slab's depth convention (`SLAB_REVERSED_Z`), shared by every pipeline.
  */
 export function createBodyPickRenderer(device: GPUDevice, reversedZ: boolean): BodyPickRenderer {
   const mesh = uvSphereMesh(BODY_SPHERE_SEGMENTS, BODY_SPHERE_RINGS);
@@ -33,7 +33,8 @@ export function createBodyPickRenderer(device: GPUDevice, reversedZ: boolean): B
     rendererDef({
       label: 'bodyPick',
       pipelines: {
-        sphere: bodyPickSpherePipeline({ reversedZ }),
+        sphere: bodyPickSpherePipeline({ reversedZ, fragmentEntry: 'fsPick' }),
+        starSphere: bodyPickSpherePipeline({ reversedZ, fragmentEntry: 'fsPickStar' }),
         points: bodyPickPointPipeline({ reversedZ }),
         glints: bodyPickGlintPipeline({ reversedZ }),
       },

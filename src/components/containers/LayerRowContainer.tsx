@@ -2,7 +2,7 @@ import { memo, type ComponentType, type ReactNode } from 'react';
 import RowSlot from '../RowSlot/RowSlot';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { selectShowKeysInBand } from '../../state/engine/selectors';
-import { isVisibilityAddressOn } from '../../utils/visibility/isVisibilityAddressOn';
+import { selectIsVisibilityOn } from '../../state/settings/selectIsVisibilityOn';
 import { setVisibilityActionsFor } from '../../utils/visibility/setVisibilityActionsFor';
 import type { LayerRow } from '../../@types/engine/layer/LayerRow';
 import type { RowProps } from '../../@types/ui/RowProps';
@@ -16,7 +16,7 @@ type LayerRowContainerProps = {
 function LayerRowContainer({ row, Row }: LayerRowContainerProps): ReactNode {
   const { toggle, title, Icon, Component } = row;
   const dispatch = useAppDispatch();
-  const on = useAppSelector((s) => isVisibilityAddressOn(s.settings, toggle));
+  const on = useAppSelector((s) => selectIsVisibilityOn(s, toggle));
   const inBand = useAppSelector((s) => selectShowKeysInBand(s).includes(toggle));
   return (
     // Out of band it stays mounted, so CSS can animate it away.

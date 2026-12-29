@@ -27,6 +27,8 @@ import { reevaluateDemand } from '../wiring/reevaluateDemand';
 import { deriveSimDays } from '../../../utils/time/deriveSimDays';
 import { selectTimeState, selectIsLiveTicking } from '../../../state/time/selectors';
 import { cpuSpans } from '../../../utils/perf/cpuSpans';
+import { stepFadeRamps } from '../../../utils/animation/stepFadeRamps';
+import { TRAIL_HIGHLIGHT_FADE_MS } from '../../../data/bodies/orbitTrailConstants';
 import { encodeSelectionPick } from '../../../utils/selection/encodeSelectionPick';
 import { pendingToInputSteps } from '../../../utils/input/pendingToInputSteps';
 import { selectPendingInput } from '../../../state/input/selectors';
@@ -224,6 +226,15 @@ export function runFrame(state: EngineState, deps: RunFrameDeps, nowMs: number):
   snapshot.focus = focus.uniforms;
   snapshot.focusBlend = focus.blend;
   snapshot.focusPickId = encodeSelectionPick(state.selectionKindRows, focus.ref);
+  const { hover, select } = state.selection;
+  state.trailHighlights = stepFadeRamps(
+    state.trailHighlights,
+    [hover, select]
+      .map((ref) => encodeSelectionPick(state.selectionKindRows, ref))
+      .filter((pickId) => pickId !== null),
+    TRAIL_HIGHLIGHT_FADE_MS,
+    nowMs,
+  );
 
   // Before the GPU dispatch (they upload the label buffers). Separate statements,
   // not `a() || b() || c()`: each call uploads as a side effect and `||`

@@ -4,8 +4,8 @@
 // The pick twin of the visual sphere stages (star/planet/earth vertex.wesl):
 // same body geometry, same 'clip_from_local' projection, but the
 // fragment writes a 32-bit unsigned identity into an r32uint target instead of
-// a colour. One module carries BOTH stages (vs + fsPick); bodyPickRenderer
-// compiles it into its OWN GPUShaderModule for the sphere pipeline, never
+// a colour. One module carries BOTH stages (vs and the two pick fragments);
+// bodyPickRenderer compiles it into its OWN GPUShaderModule, never
 // shared with the points pipeline (the WebGPU 'auto'-layout trap forbids
 // sharing a compiled module across pipelines).
 //
@@ -74,6 +74,7 @@ import package::lib::analyticSphere::PROXY_SCALE;
 import package::lib::analyticSphere::fragDepthFromClip;
 import package::lib::analyticSphere::hitUnitSphere;
 import package::lib::analyticSphere::SpherePickOut;
+import package::lib::pickDepthBands::PICK_BAND_SCENE_STAR_EPS;
 import package::lib::sphere::clip_from_local;
 
 struct SpherePickUniforms {
@@ -107,8 +108,8 @@ fn vs(@location(0) position: vec3<f32>) -> SpherePickVSOut {
   return out;
 }
 
-@fragment
-fn fsPick(in: SpherePickVSOut) -> SpherePickOut {
+// The hit both fragment entries stamp: the body's identity at its true surface depth.
+fn sphereHit(in: SpherePickVSOut) -> SpherePickOut {
   let rayOrigin = uniforms.camPosLocal;
   // Renormalize AFTER interpolation: 'in.localPos' rides the scaled-up proxy, so
   // neither it nor its interpolant is unit length.
@@ -128,5 +129,19 @@ fn fsPick(in: SpherePickVSOut) -> SpherePickOut {
   // Absolute local frame: the SAME mvp the vertex stage used, applied to the
   // real surface point.
   out.depth = fragDepthFromClip(uniforms.mvp, surface.point);
+  return out;
+}
+
+@fragment
+fn fsPick(in: SpherePickVSOut) -> SpherePickOut {
+  return sphereHit(in);
+}
+
+// A star's disc, floored onto the scene-star band: seen from a planet its true
+// depth falls below the orbit-trail band, and a trail would out-pick the disc.
+@fragment
+fn fsPickStar(in: SpherePickVSOut) -> SpherePickOut {
+  var out = sphereHit(in);
+  out.depth = max(out.depth, PICK_BAND_SCENE_STAR_EPS);
   return out;
 }

@@ -19,3 +19,14 @@ describe('pickDepthBands.wesl ring band', () => {
     expect(ring).toBeLessThan(band('PICK_BAND_MOON_EPS'));
   });
 });
+
+describe('pickDepthBands.wesl orbit-trail band', () => {
+  it('the whole trail band lies above the survey stars and below the scene stars', () => {
+    const trail = band('PICK_BAND_ORBIT_TRAIL_EPS');
+    // The survey pick spreads its band up to 1.9 x eps.
+    expect(trail).toBeGreaterThan(1.9 * band('PICK_BAND_SURVEY_STAR_EPS'));
+    expect((1 + band('PICK_BAND_ORBIT_TRAIL_SPREAD')) * trail).toBeLessThan(
+      band('PICK_BAND_SCENE_STAR_EPS'),
+    );
+  });
+});

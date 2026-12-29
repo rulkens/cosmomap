@@ -7,6 +7,7 @@ import { memo, useCallback, type ReactNode } from 'react';
 import SurfaceSitesSection from '../DebugPanel/SurfaceSitesSection/SurfaceSitesSection';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { setSiteSeatOffsetM } from '../../state/settings/core/debugSlice';
+import { selectSiteSeatOffsetM } from '../../state/settings/selectors';
 import { selectFocusRow } from '../../state/selection/selectors';
 import { siteBodyOfRow } from '../../utils/selection/siteBodyOfRow';
 
@@ -14,7 +15,7 @@ function SurfaceSitesSectionContainer(): ReactNode {
   const dispatch = useAppDispatch();
   const site = useAppSelector((s) => siteBodyOfRow(selectFocusRow(s)));
   const seatOffsetM = useAppSelector((s) =>
-    site === null ? 0 : (s.settings.debug.siteSeatOffsetsM[site.id] ?? 0),
+    site === null ? 0 : selectSiteSeatOffsetM(s, site.id),
   );
   const onSeatOffsetChange = useCallback(
     (offsetM: number) => {

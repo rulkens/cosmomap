@@ -22,17 +22,7 @@ export function drawOrbitConics(
   const columns = columnsFor(device, resources.columns, trails.length);
   let count = 0;
   for (const trail of trails) {
-    const wrote = writeOrbitTrailRecord(
-      {
-        slabVp: at.slabVp,
-        viewportPx: at.viewportPx,
-        eyeMpc: at.eyeMpc,
-        pxPerRad: at.pxPerRad,
-        ...trail,
-      },
-      columns,
-      count,
-    );
+    const wrote = writeOrbitTrailRecord({ ...at, ...trail }, columns, count);
     if (wrote) count++;
   }
   if (count === 0) return;

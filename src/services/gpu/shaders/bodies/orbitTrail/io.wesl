@@ -1,6 +1,6 @@
 // orbitTrail/io.wesl — shared inter-stage struct for the instanced screen-space
-// conic orbit trail. Imported by orbitTrail/vertex.wesl and
-// orbitTrail/fragment.wesl.
+// conic orbit trail. Imported by orbitTrail's ribbon.wesl, vertex.wesl,
+// vertexPick.wesl and fragment.wesl.
 //
 // One instance = one orbit, drawn by 'vsRibbon' — a screen-space ribbon
 // hugging the projected ellipse across its CPU-clipped in-front-of-camera
@@ -23,7 +23,7 @@
 // WESL has no mat3x3 inter-stage type, so the pixel->plane inverse homography
 // 'Ginv' is carried as its three columns and reassembled in the fragment with
 // 'mat3x3<f32>(g0, g1, g2)' — the columns arrive from the per-instance vertex
-// attributes (loc1..3, .xyz of each padded vec4). See orbitTrail/vertex.wesl.
+// attributes (loc1..3, .xyz of each padded vec4). See orbitTrail/ribbon.wesl.
 
 struct VSOut {
   @builtin(position) clip: vec4<f32>,
@@ -51,11 +51,11 @@ struct VSOut {
 
 // Per-instance vertex input, matching the TS pipeline's instance-buffer
 // descriptor byte-for-byte (see orbitTrailRenderer.ts): 80 bytes of conic +
-// tint data, 48 bytes of clip-space conic basis 'vsRibbon' walks per sample
+// tint data, 48 bytes of clip-space conic basis the ribbon walks per sample
 // to trace the ellipse, 8 bytes of visible-arc interval, then 48 bytes of
 // eye-relative 3D basis (eyeRelativeOrbitBasisKm.ts) — 184 total.
 struct OrbitInstance {
-  // Ginv columns (.xyz used, .w pad) — see vertex.wesl's 'vsRibbon' doc.
+  // Ginv columns (.xyz used, .w pad) — see ribbon.wesl's 'ribbonVertex'.
   @location(1) ginv0: vec4<f32>,
   @location(2) ginv1: vec4<f32>,
   @location(3) ginv2: vec4<f32>,
@@ -67,7 +67,7 @@ struct OrbitInstance {
   @location(7) ac: vec4<f32>,       // clip basis: semi-major
   @location(8) bc: vec4<f32>,       // clip basis: semi-minor
   // The CPU-clipped in-front-of-camera arc (composeOrbitConic, closed form):
-  // eStart, eSpan. vsRibbon samples ONLY inside it, so no sample is ever
+  // eStart, eSpan. The ribbon samples ONLY inside it, so no sample is ever
   // behind the camera; eSpan == TAU means the whole orbit (wrap the strip).
   @location(9) arc: vec2<f32>,
   // Eye-relative 3D basis in km, forwarded flat to the fragment (see VSOut).

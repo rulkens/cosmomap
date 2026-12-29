@@ -13,6 +13,7 @@ import {
 } from '../../data/bodies/orbitTrailConstants';
 import { SCALE_UNITS } from '../../data/scaleUnits';
 import { projectOrbitArc } from '../camera/bodyCompose/projectOrbitArc';
+import { projectToScreenPx } from '../camera/projection/projectToScreenPx';
 import { apparentSizePx } from '../math/apparentSizePx';
 import { distance3 } from '../math/distance3';
 import { fadeBand } from '../math/fadeBand';
@@ -40,15 +41,10 @@ export function writeOrbitTrailRecord(
   row: number,
 ): boolean {
   const { eyeMpc, centerMpc, semiMajorMpc, semiMinorMpc, viewportPx } = input;
-  const distanceMpc = Math.hypot(
-    centerMpc[0] - eyeMpc[0],
-    centerMpc[1] - eyeMpc[1],
-    centerMpc[2] - eyeMpc[2],
-  );
   const semiMajorLenMpc = Math.hypot(semiMajorMpc[0], semiMajorMpc[1], semiMajorMpc[2]);
   const diameterPx = apparentSizePx({
     diameterKpc: 2 * semiMajorLenMpc * 1000,
-    distanceMpc,
+    distanceMpc: distance3(centerMpc, eyeMpc),
     pxPerRad: input.pxPerRad,
   });
   if (diameterPx < CULL_PX) return false;
@@ -92,19 +88,21 @@ export function writeOrbitTrailRecord(
   const { positionMpc, radiusM } = body;
   const sizePx = bodyApparentDiameterPx({ positionMpc, radiusM, camPosMpc: eyeMpc, pxPerRad });
   const unitMpc = radiusM * SCALE_UNITS.M_TO_MPC * fadeBand(TRAIL_GAP_SIZE_PX, sizePx);
-  if (unitMpc === 0) return true;
   // The body's centre as `projectOrbitArc` maps the conic: origin-relative, f64.
-  const x = positionMpc[0] - RENDER_ORIGIN_MPC[0];
-  const y = positionMpc[1] - RENDER_ORIGIN_MPC[1];
-  const z = positionMpc[2] - RENDER_ORIGIN_MPC[2];
-  const clipW = vp[3]! * x + vp[7]! * y + vp[11]! * z + vp[15]!;
+  const centrePx = projectToScreenPx(
+    [
+      positionMpc[0] - RENDER_ORIGIN_MPC[0],
+      positionMpc[1] - RENDER_ORIGIN_MPC[1],
+      positionMpc[2] - RENDER_ORIGIN_MPC[2],
+    ],
+    vp,
+    viewportPx,
+  );
   const rangeMpc = distance3(positionMpc, eyeMpc);
   // A centre behind the eye has no px position; with the eye inside the gap, all is hidden anyway.
-  if (clipW > 0) {
-    const clipX = vp[0]! * x + vp[4]! * y + vp[8]! * z + vp[12]!;
-    const clipY = vp[1]! * x + vp[5]! * y + vp[9]! * z + vp[13]!;
-    gapPx[v4] = (0.5 + (0.5 * clipX) / clipW) * viewportPx[0];
-    gapPx[v4 + 1] = (0.5 - (0.5 * clipY) / clipW) * viewportPx[1];
+  if (centrePx !== null) {
+    gapPx[v4] = centrePx[0];
+    gapPx[v4 + 1] = centrePx[1];
   } else if (TRAIL_GAP_RADII.hidden * unitMpc < rangeMpc) {
     return true;
   }

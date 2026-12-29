@@ -1,17 +1,7 @@
-// orbitTrail/io.wesl — shared inter-stage struct for the instanced screen-space
-// conic orbit trail. Imported by orbitTrail's ribbon.wesl, vertex.wesl,
-// vertexPick.wesl and fragment.wesl.
-//
-// One instance = one orbit, drawn by 'vsRibbon' — a screen-space ribbon
-// hugging the projected ellipse across its CPU-clipped in-front-of-camera
-// arc. 'VSOut' is the contract between vertex and fragment.
-//
-// ## Why the struct lives here
-//
-// One authoritative inter-stage declaration makes vertex/fragment @location
-// drift structurally impossible — the same reasoning 'planet/io.wesl' states.
-// Every varying below but 'fromNearest' is per-orbit constant, so '@interpolate(flat)',
-// and declaring the qualifier once here means it cannot silently diverge between the stages.
+// orbitTrail/io.wesl — the orbit trail's instance record and the vertex-to-fragment struct.
+// One instance = one orbit, drawn as a screen-space ribbon hugging the projected ellipse across
+// its CPU-clipped in-front-of-camera arc. Every varying below but 'fromNearest' is per-orbit
+// constant, so '@interpolate(flat)'.
 
 struct VSOut {
   @builtin(position) clip: vec4<f32>,

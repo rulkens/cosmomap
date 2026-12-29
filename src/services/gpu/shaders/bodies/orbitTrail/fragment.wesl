@@ -9,7 +9,6 @@ import package::bodies::orbitTrail::conic::conicHit;
 import package::bodies::orbitTrail::conic::orbitPoint;
 import package::bodies::orbitTrail::constants::STROKE_PX;
 import package::bodies::orbitTrail::io::VSOut;
-import package::lib::math::TAU;
 import package::lib::trailOcclusion::trailClearance;
 
 // TRAIL_FLOOR keeps the far arc legible instead of fading to black.
@@ -23,7 +22,7 @@ fn fs(in: VSOut) -> @location(0) vec4<f32> {
 
   let stroke = 1.0 - smoothstep(0.0, STROKE_PX, hit.dist);
 
-  let gap = bodyGap(in.clip.xy, in.gapPx, min(delta, TAU - delta));
+  let gap = bodyGap(in.clip.xy, in.gapPx, delta);
   if (gap <= 0.0) {
     discard;
   }

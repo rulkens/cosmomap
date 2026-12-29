@@ -68,21 +68,18 @@ export function projectOrbitArc(
   // Visible arc in closed form. w(E) = Cw + Aw·cosE + Bw·sinE = Cw + R·cos(E − φ); the arc is
   // where w clears a margin the vertex stage's unguarded clip.w divide depends on: its f32 error
   // grows with |d| (and nearRatio at d = 0), so the margin does too and the cut never shows.
-  const TAU = 2 * Math.PI;
-  const cw = cCw;
   const wAmp = Math.hypot(cSw, cTw);
   const ratio = Math.max(nearRatio, MIN_NEAR_RATIO);
   const floor = ARC_MARGIN * (Math.abs(nw) + ratio * wAmp);
   const slope = ARC_MARGIN * wAmp;
-  const phi = Math.atan2(cTw, cSw);
-  const peak = phi - nearAnomaly - TAU * Math.round((phi - nearAnomaly) / TAU);
+  const peak = Math.atan2(tw, rw);
   const trough = peak - (peak > 0 ? Math.PI : -Math.PI);
   let from = -Math.PI;
   let to = Math.PI;
-  if (cw + wAmp <= floor + slope * Math.abs(peak)) {
+  if (cCw + wAmp <= floor + slope * Math.abs(peak)) {
     from = to = 0; // entirely behind — the caller culls the instance
-  } else if (cw - wAmp <= floor + slope * Math.abs(trough)) {
-    const halfSpan = (w: number) => Math.acos(Math.min(1, Math.max(-1, (w - cw) / wAmp)));
+  } else if (cCw - wAmp <= floor + slope * Math.abs(trough)) {
+    const halfSpan = (w: number) => Math.acos(Math.min(1, Math.max(-1, (w - cCw) / wAmp)));
     const crossing = halfSpan(0);
     from = peak - halfSpan(floor + slope * Math.abs(peak - crossing));
     to = peak + halfSpan(floor + slope * Math.abs(peak + crossing));

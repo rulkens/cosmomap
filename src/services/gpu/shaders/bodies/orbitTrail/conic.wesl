@@ -65,12 +65,14 @@ fn anomalyBehindBody(eccentricAnomaly: f32, eccentricity: f32, bodyMeanAnomaly: 
 
 // Visibility of a trail fragment past the trail's own body. WHERE is judged in screen px, so a line
 // heading at the camera cannot cross the disc either: 'gapPx' is the body's centre (xy), the radius
-// hidden (z) and the radius whole (w). WHICH STRETCH is 'fromBody', radians of mean anomaly.
-fn bodyGap(fragPx: vec2<f32>, gapPx: vec4<f32>, fromBody: f32) -> f32 {
+// hidden (z) and the radius whole (w). WHICH STRETCH is by 'behindBody', from 'anomalyBehindBody'.
+fn bodyGap(fragPx: vec2<f32>, gapPx: vec4<f32>, behindBody: f32) -> f32 {
   // No gap; smoothstep with equal edges is undefined.
   if (gapPx.w <= 0.0) {
     return 1.0;
   }
   let gap = smoothstep(gapPx.z, gapPx.w, distance(fragPx, gapPx.xy));
+  // Either way round the orbit: just ahead of the body is as near as just behind it.
+  let fromBody = min(behindBody, TAU - behindBody);
   return mix(gap, 1.0, smoothstep(BODY_GAP_NEAR, BODY_GAP_FAR, fromBody));
 }

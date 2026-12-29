@@ -1,7 +1,8 @@
-import { useCallback, useLayoutEffect, useRef, useState } from 'react';
-import type { CSSProperties, MouseEvent, PointerEvent, ReactNode, SyntheticEvent } from 'react';
+import { useCallback, useRef, useState } from 'react';
+import type { CSSProperties, MouseEvent, ReactNode, SyntheticEvent } from 'react';
 import cx from 'classnames';
 import SoftBlur from './SoftBlur/SoftBlur';
+import { openAsModal } from './utils/openAsModal';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { useViewCover } from '../../hooks/useViewCover';
 import { PHONE_LAYOUT_QUERY } from '../../data/layout/phoneLayoutQuery.constants';
@@ -36,29 +37,9 @@ function SceneText({
   className,
   children,
 }: SceneTextProps): ReactNode {
-  const rootRef = useRef<HTMLDialogElement>(null);
   const columnRef = useRef<HTMLElement>(null);
-  const pressedBeside = useRef(false);
   const [reachPx, setReachPx] = useState<number | null>(null);
   const phoneLayout = useMediaQuery(PHONE_LAYOUT_QUERY);
-
-  // Chrome closes on Esc without a `cancel` when the page has had no click or
-  // key yet, so `close` is listened for too. Declared before the effect below:
-  // cleanups run in order, so its own `close()` dismisses nothing.
-  useLayoutEffect(() => {
-    const dialog = rootRef.current!;
-    dialog.addEventListener('close', onDismiss);
-    return () => dialog.removeEventListener('close', onDismiss);
-  }, [onDismiss]);
-
-  // A layout effect: `close()` gives the focus back only while still in the page.
-  useLayoutEffect(() => {
-    const dialog = rootRef.current!;
-    dialog.showModal();
-    // Over `showModal`'s own choice, the first link.
-    dialog.focus();
-    return () => dialog.close();
-  }, []);
 
   const report = useCallback(
     (cover: ViewCover | null) => {
@@ -77,24 +58,22 @@ function SceneText({
     onDismiss();
   };
 
-  // A text selection released beside the column clicks the dialog too, so the press counts.
-  const onPointerDown = (e: PointerEvent) => {
-    pressedBeside.current = e.target === e.currentTarget;
-  };
+  // A text selection released beside the column clicks the dialog too.
   const onClick = (e: MouseEvent) => {
-    if (e.target === e.currentTarget && pressedBeside.current) onDismiss();
+    if (e.target === e.currentTarget && !getSelection()?.toString()) onDismiss();
   };
 
   return (
     <dialog
-      ref={rootRef}
+      ref={openAsModal}
       className={cx(styles.root, covered && styles.covered)}
       style={reachPx === null ? undefined : ({ '--reach': `${reachPx}px` } as CSSProperties)}
       aria-labelledby={labelledBy}
       aria-describedby={describedBy}
       tabIndex={-1}
       onCancel={onCancel}
-      onPointerDown={onPointerDown}
+      // Chrome closes on Esc without a `cancel` when the page has had no click or key yet.
+      onClose={onDismiss}
       onClick={onClick}
     >
       <SoftBlur />

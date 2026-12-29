@@ -4,8 +4,8 @@
 // The pick twin of the visual sphere stages (star/planet/earth vertex.wesl):
 // same body geometry, same 'clip_from_local' projection, but the
 // fragment writes a 32-bit unsigned identity into an r32uint target instead of
-// a colour. One module carries BOTH stages (vs + fsPick); bodyPickRenderer
-// compiles it into its OWN GPUShaderModule for the sphere pipeline, never
+// a colour. One module carries BOTH stages (vs and the two pick fragments);
+// bodyPickRenderer compiles it into its OWN GPUShaderModule, never
 // shared with the points pipeline (the WebGPU 'auto'-layout trap forbids
 // sharing a compiled module across pipelines).
 //

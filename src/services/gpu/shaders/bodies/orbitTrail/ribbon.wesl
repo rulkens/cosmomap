@@ -1,10 +1,5 @@
 // orbitTrail/ribbon.wesl — the ribbon the visual ('vertex.wesl') and pick
 // ('vertexPick.wesl') stages share: one orbit arc as a screen-space strip.
-//
-// The CPU hands every instance its in-front-of-camera arc [eStart, eSpan]
-// (composeOrbitConic, closed-form near-plane clip), so every sample here has
-// clip.w > 0 by construction. A closed orbit (eSpan == TAU) wraps its strip
-// exactly; an open arc runs end to end with one-sided tangents at its ends.
 
 import package::bodies::orbitTrail::constants::CLOSED_SPAN_EPS;
 import package::bodies::orbitTrail::constants::MARGIN_PX;

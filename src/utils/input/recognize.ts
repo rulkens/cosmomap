@@ -26,7 +26,6 @@ const lenPx = (s: RecognizerState, dx: number, dy: number): number =>
 const distSqPx = (s: RecognizerState, a: UnitPoint, b: UnitPoint): number =>
   lenPx(s, a.x - b.x, a.y - b.y) ** 2;
 
-/** A press this far from where it landed is a drag: it ends the hover and can no longer tap. */
 const isBeyondTapSlop = (s: RecognizerState, from: UnitPoint, at: UnitPoint): boolean =>
   distSqPx(s, from, at) >= TAP_SLOP_PX ** 2;
 
@@ -47,7 +46,7 @@ function onDown(s: RecognizerState, e: PointerDeviceEvent): RecognizeResult {
       state: {
         ...base,
         pointers,
-        held: { press, driver: e.pointer, from: e.at, dragged: false },
+        held: { press, driver: e.pointer, from: e.at },
         pair: null,
         pairBroken: false,
       },
@@ -124,11 +123,11 @@ function onMove(s: RecognizerState, e: PointerDeviceEvent): RecognizeResult {
   }
   if (!s.held || s.held.driver !== e.pointer) return { state: { ...s, pointers }, gestures: [] };
   const drag: Gesture = { kind: 'drag', dx: e.at.x - prev.x, dy: e.at.y - prev.y, at: e.at };
-  if (s.held.dragged || !isBeyondTapSlop(s, s.held.from, e.at))
-    return { state: { ...s, pointers }, gestures: [drag] };
+  // Only the move that crosses the slop ends the hover; the ones after it would repeat that.
+  const crosses = !isBeyondTapSlop(s, s.held.from, prev) && isBeyondTapSlop(s, s.held.from, e.at);
   return {
-    state: { ...s, pointers, held: { ...s.held, dragged: true } },
-    gestures: [drag, { kind: 'hover', at: null }],
+    state: { ...s, pointers },
+    gestures: crosses ? [drag, { kind: 'hover', at: null }] : [drag],
   };
 }
 

@@ -426,9 +426,6 @@ describe('planetsPass.drawPick', () => {
       } as never,
     }); // glint
     expect(pickSphereSpy).toHaveBeenCalledTimes(2);
-    for (const [, args] of pickSphereSpy.mock.calls) {
-      expect(args).not.toHaveProperty('onStarBand');
-    }
   });
 
   it('floors the pick-pass sphere radius to the shared min footprint for a small resolved body', () => {

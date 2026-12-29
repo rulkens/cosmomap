@@ -8,15 +8,11 @@ export type RecognizerState = {
   readonly heightPx: number;
   /** Pressed pointers in press order, each with its latest point. */
   readonly pointers: ReadonlyMap<number, UnitPoint>;
-  /**
-   * The open held press, its driving pointer and the press point; null when nothing is held.
-   * `dragged`: it has been beyond the tap slop, so it has already ended the hover.
-   */
+  /** The open held press, its driving pointer and the press point; null when nothing is held. */
   readonly held: {
     readonly press: Press;
     readonly driver: number;
     readonly from: UnitPoint;
-    readonly dragged: boolean;
   } | null;
   readonly pair: RecognizerPair | null;
   /** A lifted finger breaks the pair and the survivor drives nothing. */

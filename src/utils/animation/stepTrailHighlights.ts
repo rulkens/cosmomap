@@ -20,8 +20,7 @@ export function stepTrailHighlights(
     const last = previous.get(pickId) ?? { from: 0, to: 0, sinceMs: nowMs, blend: 0 };
     const ms = last.to === 1 ? TRAIL_HIGHLIGHT_FADE_IN_MS : TRAIL_HIGHLIGHT_FADE_OUT_MS;
     const t = smoothstep(last.sinceMs, last.sinceMs + ms, nowMs);
-    // Not the lerp at t = 1: rounding could miss `to`, and the loop would never rest.
-    const blend = t === 1 ? last.to : last.from + (last.to - last.from) * t;
+    const blend = last.from + (last.to - last.from) * t;
     if (to === 0 && blend === 0) continue;
     next.set(
       pickId,

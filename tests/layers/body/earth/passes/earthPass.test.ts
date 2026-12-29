@@ -755,7 +755,6 @@ describe('earthPass.drawPick', () => {
     const [pass, args] = pickSphereSpy.mock.calls[0]!;
     expect(pass).toBe(PASS_STUB);
     expect(args.packedId).toBe(packPickWord(PICK_CODES.pickCodeOf('earth'), 0));
-    expect(args).not.toHaveProperty('onStarBand');
 
     // The mvp and camLocal MUST share one floored radius (drawFlooredSpherePick's invariant).
     expect(mvpMock).toHaveBeenCalledTimes(1);

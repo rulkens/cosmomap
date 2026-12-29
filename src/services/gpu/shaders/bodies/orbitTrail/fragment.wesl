@@ -17,10 +17,9 @@ const TRAIL_FLOOR: f32 = 0.3;
 @fragment
 fn fs(in: VSOut) -> @location(0) vec4<f32> {
   let hit = conicHit(in.ginv0, in.ginv1, in.ginv2, in.clip.xy, STROKE_PX);
-  let dist = hit.dist;
   let ecc = atan2(hit.plane.y, hit.plane.x); // eccentric anomaly E
 
-  let stroke = 1.0 - smoothstep(0.0, STROKE_PX, dist);
+  let stroke = 1.0 - smoothstep(0.0, STROKE_PX, hit.dist);
 
   // The orbit point behind this fragment, eye-relative: hidden where a resolved
   // body sits on the segment back to the eye, so a body's own trail stops at its limb.

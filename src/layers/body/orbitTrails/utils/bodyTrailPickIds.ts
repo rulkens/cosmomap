@@ -9,10 +9,5 @@ export function bodyTrailPickIds(
   pickCodes: BodyRuntime['pickCodes'],
 ): ReadonlyMap<SceneBodyId, number> {
   const codeOf = bodyCodeOf(pickCodes);
-  return new Map(
-    BODY_TRAIL_ELEMENTS.flatMap(({ id }) => {
-      const pickId = sceneBodyPickId(id, codeOf);
-      return pickId === null ? [] : [[id, pickId] as const];
-    }),
-  );
+  return new Map(BODY_TRAIL_ELEMENTS.map(({ id }) => [id, sceneBodyPickId(id, codeOf)!]));
 }

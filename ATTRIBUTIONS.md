@@ -1503,9 +1503,58 @@ paying a fee."
 - **Attribution:** None until a file is committed or shipped.
 - **Upstream:** None fetched from the repository.
 - **Enters CosmoMap:** `data/raw/galaxy-dust/`, read by the curator's trace view;
-  nothing from it is built into the app.
+  nothing from it is built into the app. The data derived from such maps and
+  shipped is in the next entry.
 - **Modified:** No.
 - **Checked:** 2026-12-23
+
+### Dust patches, painter templates and dust network (derived from galaxy images)
+
+<!-- attribution: id=galaxy-dust-derived -->
+
+- **What:** Three shipped files derived from images of other galaxies.
+  `public/lut/dustPatches/library.{bin,json}`: patches of dust, old and young
+  light and colour cut from M51, NGC 628, 3351, 4254, 4321, 4535 and 5248.
+  `public/lut/drawnArms/templates.json`: arm and disc profiles fitted to maps of
+  those seven and NGC 1365. `public/lut/dustNet.bin`: the weights of a small
+  network trained on dust maps of 33 images of 32 galaxies.
+- **By:** PHANGS-JWST (Lee et al. 2023, ApJL 944, L17; Williams et al. 2024,
+  ApJS 273, 13); NASA/ESA/CSA JWST programmes 3707 (PI Leroy) and 1783 (FEAST,
+  PI Adamo); PHANGS-MUSE (Emsellem et al. 2022, A&A 659, A191) and its nebula
+  catalogue (Groves et al. 2023, MNRAS 520, 4902); the DESI Legacy Imaging
+  Surveys, D. Lang (Perimeter Institute); SINGS (Kennicutt et al. 2003, PASP
+  115, 928); ESA/Gaia/DPAC. Published bulge and bar sizes from S4G (Salo et
+  al. 2015, ApJS 219, 4; Herrera-Endoqui et al. 2015, A&A 582, A86;
+  Díaz-García et al. 2019, A&A 631, A94).
+- **Licence:** Per source. PHANGS-JWST (13 training galaxies; dust of NGC 628,
+  1365, 3351, 4254, 4321, 4535) and PHANGS-MUSE (H-alpha, to take heating by
+  young stars out of that dust): CC BY 4.0. JWST programme 3707 (18 training
+  galaxies; dust of NGC 5248): public domain as MAST mission data. JWST
+  programme 1783 (M51): CC0. Legacy Surveys g,r,z cutouts (light and colour of
+  the library and template galaxies; a second, optical map of M51 for the
+  network): CC BY 4.0. SINGS Spitzer IRAC mosaics (in the dust correction of
+  the light of five galaxies): public IRSA release, acknowledgement requested,
+  no formal licence. Gaia DR3 star positions (only to mask foreground stars):
+  CC BY-NC 3.0 IGO. S4G bulge and bar sizes (in the split of bulge and bar from
+  the disc light): no stated licence; published measurements, under the CDS
+  terms.
+- **Use:** Per item
+- **Attribution:** "PHANGS-JWST (Lee+2023; Williams+2024), MAST HLSP
+  doi:10.17909/ew88-jt15"; "PHANGS-MUSE (Emsellem+2022)"; "NASA/ESA/CSA JWST,
+  programmes 3707 (PI Leroy) and 1783 (FEAST, PI Adamo), via MAST"; "Legacy
+  Surveys / D. Lang (Perimeter Institute)"; "SINGS, NASA/JPL-Caltech, via
+  IRSA"; "ESA/Gaia/DPAC, Gaia DR3"; cite the three S4G papers.
+- **Upstream:** <https://archive.stsci.edu/hlsp/phangs/phangs-jwst>,
+  <https://archive.stsci.edu/>, <https://www.legacysurvey.org/viewer>,
+  <https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/>,
+  <https://vizier.cfa.harvard.edu/>
+- **Enters CosmoMap:** `public/lut/`, committed. The tools that build the three
+  files are not in the repository yet.
+- **Modified:** Yes. Deprojected, reduced to dust and light maps, then cut into
+  patches, fitted as profiles or learnt as network weights.
+- **Checked:** 2026-12-22
+- **Not verified:** the licences are the ones the build tools recorded for each
+  file; the upstream pages were not opened again for this entry.
 
 ## Solar-system textures
 

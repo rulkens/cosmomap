@@ -60,6 +60,10 @@ export const DATA_SOURCE_NOTES: Readonly<Record<string, DataSourceNote>> = {
     description:
       'Images of nearby galaxies that structure can be traced on. They stay with the maintainer.',
   },
+  'galaxy-dust-derived': {
+    description:
+      'Dust and light patterns taken from images of nearby galaxies, for making the maps of galaxies that have none.',
+  },
   'seed-galaxy-structures': {
     description:
       'Spiral arms, bars and bulges marked by hand on galaxy images, used to test how well the project traces them.',

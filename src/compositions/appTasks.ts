@@ -17,5 +17,12 @@ export const APP_TASK_REGISTRY = {
   earthMesh: { load: () => import('../layers/body/earth/tasks/earthMesh.task') },
   deflectionLut: { load: () => import('../layers/blackHoles/lensing/tasks/deflectionLut.task') },
   sampledTrails: { load: () => import('../utils/trails/sampledTrails.task') },
+  dustNetInputs: {
+    load: () => import('../layers/milkyWay/field/dustNet/tasks/dustNetInputs.task'),
+  },
+  dustPatchesLibrary: {
+    load: () => import('../layers/milkyWay/field/dustPatches/tasks/dustPatchesLibrary.task'),
+  },
+  drawnMaps: { load: () => import('../layers/milkyWay/field/dustPatches/tasks/drawnMaps.task') },
   fieldModel: { load: () => import('../layers/milkyWay/field/tasks/fieldModel.task') },
 } as const satisfies Record<string, TaskRow>;

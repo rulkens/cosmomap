@@ -5,6 +5,9 @@
 // (Sampson vs plane-space distance, dpdx/dpdy vs analytic gradient, f32
 // safety, discard-vs-zero) live in docs/references/orbit-trail-fragment-math.md.
 
+import package::bodies::orbitTrail::constants::BODY_GAP_FULL;
+import package::bodies::orbitTrail::constants::BODY_GAP_GONE;
+
 // Newton-consistency tolerance for the horizon rejection below.
 const REFINE_TOL: f32 = 0.25;
 
@@ -56,4 +59,18 @@ fn conicHit(ginv0: vec3<f32>, ginv1: vec3<f32>, ginv2: vec3<f32>, fragPx: vec2<f
 // The eye-relative 3D orbit point (km) at orbital-plane coordinates 'plane'.
 fn orbitPoint(plane: vec2<f32>, centre: vec3<f32>, major: vec3<f32>, minor: vec3<f32>) -> vec3<f32> {
   return centre + plane.x * major + plane.y * minor;
+}
+
+// Visibility of the eye-relative trail point past the trail's own body, judged as seen from the eye
+// so a line heading at the camera cannot cross the disc either. 'gapSphere' is the body's
+// eye-relative centre (km) and the gap unit (km).
+fn bodyGap(pointKm: vec3<f32>, gapSphere: vec4<f32>) -> f32 {
+  // No gap; smoothstep with equal edges is undefined.
+  if (gapSphere.w <= 0.0) {
+    return 1.0;
+  }
+  let dir = normalize(pointKm);
+  // The max() keeps rays pointing away from the body out of the gap.
+  let missKm = length(max(dot(dir, gapSphere.xyz), 0.0) * dir - gapSphere.xyz);
+  return smoothstep(BODY_GAP_GONE * gapSphere.w, BODY_GAP_FULL * gapSphere.w, missKm);
 }

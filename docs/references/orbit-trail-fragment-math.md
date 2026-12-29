@@ -110,8 +110,9 @@ The test is the SEGMENT eye→`x`, not the infinite ray: the closest-point
 parameter is clamped to `[0, 1]`. That clamp is the whole near/far split — a
 near-arc point's closest approach is `x` itself, outside every sphere it
 passes in front of, while a far-arc point's lands mid-segment, inside the
-sphere it hides behind. A body's own trail runs INTO its sphere, so the head
-fades out at the limb rather than crossing the disc.
+sphere it hides behind. A body's own trail runs INTO its sphere, but stops
+short of it: `bodyGap` fades it by how near the pixel's eye ray passes the
+body's centre.
 
 Kilometres, because eye-relative Mpc magnitudes are denormal in f32 and some
 GPUs flush them to zero (the same landmine that painted a black nadir disc).

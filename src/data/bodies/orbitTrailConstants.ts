@@ -24,6 +24,12 @@ export const FULL_PX = 20;
  */
 export const TRAIL_CLOSE_UP_FADE: FadeBand = { goneAt: 1e-4, fullAt: 2e-4 };
 
+/**
+ * A trail's gap round its own body, over the body's on-screen DIAMETER in px: whole at
+ * `fullAt`, closed at `goneAt`, so a far body's trail runs right up to it.
+ */
+export const TRAIL_GAP_SIZE_PX: FadeBand = { goneAt: 8, fullAt: 40 };
+
 /** A trail's hit half width, CSS px either side of the line. */
 export const TRAIL_PICK_HALF_WIDTH_CSS_PX = 6;
 /** A trail drawn below this alpha (group fade times apparent-size ramp) takes no clicks. */

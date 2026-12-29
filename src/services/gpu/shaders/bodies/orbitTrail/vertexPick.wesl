@@ -19,5 +19,6 @@ fn vsPick(@builtin(vertex_index) vid: u32, inst: OrbitInstance, pick: OrbitPickI
     ribbon.occMinor,
     pick.pickId,
     pick.pickPx.x,
+    ribbon.gapSphere,
   );
 }

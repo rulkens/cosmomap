@@ -266,9 +266,9 @@ function makeRendererSpy() {
   return createOrbitTrailRenderer(fakeGpuDevice(), 'rgba16float');
 }
 
-// The 46-float record of each row, the columns laid end to end in `OrbitInstance` order: the
-// asserts below address floats by that position (colour 12..15, phase 16..19, occluder basis 34..45).
-const RECORD_FLOATS = 46;
+// The 50-float record of each row, the columns laid end to end in `OrbitInstance` order: the
+// asserts below address floats by that position (colour 12..15, phase 16..19, occluder basis 34..45, gap sphere 46..49).
+const RECORD_FLOATS = 50;
 function recordsOf({ columns, count }: OrbitTrailDrawArgs): Float32Array {
   const out = new Float32Array(count * RECORD_FLOATS);
   const order = [
@@ -284,6 +284,7 @@ function recordsOf({ columns, count }: OrbitTrailDrawArgs): Float32Array {
     ['occCentre', 4],
     ['occMajor', 4],
     ['occMinor', 4],
+    ['gapSphere', 4],
   ] as const;
   for (let row = 0; row < count; row++) {
     let at = row * RECORD_FLOATS;
@@ -566,12 +567,36 @@ describe('orbitTrailsPass.draw', () => {
     expect(staging[35]).toBeCloseTo((first.centerMpc[1] - cam[1]) * kmPerMpc, 0);
     expect(staging[36]).toBeCloseTo((first.centerMpc[2] - cam[2]) * kmPerMpc, 0);
 
+    // Its gap sphere: the body itself, eye-relative. Mercury is under a pixel from
+    // here, so its gap unit is 0; from 0.001 orbits off it spans ~70 px and carries its radius.
+    const mercury = deriveBodyStates(CONST_J2000).get(asSceneBodyId('mercury'))!.positionMpc;
+    for (const axis of [0, 1, 2]) {
+      expect(staging[46 + axis]).toBeCloseTo((mercury[axis]! - cam[axis]!) * kmPerMpc, -2);
+    }
+    expect(staging[49]).toBe(0);
+
     expect(occluders.count).toBe(1);
     const sunRadiusM = innerBoundRadiusM(findByIdOrThrow(SCENE_SUN, 'sun', 'test').surface);
     expect(occluders.spheresKm[0]).toBeCloseTo(-cam[0] * kmPerMpc, 0);
     expect(occluders.spheresKm[1]).toBeCloseTo(0, 3);
     expect(occluders.spheresKm[2]).toBeCloseTo(0, 3);
     expect(occluders.spheresKm[3]).toBeCloseTo(sunRadiusM * SCALE_UNITS.M_TO_KM, 0);
+
+    // Last: a second draw rewrites the shared occluder buffer.
+    drawn().mockClear();
+    const offMpc = 0.001 * TRAIL_ROWS[0]!.semiMajorMpc;
+    orbitTrailsPass.draw({
+      sampledDepth: makeDepth(),
+      pass: PASS_STUB,
+      view: makeNear0View(),
+      ctx: makeEyeCtx(CONST_J2000, [mercury[0] + offMpc, mercury[1], mercury[2]]),
+      state: makeState(renderer),
+      renderers: { orbits: renderer } as never,
+      sampled: {},
+    });
+    const near = recordsOf(drawn().mock.calls[0]![2]);
+    expect(near[46]).toBeCloseTo(-offMpc * kmPerMpc, -2);
+    expect(near[49]).toBeCloseTo(2440, -1);
   });
 
   it('derives the depth frame from the sampled row, km-scaled, and forwards its view', () => {

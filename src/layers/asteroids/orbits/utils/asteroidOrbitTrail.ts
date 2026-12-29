@@ -41,5 +41,6 @@ export function asteroidOrbitTrail(
     meanAnomalyRad: ((m % TAU) + TAU) % TAU,
     color,
     fade,
+    body: null,
   };
 }

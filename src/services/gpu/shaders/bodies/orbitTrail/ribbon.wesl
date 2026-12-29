@@ -88,5 +88,6 @@ fn ribbonVertex(vid: u32, inst: OrbitInstance, halfStrokePx: f32, maxReachPx: f3
   out.occCentre = inst.occCentre.xyz;
   out.occMajor = inst.occMajor.xyz;
   out.occMinor = inst.occMinor.xyz;
+  out.gapSphere = inst.gapSphere;
   return out;
 }

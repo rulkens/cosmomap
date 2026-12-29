@@ -3,7 +3,7 @@
  *
  * Vitest runs in Node without a WebGPU surface, so every `create*` call the
  * renderer issues at construction returns a plausibly-shaped stand-in. These
- * tests pin the `Renderer` contract, the 184-byte instance
+ * tests pin the `Renderer` contract, the 200-byte instance
  * record (locations 1..9, the ribbon impostor's clip-basis addition at
  * 6/7/8 and the visible-arc interval at 9), the one-pipeline-one-module-
  * one-VBO construction (every orbit is CPU-clipped to its in-front-of-
@@ -81,7 +81,7 @@ describe('createOrbitTrailRenderer', () => {
     const buffers = device.calls.createBuffer.filter((b) => b.label === 'orbitTrails.instances');
     expect(buffers).toHaveLength(1);
     expect(buffers[0]!.size).toBe(ORBIT_TRAIL_INITIAL_TRAILS * INSTANCE_STRIDE);
-    expect(INSTANCE_STRIDE).toBe(184);
+    expect(INSTANCE_STRIDE).toBe(200);
   });
 
   it('pins the FULL instance attribute layout — ONE instance buffer, no position VBO', async () => {
@@ -111,6 +111,7 @@ describe('createOrbitTrailRenderer', () => {
       { shaderLocation: 10, offset: 136, format: 'float32x4' }, // eye-relative centre (km)
       { shaderLocation: 11, offset: 152, format: 'float32x4' }, // eye-relative A (km)
       { shaderLocation: 12, offset: 168, format: 'float32x4' }, // eye-relative B (km)
+      { shaderLocation: 13, offset: 184, format: 'float32x4' }, // gap sphere (km)
     ];
     const desc = renderPipelines[0]!;
     const vbs = Array.from(desc.vertex.buffers!);

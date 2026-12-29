@@ -12,3 +12,8 @@ const MARGIN_PX: f32 = 2.0;   // f32 vertex noise + per-vertex-normal slack ONLY
 
 // Radians of eccentric anomaly E within TAU counted as "closed".
 const CLOSED_SPAN_EPS: f32 = 1e-4;
+
+// The gap round a trail's own body, in gap units from its centre (body radii while the body is
+// large on screen): hidden inside GONE, whole beyond FULL.
+const BODY_GAP_GONE: f32 = 4.0;
+const BODY_GAP_FULL: f32 = 6.0;

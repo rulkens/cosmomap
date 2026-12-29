@@ -3,6 +3,7 @@
 // derivations (forward Kepler, f32 safety) live in
 // docs/references/orbit-trail-fragment-math.md.
 
+import package::bodies::orbitTrail::conic::bodyGap;
 import package::bodies::orbitTrail::conic::conicHit;
 import package::bodies::orbitTrail::conic::orbitPoint;
 import package::bodies::orbitTrail::constants::STROKE_PX;
@@ -21,9 +22,13 @@ fn fs(in: VSOut) -> @location(0) vec4<f32> {
 
   let stroke = 1.0 - smoothstep(0.0, STROKE_PX, hit.dist);
 
-  // The orbit point behind this fragment, eye-relative: hidden where a resolved
-  // body sits on the segment back to the eye, so a body's own trail stops at its limb.
+  // The orbit point behind this fragment, eye-relative: hidden near the trail's own body, and
+  // where a resolved body sits on the segment back to the eye.
   let orbitPointRelEye = orbitPoint(hit.plane, in.occCentre, in.occMajor, in.occMinor);
+  let gap = bodyGap(orbitPointRelEye, in.gapSphere);
+  if (gap <= 0.0) {
+    discard;
+  }
   let clear = trailClearance(orbitPointRelEye, in.clip.xy);
 
   if (clear <= 0.0) {
@@ -37,7 +42,7 @@ fn fs(in: VSOut) -> @location(0) vec4<f32> {
   let brightness = TRAIL_FLOOR + (1.0 - TRAIL_FLOOR) * exp(-TRAIL_DECAY * delta);
 
   // 'in.alpha': per-orbit apparent-size fade, ramping to 0 as the orbit nears the cull threshold.
-  return vec4<f32>(in.color * brightness * stroke * clear * in.alpha, 1.0);
+  return vec4<f32>(in.color * brightness * stroke * gap * clear * in.alpha, 1.0);
 }
 
 // Debug lens (debug.overlays['orbit-trail-impostor']): fills the impostor with the orbit's own colour, ignoring fade alpha so a faded-but-drawn orbit still shows its hull.

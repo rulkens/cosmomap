@@ -36,6 +36,7 @@ const trail = (radiusMpc: number): OrbitTrail => ({
   meanAnomalyRad: 0,
   color: [1, 1, 1],
   fade: 1,
+  body: null,
 });
 
 const device = fakeGpuDevice();

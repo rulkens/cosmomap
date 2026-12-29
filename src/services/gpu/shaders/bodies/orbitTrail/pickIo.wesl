@@ -1,11 +1,11 @@
 // orbitTrail/pickIo.wesl — the pick's extra instance data and its varyings.
 
-// Follows 'OrbitInstance' (locations 1..12) in the pick's own instance buffer.
+// Follows 'OrbitInstance' (locations 1..13) in the pick's own instance buffer.
 struct OrbitPickInstance {
   // The packed pick word of the body this trail belongs to.
-  @location(13) pickId: u32,
+  @location(14) pickId: u32,
   // Hit half width and the neighbour reach bound, both canvas px.
-  @location(14) pickPx: vec2<f32>,
+  @location(15) pickPx: vec2<f32>,
 };
 
 struct PickVSOut {
@@ -18,4 +18,5 @@ struct PickVSOut {
   @location(5) @interpolate(flat) occMinor: vec3<f32>,
   @location(6) @interpolate(flat) pickId: u32,
   @location(7) @interpolate(flat) halfWidthPx: f32,
+  @location(8) @interpolate(flat) gapSphere: vec4<f32>,
 };

@@ -68,6 +68,7 @@ export function satelliteOrbitsPass(runtime: SatellitesRuntime): ContentPass<'sa
           color:
             state.settings.satelliteTuning.colors[SATELLITE_PROFILES[catalog.profileCodes[k]!]!.id],
           fade: classFade * opacity,
+          body: null,
         });
       }
       drawOrbitConics(

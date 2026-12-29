@@ -2,10 +2,14 @@ import type { Vec2 } from '../../../packages/shared/src/@types/math/Vec2';
 import type { Vec3 } from '../../../packages/shared/src/@types/math/Vec3';
 import type { OrbitTrailColumns } from '../../services/gpu/renderers/bodies/@types/OrbitTrailColumns';
 import type { OrbitConic } from '../../@types/scene/OrbitConic';
+import type { OrbitTrailBody } from '../../@types/rendering/orbitTrailRenderer/OrbitTrailBody';
 import { RENDER_ORIGIN_MPC } from '../../data/renderOrigin';
-import { CULL_PX, FULL_PX } from '../../data/bodies/orbitTrailConstants';
+import { CULL_PX, FULL_PX, TRAIL_GAP_SIZE_PX } from '../../data/bodies/orbitTrailConstants';
+import { SCALE_UNITS } from '../../data/scaleUnits';
 import { composeOrbitConic } from '../camera/bodyCompose/composeOrbitConic';
 import { apparentSizePx } from '../math/apparentSizePx';
+import { fadeBand } from '../math/fadeBand';
+import { bodyApparentDiameterPx } from '../scene/bodyApparentDiameterPx';
 import { eyeRelativeOrbitBasisKm } from './eyeRelativeOrbitBasisKm';
 
 /**
@@ -22,6 +26,7 @@ export function writeOrbitTrailRecord(
     readonly pxPerRad: number;
     readonly color: Readonly<Vec3>;
     readonly fade: number;
+    readonly body: OrbitTrailBody | null;
   },
   columns: OrbitTrailColumns,
   row: number,
@@ -63,5 +68,24 @@ export function writeOrbitTrailRecord(
   phase[v4 + 2] = viewportPx[0]; // ribbon vertex stage's divisor
   phase[v4 + 3] = viewportPx[1];
   eyeRelativeOrbitBasisKm({ eyeMpc, centerMpc, semiMajorMpc, semiMinorMpc }, columns, row);
+  // All four lanes every time: the columns are reused across frames.
+  const { body } = input;
+  const { gapSphere } = columns;
+  if (body === null) {
+    gapSphere.fill(0, v4, v4 + 4);
+  } else {
+    const { positionMpc, radiusM } = body;
+    const sizePx = bodyApparentDiameterPx({
+      positionMpc,
+      radiusM,
+      camPosMpc: eyeMpc,
+      pxPerRad: input.pxPerRad,
+    });
+    // f64 subtraction before the unit change, as `eyeRelativeOrbitBasisKm` does.
+    for (let axis = 0; axis < 3; axis++) {
+      gapSphere[v4 + axis] = (positionMpc[axis]! - eyeMpc[axis]!) / SCALE_UNITS.KM_TO_MPC;
+    }
+    gapSphere[v4 + 3] = radiusM * SCALE_UNITS.M_TO_KM * fadeBand(TRAIL_GAP_SIZE_PX, sizePx);
+  }
   return true;
 }

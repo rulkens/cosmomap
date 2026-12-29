@@ -47,13 +47,12 @@ struct VSOut {
   @location(7) @interpolate(flat) occCentre: vec3<f32>,
   @location(8) @interpolate(flat) occMajor: vec3<f32>,
   @location(9) @interpolate(flat) occMinor: vec3<f32>,
+  // The trail's own body: eye-relative centre (xyz) and gap unit (w), km. See conic.wesl 'bodyGap'.
+  @location(10) @interpolate(flat) gapSphere: vec4<f32>,
 };
 
 // Per-instance vertex input, matching the TS pipeline's instance-buffer
-// descriptor byte-for-byte (see orbitTrailRenderer.ts): 80 bytes of conic +
-// tint data, 48 bytes of clip-space conic basis the ribbon walks per sample
-// to trace the ellipse, 8 bytes of visible-arc interval, then 48 bytes of
-// eye-relative 3D basis (eyeRelativeOrbitBasisKm.ts) — 184 total.
+// descriptor byte-for-byte (see orbitTrailRenderer.ts).
 struct OrbitInstance {
   // Ginv columns (.xyz used, .w pad) — see ribbon.wesl's 'ribbonVertex'.
   @location(1) ginv0: vec4<f32>,
@@ -74,4 +73,7 @@ struct OrbitInstance {
   @location(10) occCentre: vec4<f32>,  // ellipse centre (xyz, pad)
   @location(11) occMajor: vec4<f32>,   // semi-major A (xyz, pad)
   @location(12) occMinor: vec4<f32>,   // semi-minor B (xyz, pad)
+  // Own body, eye-relative km: centre (xyz), gap unit (w) — the body's radius while large on
+  // screen, 0 once small.
+  @location(13) gapSphere: vec4<f32>,
 };

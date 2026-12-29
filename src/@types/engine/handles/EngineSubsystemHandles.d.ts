@@ -1,5 +1,6 @@
 import type { LabelDirectorState } from '../../rendering/LabelDirectorState';
 import type { RecedingFocusSubsystem } from '../subsystems/RecedingFocusSubsystem';
+import type { TrailHighlightSubsystem } from '../subsystems/TrailHighlightSubsystem';
 import type { ClipPlayer } from '../subsystems/ClipPlayer';
 import type { ClipPathInspector } from '../subsystems/ClipPathInspector';
 import type { RenderScheduler } from '../subsystems/RenderScheduler';
@@ -67,6 +68,8 @@ export type EngineSubsystemHandles = {
    * eagerly; no GPU dep, non-null from t=0.
    */
   recedingFocus: RecedingFocusSubsystem;
+  /** The orbit trails' highlight fades; non-null from t=0. */
+  trailHighlight: TrailHighlightSubsystem;
   /**
    * Clip-player Resource — owns the active clip's scene cues, the
    * `clipOpacity` channel (per-layer transient opacity), and clip-completion

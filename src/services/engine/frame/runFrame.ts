@@ -224,6 +224,13 @@ export function runFrame(state: EngineState, deps: RunFrameDeps, nowMs: number):
   snapshot.focus = focus.uniforms;
   snapshot.focusBlend = focus.blend;
   snapshot.focusPickId = encodeSelectionPick(state.selectionKindRows, focus.ref);
+  const { hover, select } = state.selection;
+  snapshot.trailHighlights = state.subsystems.trailHighlight.update(
+    [hover, select]
+      .map((ref) => encodeSelectionPick(state.selectionKindRows, ref))
+      .filter((pickId) => pickId !== null),
+    nowMs,
+  );
 
   // Before the GPU dispatch (they upload the label buffers). Separate statements,
   // not `a() || b() || c()`: each call uploads as a side effect and `||`

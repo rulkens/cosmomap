@@ -15,7 +15,7 @@ the finger-sized touch target (its own backlog item).
   survey stars and the Milky Way.
 - **Not clickable:** a trail whose group is off or faded below 0.1, a `selectedOnly` trail that is not drawn, and
   the part of a trail behind a body.
-- **Hover and selected look.** The hovered and the selected body's trail are drawn brighter, the same way for now, also when the hover came from the body or its caption.
+- **Hover and selected look.** The hovered and the selected body's trail are drawn brighter, the same way for now, fading in and out over 200 ms, also when the hover came from the body or its caption.
 
 ## Approach
 

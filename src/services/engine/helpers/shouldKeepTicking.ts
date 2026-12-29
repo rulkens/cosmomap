@@ -45,6 +45,7 @@ export function shouldKeepTicking(
     selectCameraActive(s) ||
     state.subsystems.fades.isAnyAnimating(nowMs) ||
     state.subsystems.recedingFocus.isAwake(nowMs) ||
+    state.subsystems.trailHighlight.isAwake(nowMs) ||
     selectIsManualPlaying(s) ||
     followApproachEaseActive(state, drivers) ||
     anim.labelsAnimating ||

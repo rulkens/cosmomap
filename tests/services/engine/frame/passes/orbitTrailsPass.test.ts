@@ -38,7 +38,6 @@ import { eccentricAnomalyFromMean } from '../../../../../src/utils/orbit/eccentr
 import { propagateElements } from '../../../../../src/utils/orbit/propagateElements';
 import { keplerianEllipse } from '../../../../../src/utils/orbit/keplerianEllipse';
 import { keplerianPositionMpc } from '../../../../../src/utils/orbit/keplerianPositionMpc';
-import type { BodyRef } from '../../../../../src/@types/engine/selection/BodyRef';
 import type { SampledDepth } from '../../../../../src/@types/engine/frame/SampledDepth';
 import type { SlabView } from '../../../../../src/@types/engine/frame/SlabView';
 import type { Slab } from '../../../../../src/@types/engine/frame/Slab';
@@ -158,6 +157,7 @@ function makeCtx(distance: number): FrameView {
   return fake<FrameView>({
     snapshot: {
       nowMs: 0,
+      trailHighlights: new Map(),
       meshBodies: [],
       sceneBodies: sceneBodiesAt(CONST_J2000),
       bodyStates: deriveBodyStates(CONST_J2000),
@@ -182,6 +182,7 @@ function makeDrawCtx(): FrameView {
       simDays: CONST_J2000,
       focusBlend: 0,
       nowMs: 0,
+      trailHighlights: new Map(),
       // Distinct from the sampled depth view so a null-frame draw's depthView is
       // pinned to THIS, never the sampled row's texture.
       renderTargets: { farDepthView: () => FAR_DEPTH_VIEW_STUB },
@@ -253,6 +254,7 @@ function makeEyeCtx(simDays: number, eye: Vec3): FrameView {
       simDays,
       focusBlend: 0,
       nowMs: 0,
+      trailHighlights: new Map(),
       renderTargets: { farDepthView: () => FAR_DEPTH_VIEW_STUB },
     },
     bodyPose: () => null,
@@ -303,13 +305,11 @@ function makeState(
     impostorOn?: boolean;
     groups?: EngineState['orbitTrailGroups'];
     selection?: Partial<EngineState['selection']>;
-    kindRows?: EngineState['selectionKindRows'];
   } = {},
 ): EngineState {
   return fake<EngineState>({
     gpu: { orbitTrailRenderer },
-    selection: { select: null, focus: null, hover: null, ...opts.selection },
-    selectionKindRows: opts.kindRows ?? [],
+    selection: { select: null, focus: null, ...opts.selection },
     settings: {
       debug: {
         overlays: { 'orbit-trail-impostor': opts.impostorOn ?? false },
@@ -709,48 +709,40 @@ describe('orbitTrailsPass.draw', () => {
   );
 
   it.each([
-    ['nothing', {}, [1, 1]],
-    ['venus hovered', { hover: 'venus' }, [1, 2.5]],
-    ['venus selected', { select: 'venus' }, [1, 2.5]],
-    ['venus hovered and selected', { hover: 'venus', select: 'venus' }, [1, 2.5]],
-    ['mercury hovered, venus selected', { hover: 'mercury', select: 'venus' }, [2.5, 2.5]],
-  ] as const)(
-    "brightens the hovered and the selected body's trail, once each (%s)",
-    (_, ids: { hover?: string; select?: string }, gains) => {
-      const mercury = BODY_TRAIL_ELEMENTS.find((e) => e.id === 'mercury')!;
-      const venus = BODY_TRAIL_ELEMENTS.find((e) => e.id === 'venus')!;
-      const pickIds = new Map([
-        [mercury.id, 111],
-        [venus.id, 222],
-      ]);
-      const ref = (id?: string) => (id === undefined ? null : { type: 'body', id });
-      const renderer = makeRendererSpy();
-      orbitTrailsPass.draw({
-        sampledDepth: makeDepth(),
-        pass: PASS_STUB,
-        view: makeNear0View(),
-        ctx: makeDrawCtx(),
-        state: makeState(renderer, {
-          groups: [{ show: 'orbitTrails', rows: [mercury, venus], pickIds, fade: () => 1 }],
-          selection: { hover: ref(ids.hover), select: ref(ids.select) } as never,
-          kindRows: [
-            fake<EngineState['selectionKindRows'][number]>({
-              type: 'body',
-              encodePick: (body) => pickIds.get((body as BodyRef).id)!,
-            }),
-          ],
-        }),
-        renderers: { orbits: renderer } as never,
-        sampled: {},
-      });
-      const { params } = drawn().mock.calls[0]![2].columns;
-      for (const [row, el] of [mercury, venus].entries()) {
-        for (const i of [0, 1, 2]) {
-          expect(params[row * 4 + i]).toBeCloseTo(el.color[i]! * gains[row]!);
-        }
+    [0, 1],
+    [0.5, 1.75],
+    [1, 2.5],
+  ])("scales only the highlighted body's trail colour (blend %s)", (blend, gain) => {
+    const mercury = BODY_TRAIL_ELEMENTS.find((e) => e.id === 'mercury')!;
+    const venus = BODY_TRAIL_ELEMENTS.find((e) => e.id === 'venus')!;
+    const pickIds = new Map([
+      [mercury.id, 111],
+      [venus.id, 222],
+    ]);
+    const renderer = makeRendererSpy();
+    const ctx = makeDrawCtx();
+    ctx.snapshot.trailHighlights = new Map([[222, blend]]);
+    orbitTrailsPass.draw({
+      sampledDepth: makeDepth(),
+      pass: PASS_STUB,
+      view: makeNear0View(),
+      ctx,
+      state: makeState(renderer, {
+        groups: [{ show: 'orbitTrails', rows: [mercury, venus], pickIds, fade: () => 1 }],
+      }),
+      renderers: { orbits: renderer } as never,
+      sampled: {},
+    });
+    const { params } = drawn().mock.calls[0]![2].columns;
+    for (const [row, el, expected] of [
+      [0, mercury, 1],
+      [1, venus, gain],
+    ] as const) {
+      for (const i of [0, 1, 2]) {
+        expect(params[row * 4 + i]).toBeCloseTo(el.color[i]! * expected);
       }
-    },
-  );
+    }
+  });
 
   it('rides a moon trail centre on its propagated parent, not the J2000 centre', () => {
     composeMock.mockClear();
@@ -775,6 +767,7 @@ describe('orbitTrailsPass.draw', () => {
         simDays,
         focusBlend: 0,
         nowMs: 0,
+        trailHighlights: new Map(),
         renderTargets: { farDepthView: () => FAR_DEPTH_VIEW_STUB },
       },
       bodyPose: () => null,
@@ -1019,6 +1012,7 @@ describe('orbitTrailsPass.draw', () => {
         simDays,
         focusBlend: 0,
         nowMs: 0,
+        trailHighlights: new Map(),
         renderTargets: { farDepthView: () => FAR_DEPTH_VIEW_STUB },
       },
       bodyPose: () => null,
@@ -1094,6 +1088,7 @@ describe('orbitTrailsPass.draw', () => {
         simDays: CONST_J2000,
         focusBlend: 0,
         nowMs: 0,
+        trailHighlights: new Map(),
         meshBodies: [],
         sceneBodies: sceneBodiesAt(CONST_J2000),
         renderTargets: { farDepthView: () => FAR_DEPTH_VIEW_STUB },

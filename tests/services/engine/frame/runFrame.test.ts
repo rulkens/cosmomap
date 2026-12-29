@@ -99,6 +99,7 @@ import type { DriverId } from '../../../../src/@types/engine/camera/DriverId';
 import type { ClipPlayer } from '../../../../src/@types/engine/subsystems/ClipPlayer';
 import type { FrameContentPlanner } from '../../../../src/@types/engine/frame/FrameContentPlanner';
 import { DEFAULT_ORIENTATION } from '../../../../src/data/defaults';
+import { createTrailHighlightSubsystem } from '../../../../src/services/engine/subsystems/trailHighlightSubsystem';
 import { createRecedingFocusSubsystem } from '../../../../src/services/engine/subsystems/recedingFocusSubsystem';
 import {
   inputSourceAttached,
@@ -139,6 +140,7 @@ function makeState(): EngineState {
     subsystems: {
       scheduler: { requestRender: vi.fn() },
       clipPlayer: { tick: vi.fn<ClipPlayer['tick']>((clipEpoch) => ({ clipEpoch })) },
+      trailHighlight: createTrailHighlightSubsystem({ requestRender: vi.fn() }),
     },
     booted: false,
     viewRig: 'mono',

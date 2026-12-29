@@ -72,6 +72,7 @@ const NO_ANIM = {
 function makeState(over: {
   fadesAnimating?: boolean;
   focusAwake?: boolean;
+  highlightAwake?: boolean;
   followWinner?: boolean;
   followSaturated?: boolean | null;
 }): EngineState {
@@ -92,6 +93,7 @@ function makeState(over: {
     subsystems: {
       fades: { isAnyAnimating: () => over.fadesAnimating ?? false },
       recedingFocus: { isAwake: () => over.focusAwake ?? false },
+      trailHighlight: { isAwake: () => over.highlightAwake ?? false },
     },
   });
 }
@@ -100,6 +102,11 @@ describe('shouldKeepTicking', () => {
   it('at rest (camera at rest, no fades/focus) → false', () => {
     const state = makeState({});
     expect(shouldKeepTicking(state, restingRoot, 1000, NO_ANIM, CAMERA_DRIVERS)).toBe(false);
+  });
+
+  it('a trail highlight mid-fade → true', () => {
+    const state = makeState({ highlightAwake: true });
+    expect(shouldKeepTicking(state, restingRoot, 1000, NO_ANIM, CAMERA_DRIVERS)).toBe(true);
   });
 
   it('a held gesture → true (selectCameraActive)', () => {

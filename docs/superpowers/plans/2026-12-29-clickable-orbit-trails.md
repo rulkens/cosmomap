@@ -68,12 +68,12 @@ the orbit-trail bullet).
 
 ## Task 3: the hovered and the selected trail brighten
 
-**Files:** `src/services/engine/frame/passes/orbitTrailsPass.ts` or `visibleOrbitTrails.ts`,
-`src/@types/engine/frame/PassState.d.ts`, `src/data/bodies/orbitTrailConstants.ts`.
+**Files:** `src/services/engine/frame/passes/orbitTrailsPass.ts`,
+`src/services/engine/subsystems/trailHighlightSubsystem.ts`, `src/data/bodies/orbitTrailConstants.ts`.
 
-- A trail whose `pickId` is the encoded pick of `state.selection.hover` or `state.selection.select` has its colour
-  multiplied by `HIGHLIGHTED_TRAIL_GAIN`, once (start at 2.5; the owner judges it live). `PassState` picks `selectionKindRows`.
-- [x] Test: hovering or selecting a body scales only that body's colour.
+- `trailHighlight` fades the pick ids of `state.selection.hover` and `.select` over 200 ms; `runFrame` puts the blends
+  on the snapshot, and the pass scales a trail's colour by up to `HIGHLIGHTED_TRAIL_GAIN` (2.5; the owner judges it live).
+- [x] Test: only the highlighted body's colour is scaled, by its blend.
 
 ## Definition of Done
 

@@ -12,7 +12,6 @@ export type PassState = Pick<
   | 'tier'
   | 'selection'
   | 'selectionRows'
-  | 'selectionKindRows'
   | 'orbitTrailGroups'
   | 'sampledTrailGroups'
   | 'gpu'

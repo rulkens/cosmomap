@@ -16,7 +16,6 @@ import { orbitImpostorRenderers } from '../orbitImpostorRenderers';
 import type { ShowKey } from '../../../../@types/animation/ShowKey';
 import type { OrbitTrailImpostorRenderer } from '../../../gpu/renderers/bodies/@types/OrbitTrailImpostorRenderer';
 import type { OrbitTrailRenderer } from '../../../gpu/renderers/bodies/@types/OrbitTrailRenderer';
-import { encodeSelectionPick } from '../../../../utils/selection/encodeSelectionPick';
 import { orbitTrailView } from '../orbitTrailView';
 
 /**
@@ -62,15 +61,11 @@ export const orbitTrailsPass = passDef<
   },
 
   draw({ pass, view, sampledDepth, ctx, state, renderers: { orbits, impostor } }) {
-    const { hover, select } = state.selection;
-    // A ref with no pick id encodes to null, which no trail's id equals.
-    const highlighted = new Set(
-      [hover, select].map((ref) => encodeSelectionPick(state.selectionKindRows, ref)),
-    );
     const trails = visibleOrbitTrails(state, ctx).map((trail) => {
-      if (!highlighted.has(trail.pickId)) return trail;
+      const blend = ctx.snapshot.trailHighlights.get(trail.pickId);
+      if (blend === undefined) return trail;
+      const gain = 1 + (HIGHLIGHTED_TRAIL_GAIN - 1) * blend;
       const [r, g, b] = trail.color;
-      const gain = HIGHLIGHTED_TRAIL_GAIN;
       return { ...trail, color: [r * gain, g * gain, b * gain] as const };
     });
     drawOrbitConics(pass, orbits, trails, orbitTrailView(view, sampledDepth, ctx, state), impostor);

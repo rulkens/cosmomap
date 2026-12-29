@@ -21,4 +21,6 @@ export type BodySpherePickArgs = {
   readonly camPosLocal: Readonly<Vec3>;
   /** Fully-packed pick id (`packPickWord(code, seedIndex)`). */
   readonly packedId: number;
+  /** A star's disc, which shares its pick target with the depth bands and is floored to theirs. */
+  readonly onStarBand?: boolean;
 };

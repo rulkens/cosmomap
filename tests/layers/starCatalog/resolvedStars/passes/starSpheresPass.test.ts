@@ -66,7 +66,12 @@ import { STAR_CATALOG_SOURCE_ROWS } from '../../../../../src/layers/starCatalog/
 import { testPickCode } from '../../../../support/testPickCode';
 
 const pickSphereSpy = vi.hoisted(() =>
-  vi.fn<(pass: GPURenderPassEncoder, args: { packedId: number; callKey: string }) => void>(),
+  vi.fn<
+    (
+      pass: GPURenderPassEncoder,
+      args: { packedId: number; callKey: string; onStarBand?: boolean },
+    ) => void
+  >(),
 );
 beforeEach(() => pickSphereSpy.mockClear());
 vi.mock('../../../../../src/services/gpu/renderers/bodies/render/draw/drawBodyPickSphere', () => ({
@@ -440,6 +445,7 @@ describe('starSpheresPass.drawPick', () => {
 
     // Exactly one sphere pick recorded — only Sirius resolved.
     expect(pickSphereSpy).toHaveBeenCalledTimes(1);
+    expect(pickSphereSpy.mock.calls[0]![1].onStarBand).toBe(true);
 
     const decoded = unpackPick(pickSphereSpy.mock.calls[0]![1].packedId)!;
     const seedIndex = seedIndexOfBody('sirius', SCENE_STARS);

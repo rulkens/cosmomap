@@ -28,7 +28,7 @@ export const drawBodyPickSphere: DrawFn<BodyPickDef, [args: BodySpherePickArgs]>
     packedId: args.packedId >>> 0,
   });
 
-  pass.setPipeline(pipelines.sphere);
+  pass.setPipeline(args.onStarBand ? pipelines.starSphere : pipelines.sphere);
   pass.setBindGroup(
     0,
     bindGroup(device, BODY_PICK_SPHERE_LAYOUT, {

@@ -36,13 +36,13 @@
 // So at any pixel where the classes overlap: the Earth glint beats a planet
 // glint beats a moon glint beats a structure ring beats scene/famous stars
 // beat orbit trails beat survey stars beat the Milky Way backdrop — pure
-// importance, independent of true distance. (Classes
-// that keep TRUE depth — resolved spheres, and within-far scene stars — sit in
-// front of every band automatically because their z/w is well above 0.00050 at
-// foreground range (reversed-Z: nearer = larger z); that is the resolved-sphere +
-// physical-star priority, free. A glint deliberately LOSES to a resolved sphere
-// nearer than ~orbitDistance/4, whose true z/w rises above the glint bands — a
-// planet's own disk out-picks its glint stamp, which is right.)
+// importance, independent of true distance. (Within-far scene stars keep TRUE
+// depth and sit in front of every lower band. Resolved BODY spheres keep true
+// depth too, in their own body slab's target, where no band competes. Resolved
+// STAR spheres share NEAR0 with the bands and are floored to the scene-star
+// band. A glint deliberately LOSES to a resolved sphere nearer than
+// ~orbitDistance/4, whose true z/w rises above the glint bands — a planet's own
+// disk out-picks its glint stamp, which is right.)
 //
 // ## Why the glint class carries its priority as DATA, not draw order
 //
@@ -98,6 +98,8 @@
 //                                z/w being exactly eps for 'z = w * eps': the
 //                                structure is selected before the stars inside
 //                                its disc, as its label is.
+//   - bodies/spherePick.wesl   — 'fsPickStar' floors a star sphere's frag_depth
+//                                to PICK_BAND_SCENE_STAR_EPS.
 //   - bodies/orbitTrail/fragmentPick.wesl — writes frag_depth in
 //                                [1, 1 + PICK_BAND_ORBIT_TRAIL_SPREAD] x
 //                                PICK_BAND_ORBIT_TRAIL_EPS, higher nearer the line.

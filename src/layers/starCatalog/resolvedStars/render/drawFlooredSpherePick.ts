@@ -125,5 +125,6 @@ export function drawFlooredSpherePick(
     camPosLocal: camLocal,
     packedId: args.packedId,
     callKey: args.callKey,
+    onStarBand: true,
   });
 }

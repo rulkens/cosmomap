@@ -1,5 +1,5 @@
 import type { RenderPipelineSpec } from '../../../../../../../packages/shared/src/@types/rendering/pipelines/RenderPipelineSpec';
-import type { BodyPickPipelineOptions } from '../../@types/BodyPickPipelineOptions';
+import type { BodyPickSpherePipelineOptions } from '../../@types/BodyPickSpherePipelineOptions';
 import SPHERE_PICK from '../../../../shaders/bodies/spherePick.wesl?static';
 import { resolveDepthCompare } from '../../../../../../utils/gpu/resolveDepthCompare';
 import { BODY_PICK_SPHERE_VERTEX_LAYOUT } from '../layouts/bodyPickSphereVertexLayout';
@@ -10,9 +10,9 @@ import { BODY_PICK_SPHERE_LAYOUT } from '../layouts/bodyPickSphereLayout';
  * it, ray-traces the analytic sphere per fragment and writes that hit's depth, so the clickable disc
  * is the body's exact disc. Depth-tested (NEAR0 profile) so a Moon in front of Earth wins.
  */
-export function bodyPickSpherePipeline(opts: BodyPickPipelineOptions): RenderPipelineSpec {
+export function bodyPickSpherePipeline(opts: BodyPickSpherePipelineOptions): RenderPipelineSpec {
   return {
-    label: 'body-pick-sphere-pipeline',
+    label: `body-pick-sphere-pipeline-${opts.fragmentEntry}`,
     layout: [BODY_PICK_SPHERE_LAYOUT],
     vertex: {
       module: SPHERE_PICK,
@@ -20,7 +20,11 @@ export function bodyPickSpherePipeline(opts: BodyPickPipelineOptions): RenderPip
       buffers: BODY_PICK_SPHERE_VERTEX_LAYOUT,
     },
     // r32uint cannot blend; depth resolves overlapping spheres instead.
-    fragment: { module: SPHERE_PICK, entryPoint: 'fsPick', targets: [{ format: 'r32uint' }] },
+    fragment: {
+      module: SPHERE_PICK,
+      entryPoint: opts.fragmentEntry,
+      targets: [{ format: 'r32uint' }],
+    },
     primitive: {
       topology: 'triangle-list',
       frontFace: 'ccw', // matches uvSphereMesh winding + the visual sphere bodies

@@ -259,7 +259,7 @@ declare module '*/bodies/sampledTrail/vertex.wesl?static' {
 
 declare module '*/bodies/spherePick.wesl?static' {
   type L<V> = import('../../packages/shared/src/@types/rendering/pipelines/StructLayout').StructLayout<V>;
-  const shader: import('../../packages/shared/src/@types/rendering/pipelines/ShaderSource').ShaderSource & { readonly structs: { readonly SpherePickUniforms: { readonly uniform: L<{ readonly mvp: readonly number[] | Float32Array; readonly camPosLocal: readonly [number, number, number] | Float32Array; readonly packedId: number }> } }; readonly bindings: { readonly 0: { readonly uniforms: { readonly binding: 0; readonly entries: "vs" | "fsPick"; readonly kind: "uniform"; readonly type: "SpherePickUniforms" } } }; readonly vertexInputs: { readonly vs: { readonly position: { readonly location: 0; readonly type: "vec3<f32>" } } } };
+  const shader: import('../../packages/shared/src/@types/rendering/pipelines/ShaderSource').ShaderSource & { readonly structs: { readonly SpherePickUniforms: { readonly uniform: L<{ readonly mvp: readonly number[] | Float32Array; readonly camPosLocal: readonly [number, number, number] | Float32Array; readonly packedId: number }> } }; readonly bindings: { readonly 0: { readonly uniforms: { readonly binding: 0; readonly entries: "vs" | "fsPick" | "fsPickStar"; readonly kind: "uniform"; readonly type: "SpherePickUniforms" } } }; readonly vertexInputs: { readonly vs: { readonly position: { readonly location: 0; readonly type: "vec3<f32>" } } } };
   export default shader;
 }
 

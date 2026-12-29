@@ -12,6 +12,7 @@ import { devWatchIgnored } from './tools/utils/vite/devWatchIgnored.ts';
 import { inlineEntryCssPlugin } from './tools/utils/vite/inlineEntryCssPlugin.ts';
 import { remoteRelayPlugin } from './tools/utils/vite/remoteRelayPlugin.ts';
 import { satelliteJsDistAlias } from './tools/utils/vite/satelliteJsDistAlias.ts';
+import { wordmarkHtmlPlugin } from './tools/utils/vite/wordmarkHtmlPlugin.ts';
 import { minifyStaticWgslPlugin } from './tools/utils/wgsl/minifyStaticWgslPlugin.ts';
 
 // ── Opt-in LAN HTTPS for on-device (iPad/iPhone) testing ────────────────────
@@ -84,6 +85,7 @@ export default defineConfig(({ command }) => ({
     minifyStaticWgslPlugin(),
     react(),
     inlineEntryCssPlugin(),
+    wordmarkHtmlPlugin(),
     remoteRelayPlugin(),
     devRootToAppPlugin(),
   ],

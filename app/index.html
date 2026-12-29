@@ -130,7 +130,7 @@
          text changes; Jost is first pinned to its one weight:
            pyftsubset public/fonts/CormorantGaramond-SemiBold.woff2 \
              --text="Welcome to the universe cosmomap" --flavor=woff2 --layout-features=kern,liga
-           fonttools varLib.instancer <jost-latin-wght-normal.woff2> wght=200 -o jost.ttf
+           fonttools varLib.instancer public/fonts/Jost-Variable.woff2 wght=200 -o jost.ttf
            pyftsubset jost.ttf --text="<every line in .boot-column>" --flavor=woff2 */
       @font-face {
         font-family: 'Cormorant Boot';
@@ -168,21 +168,14 @@
         margin-block: auto;
       }
       #boot .boot-logo {
-        display: block;
-        width: 121.5px;
-        height: 33.9px;
-        overflow: visible;
-        fill: currentColor;
-        font: 600 100px 'Cormorant Boot';
-      }
-      #boot .boot-logo g {
-        fill: none;
-        stroke: url(#boot-ring);
-        stroke-linecap: round;
+        --font-family-display: 'Cormorant Boot';
+        --color-bg: #000;
+        width: max-content;
+        font-size: 30px;
       }
       #boot h1 {
         margin: 24px 0;
-        color: #fff;
+        color: #e8eeff;
         font:
           600 48px/1.04 'Cormorant Boot',
           'Cormorant Garamond',
@@ -290,40 +283,7 @@
   <body>
     <div id="boot">
       <div class="boot-column">
-        <!-- The drawing of Wordmark.tsx (packages/shared), numbers from wordmarkDrawing.ts. -->
-        <svg class="boot-logo" viewBox="-2 -82 405 113" role="img" aria-label="CosmoMap">
-          <defs>
-            <linearGradient id="boot-ring" gradientUnits="userSpaceOnUse" x1="190.5" x2="240.5">
-              <stop offset="0" stop-color="rgb(200 220 255 / 0.45)" />
-              <stop offset="0.3" stop-color="rgb(232 238 255 / 0.95)" />
-              <stop offset="0.7" stop-color="rgb(232 238 255 / 0.95)" />
-              <stop offset="1" stop-color="rgb(200 220 255 / 0.45)" />
-            </linearGradient>
-            <mask
-              id="boot-planet"
-              maskUnits="userSpaceOnUse"
-              x="-2"
-              y="-82"
-              width="405"
-              height="113"
-            >
-              <rect x="-2" y="-82" width="405" height="113" fill="#fff" />
-              <circle cx="215.5" cy="-19.3" r="21.5" fill="#000" />
-            </mask>
-          </defs>
-          <g transform="rotate(-18 215.5 -19.3)" stroke-width="3">
-            <path d="M190.5-19.3A25 8 0 0 1 240.5-19.3" mask="url(#boot-planet)" />
-          </g>
-          <text letter-spacing="-2.4" aria-hidden="true">cosmomap</text>
-          <g transform="rotate(-18 215.5 -19.3)" stroke-width="3">
-            <path
-              d="M190.5-19.3A25 8 0 0 0 240.5-19.3"
-              style="stroke: rgb(0 0 0 / 0.7)"
-              stroke-width="6"
-            />
-            <path d="M190.5-19.3A25 8 0 0 0 240.5-19.3" />
-          </g>
-        </svg>
+        <div class="boot-logo"><!-- Wordmark --></div>
         <h1>Welcome<br />to the universe</h1>
         <p class="boot-status" role="status">
           <span>Loading…</span>

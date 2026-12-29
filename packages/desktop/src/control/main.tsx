@@ -1,6 +1,7 @@
 /** Entry of the control page; `?view=about` renders About alone, for the shell's About window. */
 
 import { createRoot } from 'react-dom/client';
+import '../../../shared/src/styles/fonts.css';
 import '../../../shared/src/styles/tokens.css';
 import './control.css';
 import AboutWindow from './shell/components/AboutWindow/AboutWindow';

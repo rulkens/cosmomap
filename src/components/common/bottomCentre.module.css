@@ -1,0 +1,20 @@
+/* Bottom centre of the desktop HUD, above the time bar's row. */
+.bottomCentre {
+  position: fixed;
+  left: 50%;
+  translate: -50%;
+  bottom: calc(var(--corner-offset) + var(--time-toolbar-height) + var(--space-3));
+  z-index: 10;
+  max-width: calc(100vw - 2 * var(--corner-offset));
+}
+
+/*
+ * Too narrow to centre clear of the left panel: centre on the band between it and the scale bar.
+ * `--scale-bar-width` resolves its `ch` in the composing element's font.
+ */
+@media (min-width: 769px) and (max-width: 903px) {
+  .bottomCentre {
+    left: calc((100vw + var(--panel-width) - var(--scale-bar-width)) / 2);
+    max-width: calc(100vw - var(--panel-width) - var(--scale-bar-width) - 4 * var(--corner-offset));
+  }
+}

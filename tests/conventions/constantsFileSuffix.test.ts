@@ -82,7 +82,6 @@ const ALLOWED: readonly string[] = [
   'src/data/camera/timeline/timelineLegWallMs.ts',
   'src/data/camera/timeline/timelineRampMs.ts',
   'src/data/camera/timeline/timelineSurfaceStandoff.ts',
-  'src/data/creditGroups.ts',
   'src/data/debug/debugOverlayRows.ts',
   'src/data/defaults.ts',
   'src/data/earthGmKm3S2.ts',

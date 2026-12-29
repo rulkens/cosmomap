@@ -1,0 +1,19 @@
+.root {
+  display: block;
+  flex-shrink: 0;
+  width: max-content;
+  letter-spacing: normal;
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition-color);
+}
+
+@media (hover: hover) {
+  .root:hover {
+    color: var(--color-accent);
+  }
+}
+
+.root:focus-visible {
+  color: var(--color-accent);
+}

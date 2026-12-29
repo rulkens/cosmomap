@@ -21,6 +21,7 @@ describe('the press kit credits', () => {
 
   it('credits the film and the portrait', () => {
     expect(credits).toContain(PRESS_KIT.filmCredit);
+    expect(credits).toContain(PRESS_KIT.filmTerms);
     expect(credits).toContain(PRESS_KIT.portraitCredit);
   });
 });

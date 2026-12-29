@@ -1,0 +1,21 @@
+/* The underlined links of a scene text; `link` is also composed by what looks like one. */
+.link {
+  color: var(--color-accent);
+  text-decoration: underline 1px color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 0.22em;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+.link:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+.quiet {
+  composes: link;
+  color: var(--color-fg-base);
+}

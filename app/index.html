@@ -99,7 +99,8 @@
     </script>
 
     <!--
-      Design tokens + page reset live in packages/shared/src/styles/global.css.  We import
+      Design tokens, faces and the page reset live in packages/shared/src/styles/ (tokens.css,
+      fonts.css, global.css).  We import
       them from main.tsx (side-effect import) rather than linking from this
       file so Vite's module graph owns the asset and HMR works during dev.
     -->
@@ -109,10 +110,12 @@
       of black screen on a slow mobile connection, so the first paint has to
       come from this file alone: inline styles, static markup, no request
       except the title font.  main.tsx removes #boot once React has rendered.
+      It is the welcome screen without its text: same column box, logo and title,
+      so nothing moves when that screen takes over.
 
       The colours, font stacks and offsets repeat design tokens from
-      packages/shared/src/styles/global.css and the Splash column's position, because that
-      stylesheet arrives with the bundle.  The hairline matches SplashProgress
+      packages/shared/src/styles/tokens.css and the welcome screen's column position, because the
+      stylesheets arrive with the bundle.  The hairline matches SplashProgress
       so the bar carries through the handoff.
     -->
     <link
@@ -123,16 +126,23 @@
       crossorigin
     />
     <style>
-      /* The title's own glyphs from the same Cormorant file, inlined (2 kB), so
-         the first paint already sets it in the right face instead of a fallback
-         serif that swaps once the full 37 kB font lands. Regenerate when the
-         title text changes:
+      /* Only the glyphs this screen sets, inlined (2 and 3 kB), so the first paint
+         has the right faces before any font request lands. Regenerate when its
+         text changes; Jost is first pinned to its one weight:
            pyftsubset public/fonts/CormorantGaramond-SemiBold.woff2 \
-             --text="Welcome to the universe" --flavor=woff2 --layout-features=kern,liga */
+             --text="Welcome to the universe cosmomap" --flavor=woff2 --layout-features=kern,liga
+           fonttools varLib.instancer public/fonts/Jost-Variable.woff2 wght=200 -o jost.ttf
+           pyftsubset jost.ttf --text="<every line in .boot-column>" --flavor=woff2 */
       @font-face {
         font-family: 'Cormorant Boot';
         font-weight: 600;
-        src: url('data:font/woff2;base64,d09GMgABAAAAAAekAA8AAAAAD1gAAAdMAAQAQgAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbgjQcMAZgP1NUQVREAGQRCAqRFI1rATYCJANACyIABCAFhDwHIBuKDFGUilVB8fMwNqYVX6Kf0UIcu+PqG8WGzodw0393FypJ2oaaBmidGjURJi6wefhiLVOTyhfb/LsyNK9BIV+6OOiVIOYBImKb95hN0dKMRkMbY0ExyPofwL//ffu1+vcO1+beJUEnNEr6s9iy+Om+QSWJatOQiITk0TxxGQnpGniiBUIomJoOp5NtYUUWve795kcfEIAI/BIUQTgjCIAXZ4boxWMCz8y7gW/Su4A98D8AAoANpN8aeg8GNE8cyogR1DvkDWxzQ+eAU30qbGdL6U5n+9UOftSxYPsKH3qiz/13gtGZwsEpGAjYYXbgwSDCGQ6NRw6qgEMFLL49AAYKFVdlQuyBGBXEjjY6o+N89WIwpTsP7DKzwOFmN45qaStUAFUsF6BiO6QfDF6DkxPAHzAfiwuQTWNr/n8CcGXED/QkC+jEPLmaMAgIuEspuM/04SOmEAH4MUhFxMorJQSxrwgkXU2JU8GEcpYRMhDLkUMtSqSvX5W1YDCGYiTGY5qN7jUCYzDpZ20/2GW9nVZbyRoBCwKSmLvYXHKYLLx9gbngDIBtOHDW+RBwZskmSz4kAptnqE4OFbSyrNPo1M5uwRlBTgFBei03vPUDxbPfql3beMUsWLZu9S2uH+9t4pUV8W25xuG26kEcqFu3zx3uqg4f+saOutVDWg6vc0gH2Q4pdGtsUnp6iLmXzyRYrp6EaQev7PJdtYtXumDq7k7aOsza4X6iSwgutpsw8ypeCf6g06vFahEsHeBMOzOrvcYrVyIWEXMGHuGel3s36gZekJJqi7sHtNK0AX0No7KLmHcLlp0wFTyqm8DF5E7ihwsVodFLNnNvmO8Ucdql2k1qRsNb2qK7u39XV6Sll5h7HgUDHho9zz8+LVj6QPY3tWVHa9qqlUc90nMHo2nvyZCtJ/fCdKGLV46FdnaSZrPVY+XFmyns4Wvedyp026l9xFxt/dGQDoqyBiaFmPfdatrRpBzbR3Rs3eP4/SCrBdR0VrCc9rJ2uJ/pMh7r4YmlN2WIoqxoUnoIMa/L6jk5lC7u2RvlcaHLSE0rBcv22Fs1fsAr+3A6Sq3O6Mva9+0aj/z6LeIRn6ZG4/pz+dtv0MldTB/w/Oaeiag4/Rhnutp9W/CkdE4Jc3P71/9OlcWdicyJmDzCoa5MZOHfD7yxa+70lFtOVKS6IwUX/44ufv7F020pkFy3uEuS6+HvP/lm44G70qkobVffp8H+ht1OGWsKa/zJSHhznK/vz15UpJrcksJDeC0UtaRHGmMN4VUFibV+4QHzazylGd6eS6ZMbfGNS2ouSghsKDKkB9ydpx6uji2V4VVEppkdYdPdU7uslts1Sp5EiGopmxkxWsuJnBsJ8Ff/HX69Y1yzXKCrrmhqSTOkZOanXnSLoKcza0dHHNN+rnZIOhpXIb+dLxFuGRN8Eo7DMrKTu9rfT1P6q+9tX++PTj67vZMRUoEo59TOu2Wj9IagnNWliTq7afz9NYg1+hrNY9O5qDEtLnF1jmuh9ufeLkSzkZ91SVqedjNids457nQlY8R5+TNXR+vLuHJ5QU4e5av0T3KDtxrJ3i92pi7Sy/nafhVDmtMNqRn5aRcvC5bT+xP6WsxuS4sfkJoYVpEbV+kVktOWEdM3KTvDONBwWR9bWVkUOvBxiD62tCxfN/QrrHIe3SfXIHns8XRtcXdNUEsO3v+9GV3Ybn7/zwrmRM43n4QF/+n4Kq+J7cY3v/tbK/O5wfE+/5xXJ3HEyDbQ/YNFX59bgv8HI8vn3PpYF2HK89R5FLUucHDz8qEidf9L9HM9iBOC9w8vdE89l7a6cxL3ZMdR5sy1RSzUeC/4WDPDkJcbWGycUW4X5R1RqTpMq3jHgTjDJ2UWpHXovpTEP+Iq5LnpMuWs7Fnqkkg5N7jK2NCUcUhx0X6qdmh+Ht8evyBboo5B+hO6B+pYJOO+ElUtxVkzFan/0qjZGuaqez+m74ceTGTSxKCwgcO5a1DssZk/RZaMd/7DRw8bsfdGrddDPBdyWpL0rYbMtP6D03Iy8lIynHLs6yPkvNBoQ31Ruq6xKDYh6J056uGuhvKAQyp8xtwBAPP/BwHAIX/rd+v39XfJ/M2BsdcA8GTJPB8AeLY1y8O24i9Ue9lWAHagAAAC7PuFKk/EcnTU04KhpPyGfqwTIFugyV8A4eERR7gwDnZUgB15CU2mWaIOesH8EwW1J8dsv5J16GsU1AmS15CKHZ2PEqCAgXCOALYAij9Bsi3+FM742J+hHK+nc6C/Cr4x+NkhMZUdiD0k+ZjIX4CYd4housYwTuCzQ4FEqpPzOFwlqE/VMwJ9dGIBirlIoiYm8ZCrvj6LIZYqi7sgK0wzy+EFjRWdjPZNRBRrWqDUmCdwJ8l4o4JS3NxcFXBP03iUATN18WYZ4VkRCdnLb3ZUQrx5SKY2rnHs5i422BrT6JknLZEfrT7FpsHsJz3L0VXpnzUc7CiEJjRoeHUhVFSF47RsaxgA')
+        src: url('data:font/woff2;base64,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')
+          format('woff2');
+      }
+      @font-face {
+        font-family: 'Jost Boot';
+        font-weight: 200;
+        src: url('data:font/woff2;base64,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')
           format('woff2');
       }
       html,
@@ -145,36 +155,27 @@
         inset: 0;
         z-index: 200;
         background: #000;
-        color: rgba(200, 220, 255, 0.85);
+        color: #e8eeff;
         font:
-          11px/1.6 ui-monospace,
-          'SF Mono',
-          Menlo,
-          monospace;
-        letter-spacing: 0.1em;
+          200 20px/1.45 'Jost Boot',
+          sans-serif;
+        letter-spacing: 0.02em;
       }
       #boot .boot-column {
         position: absolute;
-        left: 80px;
-        bottom: 80px;
+        /* Centred, and never above the window's top, as Splash.module.css places its column. */
+        inset: max(16px, 50% - 230px) auto auto 80px;
+        height: 460px;
         max-width: 440px;
       }
-      #boot .boot-label {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        font-size: 10px;
-        letter-spacing: 0.18em;
-      }
-      #boot .boot-label::before {
-        content: '';
-        width: 32px;
-        height: 1px;
-        background: #a8d0ff;
+      #boot .boot-logo {
+        --color-bg: #000;
+        width: max-content;
+        font-size: 30px;
       }
       #boot h1 {
         margin: 24px 0;
-        color: #fff;
+        color: #e8eeff;
         font:
           600 48px/1.04 'Cormorant Boot',
           'Cormorant Garamond',
@@ -257,15 +258,30 @@
           transform: translateX(400%);
         }
       }
-      @media (max-width: 768px) {
+      /* The phone layout, as PHONE_LAYOUT_QUERY has it. */
+      @media (max-width: 768px), (orientation: portrait) {
         #boot .boot-column {
-          left: 24px;
-          right: 24px;
-          bottom: 56px;
+          inset: auto 24px 24px;
+          max-width: 480px;
+          /* The welcome text's own height: six lines in its fluid size, and the rest. */
+          height: calc(233.62px + 8.7 * clamp(16px, 4.5vw, 18px));
+          margin: 0 auto;
+        }
+        #boot .boot-logo {
+          font-size: 24px;
+        }
+        #boot {
+          font-size: 18px;
         }
         #boot h1 {
           margin: 20px 0;
           font-size: 32px;
+        }
+      }
+      /* Wide enough for "Read more", as Splash.module.css has it. */
+      @media (min-width: 600px) and (orientation: portrait) {
+        #boot .boot-column {
+          height: 430.5px;
         }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -278,7 +294,7 @@
   <body>
     <div id="boot">
       <div class="boot-column">
-        <div class="boot-label">COSMOMAP</div>
+        <div class="boot-logo"><!-- Wordmark --></div>
         <h1>Welcome<br />to the universe</h1>
         <p class="boot-status" role="status">
           <span>Loading…</span>

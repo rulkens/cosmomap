@@ -161,8 +161,8 @@ unclear, and no entry here reads them as a licence.
   Skrutskie et al. 2006, AJ 131, 1163.
 - **Upstream:** <http://tdc-www.harvard.edu/2mrs/>;
   <https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=J/ApJS/199/26>. (The
-  app's Splash links the name 2MRS to NASA LAMBDA's page on 2MASS, which is
-  why that host is listed here; it is not the survey's page.)
+  desktop app's About links the name 2MRS to NASA LAMBDA's page on 2MASS, which
+  is why that host is listed here; it is not the survey's page.)
 - **Enters CosmoMap:** `data/raw/2mrs/2mrs_table3.dat` → `tools/parsers/twoMrs.ts`.
 - **Modified:** Yes. Cross-matched, given distances and re-encoded.
 - **Checked:** 2026-10-07: <http://tdc-www.harvard.edu/2mrs/>,
@@ -1904,7 +1904,7 @@ The surface tile manifests under `public/data/images/earth-tiles/` and
   provided by services from NASA's Global Imagery Browse Services (GIBS), part
   of NASA's Earth Science Data and Information System (ESDIS)." These lines are
   shown on the website's data page for this source and on its credits page;
-  the app's splash and the desktop About name NASA GIBS, EUMETSAT and JMA
+  the desktop app's About names NASA GIBS, EUMETSAT and JMA
   Himawari.
 - **Upstream:** <https://gibs.earthdata.nasa.gov/> and
   <https://view.eumetsat.int/>; details in `data/raw/clouds/README.md`.
@@ -1941,6 +1941,7 @@ The surface tile manifests under `public/data/images/earth-tiles/` and
   "The attribution shall be displayed legibly and in proximity to the usage,
   in on-line publications (social-networks etc.) it shall include the links
   and show the text as described below."
+- **Shown:** on the app's About screen.
 - **Upstream:** <https://cloudless.eox.at>; tiles from `tiles.maps.eox.at`.
 - **Enters CosmoMap:** `npm run fetch-eox` → `data/raw/eox/` →
   `build-surface-tiles` → `earth-tiles/…/albedo/`.
@@ -2635,10 +2636,9 @@ project declares a Reserved Font Name in its `OFL.txt`.
 - **Attribution:** The copyright notice and the licence with each copy of the
   font; `public/fonts/OFL-Jost.txt` holds them.
 - **Upstream:** <https://github.com/indestructible-type/Jost>
-- **Enters CosmoMap:** the npm package `@fontsource-variable/jost`
-  (`package.json`, `packages/website/package.json`,
-  `packages/desktop/package.json`), bundled by each build.
-- **Modified:** No.
+- **Enters CosmoMap:** `public/fonts/Jost-Variable.woff2`, the variable Latin
+  subset as packaged by Fontsource (`@fontsource-variable/jost` 5.3.0).
+- **Modified:** Yes. Subsetted to Latin and packed as WOFF2.
 - **Checked:** 2026-10-07: <https://raw.githubusercontent.com/indestructible-type/Jost/master/OFL.txt>
 
 ## Code and methods
@@ -2892,6 +2892,24 @@ project declares a Reserved Font Name in its `OFL.txt`.
 - **Modified:** Not known.
 - **Checked:** 2026-10-07: <https://raw.githubusercontent.com/Cyan4973/xxHash/dev/xxhash.h>
 - **Not verified:** where the function was taken from.
+
+### Feather icons (the GitHub mark)
+
+<!-- attribution: id=feather -->
+
+- **What:** The path of the "github" icon, which the About screen's link to the
+  code draws.
+- **By:** Cole Bemis and the Feather contributors.
+- **Licence:** MIT. "Copyright (c) 2013-2023 Cole Bemis", from the project's
+  `LICENSE`.
+- **Use:** Free with credit
+- **Attribution:** The copyright notice and the MIT licence with each copy;
+  `GitHubIcon.tsx` names the author and the licence.
+- **Upstream:** <https://github.com/feathericons/feather>
+- **Enters CosmoMap:** `src/components/icons/GitHubIcon/`, copied by hand.
+- **Modified:** No. The path is the upstream file's.
+- **Checked:** 2026-12-29: <https://raw.githubusercontent.com/feathericons/feather/main/LICENSE>,
+  <https://raw.githubusercontent.com/feathericons/feather/main/icons/github.svg>
 
 ### DialKit's slider (design reimplemented)
 
@@ -3287,6 +3305,7 @@ and where they come from".
 - **Upstream:** the links themselves.
 - **Enters CosmoMap:** the exhibits' `*.copy.ts` (`src/compositions/exhibits/`,
   `src/layers/*/exhibits/`), `src/components/Splash/`,
+  `src/components/About/`,
   `src/unsupportedPage.ts`, `index.html`.
 - **Modified:** Not applicable.
 - **Checked:** 2026-10-07: no page opened.
@@ -3304,8 +3323,7 @@ and where they come from".
   `electron-store`, `selfsigned`. The bundles also hold what those pull in
   (`immer`, `redux`, `reselect`, `scheduler`, and others); the build lists
   every one in `third-party-licenses.md`. Build-time tools are listed in
-  `package.json`. The Jost font package has its own entry (see entry:
-  font-jost).
+  `package.json`.
 - **By:** Their authors.
 - **Licence:** MIT, each of the nineteen named, as its own `package.json`
   states. Of the 74 packages the app's bundle held on 2026-10-07, the build

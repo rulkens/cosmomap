@@ -27,8 +27,6 @@ export const CSS_TOKEN_DEBT: Readonly<Record<string, number>> = {
   'src/components/LoadingBar/LoadingBar.module.css': 1,
   'src/components/RemotePage/RemoteSheet/RemoteSheet.module.css': 2,
   'src/components/ScaleBar/ScaleBar.module.css': 1,
-  'src/components/Splash/Splash.module.css': 36,
-  'src/components/Splash/SplashProgress.module.css': 3,
   'src/components/StatusBar/StatusBar.module.css': 2,
   'src/components/TimeBar/TimeBar.module.css': 1,
   'src/components/TourBeatRail/TourBeatRail.module.css': 3,

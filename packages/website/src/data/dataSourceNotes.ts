@@ -804,6 +804,9 @@ export const DATA_SOURCE_NOTES: Readonly<Record<string, DataSourceNote>> = {
   dialkit: {
     description: 'The slider of the app’s panels, a reimplementation of DialKit’s design.',
   },
+  feather: {
+    description: 'The GitHub mark beside the link to our code on the app’s About screen.',
+  },
   'atmosphere-methods': {
     description: 'The two papers our atmosphere shaders follow. No code of theirs is reused.',
   },

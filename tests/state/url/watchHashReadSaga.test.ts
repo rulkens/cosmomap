@@ -49,6 +49,7 @@ import { arrivalPending } from '../../../src/state/arrival/arrivalSlice';
 import { exitTakeover, takeoverStarted } from '../../../src/state/takeover/takeoverActions';
 import { asSceneBodyId } from '../../../src/utils/scene/asSceneBodyId';
 import { startTour } from '../../../src/state/tour/tourActions';
+import { dismissSplash } from '../../../src/state/ui/uiSlice';
 import { DEFAULT_ORIENTATION } from '../../../src/data/defaults';
 
 /**
@@ -96,6 +97,9 @@ function buildHarness(arrivalBody: string) {
       upBasisQuat: [0, 0, 0, 1],
     }),
   });
+  // No welcome screen up, as for everyone but a first-time visitor.
+  store.dispatch(dismissSplash(1));
+  recorded.length = 0;
   const task = sagaMiddleware.run(watchHashReadSaga);
 
   return {

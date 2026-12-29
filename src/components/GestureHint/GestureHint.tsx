@@ -6,7 +6,7 @@
  * Placement is the consumer's `className`.
  */
 
-import { useState, type ReactNode, type TransitionEvent } from 'react';
+import { useState, type ReactNode, type Ref, type TransitionEvent } from 'react';
 import cx from 'classnames';
 
 import { GESTURE_HINTS } from './GestureHint.constants';
@@ -17,9 +17,11 @@ export type GestureHintProps = {
   readonly gestures: readonly CameraGesture[];
   readonly learned: Readonly<Record<CameraGesture, boolean>>;
   readonly className?: string;
+  /** The chip while it is up: it goes null once nothing is left to teach. */
+  readonly ref?: Ref<HTMLDivElement>;
 };
 
-function GestureHint({ gestures, learned, className }: GestureHintProps): ReactNode {
+function GestureHint({ gestures, learned, className, ref }: GestureHintProps): ReactNode {
   const [shown, setShown] = useState(() => gestures.filter((g) => !learned[g]));
   if (shown.length === 0) return null;
 
@@ -31,7 +33,7 @@ function GestureHint({ gestures, learned, className }: GestureHintProps): ReactN
   };
 
   return (
-    <div className={cx(styles.root, className)} role="note">
+    <div ref={ref} className={cx(styles.root, className)} role="note">
       {shown.map((gesture) => {
         const { Icon, mouse, touch } = GESTURE_HINTS[gesture];
         return (

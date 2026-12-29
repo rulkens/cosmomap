@@ -1,4 +1,4 @@
-/* A centred title card over the star field; the Splash's eyebrow and starlight hairline. */
+/* A centred title card over the star field, with an eyebrow and a starlight hairline. */
 .root {
   display: grid;
   justify-items: center;

@@ -5,11 +5,11 @@
  */
 export type HeroMediaPlan = {
   videoFile: string;
-  inSec: number;
+  /** The take is cut from its start to here. */
   outSec: number;
   width: number;
   fps: number;
   crf: number;
   /** Opening frames of the film that show the frame after them: the app's labels are still fading out. */
-  holdFrames?: number;
+  holdFrames: number;
 };

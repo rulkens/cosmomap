@@ -27,11 +27,14 @@ export const selectCameraBase = (state: RootState): FramedCameraPose =>
 /** The committed lens in radians; a playing `fov` clip draws its own over it. */
 export const selectFovYRad = (state: RootState): number => selectCameraIntent(state).fovYRad;
 
-export const selectAutoRotate = (state: RootState): boolean =>
-  selectCameraIntent(state).autoRotate.active;
+/** Switch and rate together, for a caller that puts them back as they were. */
+export const selectAutoRotateIntent = (state: RootState): CameraIntentState['autoRotate'] =>
+  selectCameraIntent(state).autoRotate;
+
+export const selectAutoRotate = (state: RootState): boolean => selectAutoRotateIntent(state).active;
 
 export const selectAutoRotateRate = (state: RootState): number =>
-  selectCameraIntent(state).autoRotate.rate;
+  selectAutoRotateIntent(state).rate;
 
 // Camera term of the loop-continuation predicate (spec §4). The auto-rotate term
 // carries the same arm gate as the driver it stands for: in a body arm the flag is

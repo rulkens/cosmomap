@@ -9,8 +9,8 @@ A narrated, titled powers-of-ten journey — Milky Way → cosmic web → edge o
 the observable universe **and back**, **~2½ min**. Opens on a title, moves
 through stages, shows on-screen text (stage title + 1–2 narration lines) at
 every stage, then **returns to where it began** (the Milky Way), leaving the
-viewer oriented to start exploring. Launched from the splash-screen **Tour
-button**. While it runs: UI chrome hidden, cancellable on any input.
+viewer oriented to start exploring. Launched from the welcome screen's
+**Take the tour**. While it runs: UI chrome hidden, cancellable on any input.
 
 ## Audience
 

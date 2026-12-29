@@ -14,12 +14,15 @@ export type ActionPillProps = {
   readonly label: string;
   /** Printed on the pill only; pair it with `aria-keyshortcuts`, and omit it on a phone. */
   readonly keyHint?: string;
+  /** `large` for a screen's own call to action. */
+  readonly size?: 'default' | 'large';
 } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'>;
 
 function ActionPill({
   icon,
   label,
   keyHint,
+  size = 'default',
   className,
   type = 'button',
   ...rest
@@ -27,7 +30,12 @@ function ActionPill({
   return (
     <button
       type={type}
-      className={cx(styles.root, icon !== undefined && styles.withIcon, className)}
+      className={cx(
+        styles.root,
+        icon !== undefined && styles.withIcon,
+        size === 'large' && styles.large,
+        className,
+      )}
       {...rest}
     >
       {icon !== undefined && (

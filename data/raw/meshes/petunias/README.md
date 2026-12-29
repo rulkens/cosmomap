@@ -57,9 +57,8 @@ are both gitignored build products — regenerate them, don't archive them.
 ## Attribution — required
 
 CC BY 4.0 obliges credit wherever the model is shown, pre-bake included — the
-atlases are a derivative of the author's textures. The runtime carries it in the
-Splash footer's credits paragraph; `ATTRIBUTIONS.md` and the README imagery
-table carry the long form. `npm run build-meshes` copies the string below onto
+atlases are a derivative of the author's textures. The website's credits page,
+built from `ATTRIBUTIONS.md`, carries it, as does the README imagery table. `npm run build-meshes` copies the string below onto
 the generated `MESH_ASSETS.petunias` row, which is the machine-readable
 original:
 

@@ -13,7 +13,7 @@ import { createTestStore } from '../../support/createTestStore';
 import stackStyles from '../../../src/components/BottomStack/BottomStack.module.css';
 import { viewCoverRoute } from '../../../src/store/constants';
 import { dismissSplash, setPaletteOpen, setUiHidden } from '../../../src/state/ui/uiSlice';
-import { selectSplashVisible } from '../../../src/state/ui/selectors';
+import { selectAboutOpen } from '../../../src/state/ui/selectors';
 import type { FocusableTargetBase } from '../../../src/@types/engine/selection/FocusableTargetBase';
 import type { StructureTarget } from '../../../src/layers/structure/selection/@types/StructureTarget';
 
@@ -113,12 +113,10 @@ describe('PhoneHudContainer', () => {
     expect(screen.queryByText('layers content')).toBeNull();
   });
 
-  it('reopens the splash from the About dock item', () => {
+  it('opens About from the dock item', () => {
     const { store } = setup();
-    store.dispatch(dismissSplash(1));
-    expect(selectSplashVisible(store.getState())).toBe(false);
     fireEvent.click(dockButton('About CosmoMap'));
-    expect(selectSplashVisible(store.getState())).toBe(true);
+    expect(selectAboutOpen(store.getState())).toBe(true);
   });
 
   it('keeps the time row independent of the sheet', async () => {

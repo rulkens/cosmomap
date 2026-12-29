@@ -68,6 +68,7 @@ const SOURCE = [
   ...sourceFiles(join(ROOT, 'src')),
   ...sourceFiles(join(ROOT, 'packages/shared/src')),
   join(ROOT, 'app/index.html'),
+  join(ROOT, 'packages/desktop/src/control/shell/data/creditGroups.constants.ts'),
   join(ROOT, '.env.production'),
 ].map((path) => readFileSync(path, 'utf8'));
 /** Comments are scanned too: a comment is where ported code names where it came from. */

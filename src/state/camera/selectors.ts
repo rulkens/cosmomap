@@ -48,6 +48,9 @@ export const selectCameraActive = (state: RootState): boolean => {
   );
 };
 
+export const selectClip = (state: RootState): CameraIntentState['clip'] =>
+  selectCameraIntent(state).clip;
+
 export const selectClipActive = (state: RootState): boolean =>
   selectCameraIntent(state).clip !== null;
 

@@ -8,6 +8,7 @@ import DebugColorRow from '../../../../components/DebugPanel/DebugColorRow';
 import DebugTuningSection from '../../../../components/DebugPanel/DebugTuningSection';
 import sectionStyles from '../../../../components/DebugPanel/debugSection.module.css';
 import { useAppDispatch, useAppSelector } from '../../../../store/hooks';
+import { selectMeshSelfBounce } from '../../../../state/settings/selectors';
 import { selectProbeSpheres } from '../../state/probeSpheres/selectors';
 import { setProbeSpheresMaterial } from '../../state/probeSpheres/slice';
 import { PROBE_SPHERE_SLIDER_FIELDS } from '../data/probeSphereSliderFields';
@@ -29,7 +30,7 @@ function ProbeSpheresTuningSectionContainer(): React.ReactElement {
       ),
     [dispatch],
   );
-  const selfBounce = useAppSelector((s) => s.settings.debug.meshSelfBounce);
+  const selfBounce = useAppSelector(selectMeshSelfBounce);
 
   return (
     <DebugTuningSection

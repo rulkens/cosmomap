@@ -8,8 +8,7 @@ import { POLE_AXIS_REACH_RADII } from './poleAxisReachRadii.constants';
 export const POLE_AXIS_ROWS: readonly PoleAxisRow[] = BODY_BODY_ROWS.flatMap(
   ({ body, position, rotation }) => {
     if (position.kind !== 'orbit' || !('surface' in body)) return [];
-    // The authored IAU-pole rows carry no `kind`; the other two arms model no pole of their own.
-    if (!rotation || rotation.kind === 'lookAt' || rotation.kind === 'surfaceLocked') return [];
+    if (!rotation) return [];
     const radiusM = body.surface.datumRadiusM;
     // The ring table is in km, the body in metres.
     const halfLengthKm = POLE_AXIS_REACH_RADII * radiusM * SCALE_UNITS.M_TO_KM;

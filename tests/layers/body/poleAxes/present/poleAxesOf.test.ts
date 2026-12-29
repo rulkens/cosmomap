@@ -30,19 +30,19 @@ function axisSeenFrom(id: string, offsetMpc: number) {
     viewportPx: VIEWPORT_PX,
     fades: new Map([[asSceneBodyId(id), 1]]),
   });
-  return axes.find((axis) => {
-    const mid = [0, 1, 2].map(
-      (k) => (axis.northRelEyeMpc[k]! + axis.southRelEyeMpc[k]!) / 2 + eyeMpc[k]! - centre[k]!,
-    );
-    return Math.hypot(...mid) < 1000 * SCALE_UNITS.KM_TO_MPC;
-  });
+  return axes[0];
 }
 
 describe('poleAxesOf', () => {
   it('earth’s tips lie 2 radii from its centre along the celestial pole', () => {
     const axis = axisSeenFrom('earth', 60_000 * SCALE_UNITS.KM_TO_MPC)!;
     const span = sub(axis.northRelEyeMpc, axis.southRelEyeMpc);
+    // The eye is 60 000 km along +x, so the tips' midpoint is that far back.
+    const [x, y, z] = [0, 1, 2].map((k) => (axis.northRelEyeMpc[k]! + axis.southRelEyeMpc[k]!) / 2);
 
+    expect(Math.hypot(x! + 60_000 * SCALE_UNITS.KM_TO_MPC, y!, z!)).toBeLessThan(
+      SCALE_UNITS.KM_TO_MPC,
+    );
     expect(Math.hypot(...span) / SCALE_UNITS.KM_TO_MPC).toBeCloseTo(4 * 6371, 0);
     expect(unit(span)[2]).toBeCloseTo(1, 6);
   });

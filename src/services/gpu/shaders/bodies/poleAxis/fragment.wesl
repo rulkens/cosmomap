@@ -4,7 +4,6 @@
 import package::bodies::poleAxis::io::VSOut;
 import package::lib::trailOcclusion::trailClearance;
 import package::lib::ringStrip::ringAlphaOnRay;
-import package::lib::ringStrip::ringOpticalDepth;
 
 @group(0) @binding(3) var ringSampler: sampler;
 @group(0) @binding(4) var ringTexture: texture_2d<f32>;
@@ -18,7 +17,8 @@ fn ringTransmission(eye: vec2<f32>, along: f32, radii: vec2<f32>) -> f32 {
   let dir = vec3<f32>(0.0, 0.0, along) - origin;
   let alpha = ringAlphaOnRay(ringTexture, ringSampler, origin, dir, 1.0, radii.x, radii.y);
   let viewCosine = max(abs(normalize(dir).z), VIEW_COSINE_MIN);
-  return exp(-ringOpticalDepth(alpha) / viewCosine);
+  // The slab law: the strip stores normal-incidence opacity.
+  return pow(1.0 - alpha, 1.0 / viewCosine);
 }
 
 @fragment

@@ -12,9 +12,7 @@ import { drawPoleAxes } from '../render/draw/drawPoleAxes';
 import { poleAxesOf } from '../present/poleAxesOf';
 import type { poleAxisFadePlanner } from '../subsystems/poleAxisFadePlanner';
 
-/**
- * The planet axes, additive into HDR beside the orbit trails (same NEAR0 step, same occlusion).
- */
+/** The planet axes, additive into HDR beside the orbit trails (same NEAR0 step, same occlusion). */
 export function poleAxesPass(
   runtime: BodyRuntime,
   planner: ReturnType<typeof poleAxisFadePlanner>,
@@ -45,7 +43,7 @@ export function poleAxesPass(
         pxPerRad: ctx.drawPxPerRad,
         occluders: sceneOccluderSpheres(state, ctx),
         depth: sampledDepthBinding(sampledDepth, ctx.bodyPose, ctx.snapshot.renderTargets),
-        ringStrip: runtime.ringRenderer.resources.maps.committed.get('ring'),
+        ringMaps: runtime.ringRenderer.resources.maps,
       });
     },
   });

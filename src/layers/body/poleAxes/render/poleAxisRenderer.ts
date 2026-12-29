@@ -3,12 +3,9 @@ import VERTEX from '../../../../services/gpu/shaders/bodies/poleAxis/vertex.wesl
 import { createRenderer } from '../../../../services/gpu/createRenderer';
 import { rendererDef } from '../../../../services/gpu/rendererDef';
 import { scratch } from '../../../../services/gpu/resources/scratch';
-import { textureSpec } from '../../../../services/gpu/resources/textureSpec';
 import { uniformBuffer } from '../../../../services/gpu/resources/uniformBuffer';
 import { vertexBuffer } from '../../../../services/gpu/resources/vertexBuffer';
 import { TRAIL_OCCLUSION_UNIFORMS } from '../../../../services/gpu/renderers/bodies/render/uniforms/trailOcclusionUniforms';
-import { RING_MAP_SAMPLER } from '../../rings/render/samplers/ringMapSampler';
-import { RING_PLACEHOLDER_TEXTURE } from '../../rings/render/textures/ringPlaceholderTexture';
 import { POLE_AXIS_ROWS } from '../data/poleAxisRows.constants';
 import { POLE_AXIS_VERTEX_LAYOUT } from './layouts/poleAxisVertexLayout';
 import { poleAxisPipeline } from './pipelines/poleAxisPipeline';
@@ -32,8 +29,6 @@ export function createPoleAxisRenderer(
         occluders: uniformBuffer(TRAIL_OCCLUSION_UNIFORMS.size),
         uniforms: uniformBuffer(VERTEX.structs.PoleAxisUniforms.uniform.size),
         instances: vertexBuffer(max * POLE_AXIS_VERTEX_LAYOUT[0].arrayStride),
-        ringSampler: RING_MAP_SAMPLER,
-        placeholderRing: textureSpec(RING_PLACEHOLDER_TEXTURE),
         south: scratch({ floats: max * 3 }),
         north: scratch({ floats: max * 3 }),
         color: scratch({ floats: max * 3 }),

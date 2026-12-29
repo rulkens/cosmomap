@@ -18,7 +18,7 @@ export const drawPoleAxes: DrawFn<
 > = (pass, poleAxes, axes, frame) => {
   if (axes.length === 0) return;
   const { device, pipelines, resources } = poleAxes;
-  const { vp, viewportPx, pxPerRad, occluders, depth, ringStrip } = frame;
+  const { vp, viewportPx, pxPerRad, occluders, depth, ringMaps } = frame;
 
   uploadTrailOcclusion(device, resources.occluders, occluders, depth.frame, viewportPx);
   writeUniformBuffer(device, resources.uniforms, VERTEX.structs.PoleAxisUniforms.uniform, {
@@ -49,8 +49,9 @@ export const drawPoleAxes: DrawFn<
       occ: resources.occluders,
       sceneDepth: depth.view,
       uniforms: resources.uniforms,
-      ringSampler: resources.ringSampler,
-      ringTexture: ringStrip ?? resources.placeholderRing,
+      ringSampler: ringMaps.sampler,
+      // The texture, not `bodyMapView`: a view per call would defeat `bindGroup`'s identity cache.
+      ringTexture: ringMaps.committed.get('ring') ?? ringMaps.placeholders.get('ring')!,
     }),
   );
   pass.setVertexBuffer(0, resources.instances);

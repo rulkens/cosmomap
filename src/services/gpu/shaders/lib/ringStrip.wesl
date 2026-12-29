@@ -1,14 +1,5 @@
 // lib/ringStrip.wesl — a planetary ring as a flat annulus carrying a radial alpha strip.
 
-// alpha -> 1 sends tau -> infinity; clamping at 0.995 caps tau ~ 5.3, already opaque for
-// every practical view angle.
-const ALPHA_MAX: f32 = 0.995;
-
-// The strip stores NORMAL-incidence opacity; along a slant path divide by the cosine.
-fn ringOpticalDepth(alpha: f32) -> f32 {
-  return -log(1.0 - min(alpha, ALPHA_MAX));
-}
-
 // The strip's alpha where 'origin + hitT * dir' crosses the annulus at 0 < hitT < tMax, else 0.
 // The ring plane is z = 0, centred on the origin, in any length unit all arguments share.
 // 'outerRadius <= 0' means no ring.

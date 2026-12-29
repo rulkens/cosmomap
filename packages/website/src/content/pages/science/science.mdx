@@ -26,7 +26,7 @@ import Sources from '../../../components/shared/text/Sources/Sources.tsx';
 import SourceTable from '../../../components/pages/science/SourceTable/SourceTable.tsx';
 import Section from '../../../components/shared/layout/Section/Section.tsx';
 import { fact } from '../../../data/fact';
-import { REPO_URL } from '../../../data/siteIdentity';
+import { ISSUES_URL, REPO_URL } from '../../../../../shared/src/data/siteUrls.constants';
 import text from '../../../styles/type.module.css';
 import { formatDate } from '../../../utils/formatDate';
 import { narrowSizes } from '../../../utils/narrowSizes';
@@ -106,7 +106,7 @@ import { count, DERIVED, DRAWN, factIds, MEASURED, SIMPLIFIED } from './science.
       <Claims items={group.items} />
     </Group>
   ))}
-  <Note>If you find one we missed, <a href={`${REPO_URL}/issues`}>open an issue in the repository</a>.</Note>
+  <Note>If you find one we missed, <a href={ISSUES_URL}>open an issue in the repository</a>.</Note>
 </Section>
 
 <Section id="cite">

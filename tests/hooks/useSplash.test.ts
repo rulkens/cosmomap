@@ -10,92 +10,44 @@
  * argument, so these tests seed the engine slice via `engineStatusChanged`
  * before or during the render.
  *
- * Visibility init (first-visit / deep-link / seenVersion gates) is covered by
- * `buildInitialUiState.test.ts`.  These tests assert that `splashVisible`
- * follows the store and that dismiss dispatches the correct action.
- * Blocked state and error mapping are tested here end-to-end with
- * appropriate store seeds.
+ * Which visits open with it is `buildInitialUiState.test.ts`'s job.
  */
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import { createElement } from 'react';
 import type { ReactNode } from 'react';
 import { renderHook, act } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { useSplash } from '../../src/hooks/useSplash';
 import { createAppStore } from '../../src/store/createAppStore';
-import { buildInitialUiState } from '../../src/state/ui/buildInitialUiState';
 import { INITIAL_SETTINGS } from '../../src/state/settings/initialSettings';
-import { dismissSplash, reopenSplash } from '../../src/state/ui/uiSlice';
 import { engineStatusChanged, engineLoadProgressChanged } from '../../src/state/engine/engineSlice';
 import { selectSplashVisible, selectSplashDismissedVersion } from '../../src/state/ui/selectors';
 import { CURRENT_SPLASH_VERSION } from '../../src/state/ui/splashStorage';
 import type { UiState } from '../../src/@types/ui/UiState';
 
-/**
- * Render useSplash inside a Provider-wrapped store.  The `ui` seed is
- * optional; when omitted, `buildInitialUiState()` is used (reads localStorage +
- * window.location just like real boot).  Pass an explicit `ui` to set up a
- * known slice state without touching the browser environment.
- */
-function renderSplash(ui?: UiState) {
+const visibleUi: UiState = {
+  paletteOpen: false,
+  uiHidden: false,
+  debugPanelOpen: false,
+  paletteTab: 'highlights',
+  splash: { visible: true, dismissedVersion: null },
+  aboutOpen: false,
+  learnedGestures: { look: false, zoom: false },
+};
+
+function renderSplash() {
   const { store } = createAppStore({
     settings: INITIAL_SETTINGS,
-    ui: ui ?? buildInitialUiState(),
+    ui: visibleUi,
   });
   const wrapper = ({ children }: { children: ReactNode }) =>
     createElement(Provider, { store, children });
   return { store, ...renderHook(() => useSplash(), { wrapper }) };
 }
 
-describe('useSplash — slice-backed visibility', () => {
-  beforeEach(() => {
-    window.localStorage.clear();
-    window.history.replaceState(null, '', '/');
-  });
-
-  it('splashVisible follows store dispatches (dismiss → reopen cycle)', () => {
-    const ui: UiState = {
-      paletteOpen: false,
-      uiHidden: false,
-      debugPanelOpen: false,
-      paletteTab: 'highlights',
-      splash: { visible: true, dismissedVersion: null },
-      aboutOpen: false,
-      learnedGestures: { look: false, zoom: false },
-    };
-    const { store, result } = renderSplash(ui);
-
-    expect(result.current.splashVisible).toBe(true);
-
-    act(() => {
-      store.dispatch(dismissSplash(CURRENT_SPLASH_VERSION));
-    });
-    expect(result.current.splashVisible).toBe(false);
-
-    act(() => {
-      store.dispatch(reopenSplash());
-    });
-    expect(result.current.splashVisible).toBe(true);
-  });
-});
-
 describe('useSplash — dispatch on dismiss', () => {
-  beforeEach(() => {
-    window.localStorage.clear();
-    window.history.replaceState(null, '', '/');
-  });
-
   it('dismiss dispatches dismissSplash — sets visible:false and records version', () => {
-    const ui: UiState = {
-      paletteOpen: false,
-      uiHidden: false,
-      debugPanelOpen: false,
-      paletteTab: 'highlights',
-      splash: { visible: true, dismissedVersion: null },
-      aboutOpen: false,
-      learnedGestures: { look: false, zoom: false },
-    };
-    const { store, result } = renderSplash(ui);
+    const { store, result } = renderSplash();
 
     act(() => {
       result.current.dismiss();
@@ -107,24 +59,10 @@ describe('useSplash — dispatch on dismiss', () => {
 });
 
 describe('useSplash — blocked state', () => {
-  beforeEach(() => {
-    window.localStorage.clear();
-    window.history.replaceState(null, '', '/');
-  });
-
   // Gating the CTAs on the catalogs again would strand a slow connection on
   // the splash for minutes: the in-flight download here must not block.
   it('unblocks once the engine is drawing, while downloads are still in flight', () => {
-    const ui: UiState = {
-      paletteOpen: false,
-      uiHidden: false,
-      debugPanelOpen: false,
-      paletteTab: 'highlights',
-      splash: { visible: true, dismissedVersion: null },
-      aboutOpen: false,
-      learnedGestures: { look: false, zoom: false },
-    };
-    const { store, result } = renderSplash(ui);
+    const { store, result } = renderSplash();
     expect(result.current.blocked).toBe(true);
 
     act(() => {
@@ -139,21 +77,6 @@ describe('useSplash — blocked state', () => {
 });
 
 describe('useSplash error mapping', () => {
-  beforeEach(() => {
-    window.localStorage.clear();
-    window.history.replaceState(null, '', '/');
-  });
-
-  const visibleUi: UiState = {
-    paletteOpen: false,
-    uiHidden: false,
-    debugPanelOpen: false,
-    paletteTab: 'highlights',
-    splash: { visible: true, dismissedVersion: null },
-    aboutOpen: false,
-    learnedGestures: { look: false, zoom: false },
-  };
-
   /** Helper: render useSplash with an explicit engine `status` seeded in the store. */
   function renderWithStatus(statusPayload: Parameters<typeof engineStatusChanged>[0]) {
     const { store } = createAppStore({ settings: INITIAL_SETTINGS, ui: visibleUi });

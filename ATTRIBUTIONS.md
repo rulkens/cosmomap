@@ -161,8 +161,8 @@ unclear, and no entry here reads them as a licence.
   Skrutskie et al. 2006, AJ 131, 1163.
 - **Upstream:** <http://tdc-www.harvard.edu/2mrs/>;
   <https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=J/ApJS/199/26>. (The
-  app's Splash links the name 2MRS to NASA LAMBDA's page on 2MASS, which is
-  why that host is listed here; it is not the survey's page.)
+  desktop app's About links the name 2MRS to NASA LAMBDA's page on 2MASS, which
+  is why that host is listed here; it is not the survey's page.)
 - **Enters CosmoMap:** `data/raw/2mrs/2mrs_table3.dat` → `tools/parsers/twoMrs.ts`.
 - **Modified:** Yes. Cross-matched, given distances and re-encoded.
 - **Checked:** 2026-10-07: <http://tdc-www.harvard.edu/2mrs/>,
@@ -1904,7 +1904,7 @@ The surface tile manifests under `public/data/images/earth-tiles/` and
   provided by services from NASA's Global Imagery Browse Services (GIBS), part
   of NASA's Earth Science Data and Information System (ESDIS)." These lines are
   shown on the website's data page for this source and on its credits page;
-  the app's splash and the desktop About name NASA GIBS, EUMETSAT and JMA
+  the desktop app's About names NASA GIBS, EUMETSAT and JMA
   Himawari.
 - **Upstream:** <https://gibs.earthdata.nasa.gov/> and
   <https://view.eumetsat.int/>; details in `data/raw/clouds/README.md`.

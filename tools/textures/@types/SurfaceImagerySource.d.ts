@@ -26,7 +26,7 @@ import type { LonLatBounds } from '../../../src/layers/body/surfaceTiles/format/
  */
 export type SurfaceImagerySource = {
   readonly id: string;
-  /** Verbatim attribution text the licence requires, surfaced in the Splash credits. */
+  /** Verbatim attribution text the licence requires. */
   readonly attribution: string;
   /** Deepest pyramid level with real (non-upsampled) detail. */
   readonly maxLevel: number;

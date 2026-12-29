@@ -16,7 +16,7 @@ function SplashFailure({ kind, onReload }: SplashFailureProps): ReactNode {
       <div className={styles.message} role="alert">
         {ERROR_COPY[kind]}
       </div>
-      <ActionPill size="large" label="Reload" onClick={onReload} data-splash-primary />
+      <ActionPill size="large" label="Reload" onClick={onReload} />
     </div>
   );
 }

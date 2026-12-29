@@ -1,6 +1,6 @@
 /**
  * AboutView — a title card: the app's icon, the wordmark, what CosmoMap is, the surveys it is built
- * from (the Splash's credit groups) and, small at the foot, version, data date, licence and site as
+ * from (`CREDIT_GROUPS`) and, small at the foot, version, data date, licence and site as
  * text. The control window shows it as a view; the shell can show it alone (AboutWindow), without Back.
  */
 

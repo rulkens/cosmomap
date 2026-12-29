@@ -17,7 +17,14 @@ import LogoLink from '../LogoLink/LogoLink';
 import ActionPill from '../common/ActionPill/ActionPill';
 import RocketIcon from '../icons/RocketIcon/RocketIcon';
 import TourIcon from '../icons/TourIcon/TourIcon';
-import { BODY_DATA_ID, BODY_ID, DESCRIBED_BY, ERROR_COPY, TITLE_ID } from './Splash.constants';
+import {
+  BODY_DATA_ID,
+  BODY_ID,
+  DESCRIBED_BY,
+  ENGINE_STARTING,
+  ERROR_COPY,
+  TITLE_ID,
+} from './Splash.constants';
 import type { SplashError } from '../../@types/splash/SplashError';
 import type { LoadProgressState } from '../../@types/loading/LoadProgressState';
 import type { ViewCover } from '../../@types/layout/ViewCover';
@@ -35,11 +42,6 @@ export type SplashProps = {
   readonly covered: boolean;
   readonly onCover: (cover: ViewCover | null) => void;
 };
-
-// Before the first download is in flight the engine is still starting: an
-// unknown total keeps the hairline sweeping, carrying on from index.html's
-// boot shell instead of leaving the disabled CTAs unexplained.
-const ENGINE_STARTING: LoadProgressState = { loadedBytes: 0, totalBytes: 0, inFlightCount: 0 };
 
 function Splash({
   blocked,

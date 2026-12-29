@@ -13,6 +13,7 @@
 
 import type { ReactNode } from 'react';
 import cx from 'classnames';
+import { formatMB } from '../../../utils/format/formatMB';
 import type { LoadProgressState } from '../../../@types/loading/LoadProgressState';
 import styles from './SplashProgress.module.css';
 
@@ -24,10 +25,6 @@ export type SplashProgressProps = {
    */
   readonly buttonRow?: 'waiting' | 'filled';
 };
-
-function formatMB(bytes: number): string {
-  return (bytes / 1_048_576).toFixed(1);
-}
 
 function SplashProgress({ progress, buttonRow }: SplashProgressProps): ReactNode {
   if (!progress) return null;

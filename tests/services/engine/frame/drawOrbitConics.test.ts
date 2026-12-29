@@ -1,5 +1,6 @@
 import { fake } from '../../../helpers/fake';
 import { describe, expect, it, vi } from 'vitest';
+import { SCALE_UNITS } from '../../../../src/data/scaleUnits';
 import { drawOrbitConics } from '../../../../src/services/engine/frame/drawOrbitConics';
 import type { OrbitTrail } from '../../../../src/@types/rendering/orbitTrailRenderer/OrbitTrail';
 import type { OrbitTrailView } from '../../../../src/@types/rendering/orbitTrailRenderer/OrbitTrailView';
@@ -58,6 +59,32 @@ describe('drawOrbitConics', () => {
     draw.mockClear();
     drawOrbitConics({} as GPURenderPassEncoder, renderer, [trail(1e-12)], at);
     expect(draw).not.toHaveBeenCalled();
+  });
+
+  it("packs each trail's gap round its body in px", () => {
+    draw.mockClear();
+    // The body sits 1 Mpc straight ahead; at 1000 px per radian its diameter is 2000 * radius px.
+    const around = (radiusMpc: number): OrbitTrail => ({
+      ...trail(0.3),
+      body: { positionMpc: [0, 0, -1], radiusM: radiusMpc * SCALE_UNITS.MPC_TO_M },
+    });
+    drawOrbitConics(
+      {} as GPURenderPassEncoder,
+      renderer,
+      [around(0.05), around(1e-6), around(0.5)],
+      at,
+    );
+    const { gapPx } = draw.mock.calls[0]![2].columns;
+    // 100 px across: hidden within asin(4 * 0.05), whole beyond asin(6 * 0.05).
+    expect(gapPx[0]).toBe(500);
+    expect(gapPx[1]).toBe(500);
+    expect(gapPx[2]).toBeCloseTo(204.12, 1);
+    expect(gapPx[3]).toBeCloseTo(314.49, 1);
+    // Sub-pixel: no gap.
+    expect(gapPx[7]).toBe(0);
+    // The eye inside the hidden radius: the gap covers the whole 1000 px viewport.
+    expect(gapPx[10]).toBeGreaterThan(1500);
+    expect(gapPx[11]).toBeGreaterThan(gapPx[10]!);
   });
 
   it('hands every trail to the draw past the initial capacity, with columns that back them', () => {

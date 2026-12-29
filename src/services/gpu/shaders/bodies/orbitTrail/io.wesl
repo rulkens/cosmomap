@@ -12,11 +12,8 @@
 //
 // One authoritative inter-stage declaration makes vertex/fragment @location
 // drift structurally impossible — the same reasoning 'planet/io.wesl' states.
-// EVERY varying below is per-orbit constant (the three
-// 'Ginv' columns, the tint, the eccentricity, the mean anomaly), so all are
-// '@interpolate(flat)': there is nothing to interpolate across the ribbon's
-// own vertices, and declaring the flat qualifier once here means it cannot
-// silently diverge between the stages.
+// Every varying below but 'fromBody' is per-orbit constant, so '@interpolate(flat)',
+// and declaring the qualifier once here means it cannot silently diverge between the stages.
 //
 // ## Why Ginv streams as three vec3 columns
 //
@@ -47,8 +44,10 @@ struct VSOut {
   @location(7) @interpolate(flat) occCentre: vec3<f32>,
   @location(8) @interpolate(flat) occMajor: vec3<f32>,
   @location(9) @interpolate(flat) occMinor: vec3<f32>,
-  // The trail's own body: eye-relative centre (xyz) and gap unit (w), km. See conic.wesl 'bodyGap'.
-  @location(10) @interpolate(flat) gapSphere: vec4<f32>,
+  // The gap round the trail's own body, px: see conic.wesl 'bodyGap'.
+  @location(10) @interpolate(flat) gapPx: vec4<f32>,
+  // |mean anomaly - the body's|, radians in [0, PI]; interpolated along the ribbon.
+  @location(11) fromBody: f32,
 };
 
 // Per-instance vertex input, matching the TS pipeline's instance-buffer
@@ -73,7 +72,7 @@ struct OrbitInstance {
   @location(10) occCentre: vec4<f32>,  // ellipse centre (xyz, pad)
   @location(11) occMajor: vec4<f32>,   // semi-major A (xyz, pad)
   @location(12) occMinor: vec4<f32>,   // semi-minor B (xyz, pad)
-  // Own body, eye-relative km: centre (xyz), gap unit (w) — the body's radius while large on
-  // screen, 0 once small.
-  @location(13) gapSphere: vec4<f32>,
+  // Gap round the own body, px, '@builtin(position)' convention: centre (xy), hidden radius (z),
+  // whole radius (w); w = 0 is no gap.
+  @location(13) gapPx: vec4<f32>,
 };

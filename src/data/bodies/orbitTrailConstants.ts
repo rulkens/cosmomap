@@ -29,6 +29,10 @@ export const TRAIL_CLOSE_UP_FADE: FadeBand = { goneAt: 1e-4, fullAt: 2e-4 };
  * `fullAt`, closed at `goneAt`, so a far body's trail runs right up to it.
  */
 export const TRAIL_GAP_SIZE_PX: FadeBand = { goneAt: 8, fullAt: 40 };
+/** The gap's radii from the body's centre, in body radii: the line is hidden inside, whole beyond. */
+export const TRAIL_GAP_RADII = { hidden: 4, whole: 6 } as const;
+/** Cap on the hidden radius, px; the whole radius caps at twice this, so the two stay apart. */
+export const TRAIL_GAP_MAX_PX = 1e7;
 
 /** A trail's hit half width, CSS px either side of the line. */
 export const TRAIL_PICK_HALF_WIDTH_CSS_PX = 6;

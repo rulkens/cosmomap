@@ -12,5 +12,5 @@ export const ORBIT_TRAIL_COLUMNS = {
   occCentre: { floats: 4 },
   occMajor: { floats: 4 },
   occMinor: { floats: 4 },
-  gapSphere: { floats: 4 },
+  gapPx: { floats: 4 },
 } as const;

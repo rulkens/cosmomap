@@ -4,10 +4,17 @@ import type { OrbitTrailColumns } from '../../services/gpu/renderers/bodies/@typ
 import type { OrbitConic } from '../../@types/scene/OrbitConic';
 import type { OrbitTrailBody } from '../../@types/rendering/orbitTrailRenderer/OrbitTrailBody';
 import { RENDER_ORIGIN_MPC } from '../../data/renderOrigin';
-import { CULL_PX, FULL_PX, TRAIL_GAP_SIZE_PX } from '../../data/bodies/orbitTrailConstants';
+import {
+  CULL_PX,
+  FULL_PX,
+  TRAIL_GAP_MAX_PX,
+  TRAIL_GAP_RADII,
+  TRAIL_GAP_SIZE_PX,
+} from '../../data/bodies/orbitTrailConstants';
 import { SCALE_UNITS } from '../../data/scaleUnits';
 import { composeOrbitConic } from '../camera/bodyCompose/composeOrbitConic';
 import { apparentSizePx } from '../math/apparentSizePx';
+import { distance3 } from '../math/distance3';
 import { fadeBand } from '../math/fadeBand';
 import { bodyApparentDiameterPx } from '../scene/bodyApparentDiameterPx';
 import { eyeRelativeOrbitBasisKm } from './eyeRelativeOrbitBasisKm';
@@ -69,23 +76,32 @@ export function writeOrbitTrailRecord(
   phase[v4 + 3] = viewportPx[1];
   eyeRelativeOrbitBasisKm({ eyeMpc, centerMpc, semiMajorMpc, semiMinorMpc }, columns, row);
   // All four lanes every time: the columns are reused across frames.
-  const { body } = input;
-  const { gapSphere } = columns;
-  if (body === null) {
-    gapSphere.fill(0, v4, v4 + 4);
-  } else {
-    const { positionMpc, radiusM } = body;
-    const sizePx = bodyApparentDiameterPx({
-      positionMpc,
-      radiusM,
-      camPosMpc: eyeMpc,
-      pxPerRad: input.pxPerRad,
-    });
-    // f64 subtraction before the unit change, as `eyeRelativeOrbitBasisKm` does.
-    for (let axis = 0; axis < 3; axis++) {
-      gapSphere[v4 + axis] = (positionMpc[axis]! - eyeMpc[axis]!) / SCALE_UNITS.KM_TO_MPC;
-    }
-    gapSphere[v4 + 3] = radiusM * SCALE_UNITS.M_TO_KM * fadeBand(TRAIL_GAP_SIZE_PX, sizePx);
+  const { gapPx } = columns;
+  gapPx.fill(0, v4, v4 + 4);
+  const { body, slabVp: vp, pxPerRad } = input;
+  if (body === null) return true;
+  const { positionMpc, radiusM } = body;
+  const sizePx = bodyApparentDiameterPx({ positionMpc, radiusM, camPosMpc: eyeMpc, pxPerRad });
+  const unitMpc = radiusM * SCALE_UNITS.M_TO_MPC * fadeBand(TRAIL_GAP_SIZE_PX, sizePx);
+  if (unitMpc === 0) return true;
+  // The body's centre as `composeOrbitConic` maps the conic: origin-relative, f64.
+  const x = positionMpc[0] - RENDER_ORIGIN_MPC[0];
+  const y = positionMpc[1] - RENDER_ORIGIN_MPC[1];
+  const z = positionMpc[2] - RENDER_ORIGIN_MPC[2];
+  const clipW = vp[3]! * x + vp[7]! * y + vp[11]! * z + vp[15]!;
+  const rangeMpc = distance3(positionMpc, eyeMpc);
+  // A centre behind the eye has no px position; with the eye inside the gap, all is hidden anyway.
+  if (clipW > 0) {
+    const clipX = vp[0]! * x + vp[4]! * y + vp[8]! * z + vp[12]!;
+    const clipY = vp[1]! * x + vp[5]! * y + vp[9]! * z + vp[13]!;
+    gapPx[v4] = (0.5 + (0.5 * clipX) / clipW) * viewportPx[0];
+    gapPx[v4 + 1] = (0.5 - (0.5 * clipY) / clipW) * viewportPx[1];
+  } else if (TRAIL_GAP_RADII.hidden * unitMpc < rangeMpc) {
+    return true;
   }
+  const radiusPx = (radii: number) =>
+    pxPerRad * Math.tan(Math.asin(Math.min(1, (radii * unitMpc) / rangeMpc)));
+  gapPx[v4 + 2] = Math.min(TRAIL_GAP_MAX_PX, radiusPx(TRAIL_GAP_RADII.hidden));
+  gapPx[v4 + 3] = Math.min(2 * TRAIL_GAP_MAX_PX, radiusPx(TRAIL_GAP_RADII.whole));
   return true;
 }

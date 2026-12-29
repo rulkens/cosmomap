@@ -22,13 +22,14 @@ fn fs(in: VSOut) -> @location(0) vec4<f32> {
 
   let stroke = 1.0 - smoothstep(0.0, STROKE_PX, hit.dist);
 
-  // The orbit point behind this fragment, eye-relative: hidden near the trail's own body, and
-  // where a resolved body sits on the segment back to the eye.
-  let orbitPointRelEye = orbitPoint(hit.plane, in.occCentre, in.occMajor, in.occMinor);
-  let gap = bodyGap(orbitPointRelEye, in.gapSphere, in.occMajor);
+  let gap = bodyGap(in.clip.xy, in.gapPx, in.fromBody);
   if (gap <= 0.0) {
     discard;
   }
+
+  // The orbit point behind this fragment, eye-relative: hidden where a resolved body sits on the
+  // segment back to the eye.
+  let orbitPointRelEye = orbitPoint(hit.plane, in.occCentre, in.occMajor, in.occMinor);
   let clear = trailClearance(orbitPointRelEye, in.clip.xy);
 
   if (clear <= 0.0) {

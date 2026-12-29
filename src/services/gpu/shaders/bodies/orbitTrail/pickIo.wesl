@@ -18,5 +18,6 @@ struct PickVSOut {
   @location(5) @interpolate(flat) occMinor: vec3<f32>,
   @location(6) @interpolate(flat) pickId: u32,
   @location(7) @interpolate(flat) halfWidthPx: f32,
-  @location(8) @interpolate(flat) gapSphere: vec4<f32>,
+  @location(8) @interpolate(flat) gapPx: vec4<f32>,
+  @location(9) fromBody: f32,
 };

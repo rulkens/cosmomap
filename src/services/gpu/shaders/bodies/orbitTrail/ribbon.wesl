@@ -6,13 +6,18 @@ import package::bodies::orbitTrail::constants::MARGIN_PX;
 import package::bodies::orbitTrail::constants::SEGMENTS;
 import package::bodies::orbitTrail::io::OrbitInstance;
 import package::bodies::orbitTrail::io::VSOut;
+import package::lib::math::PI;
 import package::lib::math::TAU;
+
+fn sampleAnomaly(inst: OrbitInstance, sampleIndex: u32) -> f32 {
+  return inst.arc.x + inst.arc.y * f32(sampleIndex) / f32(SEGMENTS);
+}
 
 // The padded vec4 stores clip.w in its THIRD slot - (x, y, w, 0) - so the
 // swizzle is .xyz, never .xyw: the .w lane is the zero pad, and reading it
 // makes p.z zero, which silently collapses every vertex to (0,0,0,0).
 fn ribbonClip(inst: OrbitInstance, sampleIndex: u32) -> vec3<f32> {
-  let eccentricAnomaly = inst.arc.x + inst.arc.y * f32(sampleIndex) / f32(SEGMENTS);
+  let eccentricAnomaly = sampleAnomaly(inst, sampleIndex);
   return inst.cc.xyz + cos(eccentricAnomaly) * inst.ac.xyz + sin(eccentricAnomaly) * inst.bc.xyz; // clip (x, y, w)
 }
 
@@ -88,6 +93,10 @@ fn ribbonVertex(vid: u32, inst: OrbitInstance, halfStrokePx: f32, maxReachPx: f3
   out.occCentre = inst.occCentre.xyz;
   out.occMajor = inst.occMajor.xyz;
   out.occMinor = inst.occMinor.xyz;
-  out.gapSphere = inst.gapSphere;
+  out.gapPx = inst.gapPx;
+  // abs, so the point opposite the body interpolates PI to PI and never through 0.
+  let eccentricAnomaly = sampleAnomaly(inst, sampleIndex);
+  let ahead = eccentricAnomaly - inst.params.w * sin(eccentricAnomaly) - inst.phase.x;
+  out.fromBody = abs(ahead - TAU * floor((ahead + PI) / TAU));
   return out;
 }

@@ -125,6 +125,7 @@ const SELECTION_KIND_ROWS: readonly SelectionKindRow[] = [
 ];
 const NO_SELECTION: SelectionState = {
   hover: null,
+  held: null,
   select: null,
   focus: null,
   pending: { select: null, focus: null },

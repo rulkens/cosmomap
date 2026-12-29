@@ -32,6 +32,7 @@
 
 import package::lib::sphere::AtmosphereUniforms;
 import package::lib::util::raySphere;
+import package::lib::ringStrip::ringAlphaOnRay;
 import package::lib::sceneDepthRay::FAR_DEPTH;
 import package::lib::sceneDepthRay::sceneRayDistance;
 import package::atmosphere::scattering::sampleTransmittanceToTop;
@@ -52,7 +53,7 @@ struct ShellDepthFrame {
 @group(0) @binding(2) var skyViewLut: texture_2d<f32>;
 @group(0) @binding(3) var transmittanceLut: texture_2d<f32>;
 // Ring-alpha strip: a 1x1 transparent placeholder on ringless bodies. Sampled only
-// inside the ring-in-front branch, which 'ringOuterRatio == 0' short-circuits.
+// where a ring is crossed in front, never when 'ringOuterRatio == 0'.
 @group(0) @binding(4) var ringTexture: texture_2d<f32>;
 // 'foreground:0's depth, sampled not attached. An unresolved frame arrives as the
 // 1x1 far-cleared placeholder, so the FAR_DEPTH arm keeps it safe. Reached only from
@@ -194,18 +195,9 @@ fn sampleShellSegment(dir: vec3<f32>, tDepth: f32, hasDepth: bool) -> ShellSampl
   // alpha): in-scatter scales by the complement and transmittance MIXES toward 1
   // (multiplying by 'ringVis' would drive the multiply pass to black under an
   // opaque ring, the inverse of masking the shell off).
-  var ringBlock = 0.0;
-  if (uniforms.ringOuterRatio > 0.0 && abs(dir.z) > 1e-6) {
-    let tRing = -rayOrigin.z / dir.z;
-    if (tRing > 0.0 && tRing < tNear) {
-      let rHit = length((rayOrigin + dir * tRing).xy);
-      if (rHit >= uniforms.ringInnerRatio && rHit <= uniforms.ringOuterRatio) {
-        let uCoord = (rHit - uniforms.ringInnerRatio) / (uniforms.ringOuterRatio - uniforms.ringInnerRatio);
-        // 'textureSampleLevel': non-uniform control flow, mip-less strip.
-        ringBlock = textureSampleLevel(ringTexture, lutSamp, vec2<f32>(uCoord, 0.5), 0.0).a;
-      }
-    }
-  }
+  let ringBlock = ringAlphaOnRay(
+    ringTexture, lutSamp, rayOrigin, dir, tNear, uniforms.ringInnerRatio, uniforms.ringOuterRatio,
+  );
   let ringVis = 1.0 - ringBlock;
 
   out.transmit = mix(vec3<f32>(1.0), segTransmittance, ringVis);

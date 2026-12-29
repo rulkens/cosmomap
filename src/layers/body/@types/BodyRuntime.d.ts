@@ -2,6 +2,7 @@ import type { EarthRenderer } from '../earth/@types/EarthRenderer';
 import type { SurfaceTileRenderer } from '../surfaceTiles/patch/@types/SurfaceTileRenderer';
 import type { TerrainPickCursor } from '../terrainPick/@types/TerrainPickCursor';
 import type { TerrainPickMarkerRenderer } from '../terrainPick/@types/TerrainPickMarkerRenderer';
+import type { PoleAxisRenderer } from '../poleAxes/@types/PoleAxisRenderer';
 import type { TexturedBodyRenderer } from '../spheres/@types/TexturedBodyRenderer';
 import type { PlanetRenderer } from '../spheres/@types/PlanetRenderer';
 import type { RingRenderer } from '../rings/@types/RingRenderer';
@@ -33,6 +34,7 @@ export type BodyRuntime = {
   /** Every atmosphere pipeline and every body's LUTs: shell, sky-view, aerial perspective, probes. */
   readonly atmosphereRenderer: AtmosphereRenderer;
   readonly bodyGlintRenderer: BodyGlintRenderer;
+  readonly poleAxisRenderer: PoleAxisRenderer;
   /** One slot per `(bodyId, kind)` map; their commits write the renderers above. */
   readonly textureSlots: ReadonlyMap<BodyTextureSlotKey, AssetSlot<ImageBitmap, BodyTextureReq>>;
   /** Earth's cube-sphere, built off-thread; its commit fills `earthRenderer`'s empty mesh. */

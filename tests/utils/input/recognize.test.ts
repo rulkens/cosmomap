@@ -45,11 +45,12 @@ const slopUnit = TAP_SLOP_PX / W;
 const dtSlopUnit = DOUBLE_TAP_SLOP_PX / W;
 
 describe('recognize', () => {
-  it('a press then a release within the slop is heldStart, heldEnd, tap', () => {
+  it('a press then a release within the slop is heldStart, heldEnd, tap, hover', () => {
     expect(kinds(run([down(0, 0.5, 0.5), up(50, 0.5 + slopUnit / 2, 0.5)]))).toEqual([
       'heldStart',
       'heldEnd',
       'tap',
+      'hover',
     ]);
   });
 
@@ -57,6 +58,7 @@ describe('recognize', () => {
     expect(kinds(run([down(0, 0.5, 0.5), up(50, 0.5 + slopUnit * 2, 0.5)]))).toEqual([
       'heldStart',
       'heldEnd',
+      'hover',
     ]);
   });
 
@@ -71,10 +73,12 @@ describe('recognize', () => {
       'heldStart',
       'heldEnd',
       'tap',
+      'hover',
       'heldStart',
       'heldEnd',
       'tap',
       'doubleTap',
+      'hover',
     ]);
   });
 

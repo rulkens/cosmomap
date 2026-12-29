@@ -29,6 +29,7 @@ export const PRELUDE: FrameSection = {
     { kind: 'plan', name: 'interstellar-dust-region' },
     // Every view's body slabs, so the once `sky-view` bake covers exactly what any view draws.
     { kind: 'plan', name: 'atmosphere-roster' },
+    { kind: 'plan', name: 'pole-axis-fades' },
     // `sky-view` re-bakes its LUT whenever camera altitude or sun direction moves, unlike
     // the once-baked transmittance/multi-scatter LUTs; both computes sit ahead of
     // `foreground:0` so the atmosphere shell samples this frame's table. Each bills
@@ -327,6 +328,7 @@ export const SCENE: FrameSection = {
       depth: { sample: 'foreground:0' },
       passes: [
         'orbit-trails',
+        'pole-axes',
         'sampled-trails',
         'satellite-orbits',
         'satellites',

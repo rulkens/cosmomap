@@ -247,6 +247,7 @@ describe('deriveFrameContext — the placed selection', () => {
       {
         selection: {
           hover: null,
+          held: null,
           select: null,
           focus: ref,
           pending: { select: null, focus: null },

@@ -8,6 +8,7 @@ import reducer, {
 } from '../../../src/state/selection/selectionSlice';
 import { requestFocus } from '../../../src/state/selection/requestFocus';
 import { requestSelect } from '../../../src/state/selection/requestSelect';
+import { inputGestureEnded, inputGestureStarted } from '../../../src/state/input/inputSlice';
 import { setSelectionRow } from '../../../src/state/selectionRows/selectionRowsSlice';
 import type { SelectionState } from '../../../src/@types/store/SelectionState';
 
@@ -19,6 +20,14 @@ describe('selectionSlice', () => {
     const b = reducer(a, updateSelectionFocus({ type: 'galaxyCatalog', source: 'sdss', index: 7 }));
     // No-op: the focus slot reference is unchanged (Immer returns the same draft).
     expect(b.focus).toBe(a.focus);
+  });
+
+  it('a drag holds what was hovered until it ends', () => {
+    let s: SelectionState = reducer(undefined, updateSelectionHover(ref));
+    s = reducer(s, inputGestureStarted({ source: 'canvas', intent: 'orbit' }));
+    s = reducer(s, updateSelectionHover(null));
+    expect(s.held).toEqual(ref);
+    expect(reducer(s, inputGestureEnded({ source: 'canvas' })).held).toBeNull();
   });
 
   it('clearSelection clears select + focus but not hover', () => {

@@ -148,6 +148,10 @@
   --font-size-title-sm: 24px;
   --font-size-title-md: 32px;
   --font-size-title-lg: 48px;
+  /* The wordmark's own sizes; app/index.html repeats the welcome screen's. */
+  --font-size-logo-sm: 30px;
+  --font-size-logo-md: 36px;
+  --font-size-logo-lg: 72px;
   --font-weight-text: 200;
   --font-weight-title: 600;
 

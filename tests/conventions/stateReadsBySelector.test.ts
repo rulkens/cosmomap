@@ -9,9 +9,7 @@ import { describe, expect, it } from 'vitest';
 import { debtMismatches } from '../helpers/conventions/debtMismatches';
 import { walkFiles } from '../helpers/conventions/walkFiles';
 
-const DEBT: Readonly<Record<string, number>> = {
-  'src/state/exhibits/exhibitBodySaga.ts': 1,
-};
+const DEBT: Readonly<Record<string, number>> = {};
 
 const COMMENT = /\/\*[\s\S]*?\*\/|(?<![:\\])\/\/.*$/gm;
 /** A call whose first argument is an arrow; group 1 is a plain parameter, unset when destructured. */

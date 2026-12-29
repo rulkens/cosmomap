@@ -34,7 +34,7 @@
 
 /* The logo is a drawing sized by its font size. */
 .logo {
-  font-size: 72px;
+  font-size: var(--font-size-logo-lg);
 }
 
 .say {
@@ -79,6 +79,6 @@
   }
 
   .logo {
-    font-size: 36px;
+    font-size: var(--font-size-logo-md);
   }
 }

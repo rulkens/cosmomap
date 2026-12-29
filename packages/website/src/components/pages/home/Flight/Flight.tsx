@@ -1,8 +1,8 @@
 /*
  * Flight — the hero. A sticky full-height stage inside a tall track; scrolling moves along the flight without a
  * rest (useFlight) and never changes scroll speed or direction. The stills are the flight at every width (Stops).
- * On a wide screen with a capable connection the film loads after first paint and plays over them; the layout never
- * depends on it, so a film that fails to arrive moves nothing. The page decides the stage once, before first paint
+ * On a wide screen with a capable connection the film loads after first paint and plays over them once the reader
+ * scrolls; the layout never depends on it, so a film that fails to arrive moves nothing. The page decides the stage once, before first paint
  * (prePaintScript.ts); this island takes over from that state when it hydrates. Without script the same list reads
  * top to bottom as captioned pictures. The words are the page's (home.mdx); the tagline comes as a slot for its
  * line break.
@@ -12,6 +12,7 @@ import type { CSSProperties, ReactNode } from 'react';
 
 import type { FlightParts } from '../../../../@types/FlightParts';
 import type { FlightStopView } from '../../../../@types/FlightStopView';
+import { FLIGHT_TARGET } from '../../../../data/flightTarget.ts';
 import { FLIGHT_STOPS } from '../../../../data/flightStops.ts';
 import Arrive from './Arrive.tsx';
 import styles from './Flight.module.css';
@@ -20,6 +21,7 @@ import Spine from './Spine.tsx';
 import Stops from './Stops.tsx';
 import { useFlight } from './useFlight.ts';
 import { TIMELINE } from './Flight.constants.ts';
+import { STILL_ZOOM } from './useFlight.constants.ts';
 
 /** `stops` come from the page (flightStopViews), which reads the facts: they stay out of the island's script. */
 type FlightProps = {
@@ -87,7 +89,13 @@ function Flight({
       // The film is its own sky: the page's star field stays off it (site/StarField).
       data-starless
       data-timeline={JSON.stringify(TIMELINE)}
-      style={{ '--units': TIMELINE.units.toFixed(3) } as CSSProperties}
+      style={
+        {
+          '--units': TIMELINE.units.toFixed(3),
+          '--still-zoom': STILL_ZOOM,
+          '--tall-y': FLIGHT_TARGET.portrait,
+        } as CSSProperties
+      }
     >
       <div ref={parts.track} className={styles.track}>
         {/* data-opening: the page's opening section, as the first-screen check (`npm run site:fold`) knows it. */}

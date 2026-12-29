@@ -3,7 +3,7 @@ import { FADE } from '../../packages/website/src/data/wordmarkDrawing';
 import { PRESS_CREDIT } from '../../packages/website/src/data/pressPictures';
 
 /**
- * The film is 38 to 54 s of the hero flight: in past the Milky Way's disc, out to the Local Group, the structure
+ * The film is 38 to 54 s of the earlier `earthUniverseLoop` recording: in past the Milky Way's disc, out to the Local Group, the structure
  * markers and the first of the cosmic web's glow. Every pixel of its star field changes, which is what costs:
  * 1920 wide at 30 fps was 70 MB at CRF 22 and 16 MB at CRF 32; 24 fps at CRF 34 is about 10 MB and keeps the
  * stars (compared on crops). The pictures are JPEG 92 with full colour (no chroma subsampling).

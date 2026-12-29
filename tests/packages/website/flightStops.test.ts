@@ -1,6 +1,6 @@
 /**
  * The stop table drives three things that must agree: the captions, the stills
- * `npm run site:media` cuts, and the frame the film rests on. Out of order,
+ * `npm run site:flight-stills` shoots, and the frame the film rests on. Out of order,
  * off a film frame, past the cut or without its stills, the flight breaks
  * silently (a still that pops against the film, a blank stop), so it is pinned here.
  */
@@ -34,7 +34,7 @@ describe('flight stops', () => {
     for (const stop of FLIGHT_STOPS) {
       for (const shape of ['landscape', 'portrait']) {
         const file = resolve(stills, `${stop.id}-${shape}.avif`);
-        expect(existsSync(file), `${file} (run npm run site:media)`).toBe(true);
+        expect(existsSync(file), `${file} (run npm run site:flight-stills)`).toBe(true);
       }
     }
   });

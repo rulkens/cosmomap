@@ -1,7 +1,8 @@
 /*
  * useFlightFilm — the film that plays over the stills. Where the pre-paint
  * script set `data-flight-film` it is attached after load, and `show` seeks it
- * to the pose each frame. A missing or undecodable film leaves the stills,
+ * to the pose each frame and shows it once the flight has left the top, where
+ * the sharper still stays. A missing or undecodable film leaves the stills,
  * which are already the page, so nothing here changes layout.
  */
 import { useCallback, useEffect, useRef } from 'react';
@@ -46,11 +47,14 @@ export function useFlightFilm(
   return useCallback(
     (sec, endSec) => {
       const film = video.current!;
-      const showing = loaded.current && fits.current!.matches;
+      const ready = loaded.current && fits.current!.matches;
       const target = Math.min(sec + HALF_FRAME, endSec);
-      if (showing && !film.seeking && Math.abs(film.currentTime - target) > 0.02) {
+      // Sought at the top too, so the first movement finds its frame ready.
+      if (ready && !film.seeking && Math.abs(film.currentTime - target) > 0.02) {
         film.currentTime = target;
       }
+      // Not `> 0`: the eased pose only creeps back to the start.
+      const showing = ready && sec > HALF_FRAME;
       film.toggleAttribute('data-playing', showing);
       return showing;
     },

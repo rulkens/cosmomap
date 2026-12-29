@@ -17,6 +17,7 @@ import { flyout } from './clips/flyout';
 import { earthFlyout } from './clips/earthFlyout';
 import { earthCosmicWebLoop } from './clips/earthCosmicWebLoop';
 import { earthUniverseLoop } from './clips/earthUniverseLoop';
+import { heroFlight } from './clips/heroFlight';
 import { sondermarkenFlyout } from './clips/sondermarkenFlyout';
 import { perseveranceToSondermarken } from './clips/perseveranceToSondermarken';
 import { flowOrbit } from './clips/flowOrbit';
@@ -59,6 +60,7 @@ export const APP_CLIP_FACTORIES = {
   perseveranceToSondermarken,
   earthUniverseLoop,
   earthCosmicWebLoop,
+  heroFlight,
   flowOrbit: () => flowOrbit,
   flyPathDemo: () => flyPathDemo,
   famousFlythrough: () => famousFlythrough,

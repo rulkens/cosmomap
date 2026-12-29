@@ -213,15 +213,12 @@
   margin-top: calc(-1 * var(--space-4));
 }
 
-/* Sora Thin (100) — self-hosted in global.css for this component only (spec
- * §4.3); the body-font token rollout to InfoCard/tour captions is a separate
- * PR, so this weight/family pair is not tokenized. */
 .sectionBody {
   margin: 0;
-  font-family: 'Sora', system-ui, sans-serif;
-  font-weight: 100;
-  font-size: 13.5px;
-  line-height: 1.6;
+  font-family: var(--font-body);
+  font-weight: 200;
+  font-size: 16px;
+  line-height: 1.5;
   color: var(--color-fg-base);
   text-wrap: pretty;
 }

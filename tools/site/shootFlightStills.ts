@@ -1,0 +1,103 @@
+/**
+ * Shoot the Home flight's stills from a running app into
+ * `packages/website/src/assets/flight/` (committed): per stop `<id>-<shape>.avif`, with the camera's
+ * target where `packages/website/src/data/flightTarget.ts` says.
+ *
+ *   npm run site:flight-stills -- --url http://localhost:5178 [--only id,id] [--from-masters]
+ *
+ * Framing and lenses are in flightShotPlan.ts; `--from-masters` re-encodes the PNGs kept in
+ * `data/shots/site/flight/` (gitignored).
+ */
+import { mkdirSync, statSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import sharp from 'sharp';
+
+import type { FlightShape } from '../../packages/website/src/@types/FlightShape';
+import { FLIGHT_TARGET } from '../../packages/website/src/data/flightTarget';
+import { FLIGHT_STOPS } from '../../packages/website/src/data/flightStops';
+import { heroFlight } from '../../src/compositions/clips/heroFlight';
+import { evaluateClip } from '../../src/services/engine/camera/clips/evaluateClip';
+import { encodeFramedPose } from '../../src/utils/url/encodeFramedPose';
+import { encodeLayerSwitches } from '../../src/utils/url/encodeLayerSwitches';
+import { unixMsToJulianDays } from '../../src/utils/time/unixMsToJulianDays';
+import { launchChromium } from '../utils/browser/launchChromium';
+import { warnIfWrongCheckout } from '../utils/browser/warnIfWrongCheckout';
+import { FLIGHT_SHOT_PLAN as PLAN } from './flightShotPlan';
+import { HERO_MEDIA } from './heroMediaPlan';
+import { SHOT_ENCODING } from './shotEncoding';
+import { captureSiteShot } from './utils/captureSiteShot';
+import { flightShotFrame } from './utils/flightShotFrame';
+
+const MASTERS_DIR = 'data/shots/site/flight';
+const OUT_DIR = 'packages/website/src/assets/flight';
+const SHAPES: readonly FlightShape[] = ['landscape', 'portrait'];
+
+const args = process.argv.slice(2);
+const valueOf = (flag: string) => (args.includes(flag) ? args[args.indexOf(flag) + 1] : undefined);
+const base = valueOf('--url');
+const only = valueOf('--only')?.split(',');
+const fromMasters = args.includes('--from-masters');
+if (!base && !fromMasters) {
+  console.error('usage: npm run site:flight-stills -- --url <app server> [--only id,id]');
+  process.exit(1);
+}
+
+const clip = heroFlight(unixMsToJulianDays(Date.parse(PLAN.simTime))).data;
+// What the clip's own `hide` cue takes out of the film.
+const layers = encodeLayerSwitches(
+  clip.timeline
+    .flatMap((effect) => (effect.kind === 'hide' ? effect.args : []))
+    .map((address) => ({ address, on: false })),
+);
+
+mkdirSync(MASTERS_DIR, { recursive: true });
+mkdirSync(OUT_DIR, { recursive: true });
+const browser = fromMasters ? undefined : await launchChromium();
+let warnCheckout = true;
+try {
+  for (const { id, atSec } of FLIGHT_STOPS) {
+    if (only && !only.includes(id)) continue;
+    const stop = PLAN.stops[id];
+    if (!stop) throw new Error(`no flight shot plan for stop "${id}"`);
+    // The recorder steps the clip before it captures, so film frame n shows the clip at (n + 1) / fps.
+    const shown = Math.max(Math.round(atSec * HERO_MEDIA.fps), HERO_MEDIA.holdFrames ?? 0);
+    const clipSec = (shown + 1) / HERO_MEDIA.fps;
+    const pose = encodeFramedPose({ frame: 'absolute', pose: evaluateClip(clip, clipSec) });
+    const link = `pose=${pose}&t=${PLAN.simTime}&layers=${layers}`;
+    for (const shape of SHAPES) {
+      const still = stop.size?.[shape] ?? PLAN.size[shape];
+      const focal = stop.focal?.[shape] ?? PLAN.focal[shape];
+      const over = stop.supersample?.[shape] ?? PLAN.supersample[shape];
+      const frame = flightShotFrame(
+        { width: still.width * over, height: still.height * over },
+        FLIGHT_TARGET[shape],
+        focal,
+      );
+      const name = `${id}-${shape}`;
+      const master = join(MASTERS_DIR, `${name}.png`);
+      if (browser) {
+        const context = await browser.newContext({ viewport: frame.canvas, deviceScaleFactor: 1 });
+        try {
+          const page = await context.newPage();
+          const { master: png } = await captureSiteShot(page, base!, {
+            link,
+            size: frame.canvas,
+            settings: { fovDeg: frame.fovDeg, settleMs: stop.settleMs ?? PLAN.settleMs },
+          });
+          await sharp(png).extract(frame.crop).png().toFile(master);
+          if (warnCheckout) await warnIfWrongCheckout(page);
+          warnCheckout = false;
+        } finally {
+          await context.close();
+        }
+      }
+      const picture = sharp(master).resize({ width: still.width, kernel: 'lanczos3' });
+      const file = join(OUT_DIR, `${name}.avif`);
+      const quality = stop.quality?.[shape] ?? SHOT_ENCODING.avif.quality;
+      writeFileSync(file, await picture.avif({ ...SHOT_ENCODING.avif, quality }).toBuffer());
+      console.log(`${name}  ${Math.round(statSync(file).size / 1024)} KB`);
+    }
+  }
+} finally {
+  await browser?.close();
+}

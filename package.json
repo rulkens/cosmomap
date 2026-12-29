@@ -144,6 +144,7 @@
     "site:build": "npm run build --workspace @cosmomap/website",
     "site:check": "npm run check --workspace @cosmomap/website",
     "site:media": "tsx tools/site/buildHeroMedia.ts",
+    "site:flight-stills": "tsx tools/site/shootFlightStills.ts",
     "site:press-kit": "tsx --import ./tools/site/rawTextImports.mjs tools/site/buildPressKit.ts",
     "site:links": "tsx --import ./tools/site/stubCssImports.mjs tools/site/checkSiteLinks.ts",
     "site:structure": "tsx tools/site/checkPageStructure.ts",
@@ -221,6 +222,7 @@
     "yaml": "2.9.1"
   },
   "dependencies": {
+    "@fontsource-variable/jost": "5.3.0",
     "@reduxjs/toolkit": "2.12.0",
     "classnames": "2.5.1",
     "hotkeys-js": "4.0.4",

@@ -17,14 +17,6 @@
   src: url('/fonts/CormorantGaramond-SemiBold.woff2') format('woff2');
 }
 
-/* ExhibitOverlay's body voice, self-hosted on the same terms as Cormorant. */
-@font-face {
-  font-family: 'Sora';
-  font-weight: 100;
-  font-display: swap;
-  src: url('/fonts/Sora-Thin.woff2') format('woff2');
-}
-
 :root {
   /* ── Color palette ──────────────────────────────────────────────────────
    *
@@ -141,6 +133,9 @@
 
   /* Display serif: the face baked into the MSDF label atlas (src/data/fonts.ts), for marquee text echoing the in-scene labels. */
   --font-family-display: 'Cormorant Garamond', ui-serif, Georgia, serif;
+
+  /* Reading text. The face comes from npm: an entry that sets text in it imports `@fontsource-variable/jost/wght.css`. */
+  --font-body: 'Jost Variable', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
 
   --font-size-xxs: 8px; /* chevrons */
   --font-size-xs: 9px; /* badges, tiny chips */

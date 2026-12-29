@@ -4,6 +4,15 @@
  */
 .stops {
   composes: bare from '../../../../styles/layout.module.css';
+
+  /* Where the camera's target lies in every picture (flightTarget.ts, set by Flight). */
+  --target: 50% 50%;
+}
+
+@media (orientation: portrait) {
+  .stops {
+    --target: 50% calc(var(--tall-y) * 100%);
+  }
 }
 
 .stop img {
@@ -43,20 +52,12 @@
   inset: 0;
 }
 
+/* The pictures cover the stage with the target at its own share of it, and zoom about that point. */
 :root[data-flight-live] .stop picture {
   position: absolute;
   inset: 0;
   opacity: 0;
-  will-change: opacity, transform;
-}
-
-:root[data-flight-live] .stop:first-child picture {
-  opacity: 1;
-}
-
-/* A still two stops away is not fetched yet: only the first is in the first load. */
-:root[data-flight-live] .stop:not(.near) picture {
-  display: none;
+  transform-origin: var(--target);
 }
 
 :root[data-flight-live] .stop img {
@@ -64,6 +65,23 @@
   inset: 0;
   height: 100%;
   aspect-ratio: auto;
+  object-position: var(--target);
+}
+
+:root[data-flight-live] .stop:first-child picture {
+  opacity: 1;
+}
+
+/* The first still's size before the script runs: what useFlight writes at the top of the flight. */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-flight-live]:not([data-flight-film]) .stop:first-child picture {
+    transform: scale(var(--still-zoom));
+  }
+}
+
+/* A still two stops away is not fetched yet: only the first is in the first load. */
+:root[data-flight-live] .stop:not(.near) picture {
+  display: none;
 }
 
 /* Every caption is set in the bottom left corner; only the scroll's opacity tells them apart. */

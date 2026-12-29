@@ -122,7 +122,7 @@ The website's hero film (`npm run site:media`, see `tools/site/README.md`) is on
 
 ```
 bash tools/deploy/uploadSiteMedia.sh   # reads the three Keychain entries, runs the rclone copyto below, prints the live HEAD status
-rclone copyto public/data/site/earth-to-universe-v1.mp4 r2:skymap-data/data/site/earth-to-universe-v1.mp4 --header-upload "Content-Type: video/mp4" --header-upload "Cache-Control: public, max-age=31536000, immutable"
+rclone copyto public/data/site/earth-to-universe-v3.mp4 r2:skymap-data/data/site/earth-to-universe-v3.mp4 --header-upload "Content-Type: video/mp4" --header-upload "Cache-Control: public, max-age=31536000, immutable"
 ```
 
 The name carries a version because the object is `immutable` and never purged: new bytes mean a new name, never an overwrite. Until the file is uploaded the page falls back to its poster. The data manifest's drift guard ignores `public/data/site/` (`allowDataFile` is an allow-list and names nothing there), so neither `build-data-manifest` nor `sync-r2` sees it.

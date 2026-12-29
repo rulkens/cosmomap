@@ -5,7 +5,7 @@
 # RCLONE_CONFIG_R2_* variables (tools/deploy/r2/rcloneEnv.ts), never a config file.
 set -euo pipefail
 
-FILE="${1:-public/data/site/earth-to-universe-v1.mp4}"
+FILE="${1:-public/data/site/earth-to-universe-v3.mp4}"
 NAME="$(basename "$FILE")"
 
 # The film's name is versioned, so it is immutable; the press kit keeps one name and is overwritten, so an hour.

@@ -116,7 +116,7 @@ const FAR_POSE = 'pose=a,0,0,0,2.1,0.35,900,0';
 
 /**
  * Every picture of the app the site publishes, apart from the flight's stills
- * (those are cut from a recording by `npm run site:media`). `npm run site:shots`
+ * (`npm run site:flight-stills` shoots those). `npm run site:shots`
  * takes them all again from a running app. Times are pinned: light, ring tilt
  * and moon positions follow the clock. A thumbnail's title is empty because
  * the place's name and distance are printed beside it.

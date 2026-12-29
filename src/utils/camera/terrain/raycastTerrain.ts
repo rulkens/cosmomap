@@ -9,11 +9,11 @@ import type { GroundRadiusLookup } from '../../../@types/camera/terrain/GroundRa
 import type { SurfacePick } from '../../../@types/camera/terrain/SurfacePick';
 import type { Vec3 } from '../../../../packages/shared/src/@types/math/Vec3';
 import { BODY_LOCAL_FRAME } from '../../../data/camera/bodyLocalFrame';
-import { RAYCAST_BISECTION_ITERATION_CAP } from '../../../data/camera/raycastBisectionIterationCap';
-import { RAYCAST_CLOSING_RATE_FLOOR } from '../../../data/camera/raycastClosingRateFloor';
-import { RAYCAST_MIN_STEP_M } from '../../../data/camera/raycastMinStepM';
-import { RAYCAST_SAMPLE_BUDGET } from '../../../data/camera/raycastSampleBudget';
-import { RAYCAST_STEP_CAP_HEADROOM } from '../../../data/camera/raycastStepCapHeadroom';
+import { RAYCAST_BISECTION_ITERATION_CAP } from '../../../data/camera/raycast/raycastBisectionIterationCap';
+import { RAYCAST_CLOSING_RATE_FLOOR } from '../../../data/camera/raycast/raycastClosingRateFloor';
+import { RAYCAST_MIN_STEP_M } from '../../../data/camera/raycast/raycastMinStepM';
+import { RAYCAST_SAMPLE_BUDGET } from '../../../data/camera/raycast/raycastSampleBudget';
+import { RAYCAST_STEP_CAP_HEADROOM } from '../../../data/camera/raycast/raycastStepCapHeadroom';
 import { dot3 } from '../../math/dot3';
 import { raySphereRoots } from '../../math/raySphereRoots';
 

@@ -53,8 +53,12 @@ import package::lib::bodyLighting::bodyDirectShade;
 import package::lib::surfaceLight::composeSurfaceLight;
 import package::lib::limbDarkening::limbDarkening;
 import package::lib::normalMap::perturbNormal;
+import package::lib::ringStrip::ringAlphaOnRay;
 import package::lib::horizonLookup::horizonVisibility;
 import package::lib::horizonLookup::localSunAngles;
+
+// The largest f32 reach: the sun is beyond any ring crossing.
+const UNBOUNDED: f32 = 3.4e38;
 
 @group(0) @binding(0) var<uniform> uniforms: TexturedBodyUniforms;
 @group(0) @binding(1) var bodySampler: sampler;
@@ -63,31 +67,6 @@ import package::lib::horizonLookup::localSunAngles;
 @group(0) @binding(4) var normalTexture: texture_2d<f32>;
 // The whole-globe horizon map (or its lit 1 × 1 placeholder), read by 'lib/horizonLookup.wesl'.
 @group(0) @binding(5) var horizonTexture: texture_2d<f32>;
-
-// The ring-on-planet half of the ring system: how much of the sun a point on
-// this body still sees through Saturn's rings. Its twin -- the planet's shadow
-// cast onto the ring -- lives in 'ring/fragment.wesl'. Local rather than in a
-// lib because it is the only copy and the ring pair's two halves share no maths.
-fn ringSunVisibility(surfacePoint: vec3<f32>, sunDir: vec3<f32>, innerRatio: f32, outerRatio: f32) -> f32 {
-  if (outerRatio <= 0.0) {
-    return 1.0;
-  }
-  if (sunDir.z == 0.0) {
-    return 1.0;
-  }
-  let distanceToRingPlane = -surfacePoint.z / sunDir.z;
-  if (distanceToRingPlane <= 0.0) {
-    return 1.0;
-  }
-  let hit = surfacePoint + distanceToRingPlane * sunDir;
-  let ringRadius = length(hit.xy);
-  if (ringRadius < innerRatio || ringRadius > outerRatio) {
-    return 1.0;
-  }
-  let uCoord = (ringRadius - innerRatio) / (outerRatio - innerRatio);
-  let ringAlpha = textureSampleLevel(ringTexture, bodySampler, vec2<f32>(uCoord, 0.5), 0.0).a;
-  return 1.0 - ringAlpha;
-}
 
 @fragment
 fn fs(in: TexturedBodyVSOut) -> SphereFragOut {
@@ -123,8 +102,12 @@ fn fs(in: TexturedBodyVSOut) -> SphereFragOut {
   let horizon = horizonVisibility(
     horizonTexture, uniforms.horizonRect, horizonUv, sunAngles.x, sunAngles.y, uniforms.sunAngularRadiusRad,
   );
-  let sunVis = ringSunVisibility(surfaceNormal, uniforms.sunDirLocal, uniforms.ringInnerRatio, uniforms.ringOuterRatio)
-    * horizon.x;
+  // The ring-on-planet shadow; the planet's shadow on the ring is in 'ring/fragment.wesl'.
+  let ringShadow = ringAlphaOnRay(
+    ringTexture, bodySampler, surfaceNormal, uniforms.sunDirLocal, UNBOUNDED,
+    uniforms.ringInnerRatio, uniforms.ringOuterRatio,
+  );
+  let sunVis = (1.0 - ringShadow) * horizon.x;
   let noL = max(dot(shadingNormal, uniforms.sunDirLocal), 0.0);
   // 'surfaceNormal - rayOrigin = rayDir * t' exactly, so 'viewDir = -rayDir' -- no re-subtract, no renormalize.
   let viewDir = -rayDir;

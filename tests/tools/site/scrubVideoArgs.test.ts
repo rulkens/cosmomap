@@ -16,8 +16,8 @@ describe('scrubVideoArgs', () => {
     expect(after('-sc_threshold')).toBe('0');
   });
 
-  it('cuts the window the plan names', () => {
-    expect(after('-ss')).toBe(String(HERO_MEDIA.inSec));
-    expect(after('-t')).toBe(String(HERO_MEDIA.outSec - HERO_MEDIA.inSec));
+  // Untagged, a browser draws the film in other colours than the stills around it.
+  it('tags the frames as the sRGB footage they are', () => {
+    expect(after('-vf')).toContain('color_primaries=bt709:color_trc=iec61966-2-1');
   });
 });

@@ -247,7 +247,7 @@ export const DOCS_COMMANDS: readonly DocsCommandGroup[] = [
         manual: 'tools/animation/tourLength.ts',
       },
       {
-        scripts: ['site:shots', 'site:loops', 'site:media'],
+        scripts: ['site:shots', 'site:flight-stills', 'site:loops', 'site:media'],
         does: 'Take this site’s pictures and its short films from a running app, and cut the flight on the home page from a recording.',
         manual: SITE_TOOLS,
       },

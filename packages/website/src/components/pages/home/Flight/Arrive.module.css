@@ -17,14 +17,14 @@
 }
 
 /*
- * The picture's centre (`--cy`) and the radius of the observable universe's edge (`--r`), measured on
- * the frames themselves: `--pic` is the height a picture has once it covers the stage. The still is cut
- * at 65.5 s; the film ends at 66 s, its sphere a little smaller. Measure again after a re-cut (site:media).
+ * The radius of the observable universe's edge (`--r`) and its centre, measured on the universe stills:
+ * `--pic` is the height a picture has once it covers the stage. The camera rests from 40 s, so the
+ * landscape still and the film's end are one picture. Measure again after a re-shoot (site:flight-stills).
  */
 :root[data-flight-live] .arrive {
   --pic: max(100cqh, 56.25cqw);
-  --r: calc(0.5106 * var(--pic));
-  --cy: calc(50cqh - 0.0027 * var(--pic));
+  --r: calc(0.4505 * var(--pic));
+  --cy: 50cqh;
   position: absolute;
   z-index: 3;
   inset: 0;
@@ -35,17 +35,12 @@
   pointer-events: none;
 }
 
-:root[data-flight-live] video[data-playing] ~ .arrive {
-  --r: calc(0.5021 * var(--pic));
-  --cy: calc(50cqh - 0.0028 * var(--pic));
-}
-
-/* The portrait still, cut from the same frame with black above and below it. */
+/* The portrait still is 9:20, its centre 40% down it and held 40% down the stage (Stops). */
 @media (orientation: portrait) {
   :root[data-flight-live] .arrive {
-    --pic: max(100cqh, 177.78cqw);
-    --r: calc(0.2043 * var(--pic));
-    --cy: calc(50cqh - 0.0013 * var(--pic));
+    --pic: max(100cqh, 222.22cqw);
+    --r: calc(0.2079 * var(--pic));
+    --cy: calc(var(--tall-y) * 100cqh);
   }
 }
 
@@ -141,7 +136,6 @@
   :root[data-flight-live] .words {
     /* On a short phone the words rise until they clear the readout on the bottom edge. */
     top: min(var(--cy) + var(--r) + 2.25rem, 100cqh - 11rem);
-    gap: var(--site-space-m);
   }
 }
 
@@ -150,7 +144,6 @@
   :root[data-flight-live] .words {
     flex-direction: row;
     justify-content: center;
-    gap: var(--site-space-m);
 
     & p {
       font-size: 2rem;

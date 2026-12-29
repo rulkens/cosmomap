@@ -1,9 +1,9 @@
 /*
  * Stops — the flight's stops, each one list item holding its still and its
- * caption, so the words cannot drift from the picture. On the stage they lie on
- * one another and the scroll fades between them; a still two stops away is not
- * fetched yet (`near`). Without script the list reads top to bottom as
- * captioned pictures. The first stop's words are the intro.
+ * caption, so the words cannot drift from the picture. On the stage they lie on one another and the
+ * scroll pulls back and cross-fades each into the next; a still two stops away is not fetched yet
+ * (`near`). Without script the list reads top to bottom as captioned
+ * pictures. The first stop's words are the intro.
  */
 import type { RefObject } from 'react';
 
@@ -28,6 +28,8 @@ function Stops({ stops, near, pictures, captions }: StopsProps) {
             ref={(el) => {
               pictures.current[i] = el;
             }}
+            // The earlier still lies over the later one; below zero, so words and film stay on top.
+            style={{ zIndex: -i }}
           >
             <source
               media="(orientation: portrait)"

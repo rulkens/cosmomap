@@ -1,14 +1,15 @@
 /**
  * The scroll map is the one thing the stills, the captions and the film all
- * follow. A flat stretch in it is a picture that stops under a moving finger;
- * a jump is a flash; weights that do not sum to one let the black behind the
- * stills through.
+ * follow. A flat stretch in it is a picture that stops under a moving finger, a
+ * change of speed at a stop is a lurch, a jump is a flash, a still under full
+ * size shows its edges, and no solid still shows the black behind.
  */
 import { describe, expect, it } from 'vitest';
 
+import { STILL_ZOOM } from '../../../packages/website/src/components/pages/home/Flight/useFlight.constants';
 import { FLIGHT_STOPS } from '../../../packages/website/src/data/flightStops';
 import { flightAt } from '../../../packages/website/src/utils/flightAt';
-import { flightStillWeights } from '../../../packages/website/src/utils/flightStillWeights';
+import { flightStillFrames } from '../../../packages/website/src/utils/flightStillFrames';
 import { flightTimeline } from '../../../packages/website/src/utils/flightTimeline';
 import { HERO_MEDIA } from '../../../tools/site/heroMediaPlan';
 
@@ -17,6 +18,8 @@ const timeline = flightTimeline(
   FLIGHT_STOPS.map((s) => s.atSec),
   duration,
 );
+const stills = FLIGHT_STOPS.length;
+const framesAt = (p: number) => flightStillFrames(flightAt(timeline, p), stills, STILL_ZOOM);
 const STEPS = 4000;
 
 describe('flight timeline', () => {
@@ -61,27 +64,45 @@ describe('flight timeline', () => {
     }
   });
 
-  it('the stills’ weights sum to one and never jump, across every stop', () => {
-    const stills = FLIGHT_STOPS.length;
-    let last = flightStillWeights(flightAt(timeline, 0), stills);
-    expect(last[0]).toBe(1);
-    for (let k = 1; k <= STEPS; k++) {
-      const weights = flightStillWeights(flightAt(timeline, k / STEPS), stills);
-      expect(weights.reduce((sum, w) => sum + w, 0)).toBeCloseTo(1, 12);
-      expect(weights.filter((w) => w > 0).length).toBeLessThanOrEqual(2);
-      weights.forEach((w, i) => expect(Math.abs(w - last[i]!)).toBeLessThan(0.02));
-      last = weights;
+  it('no still is ever under full size, and one is always solid', () => {
+    for (let k = 0; k <= STEPS; k++) {
+      const frames = framesAt(k / STEPS);
+      expect(frames.every((f) => f.scale >= 1)).toBe(true);
+      expect(frames.some((f) => f.opacity === 1)).toBe(true);
     }
-    expect(last[stills - 1]).toBe(1);
   });
 
-  it('each still is alone at its own stop', () => {
-    FLIGHT_STOPS.forEach((_, i) => {
-      const weights = flightStillWeights(
-        flightAt(timeline, timeline.knots[i]!.at),
-        FLIGHT_STOPS.length,
-      );
-      expect(weights[i]).toBeCloseTo(1, 9);
-    });
+  it('the first still pulls back from the first step of scroll', () => {
+    expect(framesAt(1e-4)[0]!.scale).toBeLessThan(framesAt(0)[0]!.scale);
+  });
+
+  it('the last still is at exactly full size from its stop on', () => {
+    for (const p of [timeline.knots[stills - 1]!.at, 1]) {
+      expect(framesAt(p)[stills - 1]).toEqual({ opacity: 1, scale: 1 });
+    }
+  });
+
+  it('nothing on screen jumps between scroll steps, stops included', () => {
+    // The stills that show, top down (earlier over later), down to the first solid one.
+    const shown = (p: number) => {
+      const frames = framesAt(p);
+      const solid = frames.findIndex((f) => f.opacity === 1);
+      return frames.slice(0, solid + 1).map((f, still) => ({ ...f, still }));
+    };
+    let last = shown(0);
+    for (let k = 1; k <= STEPS; k++) {
+      const now = shown(k / STEPS);
+      for (const still of now.filter((f) => f.opacity > 0)) {
+        const before = last[still.still];
+        // Absent or clear a step ago: it was under a solid still, or has just faded out.
+        if (!before || before.opacity === 0) continue;
+        expect(Math.abs(still.opacity - before.opacity)).toBeLessThan(0.02);
+        expect(Math.abs(Math.log(still.scale / before.scale))).toBeLessThan(0.001);
+      }
+      // What was on top is still there, or had all but faded away.
+      const top = last.find((f) => f.opacity > 0)!;
+      expect(now[top.still]!.opacity).toBeGreaterThan(top.opacity - 0.02);
+      last = now;
+    }
   });
 });

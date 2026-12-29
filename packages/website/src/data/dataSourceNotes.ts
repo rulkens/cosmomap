@@ -766,11 +766,8 @@ export const DATA_SOURCE_NOTES: Readonly<Record<string, DataSourceNote>> = {
     description:
       'The display face: labels in the app, and the headings of its panels and of this website.',
   },
-  'font-sora': {
-    description: 'Sora Thin, the face of the exhibit titles in the app.',
-  },
   'font-jost': {
-    description: 'The text face of this website.',
+    description: 'The text face of the app and of this website.',
   },
   mrange: {
     description:

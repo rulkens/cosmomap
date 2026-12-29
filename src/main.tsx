@@ -67,6 +67,7 @@ import { renderUnsupportedPageHtml } from './unsupportedPage';
 // and the page-level reset.  Loaded once at app boot so every CSS module
 // can reference `var(--token-name)`.
 import '../packages/shared/src/styles/global.css';
+import '@fontsource-variable/jost/wght.css';
 
 const root = document.getElementById('root');
 if (!root) {

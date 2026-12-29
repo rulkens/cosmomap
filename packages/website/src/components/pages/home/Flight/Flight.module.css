@@ -52,7 +52,7 @@
   transition: opacity 0.3s ease;
 }
 
-/* The film is shown once it has been attached and fits the window (useFlightFilm). */
+/* Shown once it has been attached, fits the window and the flight has left the top (useFlightFilm). */
 :root[data-flight-film] .film[data-playing] {
   opacity: 1;
 }

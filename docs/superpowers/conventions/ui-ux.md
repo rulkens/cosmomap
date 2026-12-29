@@ -107,9 +107,10 @@ Report: docs/superpowers/conventions/ui-ux.md self-check, two screenshots per st
 - **Site typefaces.** Display `--font-family-display` (Cormorant, weight 600), body `--font-body`
   (Jost Variable), keys and code `--font-family-mono`. No fourth face. Weight 300 only at
   `--text-body` and larger; smaller text is `--weight-small` (400). [HIG-type]
-- **App typefaces.** Panels and readouts `--font-family-mono` on the `--font-size-*` scale; titles
-  `--font-family-display`; Sora is `ExhibitOverlay`'s alone. New text a person must read is
-  `--font-size-sm` (10 px) or larger. [HIG-type]
+- **App typefaces.** Reading text `--font-body` (Jost Variable), weight 200 at 16 px or larger [owner];
+  readouts, keys and codes `--font-family-mono` on the `--font-size-*` scale; titles
+  `--font-family-display` (Cormorant). New text a person must read is `--font-size-sm` (10 px) or
+  larger. [HIG-type]
 - **One measure.** Prose is `--measure` wide, a lead `--measure-lead`; no third width. Line height
   from `--leading-body`. All caps only for labels under one line, letterspaced 0.05–0.12em.
   [Butterick, Bringhurst]

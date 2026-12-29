@@ -13,7 +13,9 @@ With `E0` the eccentric anomaly of the orbit point nearest the eye
 
 with `radial = cos E0 · A + sin E0 · B`, `tangent = cos E0 · B − sin E0 · A` and
 `near = centre + radial`. All three are composed on the CPU in f64, in clip
-space and in eye-relative km, so f32 error shrinks with `d`. Rooted at the
+space and in eye-relative km. f32 error then shrinks with `d`, given a sine that
+does too: the GPU's `sin` has a fixed absolute error, so the shaders take every
+sine of `d` from `sinExactNearZero` (`lib/math.wesl`). Rooted at the
 ellipse centre instead, `centre + cos E · A` cancels to a tiny eye-relative
 value and the noise shows near the eye.
 

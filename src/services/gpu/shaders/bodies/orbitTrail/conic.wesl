@@ -6,6 +6,7 @@
 
 import package::bodies::orbitTrail::constants::BODY_GAP_FAR;
 import package::bodies::orbitTrail::constants::BODY_GAP_NEAR;
+import package::lib::math::sinExactNearZero;
 import package::lib::math::TAU;
 
 const NEWTON_STEPS: u32 = 3u;
@@ -18,10 +19,11 @@ struct ConicHit {
 };
 
 // The orbit 'fromNearest' radians of eccentric anomaly past the point nearest the eye, in either
-// basis. '1 - cos d' is written as '2 sin^2(d/2)', so f32 error shrinks with 'd'.
+// basis. f32 error shrinks with 'd' only with '1 - cos d' written as '2 sin^2(d/2)' AND a sine whose
+// error shrinks too.
 fn orbitPoint(fromNearest: f32, near: vec3<f32>, tangent: vec3<f32>, radial: vec3<f32>) -> vec3<f32> {
-  let halfSine = sin(0.5 * fromNearest);
-  return near + sin(fromNearest) * tangent - 2.0 * halfSine * halfSine * radial;
+  let halfSine = sinExactNearZero(0.5 * fromNearest);
+  return near + sinExactNearZero(fromNearest) * tangent - 2.0 * halfSine * halfSine * radial;
 }
 
 // 'near', 'tangent', 'radial' give the orbit point's homogeneous pixel (x, y, w); 'nearest' is
@@ -33,7 +35,7 @@ fn conicHit(near: vec3<f32>, tangent: vec3<f32>, radial: vec3<f32>, nearest: vec
   var fromNearest = start;
   for (var step = 0u; step < NEWTON_STEPS; step++) {
     let onOrbit = orbitPoint(fromNearest, near, tangent, radial);
-    let onOrbitSlope = cos(fromNearest) * tangent - sin(fromNearest) * radial;
+    let onOrbitSlope = cos(fromNearest) * tangent - sinExactNearZero(fromNearest) * radial;
     let linePx = onOrbit.xy / onOrbit.z;
     let linePxSlope = (onOrbitSlope.xy - linePx * onOrbitSlope.z) / onOrbit.z;
     let along = normalize(linePxSlope);

@@ -9,7 +9,7 @@
 - Two screens. The welcome screen shows on a first visit; About opens from the top bar's round button, the phone dock and "Read more".
 - Closing About after "Read more" returns to the welcome screen. Esc and a click beside the text close it. The interface is hidden meanwhile.
 - Text in Jost (`--font-body`) weight 200, `--letter-spacing-tight`; titles in Cormorant. No leading lines, arrows or short underlines.
-- Text column left and vertically centred on a desktop, at the bottom on a phone. The view is centred in what the text leaves free (`useViewCover`).
+- Text column left and vertically centred on a desktop, at the bottom on a phone. The view is centred in what the text leaves free (`useViewCover`). An upright window of any width takes the phone layout (`PHONE_LAYOUT_QUERY`): beside the text, Earth was cut off on a tablet.
 - The scene is blurred only beneath the text and sharpens gradually; four blur layers, 0.75 / 1.25 / 2.5 / 4 px.
 - Welcome: two `ActionPill`s of one size with icons, "Start exploring" (`RocketIcon`) and "Take the tour" (`TourIcon`). On a desktop stacked under Earth, 24 px off its edge; on a phone one row at the bottom of the page, right after the text. The text column has no other buttons, except Reload after an error. Clicking beside the text also starts exploring.
 - About: logo, one sentence, four links with icons, "Keyboard shortcuts" (none on a phone), the EOX image credit, "Made by Alexander Rulkens with ♥", version. No tour button, no list of datasets.
@@ -23,7 +23,7 @@
 - `Wordmark` lives in `packages/website` and the desktop app already reaches into it. The app would be the third user, so it moves to `packages/shared` first, as its own commit.
 - Both screens are the same thing with other contents: a dialog of text over the live scene. That is one component, `SceneText`, not two copies of a dialog, a blur and a cover.
 - Names and rings are switched off and back on by a saga, through the ordinary visibility switches, as an exhibit does [owner: no such logic in the engine's fade code]. A switch the viewer had off stays off. No new field on `VisibilityEntry` or `ReconcileEffects`.
-- Jost is a file in `public/fonts/` with an `@font-face` in `tokens.css`, like Cormorant; no npm font package [owner].
+- Jost is a file in `public/fonts/` with an `@font-face` in `fonts.css`, beside `tokens.css`, like Cormorant; no npm font package [owner].
 
 ## Constraints
 
@@ -44,9 +44,8 @@
 
 ```ts
 export type SceneTextProps = {
-  /** Ids or a plain name: a screen with a visible title passes `labelledBy`. */
-  readonly labelledBy?: string;
-  readonly label?: string;
+  /** The id of the title that names the dialog. */
+  readonly labelledBy: string;
   readonly describedBy?: string;
   /** Esc, or a click beside the text. */
   readonly onDismiss: () => void;
@@ -63,7 +62,7 @@ export type SceneTextProps = {
 
   It is a native `<dialog>` opened with `showModal()`, so focus containment, Esc, stacking and the inert rest are the browser's; it owns the blur, the column and the cover (`left` on a desktop, `bottom` on a phone). Focus lands on the dialog itself, not on a link. The column scrolls when the window is shorter than it.
   The fade sits on the text and on each blur layer, never on their parent: opacity on a parent cuts `backdrop-filter` off from the scene.
-- [x] `Splash` becomes contents for it. The column box is 460 px high on a desktop and the text's own height plus the button row (`240.4px + 8.7 * clamp(16px, 4.5vw, 18px)`), 24 px from the bottom, on a phone: the same box as `#boot .boot-column`. Logo and title have no entrance, the rest one 300 ms fade. The error branch keeps its copy and its Reload. `data-splash-primary` stays on the main button (`loadMarksScript.ts` reads it).
+- [x] `Splash` becomes contents for it. The column box is 460 px high on a desktop and the text's own height plus the button row (`233.62px + 8.7 * clamp(16px, 4.5vw, 18px)`), 24 px from the bottom, on a phone: the same box as `#boot .boot-column`. Logo and title have no entrance, the rest one 300 ms fade. The error branch keeps its copy and its Reload. `data-splash-primary` stays on the main button (`loadMarksScript.ts` reads it).
 - [x] `ActionPill` gets `size?: 'default' | 'large'`: large is 46 px high with 14 px text and a 20 px icon.
 - [x] `SplashProgress` text in `--font-body`, 16 px.
 - [x] `app/index.html`: the new loading screen (patch supplied). Its logo and title must land within half a pixel of the welcome screen's at 1728×1000 and 400×850.
@@ -98,4 +97,4 @@ export type SceneTextProps = {
 
 - [x] `App` mounts `AboutContainer` and `WelcomeHintContainer`.
 - [x] Click through at 1728 and 400: Start exploring, tour, Read more and back, About button, Esc, click beside, hint.
-- [ ] Measure the welcome screen on the owner's phone: four blur layers while the data loads.
+- [x] Measure the welcome screen on the owner's phone: four blur layers while the data loads. Not done: the owner chose to land without it (2026-12-29); it is in `docs/BACKLOG.md`.

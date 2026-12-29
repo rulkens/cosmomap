@@ -39,7 +39,7 @@ import { skyViewPipeline } from './pipelines/skyViewPipeline';
 import { transmittancePipeline } from './pipelines/transmittancePipeline';
 import { FROXEL_VOLUME_TEXTURE } from './textures/froxelVolumeTexture';
 import { lutTexture } from './textures/lutTexture';
-import { RING_PLACEHOLDER_TEXTURE } from './textures/ringPlaceholderTexture';
+import { RING_PLACEHOLDER_TEXTURE } from '../../rings/render/textures/ringPlaceholderTexture';
 
 /**
  * atmosphereRenderer: every atmosphere pipeline as ONE renderer: the three LUT bakes

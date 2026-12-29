@@ -88,6 +88,7 @@
 
 import package::bodies::ring::io::VSOut;
 import package::lib::sphere::RingUniforms;
+import package::lib::ringStrip::ringOpticalDepth;
 
 // Scale from the strip's baked rgb to the per-channel single-scattering albedo
 // 'w0'. The source strip bakes some shading into its colour (brightest band ~0.25
@@ -109,10 +110,6 @@ const AMBIENT: f32 = 0.05;
 // Elevation-cosine floor: keeps 1/mu and 1/mu0 finite at exactly edge-on
 // geometry (where the real ring degenerates to a line anyway).
 const MU_EPS: f32 = 1e-4;
-
-// Alpha ceiling for the tau derivation: alpha -> 1 sends tau -> infinity;
-// clamping at 0.995 caps tau ~ 5.3, already opaque for every practical mu.
-const ALPHA_MAX: f32 = 0.995;
 
 @group(0) @binding(0) var<uniform> uniforms: RingUniforms;
 @group(0) @binding(1) var ringSampler: sampler;
@@ -142,7 +139,7 @@ fn fs(in: VSOut) -> @location(0) vec4<f32> {
 
   // Normal optical depth from the strip's face-on opacity, per-channel single-
   // scattering albedo from its colour (see the module header).
-  let tau = -log(1.0 - min(strip.a, ALPHA_MAX));
+  let tau = ringOpticalDepth(strip.a);
   let singleScatterAlbedo = strip.rgb * W0_SCALE;
 
   // Planet-on-ring shadow: rescale the ring point into body-radius units (planet

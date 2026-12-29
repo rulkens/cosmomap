@@ -13,14 +13,6 @@
  * converge only linearly or need a bracket; Newton is both faster and simpler
  * here.
  *
- * WHY only the CPU needs this inverse. The orbit-trail fragment shader never
- * root-finds: it recovers `E` directly from the pixel's plane coordinates via
- * `atan2`, then takes the *forward* Kepler step `M = E − e·sin(E)` to measure
- * trail recency (spec §3.3). Only the CPU-side seed placement — putting each
- * body at its own point on the ellipse from a mean anomaly — needs to go the
- * hard way, `M → E`. Keeping the root-find off the GPU is why this lives in a
- * CPU util rather than the shader.
- *
  * @param meanAnomalyRad  Mean anomaly M in radians (any real value; the result
  *                        follows M's branch — it is not wrapped to [0, 2π)).
  * @param eccentricity    Orbital eccentricity e, in [0, 1). Circular at e = 0.

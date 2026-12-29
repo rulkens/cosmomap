@@ -3,9 +3,8 @@
  *
  * Vitest runs in Node without a WebGPU surface, so every `create*` call the
  * renderer issues at construction returns a plausibly-shaped stand-in. These
- * tests pin the `Renderer` contract, the 184-byte instance
- * record (locations 1..9, the ribbon impostor's clip-basis addition at
- * 6/7/8 and the visible-arc interval at 9), the one-pipeline-one-module-
+ * tests pin the `Renderer` contract, the 136-byte instance
+ * record, the one-pipeline-one-module-
  * one-VBO construction (every orbit is CPU-clipped to its in-front-of-
  * camera arc, so there is no fallback pipeline), the single-count `draw`
  * call, the count guard, the growing instance buffer, and the additive depthless hdr pipeline profile.
@@ -81,36 +80,28 @@ describe('createOrbitTrailRenderer', () => {
     const buffers = device.calls.createBuffer.filter((b) => b.label === 'orbitTrails.instances');
     expect(buffers).toHaveLength(1);
     expect(buffers[0]!.size).toBe(ORBIT_TRAIL_INITIAL_TRAILS * INSTANCE_STRIDE);
-    expect(INSTANCE_STRIDE).toBe(184);
+    expect(INSTANCE_STRIDE).toBe(136);
   });
 
   it('pins the FULL instance attribute layout — ONE instance buffer, no position VBO', async () => {
-    // The byte-for-byte contract with orbitTrail/io.wesl's OrbitInstance:
-    // three Ginv columns at locations 1..3 (offsets 0/16/32), then
-    // colour+eccentricity at location 4 (offset 48), meanAnomaly+fade+
-    // viewportPx at location 5 (offset 64), and the ribbon impostor's clip-basis vec4s
-    // Cc/Ac/Bc at locations 6/7/8 (offsets 80/96/112), then the CPU-clipped
-    // visible arc at location 9 (offset 128). The pipeline has no
-    // location-0 position buffer — geometry comes from
-    // @builtin(vertex_index), so this instance buffer is the pipeline's only
-    // vertex buffer. A drifted offset silently reads garbage on real
-    // hardware, so every field is pinned here.
+    // The byte-for-byte contract with orbitTrail/io.wesl's OrbitInstance. The pipeline has no
+    // location-0 position buffer — geometry comes from @builtin(vertex_index), so this instance
+    // buffer is its only vertex buffer. A drifted offset silently reads garbage on real hardware,
+    // so every field is pinned here.
     const { device } = await setup();
     const renderPipelines = device.calls.createRenderPipelineAsync;
 
     const expectedAttributes = [
-      { shaderLocation: 1, offset: 0, format: 'float32x4' }, // Ginv col 0
-      { shaderLocation: 2, offset: 16, format: 'float32x4' }, // Ginv col 1
-      { shaderLocation: 3, offset: 32, format: 'float32x4' }, // Ginv col 2
-      { shaderLocation: 4, offset: 48, format: 'float32x4' }, // color + eccentricity
-      { shaderLocation: 5, offset: 64, format: 'float32x4' }, // meanAnomaly + fade + viewportPx
-      { shaderLocation: 6, offset: 80, format: 'float32x4' }, // clip basis centre Cc
-      { shaderLocation: 7, offset: 96, format: 'float32x4' }, // clip basis semi-major Ac
-      { shaderLocation: 8, offset: 112, format: 'float32x4' }, // clip basis semi-minor Bc
-      { shaderLocation: 9, offset: 128, format: 'float32x2' }, // visible arc eStart, eSpan
-      { shaderLocation: 10, offset: 136, format: 'float32x4' }, // eye-relative centre (km)
-      { shaderLocation: 11, offset: 152, format: 'float32x4' }, // eye-relative A (km)
-      { shaderLocation: 12, offset: 168, format: 'float32x4' }, // eye-relative B (km)
+      { shaderLocation: 1, offset: 0, format: 'float32x4' }, // color + eccentricity
+      { shaderLocation: 2, offset: 16, format: 'float32x4' }, // meanAnomaly + fade + viewportPx
+      { shaderLocation: 3, offset: 32, format: 'float32x3' }, // clip basis near point
+      { shaderLocation: 4, offset: 44, format: 'float32x3' }, // clip basis tangent
+      { shaderLocation: 5, offset: 56, format: 'float32x3' }, // clip basis radial
+      { shaderLocation: 6, offset: 68, format: 'float32x4' }, // uStart, uEnd, nearRatio, nearAnomaly
+      { shaderLocation: 7, offset: 84, format: 'float32x3' }, // eye-relative near point (km)
+      { shaderLocation: 8, offset: 96, format: 'float32x3' }, // eye-relative tangent (km)
+      { shaderLocation: 9, offset: 108, format: 'float32x3' }, // eye-relative radial (km)
+      { shaderLocation: 10, offset: 120, format: 'float32x4' }, // gap round the body (px)
     ];
     const desc = renderPipelines[0]!;
     const vbs = Array.from(desc.vertex.buffers!);

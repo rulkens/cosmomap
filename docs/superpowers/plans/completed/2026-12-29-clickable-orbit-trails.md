@@ -84,7 +84,7 @@ the orbit-trail bullet).
 - A click on empty sky between trails still deselects; a planet, star or caption on top of a trail still wins.
 - With "Planet orbits" switched off, the same spots pick nothing.
 - Deferred: Voyager trails, satellite and asteroid orbits, touch target size, and the close-up fade
-  ([backlog](../../../backlog/2026-12-29-orbit-trail-close-up-fade.md)).
+  (shipped since).
 
 ## As built, beyond the tasks
 

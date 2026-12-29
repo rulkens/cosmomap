@@ -167,8 +167,8 @@ export type EngineGpuHandles = {
   /**
    * The Keplerian orbit trails as additive screen-space conics into the depthless HDR
    * target, sharing the `(hdr, NEAR0)` step with `star-points`. ONE instanced draw
-   * paints every trail: `orbitTrailsPass` packs each orbit's f64-composed inverse
-   * homography into a per-instance vertex record, so no mid-frame uniform exists for the
+   * paints every trail: `orbitTrailsPass` packs each orbit's f64-composed clip
+   * basis into a per-instance vertex record, so no mid-frame uniform exists for the
    * writeBuffer-vs-submit race to clobber.
    */
   orbitTrailRenderer: OrbitTrailRenderer | null;

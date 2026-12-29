@@ -1,90 +1,64 @@
 # Orbit-trail fragment math — derivations
 
-The hard-won reasoning behind `orbitTrail/conic.wesl` (distance, gradient,
-Dekker) and `orbitTrail/fragment.wesl`'s `fs` (the rest), moved here
-under the project's comment budget (`docs/superpowers/conventions/comments.md`):
-this is derivation and rejected-alternative history, not a landmine a reader
-hits at the call site. The shader itself keeps one-line pointers into the
-sections below, at the code each one guards.
+The reasoning behind `orbitTrail/conic.wesl` (which point of the orbit a pixel
+is on) and `orbitTrail/fragment.wesl`, moved here under the project's comment
+budget (`docs/superpowers/conventions/comments.md`).
 
-## Why the fragment's f32 is safe
+## The curve is rooted at the point nearest the eye
 
-`pos` (the fragment's `@builtin(position)`) is O(1000) pixels; `Ginv` maps it
-to O(1) plane coordinates, so `q = Ginv * pos` and everything derived from it
-are well-conditioned — none of the tiny-Mpc cancellation that broke the old
-unit-orbit-space SDF at deep zoom survives into pixel space. The
-back-projection feeds only the slowly-varying brightness, so even a sub-pixel
-f32 error in `Ginv * pos` produces an invisible brightness error. That is
-precisely why the back-projection is allowed to run on the GPU at all — the
-f64 hoist happens once, upstream, in `composeOrbitConic`.
+With `E0` the eccentric anomaly of the orbit point nearest the eye
+(`nearestOrbitAnomaly`) and `d = E − E0`, the orbit is
 
-## Why plane-space distance, not the algebraic (Sampson) conic value
+`point(d) = near + sin d · tangent − (1 − cos d) · radial`, `1 − cos d = 2 sin²(d/2)`
 
-The projected orbit is a general conic, and at Earth-surface zoom the camera
-sits essentially ON its own orbit (camera-to-Earth is ~1e-4 of the orbit
-radius) — the maximally edge-on pose, which is the PRIMARY viewing condition
-here, not an edge case. The first-order Sampson distance `abs(f) / length(grad
-f)` linearises the algebraic conic `f = q.x^2 + q.y^2 - q.z^2`, whose gradient
-magnitude and curvature swing violently where the projected conic turns
-sharply; its constant-width band fans out into rays around that turn (the
-flare).
+with `radial = cos E0 · A + sin E0 · B`, `tangent = cos E0 · B − sin E0 · A` and
+`near = centre + radial`. All three are composed on the CPU in f64, in clip
+space and in eye-relative km. f32 error then shrinks with `d`, given a sine that
+does too: the GPU's `sin` has a fixed absolute error, so the shaders take every
+sine of `d` from `sinExactNearZero` (`lib/math.wesl`). Rooted at the
+ellipse centre instead, `centre + cos E · A` cancels to a tiny eye-relative
+value and the noise shows near the eye.
 
-Instead the shader measures distance in PLANE space, where the orbit is
-simply the unit circle `s^2 + t^2 = 1`. There, `r - 1` (with `r = uLen / z`)
-is the EXACT Euclidean distance to the orbit — a true distance function, with
-no algebraic-curvature term to blow up. At well-conditioned poses this equals
-Sampson to the pixel; at the edge-on pose it stays a thin line where Sampson
-flared (verified numerically over the earth / jupiter / moon conics).
+The ribbon samples `d = r · sinh u` in equal steps of `u`, `r` being the nearest
+distance over the semi-major axis: log-spaced near the eye, where the line turns
+sharply on screen, and nearly uniform from far off.
 
-## Why the gradient is measured with screen-space derivatives
+## Forward evaluation from the ribbon's own d
 
-The pixel gradient of `r` is measured EMPIRICALLY with the hardware's
-screen-space derivatives `dpdx`/`dpdy` rather than derived analytically: `r`
-is O(1) near the stroke, so the hardware's finite difference across the
-fragment's 2×2 quad happens AFTER the divide by `z`, and cannot suffer the f32
-cancellation an analytic pixel-space gradient does for a hugely-projected
-orbit — S-stars at the galactic centre, Neptune seen from Earth: the analytic
-gradient produced sub-pixel dotted bands on hardware, with the Newton check
-killing nearly every pixel along the stroke.
+The vertex stage takes the basis to homogeneous pixels, `h(d)`. The ribbon
+interpolates the `d` of its samples, so a fragment starts at most about a
+segment from the orbit point nearest its pixel and refines `d` in three steps,
+each clamped to one segment, `sqrt(r² + d²) · du`. The pixel's distance to
+`h.xy / h.z` at that `d` is the stroke distance, and `E = E0 + d` gives the
+trail brightness and the gap's stretch.
 
-## Compensated arithmetic (Dekker/TwoSum) is dead on this toolchain — do not reintroduce it
+## Why the step uses the homogeneous residual
 
-This has been proposed more than once as the fix for the analytic-gradient
-cancellation above, and rejected both times, hardware-verified: the WGSL
-compiler's fast-math on this toolchain breaks the error-free transformations
-Dekker/TwoSum-style compensated summation depends on, so it silently recovers
-nothing — no error, no warning, just the same cancellation with extra
-instructions. The empirical-gradient fix above is what actually works. Read
-this section before re-deriving a compensated-arithmetic fix; it costs a
-hardware round-trip to reverify each time.
+Each step zeroes `g = h.xy − pixel · h.z` along the screen tangent. `g` is linear
+in `d` along a straight 3D line, while the pixel position is projective there: a
+Newton step in pixels did not converge in three steps on a stretch running from
+near the eye into a sharp turn, and left a break in the line. The denominator is
+floored at a fraction of `h.z · |dp/dd|`, because `dg · t` changes sign for a
+pixel beyond the line's vanishing point.
+
+## Why there is no inverse projection
+
+Mapping a pixel back into the orbit plane needs the inverse of the plane-to-pixel
+homography, which is near-singular with the eye in the orbit's plane, a common
+pose (every arrival at the Moon). The back-projected point was then noise: dashed
+lines, a trail crossing a disc, wrong occlusion and brightness.
 
 ## Why the forward Kepler map (M = E − e·sin E)
 
 The trail fades with MEAN anomaly so the tail tracks the body's real
-(equal-area) angular speed. Converting the pixel's eccentric anomaly `E` to
-mean anomaly is Kepler's equation in the FORWARD, closed-form direction — `M
-= E − e·sin(E)` — which needs no root-find on the GPU (the inverse, `M → E`,
-would).
+(equal-area) angular speed. `E` to `M` is Kepler's equation in the forward,
+closed-form direction, with no root-find on the GPU.
 
 ## Why the off-stroke discard is a `discard`, not a zero write
 
-Every pixel the ribbon impostor rasterizes runs this fragment, so writing 0
-off the stroke would be transparent under additive blend — fine in the
-well-conditioned case. But at a near-degenerate pose the inverse homography
-`Ginv` can carry non-finite entries, and then `q` and `dist` are NaN across
-the ribbon's whole in-front-of-camera footprint; an additive NaN write paints
-a solid black smear. Guarding with `!(dist < STROKE_PX)` — true for NaN —
-discards both the off-stroke pixels and any non-finite one, so the ribbon can
-only ever deposit light on the ring itself, never a filled blob. The same
-keep-form logic protects the Newton horizon-rejection discard: the old
-reject-form test (`abs(rStep - 1.0) >= REFINE_TOL`) let a non-finite `rStep`
-fall through and paint at full brightness, because a NaN comparison is always
-false in EITHER direction — only requiring the KEEP condition true routes
-every non-finite path into the discard.
-
-Known limit: with `REFINE_TOL` at 0.25 the pick's hit area narrows below its 6
-CSS px near the ends of an almost edge-on orbit (projected semi-minor axis of
-about 1–2 px); the visible line stays clickable.
+A degenerate step can leave `d` non-finite, and an additive NaN write paints a
+black smear. The keep-form `!(h.z > 0 && dist < halfWidthPx)` is true for NaN, so
+it discards both the off-stroke pixels and any non-finite one.
 
 ## Why occlusion is an eye→point segment test against the opaque bodies
 
@@ -110,8 +84,10 @@ The test is the SEGMENT eye→`x`, not the infinite ray: the closest-point
 parameter is clamped to `[0, 1]`. That clamp is the whole near/far split — a
 near-arc point's closest approach is `x` itself, outside every sphere it
 passes in front of, while a far-arc point's lands mid-segment, inside the
-sphere it hides behind. A body's own trail runs INTO its sphere, so the head
-fades out at the limb rather than crossing the disc.
+sphere it hides behind. A body's own trail runs INTO its sphere, but stops
+short of it: `bodyGap` fades it by the pixel's screen distance from the body's
+centre, only where the pixel's orbit point is near the body in mean anomaly, so
+the far side stays whole where it passes behind the body on screen.
 
 Kilometres, because eye-relative Mpc magnitudes are denormal in f32 and some
 GPUs flush them to zero (the same landmine that painted a black nadir disc).

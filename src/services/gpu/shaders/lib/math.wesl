@@ -51,6 +51,16 @@ fn saturate(value: f32) -> f32 {
   return clamp(value, 0.0, 1.0);
 }
 
+// ── sinExactNearZero ─────────────────────────────────────────────────
+
+// The GPU's 'sin' has a fixed ABSOLUTE error, which swamps a tiny angle; this series keeps the
+// error proportional to the angle.
+fn sinExactNearZero(angle: f32) -> f32 {
+  let square = angle * angle;
+  let series = angle * (1.0 - square / 6.0 * (1.0 - square / 20.0 * (1.0 - square / 42.0)));
+  return select(sin(angle), series, abs(angle) < 0.5);
+}
+
 // ── rot2 ─────────────────────────────────────────────────────────────
 //
 // 2D rotation of a point around the origin. Named 'rot2' so the

@@ -3,7 +3,7 @@
  * backing-store screen pixels, or `null` when it sits on/behind the camera
  * plane (no screen position). Screen +Y points DOWN.
  *
- * Its one caller is `starPointsPass`'s pick. The forward-projection
+ * The forward-projection
  * arithmetic itself lives in `forwardProjectPoint` — this wrapper just adapts
  * that primitive's mutable-out shape to the `Vec2 | null` callers here expect.
  */
@@ -13,9 +13,9 @@ import type { Vec3 } from '../../../../packages/shared/src/@types/math/Vec3';
 import type { ForwardProjectedPoint } from '../../../@types/camera/projection/ForwardProjectedPoint';
 import { forwardProjectPoint } from './forwardProjectPoint';
 
-// Reused across calls — this function has no per-label loop of its own, but
+// Reused across calls — this function has no loop of its own, but
 // the primitive is alloc-free by contract, so a call-site scratch keeps it
-// that way here too rather than allocating a fresh out object every pick.
+// that way here too rather than allocating a fresh out object every call.
 const scratch: ForwardProjectedPoint = {
   clipX: 0,
   clipY: 0,

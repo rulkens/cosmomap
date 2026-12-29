@@ -1,37 +1,16 @@
-// orbitTrail/io.wesl — shared inter-stage struct for the instanced screen-space
-// conic orbit trail. Imported by orbitTrail's ribbon.wesl, vertex.wesl,
-// vertexPick.wesl and fragment.wesl.
-//
-// One instance = one orbit, drawn by 'vsRibbon' — a screen-space ribbon
-// hugging the projected ellipse across its CPU-clipped in-front-of-camera
-// arc. The fragment stage reads its own '@builtin(position)' pixel and
-// evaluates the projected conic analytically from 'Ginv' (spec 3.3);
-// 'VSOut' is the contract between vertex and fragment.
-//
-// ## Why the struct lives here
-//
-// One authoritative inter-stage declaration makes vertex/fragment @location
-// drift structurally impossible — the same reasoning 'planet/io.wesl' states.
-// EVERY varying below is per-orbit constant (the three
-// 'Ginv' columns, the tint, the eccentricity, the mean anomaly), so all are
-// '@interpolate(flat)': there is nothing to interpolate across the ribbon's
-// own vertices, and declaring the flat qualifier once here means it cannot
-// silently diverge between the stages.
-//
-// ## Why Ginv streams as three vec3 columns
-//
-// WESL has no mat3x3 inter-stage type, so the pixel->plane inverse homography
-// 'Ginv' is carried as its three columns and reassembled in the fragment with
-// 'mat3x3<f32>(g0, g1, g2)' — the columns arrive from the per-instance vertex
-// attributes (loc1..3, .xyz of each padded vec4). See orbitTrail/ribbon.wesl.
+// orbitTrail/io.wesl — the orbit trail's instance record and the vertex-to-fragment struct.
+// One instance = one orbit, drawn as a screen-space ribbon hugging the projected ellipse across
+// its CPU-clipped in-front-of-camera arc. Every varying below but 'fromNearest' is per-orbit
+// constant, so '@interpolate(flat)'.
 
 struct VSOut {
   @builtin(position) clip: vec4<f32>,
-  // The three columns of the pixel->plane inverse homography 'Ginv'. Constant
-  // per orbit, forwarded flat; reassembled into a mat3x3<f32> in the fragment.
-  @location(0) @interpolate(flat) ginv0: vec3<f32>,
-  @location(1) @interpolate(flat) ginv1: vec3<f32>,
-  @location(2) @interpolate(flat) ginv2: vec3<f32>,
+  // The orbit's homogeneous pixel basis, rooted at its point nearest the eye: 'd' radians of
+  // eccentric anomaly from there projects to '(h.xy / h.z)' px with
+  // h = pxNear + sin d * pxTangent - (1 - cos d) * pxRadial. Pixels are '@builtin(position)''s.
+  @location(0) @interpolate(flat) pxNear: vec3<f32>,
+  @location(1) @interpolate(flat) pxTangent: vec3<f32>,
+  @location(2) @interpolate(flat) pxRadial: vec3<f32>,
   // Per-orbit trail tint — one solid additive colour per orbit.
   @location(3) @interpolate(flat) color: vec3<f32>,
   // Orbit eccentricity 'e', for the forward Kepler map E -> M in the fragment.
@@ -42,36 +21,37 @@ struct VSOut {
   // Per-orbit apparent-size fade (CPU-side): 1 well above the cull threshold,
   // ramping to 0 as the orbit shrinks toward it. Multiplies the final colour.
   @location(6) @interpolate(flat) alpha: f32,
-  // The 3D ellipse basis, eye at the origin, km — the fragment rebuilds its
-  // orbit point as occCentre + s*occMajor + t*occMinor to test for occlusion.
-  @location(7) @interpolate(flat) occCentre: vec3<f32>,
-  @location(8) @interpolate(flat) occMajor: vec3<f32>,
-  @location(9) @interpolate(flat) occMinor: vec3<f32>,
+  // The same rooted basis in 3D, eye at the origin, km — the fragment rebuilds its orbit point
+  // from it to test for occlusion.
+  @location(7) @interpolate(flat) nearKm: vec3<f32>,
+  @location(8) @interpolate(flat) tangentKm: vec3<f32>,
+  @location(9) @interpolate(flat) radialKm: vec3<f32>,
+  // The gap round the trail's own body, px: see conic.wesl 'bodyGap'.
+  @location(10) @interpolate(flat) gapPx: vec4<f32>,
+  // The ribbon's own 'd' here, the fragment's Newton start; unwrapped, so it never jumps at the seam.
+  @location(11) fromNearest: f32,
+  // Eccentric anomaly of the nearest point, its distance over the semi-major axis, and the
+  // sampling's step in 'u' ('d = ratio * sinh u').
+  @location(12) @interpolate(flat) nearest: vec3<f32>,
 };
 
 // Per-instance vertex input, matching the TS pipeline's instance-buffer
-// descriptor byte-for-byte (see orbitTrailRenderer.ts): 80 bytes of conic +
-// tint data, 48 bytes of clip-space conic basis the ribbon walks per sample
-// to trace the ellipse, 8 bytes of visible-arc interval, then 48 bytes of
-// eye-relative 3D basis (eyeRelativeOrbitBasisKm.ts) — 184 total.
+// descriptor byte-for-byte (see orbitTrailRenderer.ts).
 struct OrbitInstance {
-  // Ginv columns (.xyz used, .w pad) — see ribbon.wesl's 'ribbonVertex'.
-  @location(1) ginv0: vec4<f32>,
-  @location(2) ginv1: vec4<f32>,
-  @location(3) ginv2: vec4<f32>,
-  @location(4) params: vec4<f32>,   // color.rgb, eccentricity
-  @location(5) phase: vec4<f32>,    // meanAnomalyRad, alpha, viewportPx.w, viewportPx.h
-  // Clip-space conic basis: p(E) = cc + cos(E)*ac + sin(E)*bc traces the
-  // projected ellipse in (clip.x, clip.y, clip.w) as E runs 0..2*PI.
-  @location(6) cc: vec4<f32>,       // clip basis: centre  (x, y, w, pad)
-  @location(7) ac: vec4<f32>,       // clip basis: semi-major
-  @location(8) bc: vec4<f32>,       // clip basis: semi-minor
-  // The CPU-clipped in-front-of-camera arc (composeOrbitConic, closed form):
-  // eStart, eSpan. The ribbon samples ONLY inside it, so no sample is ever
-  // behind the camera; eSpan == TAU means the whole orbit (wrap the strip).
-  @location(9) arc: vec2<f32>,
+  @location(1) params: vec4<f32>,   // color.rgb, eccentricity
+  @location(2) phase: vec4<f32>,    // meanAnomalyRad, alpha, viewportPx.w, viewportPx.h
+  // Clip-space conic basis (x, y, w), rooted as in VSOut's pixel basis.
+  @location(3) nearClip: vec3<f32>,
+  @location(4) tangentClip: vec3<f32>,
+  @location(5) radialClip: vec3<f32>,
+  // uStart, uEnd, nearRatio, nearAnomaly (projectOrbitArc): the ribbon samples ONLY the
+  // in-front-of-camera arc, so no sample is ever behind the camera.
+  @location(6) arc: vec4<f32>,
   // Eye-relative 3D basis in km, forwarded flat to the fragment (see VSOut).
-  @location(10) occCentre: vec4<f32>,  // ellipse centre (xyz, pad)
-  @location(11) occMajor: vec4<f32>,   // semi-major A (xyz, pad)
-  @location(12) occMinor: vec4<f32>,   // semi-minor B (xyz, pad)
+  @location(7) nearKm: vec3<f32>,
+  @location(8) tangentKm: vec3<f32>,
+  @location(9) radialKm: vec3<f32>,
+  // Gap round the own body, px, '@builtin(position)' convention: centre (xy), hidden radius (z),
+  // whole radius (w); w = 0 is no gap.
+  @location(10) gapPx: vec4<f32>,
 };

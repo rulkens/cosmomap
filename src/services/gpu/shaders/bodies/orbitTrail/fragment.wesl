@@ -3,11 +3,12 @@
 // derivations (forward Kepler, f32 safety) live in
 // docs/references/orbit-trail-fragment-math.md.
 
+import package::bodies::orbitTrail::conic::anomalyBehindBody;
+import package::bodies::orbitTrail::conic::bodyGap;
 import package::bodies::orbitTrail::conic::conicHit;
 import package::bodies::orbitTrail::conic::orbitPoint;
 import package::bodies::orbitTrail::constants::STROKE_PX;
 import package::bodies::orbitTrail::io::VSOut;
-import package::lib::math::TAU;
 import package::lib::trailOcclusion::trailClearance;
 
 // TRAIL_FLOOR keeps the far arc legible instead of fading to black.
@@ -16,28 +17,29 @@ const TRAIL_FLOOR: f32 = 0.3;
 
 @fragment
 fn fs(in: VSOut) -> @location(0) vec4<f32> {
-  let hit = conicHit(in.ginv0, in.ginv1, in.ginv2, in.clip.xy, STROKE_PX);
-  let ecc = atan2(hit.plane.y, hit.plane.x); // eccentric anomaly E
+  let hit = conicHit(in.pxNear, in.pxTangent, in.pxRadial, in.nearest, in.fromNearest, in.clip.xy, STROKE_PX);
+  let delta = anomalyBehindBody(in.nearest.x + hit.fromNearest, in.eccentricity, in.meanAnomaly);
 
   let stroke = 1.0 - smoothstep(0.0, STROKE_PX, hit.dist);
 
-  // The orbit point behind this fragment, eye-relative: hidden where a resolved
-  // body sits on the segment back to the eye, so a body's own trail stops at its limb.
-  let orbitPointRelEye = orbitPoint(hit.plane, in.occCentre, in.occMajor, in.occMinor);
+  let gap = bodyGap(in.clip.xy, in.gapPx, delta);
+  if (gap <= 0.0) {
+    discard;
+  }
+
+  // The orbit point behind this fragment, eye-relative: hidden where a resolved body sits on the
+  // segment back to the eye.
+  let orbitPointRelEye = orbitPoint(hit.fromNearest, in.nearKm, in.tangentKm, in.radialKm);
   let clear = trailClearance(orbitPointRelEye, in.clip.xy);
 
   if (clear <= 0.0) {
     discard;
   }
 
-  // Forward Kepler M = E - e*sin(E): closed-form, no GPU root-find (doc: why forward Kepler).
-  let fragMeanAnomaly = ecc - in.eccentricity * sin(ecc);
-  let raw = in.meanAnomaly - fragMeanAnomaly;
-  let delta = raw - TAU * floor(raw / TAU);
   let brightness = TRAIL_FLOOR + (1.0 - TRAIL_FLOOR) * exp(-TRAIL_DECAY * delta);
 
   // 'in.alpha': per-orbit apparent-size fade, ramping to 0 as the orbit nears the cull threshold.
-  return vec4<f32>(in.color * brightness * stroke * clear * in.alpha, 1.0);
+  return vec4<f32>(in.color * brightness * stroke * gap * clear * in.alpha, 1.0);
 }
 
 // Debug lens (debug.overlays['orbit-trail-impostor']): fills the impostor with the orbit's own colour, ignoring fade alpha so a faded-but-drawn orbit still shows its hull.

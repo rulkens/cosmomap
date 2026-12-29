@@ -1,6 +1,7 @@
 // orbitTrail/ribbon.wesl — the ribbon the visual ('vertex.wesl') and pick
 // ('vertexPick.wesl') stages share: one orbit arc as a screen-space strip.
 
+import package::bodies::orbitTrail::conic::orbitPoint;
 import package::bodies::orbitTrail::constants::CLOSED_SPAN_EPS;
 import package::bodies::orbitTrail::constants::MARGIN_PX;
 import package::bodies::orbitTrail::constants::SEGMENTS;
@@ -8,12 +9,15 @@ import package::bodies::orbitTrail::io::OrbitInstance;
 import package::bodies::orbitTrail::io::VSOut;
 import package::lib::math::TAU;
 
-// The padded vec4 stores clip.w in its THIRD slot - (x, y, w, 0) - so the
-// swizzle is .xyz, never .xyw: the .w lane is the zero pad, and reading it
-// makes p.z zero, which silently collapses every vertex to (0,0,0,0).
+// Radians of eccentric anomaly from the nearest point: equal steps of 'u' space the samples
+// logarithmically near the eye and evenly from far off.
+fn sampleFromNearest(inst: OrbitInstance, sampleIndex: u32) -> f32 {
+  return inst.arc.z * sinh(mix(inst.arc.x, inst.arc.y, f32(sampleIndex) / f32(SEGMENTS)));
+}
+
+// The clip basis lanes are (x, y, w): there is no z.
 fn ribbonClip(inst: OrbitInstance, sampleIndex: u32) -> vec3<f32> {
-  let eccentricAnomaly = inst.arc.x + inst.arc.y * f32(sampleIndex) / f32(SEGMENTS);
-  return inst.cc.xyz + cos(eccentricAnomaly) * inst.ac.xyz + sin(eccentricAnomaly) * inst.bc.xyz; // clip (x, y, w)
+  return orbitPoint(sampleFromNearest(inst, sampleIndex), inst.nearClip, inst.tangentClip, inst.radialClip);
 }
 
 // Perspective divide; valid everywhere here — the CPU arc clip guarantees
@@ -22,6 +26,11 @@ fn ribbonClip(inst: OrbitInstance, sampleIndex: u32) -> vec3<f32> {
 // an isometry apart, so widths agree; never add a directional quantity here.
 fn clipToPixel(clip: vec3<f32>, viewportPx: vec2<f32>) -> vec2<f32> {
   return (clip.xy / clip.z) * 0.5 * viewportPx;
+}
+
+// A clip (x, y, w) basis vector in homogeneous framebuffer px (top-left origin, y-down).
+fn pixelBasis(clip: vec3<f32>, viewportPx: vec2<f32>) -> vec3<f32> {
+  return vec3<f32>(0.5 * (clip.x + clip.z) * viewportPx.x, 0.5 * (clip.z - clip.y) * viewportPx.y, clip.z);
 }
 
 // Bounded neighbour reach — only bites at an open arc's end, far off-screen.
@@ -49,7 +58,7 @@ fn ribbonVertex(vid: u32, inst: OrbitInstance, halfStrokePx: f32, maxReachPx: f3
   let side = cornerSide[corner];
 
   let viewportPx = vec2<f32>(inst.phase.z, inst.phase.w);
-  let closed = inst.arc.y >= TAU - CLOSED_SPAN_EPS;
+  let closed = sampleFromNearest(inst, SEGMENTS) - sampleFromNearest(inst, 0u) >= TAU - CLOSED_SPAN_EPS;
 
   // Own sample and its true neighbours. Closed strips index modulo SEGMENTS
   // (sample SEGMENTS is then BIT-IDENTICAL to sample 0, keeping the seam
@@ -78,15 +87,19 @@ fn ribbonVertex(vid: u32, inst: OrbitInstance, halfStrokePx: f32, maxReachPx: f3
 
   out.clip = vec4<f32>((outPx / (0.5 * viewportPx)) * ownRaw.z, 0.0, ownRaw.z);
 
-  out.ginv0 = inst.ginv0.xyz;
-  out.ginv1 = inst.ginv1.xyz;
-  out.ginv2 = inst.ginv2.xyz;
+  out.pxNear = pixelBasis(inst.nearClip, viewportPx);
+  out.pxTangent = pixelBasis(inst.tangentClip, viewportPx);
+  out.pxRadial = pixelBasis(inst.radialClip, viewportPx);
   out.color = inst.params.xyz;
   out.eccentricity = inst.params.w;
   out.meanAnomaly = inst.phase.x;
   out.alpha = inst.phase.y;
-  out.occCentre = inst.occCentre.xyz;
-  out.occMajor = inst.occMajor.xyz;
-  out.occMinor = inst.occMinor.xyz;
+  out.nearKm = inst.nearKm;
+  out.tangentKm = inst.tangentKm;
+  out.radialKm = inst.radialKm;
+  out.gapPx = inst.gapPx;
+  // The raw index: a closed strip's last segment runs on to +PI, not back to the start.
+  out.fromNearest = sampleFromNearest(inst, rawSampleIndex);
+  out.nearest = vec3<f32>(inst.arc.w, inst.arc.z, (inst.arc.y - inst.arc.x) / f32(SEGMENTS));
   return out;
 }

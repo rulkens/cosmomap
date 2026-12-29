@@ -42,4 +42,13 @@ describe('WelcomeHintContainer', () => {
     act(() => void store.dispatch(takeoverEnded()));
     expect(hint()).toBeNull();
   });
+
+  it('gives up its spot while something else has the screen', () => {
+    const store = setup(true);
+    act(() => void store.dispatch(dismissSplash(1)));
+    act(() => {
+      store.dispatch(takeoverStarted({ kind: 'exhibit', id: 'observableUniverse', entry: 'fly' }));
+    });
+    expect(hint()).toBeNull();
+  });
 });

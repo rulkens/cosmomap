@@ -8,8 +8,7 @@ import { memo, useState, type ReactNode } from 'react';
 import cx from 'classnames';
 import GestureHint from '../GestureHint/GestureHint';
 import { useAppSelector } from '../../store/hooks';
-import { selectSkyEntry } from '../../state/sky/selectors/selectSkyEntry';
-import { selectSkyView } from '../../state/sky/selectors/selectSkyView';
+import { selectHintSpotTaken } from '../../state/sky/selectors/selectHintSpotTaken';
 import { selectTourActive } from '../../state/tour/selectors';
 import { selectLearnedGestures, selectSplashVisible } from '../../state/ui/selectors';
 import styles from './WelcomeHintContainer.module.css';
@@ -22,7 +21,7 @@ function WelcomeHintContainer({ phone }: WelcomeHintContainerProps): ReactNode {
   const splashVisible = useAppSelector(selectSplashVisible);
   const tourActive = useAppSelector(selectTourActive);
   const learned = useAppSelector(selectLearnedGestures);
-  const spotTaken = useAppSelector((s) => selectSkyEntry(s) !== null || selectSkyView(s) !== null);
+  const spotTaken = useAppSelector(selectHintSpotTaken);
 
   // This session's history, which only this hint reads, so it stays out of the ui slice.
   const [history, setHistory] = useState<'none' | 'welcomed' | 'toured'>('none');

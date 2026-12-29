@@ -1,9 +1,3 @@
-/**
- * AboutPill — top-bar pill that opens the About screen. Memoised because the
- * parent re-renders on every animation frame and this pill's inputs change only
- * on user action.
- */
-
 import { memo, type ReactNode } from 'react';
 import PillButton from '../common/PillButton/PillButton';
 import AboutIcon from '../icons/AboutIcon/AboutIcon';
@@ -13,6 +7,7 @@ export type AboutPillProps = {
   readonly hidden?: boolean;
 };
 
+/** The top bar's pill that opens the About screen; memoised, as its parent re-renders every frame. */
 function AboutPill({ onClick, hidden = false }: AboutPillProps): ReactNode {
   return (
     <PillButton

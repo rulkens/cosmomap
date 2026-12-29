@@ -1,28 +1,27 @@
-/**
- * WelcomeHintContainer — the gesture hint for someone who has just closed the welcome screen,
- * bottom centre. Not after a tour, which has already shown the view moving, and it yields the
- * spot to "Look up from here" and the sky HUD.
- */
-
-import { memo, useState, type ReactNode } from 'react';
+import { memo, useState, type ReactNode, type Ref } from 'react';
 import cx from 'classnames';
 import GestureHint from '../GestureHint/GestureHint';
 import { useAppSelector } from '../../store/hooks';
-import { selectSkyEntry } from '../../state/sky/selectors/selectSkyEntry';
-import { selectSkyView } from '../../state/sky/selectors/selectSkyView';
+import { selectHintSpotTaken } from '../../state/sky/selectors/selectHintSpotTaken';
 import { selectTourActive } from '../../state/tour/selectors';
 import { selectLearnedGestures, selectSplashVisible } from '../../state/ui/selectors';
 import styles from './WelcomeHintContainer.module.css';
 
 export type WelcomeHintContainerProps = {
   readonly phone: boolean;
+  /** The chip while it is up, for what has to make room. */
+  readonly hintRef?: Ref<HTMLDivElement>;
 };
 
-function WelcomeHintContainer({ phone }: WelcomeHintContainerProps): ReactNode {
+/**
+ * The gesture hint for someone who has just closed the welcome screen, bottom centre. Not after a
+ * tour, which has already shown the view moving, and not while something else has the spot.
+ */
+function WelcomeHintContainer({ phone, hintRef }: WelcomeHintContainerProps): ReactNode {
   const splashVisible = useAppSelector(selectSplashVisible);
   const tourActive = useAppSelector(selectTourActive);
   const learned = useAppSelector(selectLearnedGestures);
-  const spotTaken = useAppSelector((s) => selectSkyEntry(s) !== null || selectSkyView(s) !== null);
+  const spotTaken = useAppSelector(selectHintSpotTaken);
 
   // This session's history, which only this hint reads, so it stays out of the ui slice.
   const [history, setHistory] = useState<'none' | 'welcomed' | 'toured'>('none');
@@ -33,6 +32,7 @@ function WelcomeHintContainer({ phone }: WelcomeHintContainerProps): ReactNode {
 
   return (
     <GestureHint
+      ref={hintRef}
       gestures={['look', 'zoom']}
       learned={learned}
       className={cx(styles.root, phone && styles.phone)}

@@ -85,7 +85,7 @@ describe('useSplash — dispatch on dismiss', () => {
     window.history.replaceState(null, '', '/');
   });
 
-  it('dismissExplore dispatches dismissSplash — sets visible:false and records version', () => {
+  it('dismiss dispatches dismissSplash — sets visible:false and records version', () => {
     const ui: UiState = {
       paletteOpen: false,
       uiHidden: false,
@@ -98,7 +98,7 @@ describe('useSplash — dispatch on dismiss', () => {
     const { store, result } = renderSplash(ui);
 
     act(() => {
-      result.current.dismissExplore();
+      result.current.dismiss();
     });
 
     expect(selectSplashVisible(store.getState())).toBe(false);

@@ -1,36 +1,3 @@
-/**
- * useSplash — orchestrates the splash visibility, the readiness gate, dismiss,
- * and version-busted re-show.
- *
- * ### Why a separate hook
- *
- * App.tsx already wires six hooks.  The splash has its own state shape
- * (visibility, blocked, error) and its own derived predicates (readiness
- * signal).
- * Bolting all of that onto App.tsx would push the file past its already-
- * substantial size and would scatter "splash logic" across the file.  A
- * dedicated hook gives the splash a single home with a clean public contract.
- *
- * ### Slice-backed visibility
- *
- * `splashVisible` is read from the `ui` Redux slice via `selectSplashVisible`.
- * Dismiss (either CTA) dispatches `dismissSplash(CURRENT_SPLASH_VERSION)`,
- * which atomically writes `visible: false` and records the version.
- *
- * The first-visit / deep-link / seen-version decision is seeded once into the
- * slice by `buildInitialUiState` at store construction.  localStorage
- * persistence (writing `seenVersion` on dismiss) is handled by the
- * `SPLASH_SEEN_VERSION` persisted-value row, not here.
- *
- * ### Readiness signal
- *
- * The CTAs activate as soon as the engine is drawing (`loading` or `ready`),
- * not when the catalogs have finished. The boot downloads total tens of MB —
- * minutes on a slow mobile connection — while the opening view (Earth) needs
- * none of them: the sky fills in behind the visitor, and the HUD's loading bar
- * takes over from the splash's. Both buttons activate together.
- */
-
 import { useCallback, useMemo } from 'react';
 import type { UseSplashReturn } from '../@types/splash/UseSplashReturn';
 import type { SplashError } from '../@types/splash/SplashError';
@@ -40,40 +7,26 @@ import { selectSplashVisible } from '../state/ui/selectors';
 import { selectEngineStatus } from '../state/engine/selectors';
 import { dismissSplash } from '../state/ui/uiSlice';
 
+/**
+ * The welcome screen's state: whether it is up (the `ui` slice, seeded by `buildInitialUiState`),
+ * whether its buttons are blocked, its error, and `dismiss`.
+ *
+ * @note The buttons unblock as soon as the engine draws, not when the catalogs have loaded: Earth,
+ * the opening view, needs none of them, and on a slow phone they take minutes.
+ */
 export function useSplash(): UseSplashReturn {
   const status = useAppSelector(selectEngineStatus);
 
-  // ── Slice-backed visibility ───────────────────────────────────────────────
-  //
-  // The initial value is seeded by buildInitialUiState (deep-link / seen-
-  // version gates applied at store construction).  Dismiss/reopen dispatch
-  // into the same slice so any subscriber sees the same value.
   const splashVisible = useAppSelector(selectSplashVisible);
   const dispatch = useAppDispatch();
 
   const blocked = status.kind !== 'loading' && status.kind !== 'ready';
 
-  // ── Dismiss ──────────────────────────────────────────────────────────────
-  //
-  // Both CTAs dismiss the same way; localStorage persistence is handled by the
-  // SPLASH_SEEN_VERSION persisted-value row, not here.
+  const dismiss = useCallback(() => dispatch(dismissSplash(CURRENT_SPLASH_VERSION)), [dispatch]);
 
-  const dismissExplore = useCallback(
-    () => dispatch(dismissSplash(CURRENT_SPLASH_VERSION)),
-    [dispatch],
-  );
-
-  // ── Error mapping ────────────────────────────────────────────────────────
-  //
-  // `cause` is checked first: `installFormatVersionAlert` sets it to
-  // `'format-version'` on a machine-readable status, so a version mismatch is
-  // discriminated without touching the message at all. Everything else falls
-  // through to the existing message-sniffing split: anything mentioning
-  // "WebGPU" is a webgpu-init failure (the synchronous "no navigator.gpu at
-  // all" case is handled in main.tsx before React mounts, so the only thing
-  // left to surface here is the requestAdapter-returned-null path); the rest
-  // is bucketed as a catalog fetch failure, the dominant non-WebGPU error mode
-  // (a network blip on sdss.bin / glade.bin / 2mrs.bin).
+  // `cause` first: a machine-readable format-version mismatch needs no message matching. A browser
+  // without `navigator.gpu` stops in main.tsx, so "WebGPU" here means the adapter or device failed,
+  // and the rest is mostly a catalog fetch.
   const error = useMemo<SplashError | null>(() => {
     if (status.kind === 'error') {
       if (status.cause === 'format-version') {
@@ -91,6 +44,6 @@ export function useSplash(): UseSplashReturn {
     splashVisible,
     blocked,
     error,
-    dismissExplore,
+    dismiss,
   };
 }

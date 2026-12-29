@@ -85,7 +85,7 @@ export default defineConfig(({ command }) => ({
     minifyStaticWgslPlugin(),
     react(),
     inlineEntryCssPlugin(),
-    wordmarkHtmlPlugin(),
+    wordmarkHtmlPlugin(join(import.meta.dirname, toolPages.app, 'index.html')),
     remoteRelayPlugin(),
     devRootToAppPlugin(),
   ],

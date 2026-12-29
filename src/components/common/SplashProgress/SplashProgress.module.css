@@ -1,9 +1,6 @@
 .root {
   position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 101;
+  inset: auto 0 0;
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -19,26 +16,19 @@
 }
 
 .line {
-  position: relative;
   height: 1px;
   background: color-mix(in srgb, var(--color-fg) 6%, transparent);
 }
 
 .fill {
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
+  height: 100%;
   background: var(--color-accent);
   width: 0;
-  transition: width 0.2s ease-out;
+  transition: width var(--duration-base) ease-out;
 }
 
 .indeterminate {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
+  height: 100%;
   width: 30%;
   background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
   animation: splashProgressSweep 1.4s ease-in-out infinite;
@@ -60,7 +50,7 @@
 }
 
 /* A phone's bottom edge is the welcome screen's button row. */
-@media (max-width: 768px) {
+@media (max-width: 768px), (orientation: portrait) {
   .filled {
     padding-bottom: 0;
   }
@@ -69,7 +59,7 @@
     display: none;
   }
 
-  /* The row's own box, as `.column` places it in Splash.module.css. */
+  /* The row's own box, as `.root` places it in Splash.module.css. */
   .waiting {
     bottom: var(--space-12);
     height: var(--touch-target);

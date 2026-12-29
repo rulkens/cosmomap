@@ -1,4 +1,4 @@
-import { REPO_URL } from '../../../data/siteIdentity';
+import { REPO_URL } from '../../../../../shared/src/data/siteUrls.constants';
 
 /**
  * Degrees from the dome's zenith to the direction the camera looks: the app's `DOME_PARAMS.tiltDeg`, copied

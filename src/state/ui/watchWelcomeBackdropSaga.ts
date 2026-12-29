@@ -8,10 +8,10 @@ import { prefersReducedMotion } from '../../utils/browser/prefersReducedMotion';
 import { switchedOnWrites } from '../../utils/visibility/switchedOnWrites';
 import { setAutoRotate } from '../camera/cameraIntentSlice';
 import { setVisibility } from '../settings/setVisibilityAction';
+import { selectAutoRotateIntent } from '../camera/selectors';
 import { selectSettings } from '../settings/selectSettings';
 import { selectSplashVisible } from './selectors';
 import { dismissSplash, reopenSplash } from './uiSlice';
-import type { RootState } from '../../store/types';
 
 /**
  * The scene behind the welcome screen: no names or structure rings, and Earth turning slowly.
@@ -30,7 +30,7 @@ export function* watchWelcomeBackdropSaga() {
     if (!(yield* select(selectSplashVisible))) yield* take(reopenSplash);
     const held = switchedOnWrites(yield* select(selectSettings), WELCOME_BACKDROP_ENTRIES);
     for (const { payload } of held) yield* put(setVisibility({ ...payload, on: false, overMs: 0 }));
-    const earlierSpin = yield* select((s: RootState) => s.camera.intent.autoRotate);
+    const earlierSpin = yield* select(selectAutoRotateIntent);
     if (!isCoarsePointer() && !prefersReducedMotion()) {
       yield* put(setAutoRotate({ active: true, rate: SLOW_SPIN_RATE }));
     }

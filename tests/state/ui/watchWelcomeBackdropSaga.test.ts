@@ -1,4 +1,15 @@
 import { describe, expect, it, vi } from 'vitest';
+import { eventChannel } from 'redux-saga';
+
+// The test owns the address bar: `navigate` stands in for a hand-edited hash.
+let navigate = (_body: string) => {};
+vi.mock('../../../src/services/url/createHashChangeChannel', () => ({
+  createHashChangeChannel: () =>
+    eventChannel<string>((emit) => {
+      navigate = emit;
+      return () => {};
+    }),
+}));
 
 import { SLOW_SPIN_RATE } from '../../../src/data/camera/slowSpinRate.constants';
 import { createAppStore } from '../../../src/store/createAppStore';
@@ -18,6 +29,13 @@ function makeStore(visible: boolean) {
     handle.setSagaContext({
       ...NOOP_SAGA_CONTEXT,
       reconcile: { ...NOOP_RECONCILE, syncFades },
+      // A live camera: an exhibit link waits for one.
+      cameraRuntime: () => ({
+        from: { target: [0, 0, 0], yaw: 0, pitch: 0, distance: 1 },
+        fovYRad: 0.8,
+        aspect: 1,
+        upBasisQuat: [0, 0, 0, 1],
+      }),
     });
     await Promise.resolve();
   };
@@ -77,4 +95,18 @@ describe('watchWelcomeBackdropSaga', () => {
     await vi.waitFor(() => expect(store.getState().takeover.active).toBeNull());
     expect(switches()).toEqual({ starNames: true, rings: true, ownRings: true });
   });
+
+  it.each(['tour=grandTour', 'exhibit=observableUniverse'])(
+    'closes the screen before #%s takes its snapshot, so names are back afterwards',
+    async (body) => {
+      const { store, register, switches } = makeStore(true);
+      await register();
+      navigate(body);
+      await vi.waitFor(() => expect(store.getState().takeover.active).not.toBeNull());
+      expect(store.getState().ui.splash.visible).toBe(false);
+      store.dispatch(exitTakeover());
+      await vi.waitFor(() => expect(store.getState().takeover.active).toBeNull());
+      expect(switches()).toEqual({ starNames: true, rings: true, ownRings: true });
+    },
+  );
 });

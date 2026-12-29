@@ -28,12 +28,11 @@
 
 /* `--from` and `--to` place each layer's fade-out relative to the text's edge. */
 .root i {
-  -webkit-backdrop-filter: blur(var(--radius));
   backdrop-filter: blur(var(--radius));
   mask-image: linear-gradient(
     var(--direction),
-    #000 calc(var(--reach, 580px) + var(--from) * var(--unit)),
-    transparent calc(var(--reach, 580px) + var(--to) * var(--unit))
+    #000 calc(var(--reach) + var(--from) * var(--unit)),
+    transparent calc(var(--reach) + var(--to) * var(--unit))
   );
 }
 .root i:nth-child(1) {
@@ -61,15 +60,13 @@
   background: linear-gradient(
     var(--direction),
     color-mix(in srgb, var(--color-bg) 14%, transparent) 0%,
-    color-mix(in srgb, var(--color-bg) 12%, transparent)
-      calc(var(--reach, 580px) - 130 * var(--unit)),
-    color-mix(in srgb, var(--color-bg) 3%, transparent)
-      calc(var(--reach, 580px) + 150 * var(--unit)),
-    transparent calc(var(--reach, 580px) + 350 * var(--unit))
+    color-mix(in srgb, var(--color-bg) 12%, transparent) calc(var(--reach) - 130 * var(--unit)),
+    color-mix(in srgb, var(--color-bg) 3%, transparent) calc(var(--reach) + 150 * var(--unit)),
+    transparent calc(var(--reach) + 350 * var(--unit))
   );
 }
 
-@media (max-width: 768px) {
+@media (max-width: 768px), (orientation: portrait) {
   .root {
     --direction: to top;
     --unit: 0.4px;

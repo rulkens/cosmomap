@@ -49,6 +49,8 @@ function PhoneHudContainer({ hidden }: PhoneHudContainerProps): ReactNode {
   const searchRef = useRef<HTMLButtonElement>(null);
   const layersRef = useRef<HTMLButtonElement>(null);
   const searchedFromDock = useRef(false);
+  // The welcome hint sits close above the drawer, over the scale bracket's corner.
+  const [welcomeHint, setWelcomeHint] = useState<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (selectionKey !== null) setLayersOpen(false);
@@ -110,12 +112,12 @@ function PhoneHudContainer({ hidden }: PhoneHudContainerProps): ReactNode {
       coverActive={!uiStackHidden}
       onCover={onCover}
       sheet={sheet}
-      scale={<ScaleBracketContainer />}
+      scale={<ScaleBracketContainer yielding={welcomeHint !== null} />}
       sky={
         <>
           <SkyEntryButtonContainer phone />
           <SkyHudContainer phone />
-          <WelcomeHintContainer phone />
+          <WelcomeHintContainer phone hintRef={setWelcomeHint} />
         </>
       }
       timeRow={<TimeBarContainer hidden={hidden} row />}

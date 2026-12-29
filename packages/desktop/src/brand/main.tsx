@@ -6,6 +6,7 @@
 
 import type { ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
+import '../../../shared/src/styles/fonts.css';
 import '../../../shared/src/styles/tokens.css';
 import '../control/control.css';
 import './brand.css';

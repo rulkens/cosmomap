@@ -29,11 +29,6 @@
   opacity: 1;
 }
 
-/* The welcome's gesture hint takes this spot while it is up. */
-.root:has(~ [role='note']) {
-  opacity: 0;
-}
-
 .label {
   letter-spacing: var(--letter-spacing-wide);
 }

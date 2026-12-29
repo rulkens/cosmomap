@@ -8,6 +8,7 @@
  * never below 20px, so small controls keep the ring and take a Jost label.
  * Every class lives in a component's module or a vocabulary module beside this file (*.module.css).
  */
+@import '../../../shared/src/styles/fonts.css';
 @import '../../../shared/src/styles/tokens.css';
 
 /* The site's own subset of the display face (tools/site/subsetDisplayFont.ts);

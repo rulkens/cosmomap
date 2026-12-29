@@ -1,20 +1,30 @@
+/* The user agent's dialog box undone: the whole view, nothing drawn. */
 .root {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: transparent;
+  color: inherit;
   --shown: 1;
   --edge: 80px;
+  /* How far the column reaches in, until it has been measured. */
+  --reach: 580px;
+}
+
+.root::backdrop {
+  background: transparent;
 }
 
 .root:focus-visible {
   outline: none;
 }
 
-/* Hidden only once the fade is over. */
 .covered {
-  visibility: hidden;
-  pointer-events: none;
-  transition: visibility 0s var(--duration-base);
   --shown: 0;
 }
 
@@ -47,7 +57,8 @@
   transition: opacity var(--duration-base) ease;
 }
 
-@media (max-width: 768px) {
+/* The phone layout; see `PHONE_LAYOUT_QUERY`. */
+@media (max-width: 768px), (orientation: portrait) {
   .root {
     --edge: var(--space-12);
   }
@@ -56,8 +67,12 @@
     top: auto;
     left: calc(var(--edge) - var(--space-4));
     right: calc(var(--edge) - var(--space-4));
-    bottom: calc(56px - var(--space-4));
-    margin-block: 0;
+    bottom: calc(2 * var(--space-12));
+    /* A tablet has width to spare: the column keeps a readable measure, centred. */
+    max-width: 480px;
+    margin: 0 auto;
+    /* Room for the padding and the offset below, so the top is never cut off. */
+    max-height: calc(100% - 2 * var(--space-12) - 2 * var(--space-4));
     font-size: var(--font-size-text-md);
   }
 }

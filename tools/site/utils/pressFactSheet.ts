@@ -4,7 +4,8 @@ import { CONTACT_EMAIL } from '../../../packages/website/src/data/contact';
 import { DATA_SOURCES } from '../../../packages/website/src/data/dataSources';
 import { fact } from '../../../packages/website/src/data/fact';
 import { BASE, SITE_ORIGIN } from '../../../packages/website/src/data/site';
-import { MAKER_NAME, MAKER_SITE, REPO_URL } from '../../../packages/website/src/data/siteIdentity';
+import { REPO_URL } from '../../../packages/shared/src/data/siteUrls.constants';
+import { MAKER_NAME, MAKER_SITE } from '../../../packages/website/src/data/siteIdentity';
 import { pressDescription } from './pressDescription';
 
 /**

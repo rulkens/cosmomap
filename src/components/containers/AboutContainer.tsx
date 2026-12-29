@@ -1,4 +1,4 @@
-import { useCallback, type ReactNode } from 'react';
+import { memo, useCallback, type ReactNode } from 'react';
 import About from '../About/About';
 import { version } from '../../../package.json';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
@@ -21,4 +21,4 @@ function AboutContainer(): ReactNode {
   return <About version={version} onClose={onClose} onCover={onCover} />;
 }
 
-export default AboutContainer;
+export default memo(AboutContainer);

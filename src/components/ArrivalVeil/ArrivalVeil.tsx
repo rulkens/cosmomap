@@ -6,7 +6,7 @@
 
 import cx from 'classnames';
 import type { ReactNode } from 'react';
-import SplashProgress from '../Splash/SplashProgress/SplashProgress';
+import SplashProgress from '../common/SplashProgress/SplashProgress';
 import type { LoadProgressState } from '../../@types/loading/LoadProgressState';
 import styles from './ArrivalVeil.module.css';
 

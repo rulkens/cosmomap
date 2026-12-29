@@ -5,26 +5,13 @@
  */
 
 .root {
-  position: fixed;
-  left: 50%;
-  bottom: calc(var(--corner-offset) + var(--time-toolbar-height) + var(--space-3));
-  z-index: 10;
+  composes: bottomCentre from '../common/bottomCentre.module.css';
   display: flex;
-  max-width: calc(100vw - 2 * var(--corner-offset));
-  /* The scale bar's font, so `--scale-bar-width`'s ch below measures its glyphs. */
+  /* The scale bar's font, so `--scale-bar-width`'s ch there measures its glyphs. */
   font: var(--font-size-md) / var(--line-height-tight) var(--font-family-mono);
   pointer-events: none;
-  transform: translateX(-50%);
   opacity: 0;
   transition: opacity var(--duration-base) var(--ease-standard);
-}
-
-/* Too narrow to centre clear of the left stack: centre on the band between it and the scale bar. */
-@media (min-width: 769px) and (max-width: 903px) {
-  .root {
-    left: calc((100vw + var(--panel-width) - var(--scale-bar-width)) / 2);
-    max-width: calc(100vw - var(--panel-width) - var(--scale-bar-width) - 4 * var(--corner-offset));
-  }
 }
 
 .phone {

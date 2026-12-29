@@ -1,16 +1,3 @@
-/**
- * SplashProgress — 1 px hairline at the viewport's bottom edge plus a
- * single line of mono text above it. Replaces the inline ProgressRow
- * that lived inside the old splash card.
- *
- * Lives at the viewport edge, not inside the splash column, so the
- * bar spans the full width of the screen and the count text sits
- * centred regardless of the splash's bottom-left placement.
- *
- * Indeterminate when the aggregator hasn't reported a non-zero total
- * yet — falls back to a sliding gradient and a bare "Loading…" label.
- */
-
 import type { ReactNode } from 'react';
 import cx from 'classnames';
 import { formatMB } from '../../../utils/format/formatMB';
@@ -26,6 +13,10 @@ export type SplashProgressProps = {
   readonly buttonRow?: 'waiting' | 'filled';
 };
 
+/**
+ * The loading bar of the welcome screen and the arrival veil: a hairline along the bottom of the
+ * window with the megabytes above it, or a sweep while the total is unknown.
+ */
 function SplashProgress({ progress, buttonRow }: SplashProgressProps): ReactNode {
   if (!progress) return null;
   const indeterminate = progress.totalBytes === 0;

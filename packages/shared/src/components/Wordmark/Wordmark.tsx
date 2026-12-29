@@ -1,12 +1,6 @@
-/*
- * Wordmark — "cosmomap" in the display face, its second o a planet with a thin tilted ring: the back arc hidden
- * behind the letter by a mask, the front arc laid over it on a dark halo. One drawing in em, so its parent sets it
- * with font-size alone. No stylesheet: `wordmarkHtmlPlugin` also renders it into the app's index.html, which
- * paints before any CSS arrives. The press kit's logo draws the same ring from these constants.
- */
 import { useId } from 'react';
 
-import { wordmarkRingArc as arc } from '../../utils/wordmarkRingArc.ts';
+import { wordmarkRingArc as arc } from '../../utils/wordmark/wordmarkRingArc.ts';
 import {
   FADE,
   FADE_STOPS,
@@ -16,8 +10,16 @@ import {
   RING_TRANSFORM,
   VIEW_BOX,
   WORD,
-} from '../../data/wordmarkDrawing.ts';
+} from '../../data/wordmarkDrawing.constants.ts';
 
+/**
+ * "cosmomap" in the display face, its second o a planet with a thin tilted ring, the back arc masked
+ * behind the letter. One drawing in em, so `font-size` alone sets it; the press kit's logo draws
+ * the same ring from the same constants.
+ *
+ * @note No stylesheet: `wordmarkHtmlPlugin` also renders it into app/index.html, which paints
+ * before any CSS arrives.
+ */
 function Wordmark() {
   // An id per drawing: the nav and the footer both hold one.
   const id = useId().replace(/[^\w-]/g, '');

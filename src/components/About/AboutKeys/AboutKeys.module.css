@@ -1,37 +1,44 @@
 .root {
-  --cap: 40px;
   display: grid;
-  gap: var(--space-7);
+  grid-template-columns: auto 1fr;
+  gap: var(--space-7) var(--space-5);
 }
 
 .title {
+  grid-column: 1 / -1;
   margin: 0 0 var(--space-1);
-  font: var(--font-weight-title) var(--font-size-title-sm) / 1.2 var(--font-family-display);
+  font: var(--font-weight-title) var(--font-size-title-sm) / var(--line-height-tight)
+    var(--font-family-display);
   letter-spacing: normal;
 }
 
-.keys {
+.keys,
+.row {
   display: grid;
-  gap: var(--space-3);
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+.keys {
+  row-gap: var(--space-3);
   margin: 0;
 }
 
 .row {
-  display: grid;
-  grid-template-columns: var(--cap) 1fr;
   align-items: center;
-  gap: var(--space-5);
 }
 
+/* The column takes the widest cap, and every cap fills it. */
 .cap {
   box-sizing: border-box;
   display: inline-block;
-  width: var(--cap);
+  width: 100%;
+  min-width: 40px;
   padding-block: var(--space-1);
   border: 1px solid var(--border-control);
   border-radius: var(--radius-md);
   background: var(--surface-control);
-  font: var(--font-size-lg) / 1.5 var(--font-family-mono);
+  font: var(--font-size-lg) / var(--line-height-relaxed) var(--font-family-mono);
   letter-spacing: normal;
   text-align: center;
 }
@@ -41,12 +48,8 @@
 }
 
 .all {
+  grid-column: 2;
   margin: 0;
-  padding-left: calc(var(--cap) + var(--space-5));
-}
-
-.more {
-  composes: link from '../../SceneText/link.module.css';
 }
 
 @media (max-width: 768px) {

@@ -18,7 +18,7 @@ import { exitTakeover } from '../takeover/takeoverActions';
 import { selectOrientation } from '../settings/selectors';
 import { sphereFitDistance } from '../../utils/camera/orbitCamera/sphereFitDistance';
 import { absoluteArm } from '../../utils/camera/arms/absoluteArm';
-import type { RootState } from '../../store/types';
+import { selectAutoRotateIntent } from '../camera/selectors';
 import type { Exhibit } from '../../@types/exhibits/Exhibit';
 import type { SagaContext } from '../../store/types';
 import type { Transition } from '../../@types/navigation/Transition';
@@ -88,7 +88,7 @@ export function* exhibitBodySaga(
   // orientation and focus), so the restore is this body's own — in a `finally`,
   // which a generator runs on cancellation too, so a supersede winds it back
   // as surely as an exit does.
-  const priorSpin = yield* select((s: RootState) => s.camera.intent.autoRotate);
+  const priorSpin = yield* select(selectAutoRotateIntent);
   yield* put(setAutoRotate({ active: true, rate: SLOW_SPIN_RATE }));
   try {
     yield* take(exitTakeover);

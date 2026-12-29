@@ -1,6 +1,6 @@
 import pkg from '../../../../../../package.json';
 import { fact } from '../../../data/fact';
-import { REPO_URL } from '../../../data/siteIdentity';
+import { REPO_URL } from '../../../../../shared/src/data/siteUrls.constants';
 
 export const COLOPHON = [
   { term: 'Pictures', id: 'about-pictures' },
